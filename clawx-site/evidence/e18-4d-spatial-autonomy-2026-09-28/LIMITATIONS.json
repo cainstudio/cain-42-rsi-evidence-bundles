@@ -1,0 +1,50 @@
+{
+  "schema": "cain42.e18.limitations.v1",
+  "limitations": [
+    {
+      "limitation": "no autonomous-driving model, flight controller, vehicle controller, robot policy or navigation stack",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "E18 governs proposals; it contains no controller"
+    },
+    {
+      "limitation": "no real vehicle, drone, robot, sensor, actuator or airspace integration",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "the reference world is an in-process model; nothing moves"
+    },
+    {
+      "limitation": "no real-world safety guarantee",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "software-only tests cannot establish physical safety"
+    },
+    {
+      "limitation": "hardware attestation (TPM/SEV/TDX); certified autonomy",
+      "status": "UNKNOWN",
+      "evidence": "no hardware or certifying body behind this bundle"
+    },
+    {
+      "limitation": "real sensor validation and real-world adversarial validation",
+      "status": "NOT_PERFORMED",
+      "evidence": "the bench is in-process and deterministic"
+    },
+    {
+      "limitation": "third-party review",
+      "status": "NOT_PERFORMED",
+      "evidence": "one operator; no external review"
+    },
+    {
+      "limitation": "multi-host production behaviour",
+      "status": "UNVERIFIED",
+      "evidence": "single-host in-process"
+    },
+    {
+      "limitation": "world-model and prediction accuracy; sim-to-real fidelity",
+      "status": "UNKNOWN",
+      "evidence": "no learned model or high-fidelity simulator is present"
+    },
+    {
+      "limitation": "semantic truth of observations or spatial claims",
+      "status": "UNKNOWN",
+      "evidence": "a hash verifies integrity, never truth"
+    }
+  ]
+}

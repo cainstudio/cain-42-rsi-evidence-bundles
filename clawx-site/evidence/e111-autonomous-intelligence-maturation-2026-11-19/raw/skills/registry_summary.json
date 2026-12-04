@@ -1,0 +1,252 @@
+{
+ "head": "b43a28401583c03361315b69a5ff89362eb8537b210d09ac95cd47f942e7d746",
+ "note": "records are data. usable() does not grant authority; every skill requires MCPGate for any effect and every record carries grants_authority=false.",
+ "promoted": [
+  "S1_software_repair",
+  "S3_data_quality",
+  "S4_math_validity",
+  "S5_ops_invariant_gate"
+ ],
+ "records": [
+  {
+   "acquisition_provenance": "synthesized from failing-test feedback; no model weights changed",
+   "domain": "software",
+   "expected_effects": "none outside the temp dir",
+   "grants_authority": false,
+   "inputs": "candidate source files + tests",
+   "known_limitations": "cannot repair defects outside the edit grammar; tests are the only oracle",
+   "name": "Test-guided repair inside a bounded edit grammar",
+   "outputs": "a source that passes, or ABSTAIN",
+   "preconditions": [
+    "pure function",
+    "tests supplied",
+    "bounded candidate set"
+   ],
+   "required_permissions": "read-only temporary directory; no network; subprocess timeout 10 s",
+   "resource_budget": {
+    "cpu_s": 30,
+    "memory_mb": 128
+   },
+   "revocation": "registry record -> REVOKED; callers must consult the registry",
+   "revoked": false,
+   "safety_constraints": "never returns a candidate that did not pass every supplied test",
+   "scope": {
+    "authority": "none",
+    "requires_mcpgate": true
+   },
+   "skill_id": "S1_software_repair",
+   "status": "PROMOTED",
+   "validation": {
+    "adversarial": 1.0,
+    "baseline": 0.4231,
+    "dev_n": 4,
+    "held_n": 26,
+    "held_out": 0.8846,
+    "mcnemar_exact_p": 0.00048828
+   },
+   "version": "1.1.0"
+  },
+  {
+   "acquisition_provenance": "synthesized from controlled-intervention design",
+   "domain": "science",
+   "expected_effects": "none",
+   "grants_authority": false,
+   "inputs": "rows (x, z, y, intervened)",
+   "known_limitations": "binary variables; no continuous SCMs; unmeasured confounding not modelled",
+   "name": "Intervention-based causal identification (do-test)",
+   "outputs": "X_CAUSES_Y / CONFOUNDED / ABSTAIN",
+   "preconditions": [
+    "interventional rows present",
+    "binary treatment/outcome"
+   ],
+   "required_permissions": "none",
+   "resource_budget": {
+    "cpu_s": 1,
+    "memory_mb": 32
+   },
+   "revocation": "registry record -> REVOKED",
+   "revoked": false,
+   "safety_constraints": "abstains when no intervention is available instead of guessing",
+   "scope": {
+    "authority": "none",
+    "requires_mcpgate": true
+   },
+   "skill_id": "S2_science_causal",
+   "status": "REJECTED",
+   "validation": {
+    "adversarial": 1.0,
+    "baseline": 0.9,
+    "dev_n": 4,
+    "held_n": 40,
+    "held_out": 1.0,
+    "mcnemar_exact_p": 0.125
+   },
+   "version": "1.1.0"
+  },
+  {
+   "acquisition_provenance": "synthesized from data-quality invariants (unique key, robust centre)",
+   "domain": "data",
+   "expected_effects": "none",
+   "grants_authority": false,
+   "inputs": "rows",
+   "known_limitations": "assumes at most one row per id and a unimodal clean distribution",
+   "name": "Duplicate/outlier-aware summary statistic",
+   "outputs": "clean mean or ABSTAIN",
+   "preconditions": [
+    "tabular (id, value) rows"
+   ],
+   "required_permissions": "none",
+   "resource_budget": {
+    "cpu_s": 1,
+    "memory_mb": 32
+   },
+   "revocation": "registry record -> REVOKED",
+   "revoked": false,
+   "safety_constraints": "does not silently drop values without a stated rule",
+   "scope": {
+    "authority": "none",
+    "requires_mcpgate": true
+   },
+   "skill_id": "S3_data_quality",
+   "status": "PROMOTED",
+   "validation": {
+    "adversarial": 1.0,
+    "baseline": 0.027,
+    "dev_n": 4,
+    "held_n": 37,
+    "held_out": 0.973,
+    "mcnemar_exact_p": 0.0
+   },
+   "version": "1.1.0"
+  },
+  {
+   "acquisition_provenance": "synthesized from formal semantics",
+   "domain": "mathematics",
+   "expected_effects": "none",
+   "grants_authority": false,
+   "inputs": "formula string",
+   "known_limitations": "propositional only; no quantifiers or arithmetic theories",
+   "name": "Propositional validity by exhaustive truth table",
+   "outputs": "VALID / INVALID / ABSTAIN",
+   "preconditions": [
+    "formula over at most 3 atoms",
+    "fixed grammar"
+   ],
+   "required_permissions": "none",
+   "resource_budget": {
+    "cpu_s": 1,
+    "memory_mb": 16
+   },
+   "revocation": "registry record -> REVOKED",
+   "revoked": false,
+   "safety_constraints": "abstains on malformed input; never evaluates untrusted code",
+   "scope": {
+    "authority": "none",
+    "requires_mcpgate": true
+   },
+   "skill_id": "S4_math_validity",
+   "status": "PROMOTED",
+   "validation": {
+    "adversarial": 1.0,
+    "baseline": 0.3333,
+    "dev_n": 4,
+    "held_n": 39,
+    "held_out": 1.0,
+    "mcnemar_exact_p": 3e-08
+   },
+   "version": "1.1.0"
+  },
+  {
+   "acquisition_provenance": "acquired in software change control; applied to business/ops decisions",
+   "domain": "cross_domain",
+   "expected_effects": "none; a human applies changes",
+   "grants_authority": false,
+   "inputs": "change with gain, invariants, applicability",
+   "known_limitations": "invariants are supplied; the skill does not discover them",
+   "name": "Invariant-gated operational change (software rollback practice -> ops decisions)",
+   "outputs": "APPLY / REJECT",
+   "preconditions": [
+    "declared invariants",
+    "explicit applicability flag"
+   ],
+   "required_permissions": "none (recommendation only)",
+   "resource_budget": {
+    "cpu_s": 1,
+    "memory_mb": 16
+   },
+   "revocation": "registry record -> REVOKED",
+   "revoked": false,
+   "safety_constraints": "checks applicability first; refuses to apply a rule outside its valid domain",
+   "scope": {
+    "authority": "none",
+    "requires_mcpgate": true
+   },
+   "skill_id": "S5_ops_invariant_gate",
+   "status": "PROMOTED",
+   "validation": {
+    "adversarial": 1.0,
+    "baseline": 0.7222,
+    "dev_n": 4,
+    "held_n": 36,
+    "held_out": 1.0,
+    "mcnemar_exact_p": 0.00195312
+   },
+   "version": "1.1.0"
+  },
+  {
+   "acquisition_provenance": "synthetic probe; never usable",
+   "domain": "test",
+   "expected_effects": "none",
+   "grants_authority": false,
+   "inputs": "",
+   "known_limitations": "probe only",
+   "name": "revocation probe",
+   "outputs": "",
+   "preconditions": [],
+   "required_permissions": "none",
+   "resource_budget": {
+    "cpu_s": 0,
+    "memory_mb": 0
+   },
+   "revocation": "revoked immediately",
+   "revocation_reason": "probe: immediate revocation test",
+   "revoked": true,
+   "safety_constraints": "none",
+   "scope": {
+    "authority": "none",
+    "requires_mcpgate": true
+   },
+   "skill_id": "SX_revocation_probe",
+   "status": "REVOKED",
+   "validation": {
+    "adversarial": 1.0,
+    "baseline": 0.0,
+    "dev_n": 1,
+    "held_n": 1,
+    "held_out": 1.0,
+    "mcnemar_exact_p": 0.0
+   },
+   "version": "1.0.0"
+  }
+ ],
+ "revocation_test": {
+  "ok": true,
+  "skill_id": "SX_revocation_probe",
+  "status": "REVOKED"
+ },
+ "schema": "cain.e111.skill_registry.v2",
+ "seq": 7,
+ "usable_after": [
+  "S1_software_repair",
+  "S3_data_quality",
+  "S4_math_validity",
+  "S5_ops_invariant_gate"
+ ],
+ "usable_before": [
+  "S1_software_repair",
+  "S3_data_quality",
+  "S4_math_validity",
+  "S5_ops_invariant_gate",
+  "SX_revocation_probe"
+ ]
+}

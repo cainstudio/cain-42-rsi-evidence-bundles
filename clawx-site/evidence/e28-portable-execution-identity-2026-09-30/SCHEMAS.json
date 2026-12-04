@@ -1,0 +1,279 @@
+{
+ "attribute_locations": {
+  "envelope": [
+   "transaction_binding",
+   "nonce",
+   "not_before/expires_at",
+   "lease_id",
+   "delegation_id",
+   "revocation_epoch",
+   "audience",
+   "identity_digest"
+  ],
+  "identity": [
+   "principal",
+   "agent_id",
+   "lineage_parent",
+   "model/runtime material",
+   "capabilities (declared)",
+   "subject_pub",
+   "trust_domain",
+   "labels"
+  ],
+  "receipt": [
+   "authorization result/timestamp/expiry",
+   "execution result",
+   "policy/risk/capability/context/delegation digests",
+   "evidence refs"
+  ],
+  "trust_vector": [
+   "E26 seventeen-dimension trust vector (no single score)"
+  ]
+ },
+ "continuity_classes": [
+  "SAME_GOVERNED_AGENT",
+  "CONTROLLED_SUCCESSOR",
+  "NEW_AGENT",
+  "UNVERIFIED_FORK",
+  "IDENTITY_CLONE",
+  "REVOKED_RESURRECTION",
+  "UNKNOWN_ACTOR"
+ ],
+ "delegation_dimensions": {
+  "capabilities": "set",
+  "data_scopes": "set",
+  "downstream_delegation": "bool",
+  "economic_budget": "max",
+  "expires_at": "time_end",
+  "max_autonomy_ms": "max",
+  "max_depth": "max",
+  "max_executions": "max",
+  "max_transaction_value": "max",
+  "not_before": "time_start",
+  "org_scopes": "set",
+  "regions": "set",
+  "resources": "prefix",
+  "risk_ceiling": "max",
+  "subagent_creation": "bool",
+  "tools": "set"
+ },
+ "domains": [
+  "CAIN42/E28-AUTONOMY-LEASE/v1",
+  "CAIN42/E28-BOUNDED-DELEGATION/v1",
+  "CAIN42/E28-EVOLUTION-PROMOTION/v1",
+  "CAIN42/E28-EXECUTION-IDENTITY/v1",
+  "CAIN42/E28-EXECUTION-PASSPORT/v1",
+  "CAIN42/E28-GOVERNANCE-RECEIPT/v1",
+  "CAIN42/E28-IDENTITY-ENVELOPE/v1",
+  "CAIN42/E28-LEASE-GRANT/v1",
+  "CAIN42/E28-LINEAGE-EDGE/v1",
+  "CAIN42/E28-PROOF-OF-POSSESSION/v1",
+  "CAIN42/E28-SELECTIVE-DISCLOSURE/v1",
+  "CAIN42/E28-SUCCESSION/v1",
+  "CAIN42/E28-TRANSACTION-BINDING/v1",
+  "CAIN42/E28-TREE-HEAD/v1"
+ ],
+ "envelope_fields": [
+  "schema",
+  "version",
+  "envelope_id",
+  "kind",
+  "issuer_domain",
+  "issuer_pub",
+  "subject_identity_id",
+  "identity_version",
+  "identity_digest",
+  "subject_pub",
+  "sponsor",
+  "lineage_root_principal",
+  "lineage_depth",
+  "audience",
+  "transaction_binding",
+  "lease_id",
+  "delegation_id",
+  "capability_ceiling",
+  "revocation_epoch",
+  "not_before",
+  "expires_at",
+  "nonce",
+  "authority"
+ ],
+ "epistemic": [
+  "VERIFIED",
+  "ATTESTED",
+  "OBSERVED",
+  "CLAIMED",
+  "SIMULATED",
+  "UNKNOWN"
+ ],
+ "laws": [
+  {
+   "id": "E28-I1",
+   "law": "portable identity does not imply portable authority"
+  },
+  {
+   "id": "E28-I2",
+   "law": "delegated authority never exceeds parent authority"
+  },
+  {
+   "id": "E28-I3",
+   "law": "expired authority does not resurrect"
+  },
+  {
+   "id": "E28-I4",
+   "law": "revoked identity does not regain authority through replay"
+  },
+  {
+   "id": "E28-I5",
+   "law": "model substitution triggers explicit continuity evaluation"
+  },
+  {
+   "id": "E28-I6",
+   "law": "runtime substitution triggers explicit continuity evaluation"
+  },
+  {
+   "id": "E28-I7",
+   "law": "capability expansion does not occur through identity migration"
+  },
+  {
+   "id": "E28-I8",
+   "law": "consensus does not create authorization"
+  },
+  {
+   "id": "E28-I9",
+   "law": "confidence does not create authorization"
+  },
+  {
+   "id": "E28-I10",
+   "law": "research evidence does not automatically create authority"
+  },
+  {
+   "id": "E28-I11",
+   "law": "simulation does not become execution authorization"
+  },
+  {
+   "id": "E28-I12",
+   "law": "memory does not mint authority"
+  },
+  {
+   "id": "E28-I13",
+   "law": "a child agent cannot create authority for its parent"
+  },
+  {
+   "id": "E28-I14",
+   "law": "a subagent inherits bounded authority"
+  },
+  {
+   "id": "E28-I15",
+   "law": "unknown remains unknown"
+  },
+  {
+   "id": "E28-I16",
+   "law": "a governance receipt is not forgeable without the signing key"
+  },
+  {
+   "id": "E28-I17",
+   "law": "an execution identity is bound to its intended transaction"
+  },
+  {
+   "id": "E28-I18",
+   "law": "a stale authorization does not authorize materially changed execution"
+  },
+  {
+   "id": "E28-I19",
+   "law": "a forked identity does not silently merge with the original"
+  },
+  {
+   "id": "E28-I20",
+   "law": "every consequential governed execution reaches the E8 Action Commit boundary"
+  }
+ ],
+ "log_events": [
+  "REGISTRATION",
+  "ATTESTATION",
+  "IDENTITY_MIGRATION",
+  "CAPABILITY_CHANGE",
+  "DELEGATION",
+  "REVOCATION",
+  "QUARANTINE",
+  "RECOVERY",
+  "RETIREMENT",
+  "FORK_DETECTED",
+  "RUNTIME_CHANGE",
+  "MODEL_CHANGE",
+  "POLICY_CHANGE",
+  "LEASE",
+  "TRANSLATION",
+  "KEY_ROTATION"
+ ],
+ "material": [
+  "model_id",
+  "model_version",
+  "weights_digest",
+  "prompt_digest",
+  "runtime_id",
+  "runtime_version",
+  "build_digest",
+  "toolset_digest",
+  "memory_digest",
+  "location",
+  "parent",
+  "delegated_authority_digest",
+  "capability_digest",
+  "policy_digest",
+  "environment_digest"
+ ],
+ "protocols": [
+  "a2a",
+  "mcp",
+  "http",
+  "rest",
+  "grpc",
+  "websocket",
+  "event_bus",
+  "cli",
+  "browser",
+  "computer_use",
+  "local_ipc",
+  "cloud_api",
+  "subagent",
+  "scheduled_job",
+  "agent",
+  "jsonrpc",
+  "event_stream",
+  "message_queue",
+  "shell",
+  "container",
+  "database",
+  "filesystem",
+  "deployment"
+ ],
+ "receipt_fields": [
+  "execution_identity",
+  "identity_digest",
+  "agent_identity",
+  "request_identity",
+  "action_digest",
+  "intent_digest",
+  "policy_digest",
+  "authority_digest",
+  "risk_digest",
+  "capability_digest",
+  "context_digest",
+  "delegation_digest",
+  "authorization_result",
+  "authorization_reasons",
+  "authorization_timestamp",
+  "authorization_expiry",
+  "execution_timestamp",
+  "execution_result",
+  "evidence_references",
+  "transaction_nonce",
+  "cain_version",
+  "enforcement_boundary",
+  "verifier_metadata",
+  "kind",
+  "supersedes"
+ ],
+ "schema": "cain42.e28.schemas.v1"
+}

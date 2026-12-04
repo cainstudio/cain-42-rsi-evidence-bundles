@@ -1,0 +1,98 @@
+{
+  "schema": "cain42.e18.performance.v1",
+  "results": {
+    "world_state_update": {
+      "p50_us": 7.29,
+      "p95_us": 11.56,
+      "p99_us": 22.57,
+      "max_us": 35.88
+    },
+    "entity_tracking": {
+      "p50_us": 17.0,
+      "p95_us": 24.0,
+      "p99_us": 45.61,
+      "max_us": 64.37
+    },
+    "sensor_fusion": {
+      "p50_us": 8.56,
+      "p95_us": 16.81,
+      "p99_us": 60.17,
+      "max_us": 101.33
+    },
+    "reachable_set": {
+      "p50_us": 10.6,
+      "p95_us": 22.93,
+      "p99_us": 55.57,
+      "max_us": 61.31
+    },
+    "trajectory_field": {
+      "p50_us": 0.57,
+      "p95_us": 0.73,
+      "p99_us": 1.96,
+      "max_us": 11.28
+    },
+    "interaction_graph_update": {
+      "p50_us": 257.4,
+      "p95_us": 317.96,
+      "p99_us": 395.17,
+      "max_us": 516.39
+    },
+    "conflict_detection": {
+      "p50_us": 259.4,
+      "p95_us": 315.19,
+      "p99_us": 365.28,
+      "max_us": 422.16
+    },
+    "time_to_consequence": {
+      "p50_us": 27.21,
+      "p95_us": 45.99,
+      "p99_us": 75.04,
+      "max_us": 78.51
+    },
+    "actionability_evaluation": {
+      "p50_us": 9.53,
+      "p95_us": 11.13,
+      "p99_us": 34.57,
+      "max_us": 36.23
+    },
+    "uncertainty_propagation": {
+      "p50_us": 11.35,
+      "p95_us": 12.39,
+      "p99_us": 35.98,
+      "max_us": 44.19
+    },
+    "micro_authorization_step": {
+      "p50_us": 143.63,
+      "p95_us": 224.83,
+      "p99_us": 252.37,
+      "max_us": 304.37
+    },
+    "authorization_verification": {
+      "p50_us": 3479.77,
+      "p95_us": 11667.81,
+      "p99_us": 19610.54,
+      "max_us": 26988.44
+    },
+    "drift_detection": {
+      "p50_us": 12.97,
+      "p95_us": 33.93,
+      "p99_us": 63.59,
+      "max_us": 1762.82
+    }
+  },
+  "iterations": 200,
+  "conditions": {
+    "host": "vultr",
+    "cpu": "unknown",
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "concurrency": 1,
+    "workload": "single-process, in-process objects, warm Python interpreter",
+    "clock": "time.perf_counter (process CPU wall time)",
+    "entity_count": 5,
+    "trajectory_count": 2,
+    "world_state_size": 5,
+    "simulation_conditions": "deterministic in-process reference world"
+  },
+  "honesty": "single-host in-process micro-benchmarks; NOT production-scale performance"
+}

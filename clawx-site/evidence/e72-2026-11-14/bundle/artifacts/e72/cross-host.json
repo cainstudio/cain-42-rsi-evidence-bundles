@@ -1,0 +1,75 @@
+{
+ "at": 1794626691.833423,
+ "coordinator_host": "host-b",
+ "distinct_hosts": true,
+ "distinct_public_ips": true,
+ "durable_state_host": "host-b",
+ "etcd": "http://127.0.0.1:12379",
+ "host_a": {
+  "boot_id": "863dba3a-4e0b-4fe3-9f3e-1b0691d63860",
+  "cpus": 8,
+  "hostname": "vultr",
+  "public_ip": "45.76.60.231",
+  "python": "3.14.4"
+ },
+ "host_b": {
+  "at": 1794626682.7365024,
+  "boot_id": "814549ba-26b2-4a8f-b059-b943f89cfe06",
+  "cpus": 2,
+  "hostname": "vultr",
+  "machine_id_sha256": "1e54e16d7b5b457e05f1dd9b0e2528fb2dce87afc75855c61788b5c218b78184",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4"
+ },
+ "limitations": [
+  "cross-host coordinator failover was not demonstrated; state lives on host B",
+  "network partition was not induced",
+  "host A CPU is local; host B has 2 vCPU / ~1 GB available"
+ ],
+ "local_evidence_verified": true,
+ "local_verify_problems": [],
+ "result_from_host_b": {
+  "at": 1794626682.762,
+  "determination": "COMPLETED",
+  "duplicate_results": 0,
+  "elapsed_s": 2.07,
+  "etcd_endpoint": "http://127.0.0.1:12379",
+  "etcd_lease_holder": true,
+  "evidence_problems": [],
+  "evidence_verified_on_host_b": true,
+  "fencing_after_connect": 358,
+  "fencing_final": 358,
+  "fencing_initial": 0,
+  "host_a": "remote-tunnel",
+  "host_b": {
+   "at": 1794626682.7365024,
+   "boot_id": "814549ba-26b2-4a8f-b059-b943f89cfe06",
+   "cpus": 2,
+   "hostname": "vultr",
+   "machine_id_sha256": "1e54e16d7b5b457e05f1dd9b0e2528fb2dce87afc75855c61788b5c218b78184",
+   "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+   "python": "3.14.4"
+  },
+  "hosts_connected": [
+   "host-a",
+   "host-b"
+  ],
+  "mission_id": "msn-e933d918e1",
+  "mission_state": "COMPLETED",
+  "schema": "cain72.cross_host.v1",
+  "task_states": {
+   "VERIFIED": 80
+  },
+  "usage": {
+   "tasks_done": 40,
+   "verifications": 40,
+   "workers": 8
+  },
+  "verified_execute_by_host": {
+   "host-a": 18,
+   "host-b": 22
+  }
+ },
+ "schema": "cain72.cross_host.orchestration.v1",
+ "transport": "SSH local-forward tunnel; coordinator binds 127.0.0.1 on host B"
+}

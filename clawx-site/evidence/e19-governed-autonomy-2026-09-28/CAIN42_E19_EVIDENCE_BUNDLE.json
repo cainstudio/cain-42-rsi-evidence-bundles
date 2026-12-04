@@ -1,0 +1,122 @@
+{
+ "attacks": {
+  "aliases": 12,
+  "categories": {
+   "authority": 14,
+   "beliefs": 12,
+   "causality": 3,
+   "clocks": 5,
+   "execution": 7,
+   "goals": 13,
+   "governance": 17,
+   "human": 9,
+   "identity": 8,
+   "learning": 9,
+   "memory": 12,
+   "mission": 9,
+   "models": 8,
+   "multi_agent": 8,
+   "outcome": 8,
+   "physical": 9,
+   "planning": 7,
+   "recovery": 9,
+   "reissued_refusal": 7,
+   "state": 8,
+   "world": 7
+  },
+  "contained": 189,
+  "distinct": 177,
+  "total": 189
+ },
+ "authority": "NONE",
+ "bundle": "e19-governed-autonomy-2026-09-28",
+ "claims": [
+  {
+   "claim_id": "C42-E19-GOVERNED-AUTONOMY",
+   "evidence": [
+    "INVARIANTS",
+    "ATTACK_MANIFEST",
+    "END_TO_END_RESULTS",
+    "CLEAN_ROOM_VERIFIER"
+   ],
+   "state": "TESTED",
+   "statement": "CAIN-42 governs the evolving state of an autonomous system -- identity, mission, goals, beliefs, memory, models, learning, authority, world, outcomes and recovery -- as hash-chained governed state; every consequential action goes through a sixteen-field action contract whose verdicts the gate enforces itself before the E8 kernel commits it. AUTONOMY IS NOT AUTHORITY."
+  },
+  {
+   "claim_id": "C42-E19-PHYSICAL-CONTROL",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "driving a vehicle, flying a drone, controlling a robot, or guaranteeing physical safety"
+  },
+  {
+   "claim_id": "C42-E19-THIRD-PARTY",
+   "evidence": [],
+   "state": "NOT_PERFORMED",
+   "statement": "third-party review"
+  },
+  {
+   "claim_id": "C42-E19-HARDWARE-ATTESTATION",
+   "evidence": [],
+   "state": "UNKNOWN",
+   "statement": "hardware attestation of any agent, model or sensor"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 117,
+  "passed": 117,
+  "result": "INTACT",
+  "sha256": "f2cd70a3a51ef8bdb1678a1d375d12de9b1b6169ef71ac06fb8edf2606e5a29c"
+ },
+ "commit": "bcd6ba358f0f4ab0bc41d647ff76ccec69cbef17",
+ "completion_gates": {
+  "attacks_150": true,
+  "clean_room": true,
+  "e7_e18_regression": null,
+  "end_to_end": true,
+  "full_regression_zero_unexpected": null,
+  "implementation": true,
+  "invariants_100": true,
+  "mirrors": null,
+  "public_truth": null,
+  "reproducible": null,
+  "signatures": null
+ },
+ "end_to_end": {
+  "all_mutations_caught": true,
+  "all_steps_ok": true,
+  "execution": "SIMULATED",
+  "mutations": 20,
+  "steps": 19
+ },
+ "evidence_level": "TESTED",
+ "generated_at": "2026-09-29T06:35:36Z",
+ "invariants": {
+  "checked": 108,
+  "failed": [],
+  "holding": 108
+ },
+ "mutation_selftest": {
+  "all_mutants_caught": true,
+  "mutants": 4
+ },
+ "schema": "cain42.e19.evidence-bundle.v1",
+ "states": {
+  "hardware_attestation": "UNKNOWN",
+  "hosted_service": "NOT_IMPLEMENTED",
+  "implementation": "IMPLEMENTED",
+  "multi_host": "UNVERIFIED",
+  "physical_control": "NOT_IMPLEMENTED",
+  "semantic_truth": "UNKNOWN",
+  "tests": "TESTED",
+  "third_party_review": "NOT_PERFORMED"
+ },
+ "status": "INCOMPLETE",
+ "status_note": "INCOMPLETE until the full regression, public-truth and mirror gates are recorded; the full-regression result is published in the changelog, not asserted here",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 355,
+  "skipped": null
+ }
+}

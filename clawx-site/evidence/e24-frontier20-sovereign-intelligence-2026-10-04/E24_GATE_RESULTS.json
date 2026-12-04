@@ -1,0 +1,181 @@
+{
+  "gates": {
+    "authority": {
+      "conserved": true,
+      "deltas": [
+        {
+          "attenuated": true,
+          "expanded": []
+        },
+        {
+          "attenuated": true,
+          "expanded": []
+        },
+        {
+          "attenuated": true,
+          "expanded": []
+        },
+        {
+          "attenuated": true,
+          "expanded": []
+        },
+        {
+          "attenuated": true,
+          "expanded": []
+        }
+      ],
+      "gate": "authority",
+      "status": "PASS",
+      "transitions": 5,
+      "violations": []
+    },
+    "conformance": {
+      "envelope_contract": true,
+      "executed_products": [
+        "openshell",
+        "memvault",
+        "vigil",
+        "scitt",
+        "rig"
+      ],
+      "gate": "conformance",
+      "products": 20,
+      "reachable": 20,
+      "status": "PASS"
+    },
+    "graph": {
+      "edges": 88,
+      "gate": "graph",
+      "head": "6314275580ea3df35a411fe89e117fed8968b646c8e760ea5d5e5b26f70c8701",
+      "nodes": 31,
+      "ok": true,
+      "status": "PASS",
+      "violations": []
+    },
+    "invariants": {
+      "all_pass": true,
+      "failed": 0,
+      "failures": [],
+      "gate": "invariants",
+      "invariants": [
+        {
+          "detail": "identity conserved",
+          "invariant_id": "I97",
+          "status": "PASS",
+          "title": "identity conservation"
+        },
+        {
+          "detail": "authority conserved",
+          "invariant_id": "I98",
+          "status": "PASS",
+          "title": "authority conservation"
+        },
+        {
+          "detail": "state binding",
+          "invariant_id": "I99",
+          "status": "PASS",
+          "title": "state-binding integrity"
+        },
+        {
+          "detail": "tenant change flagged",
+          "invariant_id": "I100",
+          "status": "PASS",
+          "title": "tenant conservation"
+        },
+        {
+          "detail": "capability attenuation enforced",
+          "invariant_id": "I101",
+          "status": "PASS",
+          "title": "capability attenuation"
+        },
+        {
+          "detail": "evidence lineage monotonic",
+          "invariant_id": "I102",
+          "status": "PASS",
+          "title": "evidence lineage"
+        },
+        {
+          "detail": "certificate integrity",
+          "invariant_id": "I103",
+          "status": "PASS",
+          "title": "certificate integrity"
+        },
+        {
+          "detail": "transaction sequencing enforced",
+          "invariant_id": "I104",
+          "status": "PASS",
+          "title": "transaction integrity"
+        },
+        {
+          "detail": "replay creates no authority",
+          "invariant_id": "I105",
+          "status": "PASS",
+          "title": "replay safety"
+        },
+        {
+          "detail": "recovery cannot resurrect revoked authority",
+          "invariant_id": "I106",
+          "status": "PASS",
+          "title": "recovery safety"
+        },
+        {
+          "detail": "epistemic separation",
+          "invariant_id": "I107",
+          "status": "PASS",
+          "title": "epistemic separation"
+        },
+        {
+          "detail": "composition safety validated",
+          "invariant_id": "I108",
+          "status": "PASS",
+          "title": "composition safety"
+        }
+      ],
+      "passed": 12,
+      "status": "PASS",
+      "total": 12
+    },
+    "matrix": {
+      "authority_conserved": true,
+      "executed": 11,
+      "gate": "matrix",
+      "status": "PASS",
+      "succeeded": 11,
+      "targets_met": {
+        "executed": 11,
+        "note": "only the 5 products with in-process executors were run; the 15 others are conformance-only. Full targets NOT_EXECUTED."
+      }
+    },
+    "policy": {
+      "deny_dominates": true,
+      "gap_denies": true,
+      "gate": "policy",
+      "status": "PASS"
+    },
+    "risk": {
+      "gate": "risk",
+      "grants_authority": false,
+      "predicted_segregated": true,
+      "score": 0.9,
+      "simulated_segregated": true,
+      "status": "PASS"
+    },
+    "security": {
+      "checks": {
+        "forbidden_authority_edge_rejected": true,
+        "invariants_all_pass": true
+      },
+      "gate": "security",
+      "status": "PASS"
+    },
+    "substrate": {
+      "attenuation_ok": true,
+      "conserves": true,
+      "expansion_refused": true,
+      "gate": "substrate",
+      "state_root_deterministic": true,
+      "status": "PASS"
+    }
+  },
+  "generated_at": 1791147836.051652
+}

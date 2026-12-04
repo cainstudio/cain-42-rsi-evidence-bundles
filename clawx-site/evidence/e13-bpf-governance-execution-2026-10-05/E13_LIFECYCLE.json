@@ -1,0 +1,33 @@
+{
+ "events": 8,
+ "live_kernel": true,
+ "programs": 1,
+ "runs": [
+  {
+   "decision": "EXECUTED",
+   "file_written": true,
+   "returncode": 0,
+   "run_ms": 92.844,
+   "scenario": "authorized_in_scope_write"
+  },
+  {
+   "decision": "DENY",
+   "reason": "REPLAY",
+   "scenario": "replay_of_executed_authorization",
+   "spawned": false
+  },
+  {
+   "decision": "DENY",
+   "reason": "QUORUM_INVALID",
+   "scenario": "forged_authorization",
+   "spawned": false
+  },
+  {
+   "decision": "DENY",
+   "reason": "GOVERNANCE_ROOT_MISMATCH",
+   "scenario": "authorization_after_quarantine",
+   "spawned": false
+  }
+ ],
+ "spawned_total": 1
+}

@@ -1,0 +1,108 @@
+{
+ "branch": "evolution-72",
+ "clawx": {
+  "deployed": false,
+  "local": true
+ },
+ "cross_host": false,
+ "e72_productive_hours": 1.0937,
+ "e72_worker_hours": 1.3321,
+ "gates": {
+  "BLOCKED": 3,
+  "PARTIAL": 4,
+  "PASS": 13
+ },
+ "git_head": "1c928a4cac3702d6a6e35ecafcf87f5f489b2b46",
+ "host_reboot": false,
+ "implemented": [
+  "resource-aware admission/lease sizing",
+  "5 real-source missions",
+  "actual repo worktree fix",
+  "arXiv/Iris external sources",
+  "memory held-out eval",
+  "scheduling experiment",
+  "60-scenario lab",
+  "E72 verifier"
+ ],
+ "inherited": {
+  "e68_worker_hours": 1018.2932,
+  "e70_worker_hours": 163.4645,
+  "e71_gates": {
+   "BLOCKED": 4,
+   "PARTIAL": 5,
+   "PASS": 11
+  },
+  "e71_productive_hours": 5.3181
+ },
+ "lease_expiry_events": 0,
+ "logical_identities": 1000000,
+ "long_missions": false,
+ "memory": {
+  "stale": 0.0,
+  "typed": 1.0
+ },
+ "missions_completed": 5,
+ "next_bottlenecks": [
+  "cross-host shared state",
+  "host reboot",
+  "long-duration campaign",
+  "external benchmark",
+  "remote credentials"
+ ],
+ "production": {
+  "customer_data_changed": false,
+  "deployed": false,
+  "dns_changed": false,
+  "stripe_changed": false
+ },
+ "real_inference_calls": 18,
+ "real_models": 3,
+ "real_workers_e70_max": 1000,
+ "real_workers_e72_max": 64,
+ "reconciliation": {
+  "difference_hours": 0.4295,
+  "do_not_silently_merge": true,
+  "e70_original": {
+   "definition": "workers alive at campaign stop; killed workers excluded from the sum",
+   "worker_hours": 163.4645
+  },
+  "e71_recomputed": {
+   "definition": "all worker rows with created_at, including killed/replaced workers",
+   "worker_hours": 163.894
+  },
+  "interpretation": "population difference, not a correction; E70 is available time at stop, E71 is total process-alive time",
+  "preserved_both": true,
+  "schema": "cain72.e70_reconciliation.v1"
+ },
+ "remote_providers": "BLOCKED",
+ "resources": {
+  "model_cost_usd": 0.0,
+  "pss_mb": 0.0
+ },
+ "schema": "cain72.final_audit.v1",
+ "security": {
+  "blocked": 60,
+  "scenarios": 60
+ },
+ "security_gaps": [
+  "cross-host shared state",
+  "host reboot",
+  "1h+ missions",
+  "standardized external benchmark",
+  "remote provider credentials",
+  "third-party audit"
+ ],
+ "self_improvement": {
+  "approved_by": "operator:e72",
+  "delta": 0.7
+ },
+ "starting_commit": "16d8d1673",
+ "utilization": {
+  "e70": 0.00623,
+  "e71_16w": 0.9104,
+  "e71_64w": 0.7718,
+  "e72_16w": 0.8211
+ },
+ "verified_deliverables": 5,
+ "verified_tasks": 1000
+}

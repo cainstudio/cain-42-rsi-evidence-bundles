@@ -1,0 +1,65 @@
+{
+ "created_at": 1794625457.257813,
+ "deadline": 1794711857.257813,
+ "determination": "COMPLETED",
+ "escalations": 0,
+ "last_progress_at": 1794625457.3322015,
+ "mission_id": "msn-d21d12dbbc",
+ "principal": "operator",
+ "spec": {
+  "budget": {
+   "max_tasks": 120,
+   "max_workers": 24
+  },
+  "cross_field_verification": true,
+  "fields": [
+   "delivery",
+   "verification"
+  ],
+  "objective": "Host reliability with an injected isolated fault and recovery",
+  "tasks": [
+   {
+    "capability": "WORK",
+    "field": "delivery",
+    "operation": "scan_text",
+    "params": {
+     "patterns": [
+      "alive_after_kill",
+      "replacement_alive",
+      "BLOCKED"
+     ],
+     "text": "{\"alive_after_kill\": false, \"alive_before_kill\": true, \"cpu_percent\": 28.0, \"disk_percent\": 50.4, \"host\": \"vultr\", \"injected_fault\": \"SIGKILL on an isolated child process\", \"load_1m\": 8.07958984375, \"memory_percent\": 80.8, \"model_provider_outage\": {\"attempted\": \"http://127.0.0.1:9/v1/chat/completions\", \"classification\": \"BLOCKED\", \"error\": \"URLError: <urlopen error [Errno 111] Connection refused>\"}, \"pid\": 36125, \"recovery\": \"spawn replacement, verify pid liveness, then terminate it\", \"replacement_alive\": true}"
+    },
+    "task_id": "m5_scan",
+    "verify": "recompute"
+   },
+   {
+    "capability": "WORK",
+    "field": "verification",
+    "operation": "classify_text",
+    "params": {
+     "text": "{\"alive_after_kill\": false, \"alive_before_kill\": true, \"cpu_percent\": 28.0, \"disk_percent\": 50.4, \"host\": \"vultr\", \"injected_fault\": \"SIGKILL on an isolated child process\", \"load_1m\": 8.07958984375, \"memory_percent\": 80.8, \"model_provider_outage\": {\"attempted\": \"http://127.0.0.1:9/v1/chat/completions\", \"classification\": \"BLOCKED\", \"error\": \"URLError: <urlopen error [Errno 111] Connection refused>\"}, \"pid\": 36125, \"recovery\": \"spawn replacement, verify pid liveness, then terminate it\", \"replacement_alive\": true} infrastructure reliability"
+    },
+    "task_id": "m5_class",
+    "verify": "recompute"
+   }
+  ],
+  "tenant": "e72",
+  "workforce": {
+   "capabilities": [
+    "WORK"
+   ],
+   "count": 4,
+   "host": "local-1"
+  }
+ },
+ "spec_digest": "8c3d9ff31f8c6870726fba41ba1c29cb8d9d1ceaa85aa03da73da22e429354b5",
+ "state": "COMPLETED",
+ "tenant": "e72",
+ "updated_at": 1794625457.3372095,
+ "usage": {
+  "tasks_done": 2,
+  "verifications": 2,
+  "workers": 4
+ }
+}

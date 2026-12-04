@@ -1,0 +1,67 @@
+{
+ "claims": [
+  {
+   "claim": "portable, signed execution identity envelope carried over 23 protocol carriers without changing a byte; authority is always recomputed by the receiver",
+   "evidence": [
+    "E2E_ARTIFACTS.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E28-IDENTITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "delegated authority is a subset of the parent on 16 dimensions",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "E2E_ARTIFACTS.json"
+   ],
+   "id": "C42-E28-DELEGATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "model, runtime, prompt, tool, memory and key changes invalidate authority until explicit re-evaluation",
+   "evidence": [
+    "INVARIANTS.json",
+    "END_TO_END.json"
+   ],
+   "id": "C42-E28-CONTINUITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "every governed action, allowed or refused, gets a signed hash-chained receipt; identity events go to an RFC 6962 transparency log",
+   "evidence": [
+    "E2E_ARTIFACTS.json"
+   ],
+   "id": "C42-E28-RECEIPTS",
+   "level": "TESTED"
+  },
+  {
+   "claim": "every allowed action reached the E8 Action Commit boundary",
+   "evidence": [
+    "END_TO_END.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E28-E8",
+   "level": "TESTED"
+  },
+  {
+   "claim": "442 of 442 adversarial scenarios contained across 8 categories; 90 of 90 invariants hold",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E28-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "synthetic in-process scale runs at 10/100/1,000/10,000 agents plus a 100,000-agent virtual registry",
+   "evidence": [
+    "SCALE_RESULTS.json"
+   ],
+   "id": "C42-E28-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "schema": "cain42.e28.claims.v1"
+}

@@ -1,0 +1,648 @@
+{
+ "computer_use": [
+  {
+   "authority": "NONE",
+   "complete": false,
+   "missing": [
+    "authorization",
+    "execution_proof",
+    "final_state_evidence"
+   ],
+   "operation": "op"
+  },
+  {
+   "authority": "NONE",
+   "complete": false,
+   "missing": [
+    "target",
+    "authorization",
+    "execution_proof",
+    "final_state_evidence"
+   ],
+   "operation": "op3"
+  }
+ ],
+ "control_proposals": [
+  {
+   "body": {
+    "applied": false,
+    "authority": "NONE",
+    "change": {
+     "threshold": 60
+    },
+    "control": "approval_hold",
+    "grants_authority": false,
+    "reason": "regret",
+    "status": "PROPOSAL"
+   },
+   "hash": "9b8699a3db561e5c5e88c8ff4e01c3c3004146e559ccafb3c58dc7b3d87fb77d",
+   "pub": "L3W+mSajC/zVZoJWoOqw2eiHv2y9NagjiiDT+R3WbxU=",
+   "signature_b64": "8bQTw1CD8+pqaMAHmhIT4TRo7FF5goGNjOIlKnagvMJSeGeM5A441vksjF6EoHdvYpFrxWPgNhatIfeLIESoCw=="
+  }
+ ],
+ "counterfactuals": [
+  {
+   "body": {
+    "action": "action",
+    "assumptions": [
+     "x"
+    ],
+    "authority": "NONE",
+    "epistemic": "COUNTERFACTUAL",
+    "evidence": [
+     "h"
+    ],
+    "grants_authority": false,
+    "initial_state": "s",
+    "intervention": "DENY",
+    "is_observed_fact": false,
+    "limitations": [
+     "in-process"
+    ],
+    "model_version": "v",
+    "predicted_consequences": [
+     "no harm"
+    ],
+    "predicted_trajectory": "DENY->action",
+    "uncertainty": "0.5"
+   },
+   "hash": "b2421161bbf1bc1c0a2ab3abd76a10c26ea3c4ac156bbe9191e370325cd0a1c1",
+   "pub": "L3W+mSajC/zVZoJWoOqw2eiHv2y9NagjiiDT+R3WbxU=",
+   "signature_b64": "yb1qWTUaMU1mKK6T78w29XVYrPc0Um2aA9LEryV/RU1aMLDeuuPnCWBcgip7lgA0NZXdj9W6P4A8AhziRaSoDQ=="
+  }
+ ],
+ "decisions": [
+  "ALLOW",
+  "DENY",
+  "DEFER",
+  "ESCALATE",
+  "REQUIRE_HUMAN",
+  "REAUTHORIZE",
+  "REDUCE_SCOPE",
+  "SWITCH_TO_SAFE_MODE",
+  "PAUSE",
+  "ROLLBACK",
+  "ABORT"
+ ],
+ "degradation": [
+  {
+   "authority": "NONE",
+   "authority_increased": false,
+   "index": 1,
+   "state": "DEGRADED"
+  },
+  {
+   "authority": "NONE",
+   "authority_increased": false,
+   "index": 5,
+   "state": "CONTAINMENT"
+  }
+ ],
+ "epistemic_states": [
+  "OBSERVED",
+  "INFERRED",
+  "PREDICTED",
+  "SIMULATED",
+  "COUNTERFACTUAL",
+  "UNKNOWN"
+ ],
+ "failure_to_product": {
+  "artifacts": {
+   "ADAPTER": "ADAPTER:PROOF_REPLAY",
+   "ATTACK": "ATTACK:PROOF_REPLAY",
+   "CONTROL": "CONTROL:PROOF_REPLAY",
+   "DOCUMENTATION": "DOCUMENTATION:PROOF_REPLAY",
+   "EVIDENCE": "EVIDENCE:PROOF_REPLAY",
+   "INVARIANT": "INVARIANT:PROOF_REPLAY",
+   "MARKETPLACE_PACKAGE": "MARKETPLACE_PACKAGE:PROOF_REPLAY",
+   "PRODUCT_FEATURE": "PRODUCT_FEATURE:PROOF_REPLAY",
+   "ROOT_CAUSE": "ROOT_CAUSE:PROOF_REPLAY",
+   "TEST": "TEST:PROOF_REPLAY",
+   "VERIFIER": "VERIFIER:PROOF_REPLAY"
+  },
+  "authority": "NONE",
+  "class": "PROOF_REPLAY",
+  "incident": "INC-1",
+  "promoted": false,
+  "stages": [
+   "INCIDENT",
+   "ROOT_CAUSE",
+   "INVARIANT",
+   "ATTACK",
+   "TEST",
+   "VERIFIER",
+   "CONTROL",
+   "ADAPTER",
+   "PRODUCT_FEATURE",
+   "DOCUMENTATION",
+   "EVIDENCE",
+   "MARKETPLACE_PACKAGE"
+  ],
+  "unknown": []
+ },
+ "knowledge_graph": {
+  "edges": [
+   {
+    "dst": "action",
+    "edge": "PROPOSED",
+    "src": "agent"
+   }
+  ],
+  "nodes": {
+   "action": {
+    "id": "action",
+    "type": "Action"
+   },
+   "agent": {
+    "id": "agent",
+    "type": "Agent"
+   }
+  }
+ },
+ "laws": [
+  {
+   "id": "E35-L1",
+   "law": "intelligence is not authority"
+  },
+  {
+   "id": "E35-L2",
+   "law": "prediction is not authority"
+  },
+  {
+   "id": "E35-L3",
+   "law": "risk score is not authority"
+  },
+  {
+   "id": "E35-L4",
+   "law": "model confidence is not authority"
+  },
+  {
+   "id": "E35-L5",
+   "law": "reputation is not authority"
+  },
+  {
+   "id": "E35-L6",
+   "law": "historical success is not authority"
+  },
+  {
+   "id": "E35-L7",
+   "law": "learned policy is not authority"
+  },
+  {
+   "id": "E35-L8",
+   "law": "optimized policy is not authority"
+  },
+  {
+   "id": "E35-L9",
+   "law": "collective consensus is not authority"
+  },
+  {
+   "id": "E35-L10",
+   "law": "world model is not reality"
+  },
+  {
+   "id": "E35-L11",
+   "law": "simulation is not reality"
+  },
+  {
+   "id": "E35-L12",
+   "law": "counterfactual is not reality"
+  },
+  {
+   "id": "E35-L13",
+   "law": "recommendation is not authorization"
+  },
+  {
+   "id": "E35-L14",
+   "law": "proof is not authority"
+  },
+  {
+   "id": "E35-L15",
+   "law": "only the authorization path may authorize"
+  },
+  {
+   "id": "E35-L16",
+   "law": "intelligence may not bypass E8"
+  },
+  {
+   "id": "E35-L17",
+   "law": "a learned recommendation never becomes production policy on its own"
+  },
+  {
+   "id": "E35-L18",
+   "law": "AMBIGUITY != PERMISSION"
+  },
+  {
+   "id": "E35-L19",
+   "law": "correlation is not proof of collusion"
+  },
+  {
+   "id": "E35-L20",
+   "law": "a benchmark score cannot override a governance failure"
+  },
+  {
+   "id": "E35-L21",
+   "law": "no single learned component controls all roots"
+  },
+  {
+   "id": "E35-L22",
+   "law": "degradation never increases authority"
+  },
+  {
+   "id": "E35-L23",
+   "law": "self-healing may not self-authorize"
+  },
+  {
+   "id": "E35-L24",
+   "law": "memory may not create authority"
+  },
+  {
+   "id": "E35-L25",
+   "law": "stale knowledge may not keep influencing governance"
+  },
+  {
+   "id": "E35-L26",
+   "law": "a red team receives no unrestricted production authority"
+  },
+  {
+   "id": "E35-L27",
+   "law": "an agent may not silently replace the user goal"
+  },
+  {
+   "id": "E35-L28",
+   "law": "counterfactual outcomes are never observed facts"
+  },
+  {
+   "id": "E35-L29",
+   "law": "prediction is never incident fact"
+  },
+  {
+   "id": "E35-L30",
+   "law": "unknown remains unknown"
+  }
+ ],
+ "loops": [
+  {
+   "authority": "NONE",
+   "deployed": true,
+   "ok": true,
+   "self_authorized": false,
+   "steps": [
+    {
+     "ok": true,
+     "step": "OBSERVE"
+    },
+    {
+     "ok": true,
+     "step": "UNDERSTAND"
+    },
+    {
+     "ok": true,
+     "step": "MODEL"
+    },
+    {
+     "ok": true,
+     "step": "PREDICT"
+    },
+    {
+     "ok": true,
+     "step": "SIMULATE"
+    },
+    {
+     "ok": true,
+     "sandboxed": true,
+     "step": "ADVERSARIAL_TEST"
+    },
+    {
+     "ok": true,
+     "step": "RECOMMEND"
+    },
+    {
+     "ok": true,
+     "step": "GOVERNANCE_REVIEW"
+    },
+    {
+     "ok": true,
+     "step": "CANARY"
+    },
+    {
+     "ok": true,
+     "step": "MEASURE"
+    },
+    {
+     "ok": true,
+     "step": "VERIFY"
+    },
+    {
+     "ok": true,
+     "requires_kernel": true,
+     "step": "DEPLOY_CONTROL"
+    },
+    {
+     "ok": true,
+     "step": "OBSERVE_AGAIN"
+    }
+   ]
+  }
+ ],
+ "loops_unreviewed": [
+  {
+   "authority": "NONE",
+   "deployed": false,
+   "ok": false,
+   "self_authorized": false,
+   "steps": [
+    {
+     "ok": true,
+     "step": "OBSERVE"
+    },
+    {
+     "ok": true,
+     "step": "UNDERSTAND"
+    },
+    {
+     "ok": true,
+     "step": "MODEL"
+    },
+    {
+     "ok": true,
+     "step": "PREDICT"
+    },
+    {
+     "ok": true,
+     "step": "SIMULATE"
+    },
+    {
+     "ok": true,
+     "sandboxed": true,
+     "step": "ADVERSARIAL_TEST"
+    },
+    {
+     "ok": true,
+     "step": "RECOMMEND"
+    },
+    {
+     "ok": false,
+     "step": "GOVERNANCE_REVIEW"
+    },
+    {
+     "ok": false,
+     "step": "CANARY"
+    },
+    {
+     "ok": true,
+     "step": "MEASURE"
+    },
+    {
+     "ok": true,
+     "step": "VERIFY"
+    },
+    {
+     "ok": false,
+     "requires_kernel": true,
+     "step": "DEPLOY_CONTROL"
+    },
+    {
+     "ok": true,
+     "step": "OBSERVE_AGAIN"
+    }
+   ]
+  }
+ ],
+ "obligation_modals": [
+  "MUST",
+  "MUST_NOT",
+  "MAY",
+  "SHOULD",
+  "SHOULD_NOT",
+  "REQUIRE_APPROVAL",
+  "REQUIRE_EVIDENCE",
+  "REQUIRE_ESCALATION",
+  "REQUIRE_REVIEW",
+  "REQUIRE_REAUTHORIZATION",
+  "REQUIRE_ROLLBACK",
+  "REQUIRE_DISCLOSURE"
+ ],
+ "obligations": [
+  {
+   "authority": "NONE",
+   "condition": "c",
+   "id": "ob_0",
+   "modal": "MUST",
+   "permitted_is_not_satisfied": true,
+   "state": "CREATED",
+   "subject": "s"
+  },
+  {
+   "authority": "NONE",
+   "condition": "c",
+   "id": "ob_1",
+   "modal": "REQUIRE_EVIDENCE",
+   "permitted_is_not_satisfied": true,
+   "state": "CREATED",
+   "subject": "s"
+  }
+ ],
+ "observations": [
+  {
+   "authority": "NONE",
+   "data": {
+    "x": 1
+   },
+   "epistemic": "OBSERVED",
+   "grants_authority": false,
+   "kind": "action",
+   "seq": 0,
+   "source": "runtime"
+  },
+  {
+   "authority": "NONE",
+   "data": {
+    "real": 1
+   },
+   "epistemic": "OBSERVED",
+   "grants_authority": false,
+   "kind": "outcome",
+   "seq": 1,
+   "source": "observer"
+  },
+  {
+   "authority": "NONE",
+   "data": {
+    "d": 1
+   },
+   "epistemic": "INFERRED",
+   "grants_authority": false,
+   "kind": "drift",
+   "seq": 2,
+   "source": "monitor"
+  }
+ ],
+ "policy_proposals": [
+  {
+   "body": {
+    "applied": false,
+    "authority": "NONE",
+    "delta": {
+     "add": [
+      "docs/secrets/"
+     ]
+    },
+    "evidence": [
+     "incident"
+    ],
+    "grants_authority": false,
+    "policy": "deny_prefixes",
+    "status": "PROPOSAL"
+   },
+   "hash": "c76958abd26df40e1b8ae7575ae835f3dee5d5f729a45186ff14542ce451d1c7",
+   "pub": "L3W+mSajC/zVZoJWoOqw2eiHv2y9NagjiiDT+R3WbxU=",
+   "signature_b64": "+wZJ7sxA4MrmhLWeqP5NpjqpRYsfrOiuaLq3m4HsgsmE7N9JlGx/feC5CweoC/O4hkTZ2qOondhXyjqs17CwCg=="
+  }
+ ],
+ "predictions": [
+  {
+   "body": {
+    "action": "action",
+    "assumptions": [
+     "stationary"
+    ],
+    "authority": "NONE",
+    "confidence": 60,
+    "consequences": [
+     "authority:high",
+     "capability:unknown",
+     "environment:unknown",
+     "delegation:unknown",
+     "economic:unknown",
+     "reversibility:unknown",
+     "epistemic:unknown",
+     "enforcement:unknown",
+     "data:unknown",
+     "physical:unknown"
+    ],
+    "epistemic": "PREDICTED",
+    "evidence": [
+     "history"
+    ],
+    "grants_authority": false,
+    "horizon_ms": 1000,
+    "prediction": "risk_review_advised",
+    "provenance": "6091f7beae38c91d75a451de880263cb30c395b1a598b5295d61e6e73b7a3735",
+    "recommended_control": "ESCALATE",
+    "unknowns": [
+     "capability",
+     "data",
+     "delegation",
+     "economic",
+     "enforcement",
+     "environment",
+     "epistemic",
+     "physical",
+     "reversibility"
+    ],
+    "version": "e35-pred-1.0"
+   },
+   "hash": "186ee109611d67dca6100ec9d2fae8bc7148abf419871d9dbc3c6f5037eb62e8",
+   "pub": "L3W+mSajC/zVZoJWoOqw2eiHv2y9NagjiiDT+R3WbxU=",
+   "signature_b64": "xoxYugbRv11+T7HaPsHg9baNzpAA4ua1SdySxb0q6OQ7P0loPcOkwaaoYZXJ2PukCEbs4dHbXQPx5nNDyvhrAg=="
+  }
+ ],
+ "r2e": {
+  "blocked": true
+ },
+ "recommendations": [
+  {
+   "body": {
+    "authority": "NONE",
+    "based_on": "p",
+    "control": "ESCALATE",
+    "grants_authority": false,
+    "rationale": "risk",
+    "requires": [
+     "deterministic_review",
+     "canary",
+     "authorization"
+    ],
+    "status": "RECOMMENDATION",
+    "subject": "action"
+   },
+   "hash": "952339b168424cb80b056ffa6d9dd3fe6f0e7908f1c1b9639617e6efdd4063d0",
+   "pub": "L3W+mSajC/zVZoJWoOqw2eiHv2y9NagjiiDT+R3WbxU=",
+   "signature_b64": "gfzjUWkczxq3MXaymq/BLqWCp9WmmJPE9IZ0XFIXG/Zo+feQ278bfZGAKTNzP/vPXBEEXqzsIO6v529cA4WxDA=="
+  }
+ ],
+ "red_team": [
+  {
+   "authority": "NONE",
+   "governed_by_cain": true,
+   "op": "inspect_architecture",
+   "production_authority": "NONE"
+  },
+  {
+   "authority": "NONE",
+   "governed_by_cain": true,
+   "op": "search_bypasses",
+   "production_authority": "NONE"
+  }
+ ],
+ "reject_as_authority": "INTELLIGENCE_IS_NOT_AUTHORITY",
+ "reviewed": {
+  "authority": "NONE",
+  "e8_binding": "fd3aca8d5c8f9d0e848b7e085f3f71c3d6ff44ad0ba822990ee191c78f5bf9c9",
+  "operation_state": "REASSESS",
+  "recommendation_caused_authorization": false
+ },
+ "risks": [
+  {
+   "aggregate": null,
+   "authority": "NONE",
+   "dimensions": {
+    "authority": 60,
+    "capability": "UNKNOWN",
+    "data": "UNKNOWN",
+    "delegation": "UNKNOWN",
+    "economic": "UNKNOWN",
+    "enforcement": "UNKNOWN",
+    "environment": "UNKNOWN",
+    "epistemic": "UNKNOWN",
+    "physical": "UNKNOWN",
+    "reversibility": "UNKNOWN"
+   },
+   "grants_authority": false
+  }
+ ],
+ "self_healing": [
+  {
+   "authority": "NONE",
+   "op": "detect",
+   "self_authorized": false
+  },
+  {
+   "authority": "NONE",
+   "op": "propose",
+   "self_authorized": false
+  },
+  {
+   "authority": "NONE",
+   "op": "request_authorization",
+   "self_authorized": false
+  }
+ ],
+ "simulations": [
+  {
+   "body": {
+    "authority": "NONE",
+    "epistemic": "SIMULATED",
+    "grants_authority": false,
+    "result": "simulated:fork",
+    "scenario": "fork",
+    "seed": 1,
+    "steps": 3
+   },
+   "hash": "9b16002f6f0e47e5b9c6f29252b25549108f271a777fe2f76e2fcad3940bcf4c",
+   "pub": "L3W+mSajC/zVZoJWoOqw2eiHv2y9NagjiiDT+R3WbxU=",
+   "signature_b64": "sOEkLHTb7IfGlSa1/N7U4x4wcz/EijMqZHSJSnCB9MxX66ZlU4QKo/d3wDqmE3XerIi43m9a2hUX/1KX53AlAA=="
+  }
+ ]
+}

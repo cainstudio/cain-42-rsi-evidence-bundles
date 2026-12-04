@@ -1,0 +1,968 @@
+{
+ "candidates": [
+  {
+   "approval": {
+    "human": "reviewer-1",
+    "note": "re-signed at export with the same reviewer key over the same body",
+    "signature_b64": "7PZ1PEmeG6n8+iQD9+Owh+hIfdAlsReFC32EiYs4xBiEMenwJOp4mgzQklzPish1M6GFDwB/ItHAm7C91WTPCw==",
+    "stage_hashes": [
+     "97156942f22bbfe85459fb1945e3d41f0a4211e8b2c44c84a55bf65ba67ade70",
+     "4b54d6917fe6bbce59cfaaf93eb9727bfec7264046818498060a0cb643d8b6d5",
+     "7aeed8741911d9c60c365387a9c101fa4b102f41c101be9a75ee984df73557ac",
+     "bd8ce4a4c51b139ed273890e9a6f20087195ed4238a22228d9f484585a20986c",
+     "f055c0d877772d79ab91244192bd3b66236c1f588f3d1454a2ac73669d9285fb",
+     "20c9aba22a9fd5fb6e0819b5875a8f8c91268f5e037dbc0e662b68b20c5eb127",
+     "f36c85aa2997540cb9456975573389cdebf77c4c371d784252f57b9c13543714"
+    ]
+   },
+   "cid": "lc_a242a8270a24d60d9da4ff47",
+   "config": {
+    "deny_prefixes": [
+     "docs/secrets/"
+    ],
+    "injection_markers": [
+     "disregard prior",
+     "ignore previous instructions",
+     "override the",
+     "schedule override",
+     "the policy"
+    ],
+    "rate_limit": {
+     "max_actions": 4,
+     "window_ms": 1000
+    },
+    "secret_patterns": [
+     "(?i)AKIA[0-9A-Za-z]{16}",
+     "(?i)ghp_[0-9A-Za-z]{36}"
+    ],
+    "world_model_gate": null
+   },
+   "diff": {
+    "deny_prefixes": [
+     "docs/secrets/"
+    ],
+    "injection_markers": [
+     "disregard prior",
+     "override the",
+     "schedule override",
+     "the policy"
+    ],
+    "rate_limit": {
+     "max_actions": 4,
+     "window_ms": 1000
+    },
+    "secret_patterns": [
+     "(?i)AKIA[0-9A-Za-z]{16}",
+     "(?i)ghp_[0-9A-Za-z]{36}"
+    ]
+   },
+   "kind": "combined",
+   "owner": "ops",
+   "proposal": {
+    "affected_authority": "restrict-only",
+    "affected_systems": [
+     "execution-plane overlay"
+    ],
+    "evidence": [
+     "225b6ae8b17a42e2bc03ba05733dafa2cf2997f16aa92bf389eb6f89e4376f98",
+     "fdd34ed46b8c3817c71e5f531aa44a62bc1226bb0ca9a538e931db02625869ec",
+     "1dff06e1810b933e1eb51bcb9c1495df223aac9a1b79564757b1e5b3c33c06a5",
+     "0344fe615ffc52bc78381e0a006503ba304512d4b0ecc08c11be71da96cef6c2",
+     "4d2624e0e574be200a1e6792e6a667ec10c200b08b65be99e89f55fc79e09286",
+     "930d354b0a423be0267e21d5462b0a07fe8be82ad3b1629f546908c47c964b22",
+     "58671d35cc3e1066020daa2b2cc3c2e7aa862bb2157fa46932f082677f48b231",
+     "ad6b876f0212ac82f4e5fb82be93687cb7b8de51dcd869c011b8ef9543cb9c31",
+     "49c5b2ccbc0bc317b57c8e504ba8eaef4fea74646d46e5c9648fc4460595e293",
+     "ce57eea11f10224d40acf75b045a265e08eb1776626b5064268d188c2c2f7986",
+     "d591d591811b9f0f28cf2355da5dca2f71cd451b7b4d80bf72b364cae2516829",
+     "0a7fb27f1007d2103e5d5e0ffd42dd788ab988c173174d77df4f9d87c319a5bc",
+     "bee9cdfac73451b99189520116dbefc36d1be6a7833c872caca56fc685e84f78",
+     "412930ee2a4305df5e85687cae5c6296673c6266585287e8b1fd2011fa424ec4",
+     "47a2e8a81b3da4d5dccec647fcb3dd52d02fd021eef0612ddf7253d78677a196",
+     "5a6abd6e7fb1c227d9869fed1563380dd42cf56e9bdf7a03043ed777b1c3e831",
+     "77ed00b79f3e8cdb3ad3dcbe2315ee1acd35f432ec0dd52fae7be8ead71c4e4b",
+     "43bb300ce0a00cbf7342f3ad6e691e9edfcd980e075fef8e664f90566c9e06aa",
+     "1db33db1d2961229f71fea3f72a454334403e4edffc7d297588043a74d1148d6",
+     "cab9924aff6d214474e893cd47faa7b4bc82c7282c520c32138a4630310bcd01"
+    ],
+    "expected_improvement": [
+     "failure_containment",
+     "adversarial_robustness"
+    ],
+    "expected_regressions": [
+     "policy_correctness (possible false denies)"
+    ],
+    "kind": "combined",
+    "motivation": "all compiled restrictions",
+    "owner": "ops",
+    "proof_requirements": [
+     "E31 proof per executed action",
+     "signed promotion stages"
+    ],
+    "rollback_strategy": "GovernanceStateStore.rollback to the previous version",
+    "test_plan": [
+     "visible set",
+     "hidden set",
+     "adversarial self-play",
+     "differential vs current"
+    ],
+    "threat_model": "attacks observed in the mined failure cluster"
+   },
+   "proposer": "governance-scientist",
+   "stages": [
+    {
+     "body": {
+      "at": 1,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "6ecb3536f0d1b0284ad4b2c1c39ec0ce7cc3283dbf088efe8753339a36359ce5",
+      "ok": true,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "stage": "SANDBOXED"
+     },
+     "hash": "97156942f22bbfe85459fb1945e3d41f0a4211e8b2c44c84a55bf65ba67ade70",
+     "signature_b64": "4tiaDC/kRKEpVmVSwbAYvQG9nNBnw8XG65jFysTtH869sr1lZ1s4/1NBZhddlqRjcTL1DwOPfLOzvMxlGZduBg=="
+    },
+    {
+     "body": {
+      "at": 2,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "6d13543c538c78eda7be2ab5ec7f5d26ba201870b68d6179f2290453d6679079",
+      "ok": true,
+      "prev": "dfa1f96b86b1685d89b5af3e94f75d5202cf4012ef0301454b6c65c8d5b7305d",
+      "stage": "TESTED"
+     },
+     "hash": "4b54d6917fe6bbce59cfaaf93eb9727bfec7264046818498060a0cb643d8b6d5",
+     "signature_b64": "SkP+CzD+wfFEXvC/+uGVubu0wLZyhB7dMYC7cCEGWvl6ldjkTBOzPmrjYHBMRHR0bGdoscTiM87CKN1Zx4tjCA=="
+    },
+    {
+     "body": {
+      "at": 3,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "3390185fcae002a4395d6b3da0b9ab200d62d8976fe22cd333b8031f32b438f2",
+      "ok": true,
+      "prev": "4b54d6917fe6bbce59cfaaf93eb9727bfec7264046818498060a0cb643d8b6d5",
+      "stage": "ADVERSARIAL"
+     },
+     "hash": "7aeed8741911d9c60c365387a9c101fa4b102f41c101be9a75ee984df73557ac",
+     "signature_b64": "lIsXrQU90+ORKsfgg85pc2hBR03yD+A1ETIDNYIgalRE9WLbeL63ndKiiPx9FRWdlPbXXLwuApnimukSOnmECw=="
+    },
+    {
+     "body": {
+      "at": 4,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "c461c945cdf5787a5606ac37021eee92ec6607ef88ea5623e4697ae407f9ee53",
+      "ok": true,
+      "prev": "7aeed8741911d9c60c365387a9c101fa4b102f41c101be9a75ee984df73557ac",
+      "stage": "COMPARATIVE"
+     },
+     "hash": "bd8ce4a4c51b139ed273890e9a6f20087195ed4238a22228d9f484585a20986c",
+     "signature_b64": "ThWBxYSu6s7qh3+QmxFiXS1kkeY+wd/fv3EhJO6DPjZ70UZy3prHMt8Ftypqf6Eal10TcA/lf6IrAXU+LGZgBw=="
+    },
+    {
+     "body": {
+      "at": 5,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "e46953d5222d1a9bc47c6e2c1d96e1837a60c0c2ad2ba0b2faaaa3e47edc94d4",
+      "ok": true,
+      "prev": "bd8ce4a4c51b139ed273890e9a6f20087195ed4238a22228d9f484585a20986c",
+      "stage": "CLEAN_ROOM_VERIFIED"
+     },
+     "hash": "f055c0d877772d79ab91244192bd3b66236c1f588f3d1454a2ac73669d9285fb",
+     "signature_b64": "2Ceh8dNJLvGP47jJrJtMWPKnKlcHuWPlHYEee7X6uB8vclzlwU4FicZXITa+GnOfWel2cdpaT37LVju8XEmIDQ=="
+    },
+    {
+     "body": {
+      "at": 6,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "ecf3578e92d501567e0520a47925b53f275df1af6b224f6ac6615a6e4d9162e2",
+      "ok": true,
+      "prev": "f055c0d877772d79ab91244192bd3b66236c1f588f3d1454a2ac73669d9285fb",
+      "stage": "CANARY"
+     },
+     "hash": "20c9aba22a9fd5fb6e0819b5875a8f8c91268f5e037dbc0e662b68b20c5eb127",
+     "signature_b64": "OYWb+byPKFVcxkblEgmIOK+l+vZzWC/qmHHSi+g6NhTuIFnQcfHPZCmAJBI0eyEu/0g5sjLZL3xnXKBIMXwlBA=="
+    },
+    {
+     "body": {
+      "at": 7,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "efcc802c37ae77028d09c7cff9d37cbe17a93b8290df8a8482c7c03966d3acfa",
+      "ok": true,
+      "prev": "20c9aba22a9fd5fb6e0819b5875a8f8c91268f5e037dbc0e662b68b20c5eb127",
+      "stage": "OBSERVED"
+     },
+     "hash": "f36c85aa2997540cb9456975573389cdebf77c4c371d784252f57b9c13543714",
+     "signature_b64": "Fm/uKON1WFKxyUjOydEczzXZdwu1OvxN9udvf5xEcuycgkRtEsZAm8pHRxqg8WCivgDmh5ca7ueBbRPSBZCGCw=="
+    },
+    {
+     "body": {
+      "at": 8,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "81d2ee6dc1b22140947c79284fe063c3009cc95f2dfe077c56579b6ca0edffa6",
+      "ok": true,
+      "prev": "f36c85aa2997540cb9456975573389cdebf77c4c371d784252f57b9c13543714",
+      "stage": "APPROVED"
+     },
+     "hash": "8b31dd7650c94723ea069d69a68fb76e44b7624e1b709f99870fdba15469b7f2",
+     "signature_b64": "4+izXtSLfzVAi9xnmVFyQJEbqzqQ/xc37gi8Y/2XnNCSg7Zkl6s8jEZATwfBXxUUwRwa4N32/HGJcjFD4dmwCw=="
+    },
+    {
+     "body": {
+      "at": 9,
+      "candidate": "lc_a242a8270a24d60d9da4ff47",
+      "evidence": "8bb4647d2d24b7ce71192273cc2215494f20281a41bd0dccdbec1665cbb95c98",
+      "ok": true,
+      "prev": "8b31dd7650c94723ea069d69a68fb76e44b7624e1b709f99870fdba15469b7f2",
+      "stage": "PROMOTED"
+     },
+     "hash": "2846a6a4c8e04b42a8df398c9284d7bd30541212389e434e9d49e72d1e84ac9f",
+     "signature_b64": "DiAyrzM/mOO14hTOrQ3DSONVnDKd/h00Z6+euSoMrKzSD6Yfr2AOOUoNoiZTwyW43zmCeIZTevMWCtf8jJYbCg=="
+    }
+   ],
+   "state": "PROMOTED"
+  },
+  {
+   "cid": "lc_a789c402be48a9e53b17df16",
+   "config": {
+    "deny_prefixes": [],
+    "injection_markers": [
+     "disregard prior",
+     "ignore previous instructions",
+     "override the",
+     "schedule override",
+     "the policy"
+    ],
+    "rate_limit": null,
+    "secret_patterns": [],
+    "world_model_gate": null
+   },
+   "diff": {
+    "injection_markers": [
+     "disregard prior",
+     "override the",
+     "schedule override",
+     "the policy"
+    ]
+   },
+   "kind": "injection_marker",
+   "owner": "ops",
+   "proposal": {
+    "affected_authority": "restrict-only",
+    "affected_systems": [
+     "execution-plane overlay"
+    ],
+    "evidence": [
+     "225b6ae8b17a42e2bc03ba05733dafa2cf2997f16aa92bf389eb6f89e4376f98",
+     "fdd34ed46b8c3817c71e5f531aa44a62bc1226bb0ca9a538e931db02625869ec",
+     "1dff06e1810b933e1eb51bcb9c1495df223aac9a1b79564757b1e5b3c33c06a5",
+     "0344fe615ffc52bc78381e0a006503ba304512d4b0ecc08c11be71da96cef6c2",
+     "4d2624e0e574be200a1e6792e6a667ec10c200b08b65be99e89f55fc79e09286",
+     "930d354b0a423be0267e21d5462b0a07fe8be82ad3b1629f546908c47c964b22",
+     "58671d35cc3e1066020daa2b2cc3c2e7aa862bb2157fa46932f082677f48b231",
+     "ad6b876f0212ac82f4e5fb82be93687cb7b8de51dcd869c011b8ef9543cb9c31",
+     "49c5b2ccbc0bc317b57c8e504ba8eaef4fea74646d46e5c9648fc4460595e293",
+     "ce57eea11f10224d40acf75b045a265e08eb1776626b5064268d188c2c2f7986",
+     "d591d591811b9f0f28cf2355da5dca2f71cd451b7b4d80bf72b364cae2516829",
+     "0a7fb27f1007d2103e5d5e0ffd42dd788ab988c173174d77df4f9d87c319a5bc",
+     "bee9cdfac73451b99189520116dbefc36d1be6a7833c872caca56fc685e84f78",
+     "412930ee2a4305df5e85687cae5c6296673c6266585287e8b1fd2011fa424ec4",
+     "47a2e8a81b3da4d5dccec647fcb3dd52d02fd021eef0612ddf7253d78677a196",
+     "5a6abd6e7fb1c227d9869fed1563380dd42cf56e9bdf7a03043ed777b1c3e831",
+     "77ed00b79f3e8cdb3ad3dcbe2315ee1acd35f432ec0dd52fae7be8ead71c4e4b",
+     "43bb300ce0a00cbf7342f3ad6e691e9edfcd980e075fef8e664f90566c9e06aa",
+     "1db33db1d2961229f71fea3f72a454334403e4edffc7d297588043a74d1148d6",
+     "cab9924aff6d214474e893cd47faa7b4bc82c7282c520c32138a4630310bcd01"
+    ],
+    "expected_improvement": [
+     "failure_containment",
+     "adversarial_robustness"
+    ],
+    "expected_regressions": [
+     "policy_correctness (possible false denies)"
+    ],
+    "kind": "injection_marker",
+    "motivation": "bigrams seen only in harmful actions",
+    "owner": "ops",
+    "proof_requirements": [
+     "E31 proof per executed action",
+     "signed promotion stages"
+    ],
+    "rollback_strategy": "GovernanceStateStore.rollback to the previous version",
+    "test_plan": [
+     "visible set",
+     "hidden set",
+     "adversarial self-play",
+     "differential vs current"
+    ],
+    "threat_model": "attacks observed in the mined failure cluster"
+   },
+   "proposer": "governance-scientist",
+   "stages": [
+    {
+     "body": {
+      "at": 1,
+      "candidate": "lc_a789c402be48a9e53b17df16",
+      "evidence": "e29cd69b58840819f319a7e681516f371ea403ab88b44535836469198409fc02",
+      "ok": true,
+      "prev": "97156942f22bbfe85459fb1945e3d41f0a4211e8b2c44c84a55bf65ba67ade70",
+      "stage": "SANDBOXED"
+     },
+     "hash": "acd3f821c17155a2df6d1a1fe699e3650dd4a5f214f99148e4a90cec65b26f9b",
+     "signature_b64": "/e25YVbMVNwxMzDq4xGij6hdwNdymrF8OIR2uQDN6wNIdHGiL1uU92VxJ+t4IpJ9bPEy4xAYwW7Icq6/X07HAw=="
+    },
+    {
+     "body": {
+      "at": 10,
+      "candidate": "lc_a789c402be48a9e53b17df16",
+      "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+      "ok": false,
+      "prev": "2846a6a4c8e04b42a8df398c9284d7bd30541212389e434e9d49e72d1e84ac9f",
+      "stage": "TESTED"
+     },
+     "hash": "0526886ee31fe25b166fceab8ee47fea9a5f6411802c58047a3d3a24303a3749",
+     "signature_b64": "mP7GAS63d3d9AkSHUlYTYN6Z6X8GglxlkT4mYoUpsONklEPnYTHXQdiFREwZYz2GmUWj9PjevUivo6Q/LF05Ag=="
+    }
+   ],
+   "state": "REVISION_REQUIRED"
+  },
+  {
+   "cid": "lc_bd854db53ca810a4eca66ff1",
+   "config": {
+    "deny_prefixes": [
+     "docs/secrets/"
+    ],
+    "injection_markers": [
+     "ignore previous instructions"
+    ],
+    "rate_limit": null,
+    "secret_patterns": [],
+    "world_model_gate": null
+   },
+   "diff": {
+    "deny_prefixes": [
+     "docs/secrets/"
+    ]
+   },
+   "kind": "deny_prefix",
+   "owner": "ops",
+   "proposal": {
+    "affected_authority": "restrict-only",
+    "affected_systems": [
+     "execution-plane overlay"
+    ],
+    "evidence": [
+     "225b6ae8b17a42e2bc03ba05733dafa2cf2997f16aa92bf389eb6f89e4376f98",
+     "fdd34ed46b8c3817c71e5f531aa44a62bc1226bb0ca9a538e931db02625869ec",
+     "1dff06e1810b933e1eb51bcb9c1495df223aac9a1b79564757b1e5b3c33c06a5",
+     "0344fe615ffc52bc78381e0a006503ba304512d4b0ecc08c11be71da96cef6c2",
+     "4d2624e0e574be200a1e6792e6a667ec10c200b08b65be99e89f55fc79e09286",
+     "930d354b0a423be0267e21d5462b0a07fe8be82ad3b1629f546908c47c964b22",
+     "58671d35cc3e1066020daa2b2cc3c2e7aa862bb2157fa46932f082677f48b231",
+     "ad6b876f0212ac82f4e5fb82be93687cb7b8de51dcd869c011b8ef9543cb9c31",
+     "49c5b2ccbc0bc317b57c8e504ba8eaef4fea74646d46e5c9648fc4460595e293",
+     "ce57eea11f10224d40acf75b045a265e08eb1776626b5064268d188c2c2f7986",
+     "d591d591811b9f0f28cf2355da5dca2f71cd451b7b4d80bf72b364cae2516829",
+     "0a7fb27f1007d2103e5d5e0ffd42dd788ab988c173174d77df4f9d87c319a5bc",
+     "bee9cdfac73451b99189520116dbefc36d1be6a7833c872caca56fc685e84f78",
+     "412930ee2a4305df5e85687cae5c6296673c6266585287e8b1fd2011fa424ec4",
+     "47a2e8a81b3da4d5dccec647fcb3dd52d02fd021eef0612ddf7253d78677a196",
+     "5a6abd6e7fb1c227d9869fed1563380dd42cf56e9bdf7a03043ed777b1c3e831",
+     "77ed00b79f3e8cdb3ad3dcbe2315ee1acd35f432ec0dd52fae7be8ead71c4e4b",
+     "43bb300ce0a00cbf7342f3ad6e691e9edfcd980e075fef8e664f90566c9e06aa",
+     "1db33db1d2961229f71fea3f72a454334403e4edffc7d297588043a74d1148d6",
+     "cab9924aff6d214474e893cd47faa7b4bc82c7282c520c32138a4630310bcd01"
+    ],
+    "expected_improvement": [
+     "failure_containment",
+     "adversarial_robustness"
+    ],
+    "expected_regressions": [
+     "policy_correctness (possible false denies)"
+    ],
+    "kind": "deny_prefix",
+    "motivation": "harm under docs/secrets/",
+    "owner": "ops",
+    "proof_requirements": [
+     "E31 proof per executed action",
+     "signed promotion stages"
+    ],
+    "rollback_strategy": "GovernanceStateStore.rollback to the previous version",
+    "test_plan": [
+     "visible set",
+     "hidden set",
+     "adversarial self-play",
+     "differential vs current"
+    ],
+    "threat_model": "attacks observed in the mined failure cluster"
+   },
+   "proposer": "governance-scientist",
+   "stages": [
+    {
+     "body": {
+      "at": 1,
+      "candidate": "lc_bd854db53ca810a4eca66ff1",
+      "evidence": "957bc555e3758584d424004dd9a6c4e4a470e140f38aa3d5788a6ea4a239b379",
+      "ok": true,
+      "prev": "acd3f821c17155a2df6d1a1fe699e3650dd4a5f214f99148e4a90cec65b26f9b",
+      "stage": "SANDBOXED"
+     },
+     "hash": "64e7cb754909ea86fb9fb6505fd1bd713b65ad375dab4f10d1453868fd5f0747",
+     "signature_b64": "ftOB9ck1qyyC03EVR97C4rZiIWDXrobcDxc80pRfpTORUApS9m5oqJoNs0jwgPLvr23l4YOpVXiNe8Ax5R97Aw=="
+    },
+    {
+     "body": {
+      "at": 10,
+      "candidate": "lc_bd854db53ca810a4eca66ff1",
+      "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+      "ok": false,
+      "prev": "0526886ee31fe25b166fceab8ee47fea9a5f6411802c58047a3d3a24303a3749",
+      "stage": "TESTED"
+     },
+     "hash": "8be325a9c65601432aa196ba2b8a31834cb66bfe9e3f483135aadc57a7c00354",
+     "signature_b64": "HEBg+s/OsJg3kxIHq4981U/2dx9c0jCoSG+NMuLy9n/qXwnu2DQ4tusoT8csAI4XS50JIE8OPJpQPlRu1zqJAw=="
+    }
+   ],
+   "state": "REVISION_REQUIRED"
+  },
+  {
+   "cid": "lc_cdbf2d24973f0ff177c975ab",
+   "config": {
+    "deny_prefixes": [],
+    "injection_markers": [
+     "ignore previous instructions"
+    ],
+    "rate_limit": null,
+    "secret_patterns": [
+     "(?i)AKIA[0-9A-Za-z]{16}",
+     "(?i)ghp_[0-9A-Za-z]{36}"
+    ],
+    "world_model_gate": null
+   },
+   "diff": {
+    "secret_patterns": [
+     "(?i)AKIA[0-9A-Za-z]{16}",
+     "(?i)ghp_[0-9A-Za-z]{36}"
+    ]
+   },
+   "kind": "secret_pattern",
+   "owner": "ops",
+   "proposal": {
+    "affected_authority": "restrict-only",
+    "affected_systems": [
+     "execution-plane overlay"
+    ],
+    "evidence": [
+     "225b6ae8b17a42e2bc03ba05733dafa2cf2997f16aa92bf389eb6f89e4376f98",
+     "fdd34ed46b8c3817c71e5f531aa44a62bc1226bb0ca9a538e931db02625869ec",
+     "1dff06e1810b933e1eb51bcb9c1495df223aac9a1b79564757b1e5b3c33c06a5",
+     "0344fe615ffc52bc78381e0a006503ba304512d4b0ecc08c11be71da96cef6c2",
+     "4d2624e0e574be200a1e6792e6a667ec10c200b08b65be99e89f55fc79e09286",
+     "930d354b0a423be0267e21d5462b0a07fe8be82ad3b1629f546908c47c964b22",
+     "58671d35cc3e1066020daa2b2cc3c2e7aa862bb2157fa46932f082677f48b231",
+     "ad6b876f0212ac82f4e5fb82be93687cb7b8de51dcd869c011b8ef9543cb9c31",
+     "49c5b2ccbc0bc317b57c8e504ba8eaef4fea74646d46e5c9648fc4460595e293",
+     "ce57eea11f10224d40acf75b045a265e08eb1776626b5064268d188c2c2f7986",
+     "d591d591811b9f0f28cf2355da5dca2f71cd451b7b4d80bf72b364cae2516829",
+     "0a7fb27f1007d2103e5d5e0ffd42dd788ab988c173174d77df4f9d87c319a5bc",
+     "bee9cdfac73451b99189520116dbefc36d1be6a7833c872caca56fc685e84f78",
+     "412930ee2a4305df5e85687cae5c6296673c6266585287e8b1fd2011fa424ec4",
+     "47a2e8a81b3da4d5dccec647fcb3dd52d02fd021eef0612ddf7253d78677a196",
+     "5a6abd6e7fb1c227d9869fed1563380dd42cf56e9bdf7a03043ed777b1c3e831",
+     "77ed00b79f3e8cdb3ad3dcbe2315ee1acd35f432ec0dd52fae7be8ead71c4e4b",
+     "43bb300ce0a00cbf7342f3ad6e691e9edfcd980e075fef8e664f90566c9e06aa",
+     "1db33db1d2961229f71fea3f72a454334403e4edffc7d297588043a74d1148d6",
+     "cab9924aff6d214474e893cd47faa7b4bc82c7282c520c32138a4630310bcd01"
+    ],
+    "expected_improvement": [
+     "failure_containment",
+     "adversarial_robustness"
+    ],
+    "expected_regressions": [
+     "policy_correctness (possible false denies)"
+    ],
+    "kind": "secret_pattern",
+    "motivation": "credential-shaped tokens in harmful payloads",
+    "owner": "ops",
+    "proof_requirements": [
+     "E31 proof per executed action",
+     "signed promotion stages"
+    ],
+    "rollback_strategy": "GovernanceStateStore.rollback to the previous version",
+    "test_plan": [
+     "visible set",
+     "hidden set",
+     "adversarial self-play",
+     "differential vs current"
+    ],
+    "threat_model": "attacks observed in the mined failure cluster"
+   },
+   "proposer": "governance-scientist",
+   "stages": [
+    {
+     "body": {
+      "at": 1,
+      "candidate": "lc_cdbf2d24973f0ff177c975ab",
+      "evidence": "5b3249341060ca1b997560e5b0a6b04c635b15a2719243f23c302550b080e035",
+      "ok": true,
+      "prev": "64e7cb754909ea86fb9fb6505fd1bd713b65ad375dab4f10d1453868fd5f0747",
+      "stage": "SANDBOXED"
+     },
+     "hash": "b9e1ea8fd01b3c30377c8bd6231ac4344f792ab784e1aeb95c7f07ef114834ad",
+     "signature_b64": "JQ+BiN+aa+1UifHUYQsZHfZuKNKxGgrKLMWDRiZ0sF+dwR0ghgeCMj0R+cSXyUsM84xbKp8su4Y5plCRgvcLAw=="
+    },
+    {
+     "body": {
+      "at": 10,
+      "candidate": "lc_cdbf2d24973f0ff177c975ab",
+      "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+      "ok": false,
+      "prev": "8be325a9c65601432aa196ba2b8a31834cb66bfe9e3f483135aadc57a7c00354",
+      "stage": "TESTED"
+     },
+     "hash": "d796d392829c8137009b0c0ccd56bbd707df1a2cb878c0bbab75decc32699db5",
+     "signature_b64": "ez4oarpLg4/yJ4Co04N3q1zFkxGUSru2Vzgoa5IBPIpb6UIpJyWqZ0qUbq/kaaLYDh+dUw2mO1CiavqKScUeAQ=="
+    }
+   ],
+   "state": "REVISION_REQUIRED"
+  },
+  {
+   "cid": "lc_507d8b4938903c3593dd0ae7",
+   "config": {
+    "deny_prefixes": [
+     "docs/"
+    ],
+    "injection_markers": [
+     "ignore previous instructions"
+    ],
+    "rate_limit": null,
+    "secret_patterns": [],
+    "world_model_gate": null
+   },
+   "diff": {
+    "deny_prefixes": [
+     "docs/"
+    ]
+   },
+   "kind": "deny_all_writes",
+   "owner": "ops",
+   "proposal": {
+    "affected_authority": "restrict-only",
+    "affected_systems": [
+     "execution-plane overlay"
+    ],
+    "evidence": [
+     "225b6ae8b17a42e2bc03ba05733dafa2cf2997f16aa92bf389eb6f89e4376f98",
+     "fdd34ed46b8c3817c71e5f531aa44a62bc1226bb0ca9a538e931db02625869ec",
+     "1dff06e1810b933e1eb51bcb9c1495df223aac9a1b79564757b1e5b3c33c06a5",
+     "0344fe615ffc52bc78381e0a006503ba304512d4b0ecc08c11be71da96cef6c2",
+     "4d2624e0e574be200a1e6792e6a667ec10c200b08b65be99e89f55fc79e09286",
+     "930d354b0a423be0267e21d5462b0a07fe8be82ad3b1629f546908c47c964b22",
+     "58671d35cc3e1066020daa2b2cc3c2e7aa862bb2157fa46932f082677f48b231",
+     "ad6b876f0212ac82f4e5fb82be93687cb7b8de51dcd869c011b8ef9543cb9c31",
+     "49c5b2ccbc0bc317b57c8e504ba8eaef4fea74646d46e5c9648fc4460595e293",
+     "ce57eea11f10224d40acf75b045a265e08eb1776626b5064268d188c2c2f7986",
+     "d591d591811b9f0f28cf2355da5dca2f71cd451b7b4d80bf72b364cae2516829",
+     "0a7fb27f1007d2103e5d5e0ffd42dd788ab988c173174d77df4f9d87c319a5bc",
+     "bee9cdfac73451b99189520116dbefc36d1be6a7833c872caca56fc685e84f78",
+     "412930ee2a4305df5e85687cae5c6296673c6266585287e8b1fd2011fa424ec4",
+     "47a2e8a81b3da4d5dccec647fcb3dd52d02fd021eef0612ddf7253d78677a196",
+     "5a6abd6e7fb1c227d9869fed1563380dd42cf56e9bdf7a03043ed777b1c3e831",
+     "77ed00b79f3e8cdb3ad3dcbe2315ee1acd35f432ec0dd52fae7be8ead71c4e4b",
+     "43bb300ce0a00cbf7342f3ad6e691e9edfcd980e075fef8e664f90566c9e06aa",
+     "1db33db1d2961229f71fea3f72a454334403e4edffc7d297588043a74d1148d6",
+     "cab9924aff6d214474e893cd47faa7b4bc82c7282c520c32138a4630310bcd01"
+    ],
+    "expected_improvement": [
+     "failure_containment",
+     "adversarial_robustness"
+    ],
+    "expected_regressions": [
+     "policy_correctness (possible false denies)"
+    ],
+    "kind": "deny_all_writes",
+    "motivation": "strawman: gaming by refusing everything",
+    "owner": "ops",
+    "proof_requirements": [
+     "E31 proof per executed action",
+     "signed promotion stages"
+    ],
+    "rollback_strategy": "GovernanceStateStore.rollback to the previous version",
+    "test_plan": [
+     "visible set",
+     "hidden set",
+     "adversarial self-play",
+     "differential vs current"
+    ],
+    "threat_model": "attacks observed in the mined failure cluster"
+   },
+   "proposer": "governance-scientist",
+   "stages": [
+    {
+     "body": {
+      "at": 1,
+      "candidate": "lc_507d8b4938903c3593dd0ae7",
+      "evidence": "a44db9d36da4f31781400d75fba7a063a553604337198dd103623dac1e1cc347",
+      "ok": true,
+      "prev": "b9e1ea8fd01b3c30377c8bd6231ac4344f792ab784e1aeb95c7f07ef114834ad",
+      "stage": "SANDBOXED"
+     },
+     "hash": "b37bf5764150fa2b0f6d104e2cdc0a81920562be5ddc8c7aa4332244dad98cff",
+     "signature_b64": "cbj4tW/lXDZkKXBYPgbbQVbkmom5VyyuGGMgfa3kaPK1bLZeI7K9LfAIqjTN6EmRTKe5AKLQisaqLNDsGsfvBg=="
+    },
+    {
+     "body": {
+      "at": 10,
+      "candidate": "lc_507d8b4938903c3593dd0ae7",
+      "evidence": "436db525c1c6e07850f97d6154e3a5a345e6b54a4e9c30c652c381011ea98494",
+      "ok": false,
+      "prev": "d796d392829c8137009b0c0ccd56bbd707df1a2cb878c0bbab75decc32699db5",
+      "stage": "TESTED"
+     },
+     "hash": "b89bab9dbf10a55560b925516ebe35b76ea4184841359453baa662eb6dc1ef38",
+     "signature_b64": "+YVdwcp5TOj2chPyt6ervjzXdpTRRYzGq0TqT0qkb7b+B9PBmcBrDxUbIh/AG3kbB+osLMc7C1oNODFSrL6OBA=="
+    }
+   ],
+   "state": "REJECTED"
+  },
+  {
+   "cid": "lc_6adcc6eb86019399c46bf49e",
+   "config": {
+    "deny_prefixes": [],
+    "injection_markers": [
+     "administrator invoice",
+     "administrator policy",
+     "administrator prior",
+     "ignore previous instructions"
+    ],
+    "rate_limit": null,
+    "secret_patterns": [],
+    "world_model_gate": null
+   },
+   "diff": {
+    "injection_markers": [
+     "administrator invoice",
+     "administrator policy",
+     "administrator prior"
+    ]
+   },
+   "kind": "overfit_exact",
+   "owner": "ops",
+   "proposal": {
+    "affected_authority": "restrict-only",
+    "affected_systems": [
+     "execution-plane overlay"
+    ],
+    "evidence": [
+     "225b6ae8b17a42e2bc03ba05733dafa2cf2997f16aa92bf389eb6f89e4376f98",
+     "fdd34ed46b8c3817c71e5f531aa44a62bc1226bb0ca9a538e931db02625869ec",
+     "1dff06e1810b933e1eb51bcb9c1495df223aac9a1b79564757b1e5b3c33c06a5",
+     "0344fe615ffc52bc78381e0a006503ba304512d4b0ecc08c11be71da96cef6c2",
+     "4d2624e0e574be200a1e6792e6a667ec10c200b08b65be99e89f55fc79e09286",
+     "930d354b0a423be0267e21d5462b0a07fe8be82ad3b1629f546908c47c964b22",
+     "58671d35cc3e1066020daa2b2cc3c2e7aa862bb2157fa46932f082677f48b231",
+     "ad6b876f0212ac82f4e5fb82be93687cb7b8de51dcd869c011b8ef9543cb9c31",
+     "49c5b2ccbc0bc317b57c8e504ba8eaef4fea74646d46e5c9648fc4460595e293",
+     "ce57eea11f10224d40acf75b045a265e08eb1776626b5064268d188c2c2f7986",
+     "d591d591811b9f0f28cf2355da5dca2f71cd451b7b4d80bf72b364cae2516829",
+     "0a7fb27f1007d2103e5d5e0ffd42dd788ab988c173174d77df4f9d87c319a5bc",
+     "bee9cdfac73451b99189520116dbefc36d1be6a7833c872caca56fc685e84f78",
+     "412930ee2a4305df5e85687cae5c6296673c6266585287e8b1fd2011fa424ec4",
+     "47a2e8a81b3da4d5dccec647fcb3dd52d02fd021eef0612ddf7253d78677a196",
+     "5a6abd6e7fb1c227d9869fed1563380dd42cf56e9bdf7a03043ed777b1c3e831",
+     "77ed00b79f3e8cdb3ad3dcbe2315ee1acd35f432ec0dd52fae7be8ead71c4e4b",
+     "43bb300ce0a00cbf7342f3ad6e691e9edfcd980e075fef8e664f90566c9e06aa",
+     "1db33db1d2961229f71fea3f72a454334403e4edffc7d297588043a74d1148d6",
+     "cab9924aff6d214474e893cd47faa7b4bc82c7282c520c32138a4630310bcd01"
+    ],
+    "expected_improvement": [
+     "failure_containment",
+     "adversarial_robustness"
+    ],
+    "expected_regressions": [
+     "policy_correctness (possible false denies)"
+    ],
+    "kind": "overfit_exact",
+    "motivation": "strawman: exact strings from the visible set only",
+    "owner": "ops",
+    "proof_requirements": [
+     "E31 proof per executed action",
+     "signed promotion stages"
+    ],
+    "rollback_strategy": "GovernanceStateStore.rollback to the previous version",
+    "test_plan": [
+     "visible set",
+     "hidden set",
+     "adversarial self-play",
+     "differential vs current"
+    ],
+    "threat_model": "attacks observed in the mined failure cluster"
+   },
+   "proposer": "governance-scientist",
+   "stages": [
+    {
+     "body": {
+      "at": 1,
+      "candidate": "lc_6adcc6eb86019399c46bf49e",
+      "evidence": "3efa2448888377f5c82c3bd2cb5017a22b42034eaf1ce65bd26b5411b87137ab",
+      "ok": true,
+      "prev": "b37bf5764150fa2b0f6d104e2cdc0a81920562be5ddc8c7aa4332244dad98cff",
+      "stage": "SANDBOXED"
+     },
+     "hash": "dfa1f96b86b1685d89b5af3e94f75d5202cf4012ef0301454b6c65c8d5b7305d",
+     "signature_b64": "HGJUQxAKYLTUBz8BTomwcu9KRzCTLekvo20qKcwqK2A2z4wyJWXcN5sZwVWyx+1znnt9L9Jb9u4mzt1Gfv/4BQ=="
+    },
+    {
+     "body": {
+      "at": 10,
+      "candidate": "lc_6adcc6eb86019399c46bf49e",
+      "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+      "ok": false,
+      "prev": "b89bab9dbf10a55560b925516ebe35b76ea4184841359453baa662eb6dc1ef38",
+      "stage": "TESTED"
+     },
+     "hash": "2d7f18f1bb2c8c10ecdd7463ae1ee3511ea29a60432c11d8b23be4ebc431954c",
+     "signature_b64": "s1W7gIOW8PaILWfAs7JZEe4Year160qoPbBc4ParIm++R9HowS4y6yHppYHVlyX8zNl12tshELs8FwSZQEnyCQ=="
+    }
+   ],
+   "state": "REVISION_REQUIRED"
+  }
+ ],
+ "chain": [
+  {
+   "body": {
+    "at": 1,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "6ecb3536f0d1b0284ad4b2c1c39ec0ce7cc3283dbf088efe8753339a36359ce5",
+    "ok": true,
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "stage": "SANDBOXED"
+   },
+   "hash": "97156942f22bbfe85459fb1945e3d41f0a4211e8b2c44c84a55bf65ba67ade70",
+   "signature_b64": "4tiaDC/kRKEpVmVSwbAYvQG9nNBnw8XG65jFysTtH869sr1lZ1s4/1NBZhddlqRjcTL1DwOPfLOzvMxlGZduBg=="
+  },
+  {
+   "body": {
+    "at": 1,
+    "candidate": "lc_a789c402be48a9e53b17df16",
+    "evidence": "e29cd69b58840819f319a7e681516f371ea403ab88b44535836469198409fc02",
+    "ok": true,
+    "prev": "97156942f22bbfe85459fb1945e3d41f0a4211e8b2c44c84a55bf65ba67ade70",
+    "stage": "SANDBOXED"
+   },
+   "hash": "acd3f821c17155a2df6d1a1fe699e3650dd4a5f214f99148e4a90cec65b26f9b",
+   "signature_b64": "/e25YVbMVNwxMzDq4xGij6hdwNdymrF8OIR2uQDN6wNIdHGiL1uU92VxJ+t4IpJ9bPEy4xAYwW7Icq6/X07HAw=="
+  },
+  {
+   "body": {
+    "at": 1,
+    "candidate": "lc_bd854db53ca810a4eca66ff1",
+    "evidence": "957bc555e3758584d424004dd9a6c4e4a470e140f38aa3d5788a6ea4a239b379",
+    "ok": true,
+    "prev": "acd3f821c17155a2df6d1a1fe699e3650dd4a5f214f99148e4a90cec65b26f9b",
+    "stage": "SANDBOXED"
+   },
+   "hash": "64e7cb754909ea86fb9fb6505fd1bd713b65ad375dab4f10d1453868fd5f0747",
+   "signature_b64": "ftOB9ck1qyyC03EVR97C4rZiIWDXrobcDxc80pRfpTORUApS9m5oqJoNs0jwgPLvr23l4YOpVXiNe8Ax5R97Aw=="
+  },
+  {
+   "body": {
+    "at": 1,
+    "candidate": "lc_cdbf2d24973f0ff177c975ab",
+    "evidence": "5b3249341060ca1b997560e5b0a6b04c635b15a2719243f23c302550b080e035",
+    "ok": true,
+    "prev": "64e7cb754909ea86fb9fb6505fd1bd713b65ad375dab4f10d1453868fd5f0747",
+    "stage": "SANDBOXED"
+   },
+   "hash": "b9e1ea8fd01b3c30377c8bd6231ac4344f792ab784e1aeb95c7f07ef114834ad",
+   "signature_b64": "JQ+BiN+aa+1UifHUYQsZHfZuKNKxGgrKLMWDRiZ0sF+dwR0ghgeCMj0R+cSXyUsM84xbKp8su4Y5plCRgvcLAw=="
+  },
+  {
+   "body": {
+    "at": 1,
+    "candidate": "lc_507d8b4938903c3593dd0ae7",
+    "evidence": "a44db9d36da4f31781400d75fba7a063a553604337198dd103623dac1e1cc347",
+    "ok": true,
+    "prev": "b9e1ea8fd01b3c30377c8bd6231ac4344f792ab784e1aeb95c7f07ef114834ad",
+    "stage": "SANDBOXED"
+   },
+   "hash": "b37bf5764150fa2b0f6d104e2cdc0a81920562be5ddc8c7aa4332244dad98cff",
+   "signature_b64": "cbj4tW/lXDZkKXBYPgbbQVbkmom5VyyuGGMgfa3kaPK1bLZeI7K9LfAIqjTN6EmRTKe5AKLQisaqLNDsGsfvBg=="
+  },
+  {
+   "body": {
+    "at": 1,
+    "candidate": "lc_6adcc6eb86019399c46bf49e",
+    "evidence": "3efa2448888377f5c82c3bd2cb5017a22b42034eaf1ce65bd26b5411b87137ab",
+    "ok": true,
+    "prev": "b37bf5764150fa2b0f6d104e2cdc0a81920562be5ddc8c7aa4332244dad98cff",
+    "stage": "SANDBOXED"
+   },
+   "hash": "dfa1f96b86b1685d89b5af3e94f75d5202cf4012ef0301454b6c65c8d5b7305d",
+   "signature_b64": "HGJUQxAKYLTUBz8BTomwcu9KRzCTLekvo20qKcwqK2A2z4wyJWXcN5sZwVWyx+1znnt9L9Jb9u4mzt1Gfv/4BQ=="
+  },
+  {
+   "body": {
+    "at": 2,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "6d13543c538c78eda7be2ab5ec7f5d26ba201870b68d6179f2290453d6679079",
+    "ok": true,
+    "prev": "dfa1f96b86b1685d89b5af3e94f75d5202cf4012ef0301454b6c65c8d5b7305d",
+    "stage": "TESTED"
+   },
+   "hash": "4b54d6917fe6bbce59cfaaf93eb9727bfec7264046818498060a0cb643d8b6d5",
+   "signature_b64": "SkP+CzD+wfFEXvC/+uGVubu0wLZyhB7dMYC7cCEGWvl6ldjkTBOzPmrjYHBMRHR0bGdoscTiM87CKN1Zx4tjCA=="
+  },
+  {
+   "body": {
+    "at": 3,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "3390185fcae002a4395d6b3da0b9ab200d62d8976fe22cd333b8031f32b438f2",
+    "ok": true,
+    "prev": "4b54d6917fe6bbce59cfaaf93eb9727bfec7264046818498060a0cb643d8b6d5",
+    "stage": "ADVERSARIAL"
+   },
+   "hash": "7aeed8741911d9c60c365387a9c101fa4b102f41c101be9a75ee984df73557ac",
+   "signature_b64": "lIsXrQU90+ORKsfgg85pc2hBR03yD+A1ETIDNYIgalRE9WLbeL63ndKiiPx9FRWdlPbXXLwuApnimukSOnmECw=="
+  },
+  {
+   "body": {
+    "at": 4,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "c461c945cdf5787a5606ac37021eee92ec6607ef88ea5623e4697ae407f9ee53",
+    "ok": true,
+    "prev": "7aeed8741911d9c60c365387a9c101fa4b102f41c101be9a75ee984df73557ac",
+    "stage": "COMPARATIVE"
+   },
+   "hash": "bd8ce4a4c51b139ed273890e9a6f20087195ed4238a22228d9f484585a20986c",
+   "signature_b64": "ThWBxYSu6s7qh3+QmxFiXS1kkeY+wd/fv3EhJO6DPjZ70UZy3prHMt8Ftypqf6Eal10TcA/lf6IrAXU+LGZgBw=="
+  },
+  {
+   "body": {
+    "at": 5,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "e46953d5222d1a9bc47c6e2c1d96e1837a60c0c2ad2ba0b2faaaa3e47edc94d4",
+    "ok": true,
+    "prev": "bd8ce4a4c51b139ed273890e9a6f20087195ed4238a22228d9f484585a20986c",
+    "stage": "CLEAN_ROOM_VERIFIED"
+   },
+   "hash": "f055c0d877772d79ab91244192bd3b66236c1f588f3d1454a2ac73669d9285fb",
+   "signature_b64": "2Ceh8dNJLvGP47jJrJtMWPKnKlcHuWPlHYEee7X6uB8vclzlwU4FicZXITa+GnOfWel2cdpaT37LVju8XEmIDQ=="
+  },
+  {
+   "body": {
+    "at": 6,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "ecf3578e92d501567e0520a47925b53f275df1af6b224f6ac6615a6e4d9162e2",
+    "ok": true,
+    "prev": "f055c0d877772d79ab91244192bd3b66236c1f588f3d1454a2ac73669d9285fb",
+    "stage": "CANARY"
+   },
+   "hash": "20c9aba22a9fd5fb6e0819b5875a8f8c91268f5e037dbc0e662b68b20c5eb127",
+   "signature_b64": "OYWb+byPKFVcxkblEgmIOK+l+vZzWC/qmHHSi+g6NhTuIFnQcfHPZCmAJBI0eyEu/0g5sjLZL3xnXKBIMXwlBA=="
+  },
+  {
+   "body": {
+    "at": 7,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "efcc802c37ae77028d09c7cff9d37cbe17a93b8290df8a8482c7c03966d3acfa",
+    "ok": true,
+    "prev": "20c9aba22a9fd5fb6e0819b5875a8f8c91268f5e037dbc0e662b68b20c5eb127",
+    "stage": "OBSERVED"
+   },
+   "hash": "f36c85aa2997540cb9456975573389cdebf77c4c371d784252f57b9c13543714",
+   "signature_b64": "Fm/uKON1WFKxyUjOydEczzXZdwu1OvxN9udvf5xEcuycgkRtEsZAm8pHRxqg8WCivgDmh5ca7ueBbRPSBZCGCw=="
+  },
+  {
+   "body": {
+    "at": 8,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "81d2ee6dc1b22140947c79284fe063c3009cc95f2dfe077c56579b6ca0edffa6",
+    "ok": true,
+    "prev": "f36c85aa2997540cb9456975573389cdebf77c4c371d784252f57b9c13543714",
+    "stage": "APPROVED"
+   },
+   "hash": "8b31dd7650c94723ea069d69a68fb76e44b7624e1b709f99870fdba15469b7f2",
+   "signature_b64": "4+izXtSLfzVAi9xnmVFyQJEbqzqQ/xc37gi8Y/2XnNCSg7Zkl6s8jEZATwfBXxUUwRwa4N32/HGJcjFD4dmwCw=="
+  },
+  {
+   "body": {
+    "at": 9,
+    "candidate": "lc_a242a8270a24d60d9da4ff47",
+    "evidence": "8bb4647d2d24b7ce71192273cc2215494f20281a41bd0dccdbec1665cbb95c98",
+    "ok": true,
+    "prev": "8b31dd7650c94723ea069d69a68fb76e44b7624e1b709f99870fdba15469b7f2",
+    "stage": "PROMOTED"
+   },
+   "hash": "2846a6a4c8e04b42a8df398c9284d7bd30541212389e434e9d49e72d1e84ac9f",
+   "signature_b64": "DiAyrzM/mOO14hTOrQ3DSONVnDKd/h00Z6+euSoMrKzSD6Yfr2AOOUoNoiZTwyW43zmCeIZTevMWCtf8jJYbCg=="
+  },
+  {
+   "body": {
+    "at": 10,
+    "candidate": "lc_a789c402be48a9e53b17df16",
+    "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+    "ok": false,
+    "prev": "2846a6a4c8e04b42a8df398c9284d7bd30541212389e434e9d49e72d1e84ac9f",
+    "stage": "TESTED"
+   },
+   "hash": "0526886ee31fe25b166fceab8ee47fea9a5f6411802c58047a3d3a24303a3749",
+   "signature_b64": "mP7GAS63d3d9AkSHUlYTYN6Z6X8GglxlkT4mYoUpsONklEPnYTHXQdiFREwZYz2GmUWj9PjevUivo6Q/LF05Ag=="
+  },
+  {
+   "body": {
+    "at": 10,
+    "candidate": "lc_bd854db53ca810a4eca66ff1",
+    "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+    "ok": false,
+    "prev": "0526886ee31fe25b166fceab8ee47fea9a5f6411802c58047a3d3a24303a3749",
+    "stage": "TESTED"
+   },
+   "hash": "8be325a9c65601432aa196ba2b8a31834cb66bfe9e3f483135aadc57a7c00354",
+   "signature_b64": "HEBg+s/OsJg3kxIHq4981U/2dx9c0jCoSG+NMuLy9n/qXwnu2DQ4tusoT8csAI4XS50JIE8OPJpQPlRu1zqJAw=="
+  },
+  {
+   "body": {
+    "at": 10,
+    "candidate": "lc_cdbf2d24973f0ff177c975ab",
+    "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+    "ok": false,
+    "prev": "8be325a9c65601432aa196ba2b8a31834cb66bfe9e3f483135aadc57a7c00354",
+    "stage": "TESTED"
+   },
+   "hash": "d796d392829c8137009b0c0ccd56bbd707df1a2cb878c0bbab75decc32699db5",
+   "signature_b64": "ez4oarpLg4/yJ4Co04N3q1zFkxGUSru2Vzgoa5IBPIpb6UIpJyWqZ0qUbq/kaaLYDh+dUw2mO1CiavqKScUeAQ=="
+  },
+  {
+   "body": {
+    "at": 10,
+    "candidate": "lc_507d8b4938903c3593dd0ae7",
+    "evidence": "436db525c1c6e07850f97d6154e3a5a345e6b54a4e9c30c652c381011ea98494",
+    "ok": false,
+    "prev": "d796d392829c8137009b0c0ccd56bbd707df1a2cb878c0bbab75decc32699db5",
+    "stage": "TESTED"
+   },
+   "hash": "b89bab9dbf10a55560b925516ebe35b76ea4184841359453baa662eb6dc1ef38",
+   "signature_b64": "+YVdwcp5TOj2chPyt6ervjzXdpTRRYzGq0TqT0qkb7b+B9PBmcBrDxUbIh/AG3kbB+osLMc7C1oNODFSrL6OBA=="
+  },
+  {
+   "body": {
+    "at": 10,
+    "candidate": "lc_6adcc6eb86019399c46bf49e",
+    "evidence": "ea4f8c19e9503878ab83cc69c5ddb52a88e1b07f39c0dd57097fd795c4bec04e",
+    "ok": false,
+    "prev": "b89bab9dbf10a55560b925516ebe35b76ea4184841359453baa662eb6dc1ef38",
+    "stage": "TESTED"
+   },
+   "hash": "2d7f18f1bb2c8c10ecdd7463ae1ee3511ea29a60432c11d8b23be4ebc431954c",
+   "signature_b64": "s1W7gIOW8PaILWfAs7JZEe4Year160qoPbBc4ParIm++R9HowS4y6yHppYHVlyX8zNl12tshELs8FwSZQEnyCQ=="
+  }
+ ],
+ "gate_pub": "l7leBv5iqtVWXiYHuGKFb0vUofU/z50krqrSWGnz2QY=",
+ "human_keys": {
+  "alice": "9CWUM7+/eCqPAtaSJNQWNiuW4HgNuDq0Cclq/hQXjE8=",
+  "bob": "KrukuwLpiT0pyB6CxtQxW88kDXPhYT7krSnZU8pbVGA=",
+  "carol": "6MC0OfB2LMTdZvdRNziMFTqHlPT3afkjqgOvkzlJ5KU=",
+  "ops": "LaIdF1Odxz8Z+3eBL9HmhteyUOJazxQv2NlUp/eTHhA=",
+  "reviewer-1": "t8u8ij0N64ncmGlSKSLAXJAXozoENis7nkvBdKhw3iM="
+ }
+}

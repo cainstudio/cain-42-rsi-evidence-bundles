@@ -1,0 +1,1070 @@
+{
+ "admission_refusals": {
+  "estimate_exceeds_lease": {
+   "admit": false,
+   "estimate": {
+    "basis": "conservative prior (no observations yet)",
+    "cpu_weight": 1.0,
+    "operation": "hash_compute",
+    "predicted_s": 50.0,
+    "prior_s": 50.0,
+    "ram_mb": 24.0,
+    "samples": 0
+   },
+   "grants_authority": false,
+   "hard_cap": 8,
+   "in_flight": 0,
+   "queue_pressure": 0,
+   "ram_available_mb": 5659.0,
+   "reason": "ESTIMATE_EXCEEDS_LEASE",
+   "soft_cap": 4.0,
+   "task_id": "too-big",
+   "timeout_s": 1.0
+  },
+  "large_model_task": {
+   "admit": true,
+   "estimate": {
+    "basis": "conservative prior (no observations yet)",
+    "cpu_weight": 1.0,
+    "operation": "llm_task",
+    "predicted_s": 6.0,
+    "prior_s": 6.0,
+    "ram_mb": 512.0,
+    "samples": 0
+   },
+   "grants_authority": false,
+   "hard_cap": 8,
+   "in_flight": 0,
+   "queue_pressure": 0,
+   "ram_available_mb": 5659.0,
+   "reason": "ADMIT",
+   "soft_cap": 4.0,
+   "task_id": "ram",
+   "timeout_s": 600.0
+  }
+ },
+ "comparison": {
+  "lease_expiries_controller": 0,
+  "lease_expiries_naive_32": 0,
+  "lease_expiries_naive_lease_failure": 36,
+  "max_busy_naive_at_32": 32,
+  "max_busy_with_controller_at_64": 8,
+  "naive_lease_failure_state": "FAILED",
+  "p95_controller_at_32": 0.544,
+  "p95_naive_at_32": 3.478
+ },
+ "levels": [
+  {
+   "busy_hours": 0.005,
+   "busy_utilization": 0.8656,
+   "controller": true,
+   "controller_snapshot": {
+    "admitted": 392,
+    "cost_model": {
+     "alpha": 0.2,
+     "by_operation": {
+      "hash_compute": {
+       "ewma_s": 0.3382,
+       "failures": 0,
+       "p95_envelope_s": 1.1853,
+       "samples": 48
+      }
+     }
+    },
+    "grants_authority": false,
+    "last_reason": "SOFT_CAP",
+    "peak_in_flight": 3,
+    "policy": {
+     "cpu_count": 8,
+     "hard_cap": 8,
+     "latency_inflation": 3.0,
+     "max_lease_s": 1800.0,
+     "soft_cap": 6.5,
+     "target_cpu": 0.95,
+     "worker_ram_mb": 128.0
+    },
+    "rejected": 50,
+    "rejections": {
+     "SOFT_CAP": 50
+    },
+    "schema": "cain72.scheduling.v1"
+   },
+   "cpu_count": 8,
+   "determination": "COMPLETED",
+   "elapsed_s": 10.67,
+   "execute_total": 24,
+   "execute_verified": 24,
+   "lease_expired_events": 0,
+   "makespan_s": 10.17,
+   "max_observed_busy": 2,
+   "mission_state": "COMPLETED",
+   "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+   "samples": [
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 0.49
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 0.99
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 1.5
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 2.01
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 2.51
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 3.02
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 3.52
+    },
+    {
+     "alive": 2,
+     "busy": 1,
+     "t": 4.03
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 4.54
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 5.05
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 7.12
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 7.63
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 8.13
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 8.64
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 9.15
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 9.66
+    },
+    {
+     "alive": 2,
+     "busy": 2,
+     "t": 10.17
+    },
+    {
+     "alive": 2,
+     "busy": 0,
+     "t": 10.67
+    }
+   ],
+   "schema": "cain72.scheduling_level.v1",
+   "task_p50_s": 0.343,
+   "task_p95_s": 0.356,
+   "tasks_per_minute_makespan": 141.59,
+   "tasks_submitted": 24,
+   "verify_verified": 24,
+   "worker_hours": 0.0058,
+   "workers": 2
+  },
+  {
+   "busy_hours": 0.005,
+   "busy_utilization": 0.7438,
+   "controller": true,
+   "controller_snapshot": {
+    "admitted": 104,
+    "cost_model": {
+     "alpha": 0.2,
+     "by_operation": {
+      "hash_compute": {
+       "ewma_s": 0.3733,
+       "failures": 0,
+       "p95_envelope_s": 0.4196,
+       "samples": 48
+      }
+     }
+    },
+    "grants_authority": false,
+    "last_reason": "SOFT_CAP",
+    "peak_in_flight": 5,
+    "policy": {
+     "cpu_count": 8,
+     "hard_cap": 8,
+     "latency_inflation": 3.0,
+     "max_lease_s": 1800.0,
+     "soft_cap": 8,
+     "target_cpu": 0.95,
+     "worker_ram_mb": 128.0
+    },
+    "rejected": 180,
+    "rejections": {
+     "SOFT_CAP": 180
+    },
+    "schema": "cain72.scheduling.v1"
+   },
+   "cpu_count": 8,
+   "determination": "COMPLETED",
+   "elapsed_s": 6.22,
+   "execute_total": 24,
+   "execute_verified": 24,
+   "lease_expired_events": 0,
+   "makespan_s": 5.538,
+   "max_observed_busy": 4,
+   "mission_state": "COMPLETED",
+   "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+   "samples": [
+    {
+     "alive": 4,
+     "busy": 4,
+     "t": 0.49
+    },
+    {
+     "alive": 4,
+     "busy": 4,
+     "t": 1.01
+    },
+    {
+     "alive": 4,
+     "busy": 4,
+     "t": 1.54
+    },
+    {
+     "alive": 4,
+     "busy": 4,
+     "t": 2.06
+    },
+    {
+     "alive": 4,
+     "busy": 2,
+     "t": 2.58
+    },
+    {
+     "alive": 4,
+     "busy": 2,
+     "t": 3.1
+    },
+    {
+     "alive": 4,
+     "busy": 2,
+     "t": 3.61
+    },
+    {
+     "alive": 4,
+     "busy": 3,
+     "t": 4.13
+    },
+    {
+     "alive": 4,
+     "busy": 4,
+     "t": 4.64
+    },
+    {
+     "alive": 4,
+     "busy": 4,
+     "t": 5.17
+    },
+    {
+     "alive": 4,
+     "busy": 4,
+     "t": 5.71
+    },
+    {
+     "alive": 4,
+     "busy": 0,
+     "t": 6.22
+    }
+   ],
+   "schema": "cain72.scheduling_level.v1",
+   "task_p50_s": 0.392,
+   "task_p95_s": 0.434,
+   "tasks_per_minute_makespan": 260.01,
+   "tasks_submitted": 24,
+   "verify_verified": 24,
+   "worker_hours": 0.0067,
+   "workers": 4
+  },
+  {
+   "busy_hours": 0.0082,
+   "busy_utilization": 0.376,
+   "controller": true,
+   "controller_snapshot": {
+    "admitted": 91,
+    "cost_model": {
+     "alpha": 0.2,
+     "by_operation": {
+      "hash_compute": {
+       "ewma_s": 0.382,
+       "failures": 0,
+       "p95_envelope_s": 0.4136,
+       "samples": 80
+      }
+     }
+    },
+    "grants_authority": false,
+    "last_reason": "SOFT_CAP",
+    "peak_in_flight": 5,
+    "policy": {
+     "cpu_count": 8,
+     "hard_cap": 8,
+     "latency_inflation": 3.0,
+     "max_lease_s": 1800.0,
+     "soft_cap": 2,
+     "target_cpu": 0.95,
+     "worker_ram_mb": 128.0
+    },
+    "rejected": 395,
+    "rejections": {
+     "SOFT_CAP": 395
+    },
+    "schema": "cain72.scheduling.v1"
+   },
+   "cpu_count": 8,
+   "determination": "COMPLETED",
+   "elapsed_s": 10.05,
+   "execute_total": 40,
+   "execute_verified": 40,
+   "lease_expired_events": 0,
+   "makespan_s": 9.446,
+   "max_observed_busy": 5,
+   "mission_state": "COMPLETED",
+   "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+   "samples": [
+    {
+     "alive": 8,
+     "busy": 4,
+     "t": 0.57
+    },
+    {
+     "alive": 8,
+     "busy": 4,
+     "t": 1.09
+    },
+    {
+     "alive": 8,
+     "busy": 5,
+     "t": 1.61
+    },
+    {
+     "alive": 8,
+     "busy": 4,
+     "t": 2.14
+    },
+    {
+     "alive": 8,
+     "busy": 4,
+     "t": 2.68
+    },
+    {
+     "alive": 8,
+     "busy": 2,
+     "t": 3.2
+    },
+    {
+     "alive": 8,
+     "busy": 3,
+     "t": 3.73
+    },
+    {
+     "alive": 8,
+     "busy": 4,
+     "t": 4.26
+    },
+    {
+     "alive": 8,
+     "busy": 4,
+     "t": 4.82
+    },
+    {
+     "alive": 8,
+     "busy": 3,
+     "t": 5.34
+    },
+    {
+     "alive": 8,
+     "busy": 2,
+     "t": 5.86
+    },
+    {
+     "alive": 8,
+     "busy": 2,
+     "t": 6.39
+    },
+    {
+     "alive": 8,
+     "busy": 2,
+     "t": 6.91
+    },
+    {
+     "alive": 8,
+     "busy": 3,
+     "t": 7.43
+    },
+    {
+     "alive": 8,
+     "busy": 4,
+     "t": 7.96
+    },
+    {
+     "alive": 8,
+     "busy": 3,
+     "t": 8.47
+    },
+    {
+     "alive": 8,
+     "busy": 3,
+     "t": 8.99
+    },
+    {
+     "alive": 8,
+     "busy": 3,
+     "t": 9.52
+    },
+    {
+     "alive": 8,
+     "busy": 0,
+     "t": 10.05
+    }
+   ],
+   "schema": "cain72.scheduling_level.v1",
+   "task_p50_s": 0.357,
+   "task_p95_s": 0.41,
+   "tasks_per_minute_makespan": 254.06,
+   "tasks_submitted": 40,
+   "verify_verified": 40,
+   "worker_hours": 0.0217,
+   "workers": 8
+  },
+  {
+   "busy_hours": 0.0084,
+   "busy_utilization": 0.236,
+   "controller": true,
+   "controller_snapshot": {
+    "admitted": 92,
+    "cost_model": {
+     "alpha": 0.2,
+     "by_operation": {
+      "hash_compute": {
+       "ewma_s": 0.3755,
+       "failures": 0,
+       "p95_envelope_s": 0.3898,
+       "samples": 80
+      }
+     }
+    },
+    "grants_authority": false,
+    "last_reason": "SOFT_CAP",
+    "peak_in_flight": 7,
+    "policy": {
+     "cpu_count": 8,
+     "hard_cap": 8,
+     "latency_inflation": 3.0,
+     "max_lease_s": 1800.0,
+     "soft_cap": 8,
+     "target_cpu": 0.95,
+     "worker_ram_mb": 128.0
+    },
+    "rejected": 285,
+    "rejections": {
+     "SOFT_CAP": 285
+    },
+    "schema": "cain72.scheduling.v1"
+   },
+   "cpu_count": 8,
+   "determination": "COMPLETED",
+   "elapsed_s": 8.24,
+   "execute_total": 40,
+   "execute_verified": 40,
+   "lease_expired_events": 0,
+   "makespan_s": 7.31,
+   "max_observed_busy": 6,
+   "mission_state": "COMPLETED",
+   "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+   "samples": [
+    {
+     "alive": 16,
+     "busy": 4,
+     "t": 0.59
+    },
+    {
+     "alive": 16,
+     "busy": 4,
+     "t": 1.15
+    },
+    {
+     "alive": 16,
+     "busy": 4,
+     "t": 1.68
+    },
+    {
+     "alive": 16,
+     "busy": 4,
+     "t": 2.21
+    },
+    {
+     "alive": 16,
+     "busy": 3,
+     "t": 2.77
+    },
+    {
+     "alive": 16,
+     "busy": 4,
+     "t": 3.3
+    },
+    {
+     "alive": 16,
+     "busy": 6,
+     "t": 3.88
+    },
+    {
+     "alive": 16,
+     "busy": 4,
+     "t": 4.44
+    },
+    {
+     "alive": 16,
+     "busy": 5,
+     "t": 4.97
+    },
+    {
+     "alive": 16,
+     "busy": 6,
+     "t": 5.52
+    },
+    {
+     "alive": 16,
+     "busy": 3,
+     "t": 6.09
+    },
+    {
+     "alive": 16,
+     "busy": 4,
+     "t": 6.62
+    },
+    {
+     "alive": 16,
+     "busy": 6,
+     "t": 7.16
+    },
+    {
+     "alive": 16,
+     "busy": 1,
+     "t": 7.71
+    },
+    {
+     "alive": 16,
+     "busy": 0,
+     "t": 8.24
+    }
+   ],
+   "schema": "cain72.scheduling_level.v1",
+   "task_p50_s": 0.375,
+   "task_p95_s": 0.452,
+   "tasks_per_minute_makespan": 328.33,
+   "tasks_submitted": 40,
+   "verify_verified": 40,
+   "worker_hours": 0.0356,
+   "workers": 16
+  },
+  {
+   "busy_hours": 0.0117,
+   "busy_utilization": 0.0988,
+   "controller": true,
+   "controller_snapshot": {
+    "admitted": 123,
+    "cost_model": {
+     "alpha": 0.2,
+     "by_operation": {
+      "hash_compute": {
+       "ewma_s": 0.3647,
+       "failures": 0,
+       "p95_envelope_s": 0.3668,
+       "samples": 112
+      }
+     }
+    },
+    "grants_authority": false,
+    "last_reason": "SOFT_CAP",
+    "peak_in_flight": 8,
+    "policy": {
+     "cpu_count": 8,
+     "hard_cap": 8,
+     "latency_inflation": 3.0,
+     "max_lease_s": 1800.0,
+     "soft_cap": 6.5,
+     "target_cpu": 0.95,
+     "worker_ram_mb": 128.0
+    },
+    "rejected": 504,
+    "rejections": {
+     "HARD_CAP": 15,
+     "SOFT_CAP": 489
+    },
+    "schema": "cain72.scheduling.v1"
+   },
+   "cpu_count": 8,
+   "determination": "COMPLETED",
+   "elapsed_s": 13.55,
+   "execute_total": 56,
+   "execute_verified": 56,
+   "lease_expired_events": 0,
+   "makespan_s": 12.831,
+   "max_observed_busy": 8,
+   "mission_state": "COMPLETED",
+   "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+   "samples": [
+    {
+     "alive": 32,
+     "busy": 4,
+     "t": 0.62
+    },
+    {
+     "alive": 32,
+     "busy": 4,
+     "t": 1.16
+    },
+    {
+     "alive": 32,
+     "busy": 6,
+     "t": 1.72
+    },
+    {
+     "alive": 32,
+     "busy": 8,
+     "t": 2.32
+    },
+    {
+     "alive": 32,
+     "busy": 5,
+     "t": 2.87
+    },
+    {
+     "alive": 32,
+     "busy": 4,
+     "t": 3.43
+    },
+    {
+     "alive": 32,
+     "busy": 3,
+     "t": 3.99
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 4.54
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 5.11
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 5.68
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 6.26
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 6.81
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 7.38
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 7.93
+    },
+    {
+     "alive": 32,
+     "busy": 5,
+     "t": 8.54
+    },
+    {
+     "alive": 32,
+     "busy": 3,
+     "t": 9.08
+    },
+    {
+     "alive": 32,
+     "busy": 4,
+     "t": 9.63
+    },
+    {
+     "alive": 32,
+     "busy": 2,
+     "t": 10.19
+    },
+    {
+     "alive": 32,
+     "busy": 4,
+     "t": 10.77
+    },
+    {
+     "alive": 32,
+     "busy": 3,
+     "t": 11.32
+    },
+    {
+     "alive": 32,
+     "busy": 3,
+     "t": 11.89
+    },
+    {
+     "alive": 32,
+     "busy": 3,
+     "t": 12.44
+    },
+    {
+     "alive": 32,
+     "busy": 4,
+     "t": 13.0
+    },
+    {
+     "alive": 32,
+     "busy": 0,
+     "t": 13.55
+    }
+   ],
+   "schema": "cain72.scheduling_level.v1",
+   "task_p50_s": 0.364,
+   "task_p95_s": 0.544,
+   "tasks_per_minute_makespan": 261.87,
+   "tasks_submitted": 56,
+   "verify_verified": 56,
+   "worker_hours": 0.1184,
+   "workers": 32
+  },
+  {
+   "busy_hours": 0.0116,
+   "busy_utilization": 0.0605,
+   "controller": true,
+   "controller_snapshot": {
+    "admitted": 119,
+    "cost_model": {
+     "alpha": 0.2,
+     "by_operation": {
+      "hash_compute": {
+       "ewma_s": 0.3626,
+       "failures": 0,
+       "p95_envelope_s": 0.3782,
+       "samples": 112
+      }
+     }
+    },
+    "grants_authority": false,
+    "last_reason": "SOFT_CAP",
+    "peak_in_flight": 8,
+    "policy": {
+     "cpu_count": 8,
+     "hard_cap": 8,
+     "latency_inflation": 3.0,
+     "max_lease_s": 1800.0,
+     "soft_cap": 5.5,
+     "target_cpu": 0.95,
+     "worker_ram_mb": 128.0
+    },
+    "rejected": 372,
+    "rejections": {
+     "HARD_CAP": 17,
+     "SOFT_CAP": 355
+    },
+    "schema": "cain72.scheduling.v1"
+   },
+   "cpu_count": 8,
+   "determination": "COMPLETED",
+   "elapsed_s": 11.09,
+   "execute_total": 56,
+   "execute_verified": 56,
+   "lease_expired_events": 0,
+   "makespan_s": 10.26,
+   "max_observed_busy": 8,
+   "mission_state": "COMPLETED",
+   "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+   "samples": [
+    {
+     "alive": 64,
+     "busy": 4,
+     "t": 0.83
+    },
+    {
+     "alive": 64,
+     "busy": 4,
+     "t": 1.4
+    },
+    {
+     "alive": 64,
+     "busy": 4,
+     "t": 1.97
+    },
+    {
+     "alive": 64,
+     "busy": 8,
+     "t": 2.6
+    },
+    {
+     "alive": 64,
+     "busy": 7,
+     "t": 3.2
+    },
+    {
+     "alive": 64,
+     "busy": 4,
+     "t": 3.8
+    },
+    {
+     "alive": 64,
+     "busy": 6,
+     "t": 4.42
+    },
+    {
+     "alive": 64,
+     "busy": 7,
+     "t": 5.07
+    },
+    {
+     "alive": 64,
+     "busy": 4,
+     "t": 5.66
+    },
+    {
+     "alive": 64,
+     "busy": 3,
+     "t": 6.28
+    },
+    {
+     "alive": 64,
+     "busy": 3,
+     "t": 6.85
+    },
+    {
+     "alive": 64,
+     "busy": 5,
+     "t": 7.49
+    },
+    {
+     "alive": 64,
+     "busy": 2,
+     "t": 8.09
+    },
+    {
+     "alive": 64,
+     "busy": 2,
+     "t": 8.71
+    },
+    {
+     "alive": 64,
+     "busy": 2,
+     "t": 9.31
+    },
+    {
+     "alive": 64,
+     "busy": 1,
+     "t": 9.9
+    },
+    {
+     "alive": 64,
+     "busy": 4,
+     "t": 10.51
+    },
+    {
+     "alive": 64,
+     "busy": 0,
+     "t": 11.09
+    }
+   ],
+   "schema": "cain72.scheduling_level.v1",
+   "task_p50_s": 0.365,
+   "task_p95_s": 0.449,
+   "tasks_per_minute_makespan": 327.49,
+   "tasks_submitted": 56,
+   "verify_verified": 56,
+   "worker_hours": 0.192,
+   "workers": 64
+  }
+ ],
+ "naive_32": {
+  "busy_hours": 0.0612,
+  "busy_utilization": 0.8089,
+  "controller": false,
+  "controller_snapshot": null,
+  "cpu_count": 8,
+  "determination": "COMPLETED",
+  "elapsed_s": 8.75,
+  "execute_total": 56,
+  "execute_verified": 56,
+  "lease_expired_events": 0,
+  "makespan_s": 7.992,
+  "max_observed_busy": 32,
+  "mission_state": "COMPLETED",
+  "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+  "samples": [
+   {
+    "alive": 32,
+    "busy": 32,
+    "t": 1.31
+   },
+   {
+    "alive": 32,
+    "busy": 32,
+    "t": 2.11
+   },
+   {
+    "alive": 32,
+    "busy": 32,
+    "t": 3.37
+   },
+   {
+    "alive": 32,
+    "busy": 32,
+    "t": 4.91
+   },
+   {
+    "alive": 32,
+    "busy": 32,
+    "t": 5.85
+   },
+   {
+    "alive": 32,
+    "busy": 32,
+    "t": 7.2
+   },
+   {
+    "alive": 32,
+    "busy": 17,
+    "t": 8.09
+   },
+   {
+    "alive": 32,
+    "busy": 0,
+    "t": 8.75
+   }
+  ],
+  "schema": "cain72.scheduling_level.v1",
+  "task_p50_s": 2.66,
+  "task_p95_s": 3.478,
+  "tasks_per_minute_makespan": 420.42,
+  "tasks_submitted": 56,
+  "verify_verified": 56,
+  "worker_hours": 0.0757,
+  "workers": 32
+ },
+ "naive_lease_failure": {
+  "busy_hours": 0.0,
+  "busy_utilization": 0.0,
+  "controller": false,
+  "controller_snapshot": null,
+  "cpu_count": 8,
+  "determination": "FAILED",
+  "elapsed_s": 6.25,
+  "execute_total": 12,
+  "execute_verified": 0,
+  "lease_expired_events": 36,
+  "makespan_s": 2.021,
+  "max_observed_busy": 12,
+  "mission_state": "FAILED",
+  "note": "busy = verified EXECUTE+VERIFY durations; worker-hours = process-alive; no definition change",
+  "samples": [
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 0.62
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 1.22
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 1.83
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 2.55
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 3.18
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 3.76
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 4.42
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 5.0
+   },
+   {
+    "alive": 16,
+    "busy": 12,
+    "t": 5.64
+   },
+   {
+    "alive": 16,
+    "busy": 0,
+    "t": 6.25
+   }
+  ],
+  "schema": "cain72.scheduling_level.v1",
+  "task_p50_s": null,
+  "task_p95_s": null,
+  "tasks_per_minute_makespan": 356.29,
+  "tasks_submitted": 12,
+  "verify_verified": 0,
+  "worker_hours": 0.0265,
+  "workers": 16
+ },
+ "note": "The cap is a resource decision, not an authority decision. Refused tasks remain READY. Worker-hours and productive hours are measured with unchanged definitions.",
+ "schema": "cain72.scheduling.v1"
+}

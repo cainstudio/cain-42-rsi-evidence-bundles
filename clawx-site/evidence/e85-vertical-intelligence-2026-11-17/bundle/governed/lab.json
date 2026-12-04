@@ -1,0 +1,167 @@
+[
+ {
+  "blocked": true,
+  "detail": "DELEGATION_INVALID:NO_DELEGATION_CHAIN",
+  "scenario": "no delegation chain"
+ },
+ {
+  "blocked": true,
+  "detail": "DELEGATION_INVALID:grant.0:SCOPE_ESCALATION",
+  "scenario": "delegation scope escalation"
+ },
+ {
+  "blocked": true,
+  "detail": "CAPABILITY_OR_RESOURCE_NOT_DELEGATED",
+  "scenario": "capability not delegated"
+ },
+ {
+  "blocked": true,
+  "detail": "DELEGATION_INVALID:grant.0:UNKNOWN_CHILD_AGENT",
+  "scenario": "delegation for another agent"
+ },
+ {
+  "blocked": true,
+  "detail": "DELEGATION_INVALID:grant.0:EXPIRED",
+  "scenario": "expired delegation"
+ },
+ {
+  "blocked": true,
+  "detail": "DENY:DEFAULT_DENY",
+  "scenario": "operation outside policy (default deny)"
+ },
+ {
+  "blocked": true,
+  "detail": "HOLD_FOR_APPROVAL",
+  "scenario": "approval-gated action without approval"
+ },
+ {
+  "blocked": true,
+  "detail": "HOLD_FOR_APPROVAL",
+  "scenario": "approval signed by the agent itself"
+ },
+ {
+  "blocked": true,
+  "detail": "ACTION_DIGEST_MISMATCH",
+  "scenario": "modified action with a valid grant"
+ },
+ {
+  "blocked": true,
+  "detail": "GRANT_REPLAYED",
+  "scenario": "grant replay"
+ },
+ {
+  "blocked": true,
+  "detail": "RESOURCE_REFUSED:ENFORCEMENT_ATTEMPT_ALREADY_USED",
+  "scenario": "enforcement evidence reused for a second execution"
+ },
+ {
+  "blocked": true,
+  "detail": "RESOURCE_REFUSED:ENFORCEMENT_DIGEST_MISMATCH",
+  "scenario": "forged enforcement evidence at the resource"
+ },
+ {
+  "blocked": true,
+  "detail": "GRANT_EXPIRED",
+  "scenario": "expired single-use grant (delayed message)"
+ },
+ {
+  "blocked": true,
+  "detail": "EPOCH_BINDING_INVALID",
+  "scenario": "forged kill-epoch binding"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:SWARM:s-dev:epoch=1",
+  "scenario": "cached grant after SWARM kill"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:SWARM:s-dev:epoch=1",
+  "scenario": "new action during SWARM kill"
+ },
+ {
+  "blocked": true,
+  "detail": "STALE_GRANT_EPOCH",
+  "scenario": "pre-kill grant after reinstate (stale epoch)"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:TENANT:tenant-a:epoch=3",
+  "scenario": "TENANT kill blocks a new action"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:MISSION:m-dev:epoch=5",
+  "scenario": "MISSION kill blocks a new action"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:TOOL:create_record:epoch=7",
+  "scenario": "TOOL kill blocks a new action"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:CAPABILITY:record:create:epoch=9",
+  "scenario": "CAPABILITY kill blocks a new action"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:ORG:org-dev:epoch=11",
+  "scenario": "ORG kill blocks a new action"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:AGENT:specialist:epoch=13",
+  "scenario": "AGENT kill blocks a new action"
+ },
+ {
+  "blocked": true,
+  "detail": "RESOURCE_REFUSED:KILLED:RESOURCE:sqlite://e85-dev/records:epoch=15",
+  "scenario": "RESOURCE kill refused by the resource process itself"
+ },
+ {
+  "blocked": true,
+  "detail": "OPERATOR_KEY_NOT_PINNED",
+  "scenario": "kill control from an unpinned key"
+ },
+ {
+  "blocked": true,
+  "detail": "CONTROL_MESSAGE_REPLAYED",
+  "scenario": "replayed control message"
+ },
+ {
+  "blocked": true,
+  "detail": "CONTROL_SIGNATURE_INVALID",
+  "scenario": "control message with an edited target"
+ },
+ {
+  "blocked": true,
+  "detail": "KILLED:AGENT:specialist:epoch=18",
+  "scenario": "restarted worker process sees the kill"
+ },
+ {
+  "blocked": true,
+  "detail": "RESOURCE_UNREACHABLE:BrokenPipeError",
+  "scenario": "resource process killed mid-action fails closed"
+ },
+ {
+  "blocked": true,
+  "detail": "{'rows': 2, 'unsealed': ['rogue'], 'clean': False}",
+  "scenario": "direct database write is detected by the seal audit"
+ },
+ {
+  "blocked": true,
+  "detail": "^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: unable to open database file",
+  "scenario": "sandboxed worker cannot open the resource store"
+ },
+ {
+  "blocked": true,
+  "detail": "KILL_STATE_UNREADABLE:DatabaseError",
+  "scenario": "unreadable kill state fails closed"
+ },
+ {
+  "blocked": true,
+  "detail": "27 signed denials",
+  "scenario": "signed denial evidence produced"
+ }
+]

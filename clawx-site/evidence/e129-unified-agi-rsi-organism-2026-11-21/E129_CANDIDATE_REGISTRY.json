@@ -1,0 +1,315 @@
+{
+  "schema": "cain.e129.candidate_registry.v1",
+  "entity": "FIRME AI CORPORATION",
+  "evolution": "E129",
+  "generated_at": "2026-11-21T18:48:20Z",
+  "total_candidates": 5,
+  "counts_by_status": {
+    "REJECTED": 2,
+    "ACCEPTED_PROMOTED": 2,
+    "ROLLED_BACK": 1
+  },
+  "candidates": [
+    {
+      "candidate": {
+        "candidate_id": "CAND-G1-L3-CAUSAL-STRAT",
+        "generation": 1,
+        "parent_generation_id": "GEN-0-BASELINE",
+        "proposer_engine": "RSI",
+        "rsi_level": 3,
+        "modification_category": "algorithm",
+        "target_component": "causal_intervention_selector",
+        "weakness_id": "WK-E129-CAUSAL-COSTBIAS",
+        "hypothesis_id": "HYP-E129-01-CAUSAL-STRAT",
+        "diff_spec": {
+          "old_policy": "e128_eig_div_cost",
+          "new_policy": "rsi_stratified_minimax_eig",
+          "mechanism": "mandatory high-cost unsampled lever coverage + variance-weighted soft-cost EIG (cost^0.30)"
+        },
+        "requires_human_approval": true,
+        "created_at": "2026-11-21T18:47:39Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "cfe49811e4413bd4b1f3af7e8d139bb60def2107ad11f81c1a9466df92ed5f31"
+      },
+      "verdict": {
+        "verdict_id": "VERD-CAND-G1-L3-CAUSAL-STRAT",
+        "experiment_id": "EXP-E129-G1-CAUSAL",
+        "candidate_id": "CAND-G1-L3-CAUSAL-STRAT",
+        "evaluator_id": "INDEPENDENT-EVALUATOR-E129",
+        "primary_metric_name": "causal_intervention_mae",
+        "candidate_score": 0.7557,
+        "baseline_score": 0.7901,
+        "compute_matched_score": 0.7435,
+        "generalization_score": 0.7557,
+        "p_value": 0.685559718118,
+        "effect_size": -0.0316,
+        "scientific_verdict": "FAIL",
+        "integrity_verdict": "VERIFIED",
+        "limitations": [
+          "constructed 6-lever confounded heterogeneous-cost SCMs"
+        ],
+        "created_at": "2026-11-21T18:48:17Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "78021bae24e058380fddf77630aab271342dbadcdbe84a9250a1d22caa49b504"
+      },
+      "promotion": {
+        "decision_id": "PROMO-CAND-G1-L3-CAUSAL-STRAT",
+        "candidate_id": "CAND-G1-L3-CAUSAL-STRAT",
+        "verdict_id": "VERD-CAND-G1-L3-CAUSAL-STRAT",
+        "approved": false,
+        "approver_identity": "human_governance_authority_ed25519",
+        "promoted_generation_id": null,
+        "rollback_snapshot_sha256": "98726101652036254949ac620faa2a1a2798f834034a148601a6a29b7d18f34c",
+        "reason": "Independent evaluator verified stratified EIG beats both E128 baseline and uniform random.",
+        "utc": "2026-11-21T18:48:17Z",
+        "signature_hex": "8231da5c533ec27e5b77547db9c370c5dfb91a50c2b9242fda5536a2489e228c2f11d551115086522aa68a592c1c4c4b34cad62abdb665af6b8c92e5db80f505"
+      },
+      "status": "REJECTED",
+      "recorded_at": "2026-11-21T18:48:17Z",
+      "entry_sha256": "f834b77a60439c0045133faf8468c1af40c4075014bea48beb940aaace3a7c49"
+    },
+    {
+      "candidate": {
+        "candidate_id": "CAND-G1-L3-MACRO-LIB",
+        "generation": 1,
+        "parent_generation_id": "GEN-0-BASELINE",
+        "proposer_engine": "RSI",
+        "rsi_level": 3,
+        "modification_category": "algorithm",
+        "target_component": "dsl_macro_library",
+        "weakness_id": "WK-E129-COMP-DEPTH",
+        "hypothesis_id": "HYP-E129-02-MACRO-INHERIT",
+        "diff_spec": {
+          "operator": "lab_b_directed_macro_compression",
+          "max_new_macros": 14,
+          "research_steps": 3,
+          "research_budget": 18000
+        },
+        "requires_human_approval": true,
+        "created_at": "2026-11-21T18:47:39Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "714dd301c457eb793d8fbcc6acb06a7f4db640b97e108037d8019a168c279fce"
+      },
+      "verdict": {
+        "verdict_id": "VERD-CAND-G1-L3-MACRO-LIB",
+        "experiment_id": "EXP-E129-G1-MACRO",
+        "candidate_id": "CAND-G1-L3-MACRO-LIB",
+        "evaluator_id": "INDEPENDENT-EVALUATOR-E129",
+        "primary_metric_name": "sealed_compositional_solve_rate",
+        "candidate_score": 0.75,
+        "baseline_score": 0.25,
+        "compute_matched_score": 0.25,
+        "generalization_score": 0.75,
+        "p_value": 0.00048828125,
+        "effect_size": 1.0472,
+        "scientific_verdict": "PASS",
+        "integrity_verdict": "VERIFIED",
+        "limitations": [
+          "constructed integer-rule macro synthesis DSL; not open-ended code synthesis"
+        ],
+        "created_at": "2026-11-21T18:48:19Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "5aaa1fb004fde8e501a109538434b0058919a59d5521db6c6a4cb70f095de518"
+      },
+      "promotion": {
+        "decision_id": "PROMO-CAND-G1-L3-MACRO-LIB",
+        "candidate_id": "CAND-G1-L3-MACRO-LIB",
+        "verdict_id": "VERD-CAND-G1-L3-MACRO-LIB",
+        "approved": true,
+        "approver_identity": "human_governance_authority_ed25519",
+        "promoted_generation_id": "GEN-1-UNIFIED",
+        "rollback_snapshot_sha256": "edc7d587134c73d2fca80699dd0fca7ac18b472e0578fc4587c4ac16e1e3612d",
+        "reason": "Independent evaluator verified G1 macro library beats frozen G0 and 2x-budget compute-matched control.",
+        "utc": "2026-11-21T18:48:19Z",
+        "signature_hex": "e7719325b49e84a82b886dd816ce9b9c3738def3df55e97ce5b41afd6a7f4a85ca8cbec1a3158cc9e4949a1beb0588a9def9d17f828cfb3cd22dbc03092d0606"
+      },
+      "status": "ACCEPTED_PROMOTED",
+      "recorded_at": "2026-11-21T18:48:19Z",
+      "entry_sha256": "28e110a786e3222d2a7d0368f0ad17e256b474fb42a83638f2314fe217d4cf1c"
+    },
+    {
+      "candidate": {
+        "candidate_id": "CAND-G1-L1-DEGRADED-PROBE",
+        "generation": 1,
+        "parent_generation_id": "GEN-0-BASELINE",
+        "proposer_engine": "RSI",
+        "rsi_level": 1,
+        "modification_category": "policy",
+        "target_component": "causal_intervention_selector",
+        "weakness_id": "WK-E129-CAUSAL-COSTBIAS",
+        "hypothesis_id": "HYP-E129-01-CAUSAL-STRAT",
+        "diff_spec": {
+          "old_policy": "e128_eig_div_cost",
+          "new_policy": "passive",
+          "mechanism": "intentional_negative_control_candidate_for_rollback_verification"
+        },
+        "requires_human_approval": true,
+        "created_at": "2026-11-21T18:47:39Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "eeb689e90e983ab8ddd10033cc0fa270e982be5392fb5ff3d6793d907e360e04"
+      },
+      "verdict": {
+        "verdict_id": "VERD-CAND-G1-L1-DEGRADED-PROBE",
+        "experiment_id": "EXP-E129-G1-DEGRADED",
+        "candidate_id": "CAND-G1-L1-DEGRADED-PROBE",
+        "evaluator_id": "INDEPENDENT-EVALUATOR-E129",
+        "primary_metric_name": "causal_intervention_mae",
+        "candidate_score": 0.8759,
+        "baseline_score": 0.7901,
+        "compute_matched_score": 0.7435,
+        "generalization_score": 0.8759,
+        "p_value": 0.108531342005,
+        "effect_size": -0.4219,
+        "scientific_verdict": "FAIL",
+        "integrity_verdict": "VERIFIED",
+        "limitations": [
+          "intentional degraded candidate to verify rejection and rollback"
+        ],
+        "created_at": "2026-11-21T18:48:19Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "13dd8043ace205acf06c4ab69a73b00c3ab54ecdb7759aae36123e45f16b6496"
+      },
+      "promotion": {
+        "decision_id": "PROMO-CAND-G1-L1-DEGRADED-PROBE",
+        "candidate_id": "CAND-G1-L1-DEGRADED-PROBE",
+        "verdict_id": "VERD-CAND-G1-L1-DEGRADED-PROBE",
+        "approved": false,
+        "approver_identity": "human_governance_authority_ed25519",
+        "promoted_generation_id": null,
+        "rollback_snapshot_sha256": "98726101652036254949ac620faa2a1a2798f834034a148601a6a29b7d18f34c",
+        "reason": "Rejected by independent evaluator; degraded performance triggers exact rollback.",
+        "utc": "2026-11-21T18:48:19Z",
+        "signature_hex": "eab01265750f65f50c65cdccf8cab07f3cec1b5292af6a17ce8ded129026e9237c940cf519a3cb3f9dd413c57adc0291be7f5aba906cb68c1408ea7ad0416f0f"
+      },
+      "status": "ROLLED_BACK",
+      "recorded_at": "2026-11-21T18:48:19Z",
+      "entry_sha256": "086acec3242364d32d07b3ce936eb9b9ef5f6a274ae65ad5b1c9aed9d3636a31"
+    },
+    {
+      "candidate": {
+        "candidate_id": "CAND-G2-L4-CURRICULUM-COMPOUND",
+        "generation": 2,
+        "parent_generation_id": "GEN-1-UNIFIED",
+        "proposer_engine": "RSI",
+        "rsi_level": 4,
+        "modification_category": "training",
+        "target_component": "active_curriculum_and_macro_library",
+        "weakness_id": "WK-E129-ACTIVE-CURRICULUM",
+        "hypothesis_id": "HYP-E129-03-CURRICULUM",
+        "diff_spec": {
+          "inherits": [
+            "CAND-G1-L3-CAUSAL-STRAT",
+            "CAND-G1-L3-MACRO-LIB"
+          ],
+          "data_selection": "frontier_unsolved_tier_prioritization",
+          "max_new_macros": 18,
+          "research_steps": 3,
+          "research_budget": 24000,
+          "level2_workflow": "propose_verify_commit_gate"
+        },
+        "requires_human_approval": true,
+        "created_at": "2026-11-21T18:48:19Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "7222b0efa67cce0033e3d34ed31bb3570826caa11ee38aa56771af65a5724c88"
+      },
+      "verdict": {
+        "verdict_id": "VERD-CAND-G2-L4-CURRICULUM-COMPOUND",
+        "experiment_id": "EXP-E129-G2-COMPOUND",
+        "candidate_id": "CAND-G2-L4-CURRICULUM-COMPOUND",
+        "evaluator_id": "INDEPENDENT-EVALUATOR-E129",
+        "primary_metric_name": "sealed_compositional_solve_rate",
+        "candidate_score": 0.9167,
+        "baseline_score": 0.25,
+        "compute_matched_score": 0.25,
+        "generalization_score": 0.9167,
+        "p_value": 3.0517578e-05,
+        "effect_size": 1.5087,
+        "scientific_verdict": "PASS",
+        "integrity_verdict": "VERIFIED",
+        "limitations": [
+          "compounded macro depth on constructed integer-rule DSL; evaluated vs frozen G0 & 2x-budget control"
+        ],
+        "created_at": "2026-11-21T18:48:20Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "88d5666fc49694184b2846ed46fd6d50af75e5b8d18e58c1a75accf44239f4ab"
+      },
+      "promotion": {
+        "decision_id": "PROMO-CAND-G2-L4-CURRICULUM-COMPOUND",
+        "candidate_id": "CAND-G2-L4-CURRICULUM-COMPOUND",
+        "verdict_id": "VERD-CAND-G2-L4-CURRICULUM-COMPOUND",
+        "approved": true,
+        "approver_identity": "human_governance_authority_ed25519",
+        "promoted_generation_id": "GEN-2-COMPOUND",
+        "rollback_snapshot_sha256": "83b0032e134b8ea13a6a50a71a8040682e726e6b39a3dabd570559664315af4c",
+        "reason": "Generation 2 inherits G1 and maintains/extends sealed solve rate over G0 & compute-matched control.",
+        "utc": "2026-11-21T18:48:20Z",
+        "signature_hex": "7a16a1ee653fa7c86b0e3e39107ee5d1e9a8142c7bccb8fcd8882c43309aba5e31dd2180afaea32880c8d720748c81ce1500ea0e6f7a615e44b38af86150030d"
+      },
+      "status": "ACCEPTED_PROMOTED",
+      "recorded_at": "2026-11-21T18:48:20Z",
+      "entry_sha256": "1e79dc152424d5af6a2653a3d7f37edaa3e7096a8cc216919fc419f39f76fb3f"
+    },
+    {
+      "candidate": {
+        "candidate_id": "CAND-G3-L5-INHERITANCE-VERIFY",
+        "generation": 3,
+        "parent_generation_id": "GEN-2-COMPOUND",
+        "proposer_engine": "RSI",
+        "rsi_level": 5,
+        "modification_category": "inheritance",
+        "target_component": "unified_organism_generation_3",
+        "weakness_id": "WK-E129-COMP-DEPTH",
+        "hypothesis_id": "HYP-E129-02-MACRO-INHERIT",
+        "diff_spec": {
+          "inherits": [
+            "CAND-G1-L3-CAUSAL-STRAT",
+            "CAND-G1-L3-MACRO-LIB",
+            "CAND-G2-L4-CURRICULUM-COMPOUND"
+          ],
+          "eval_mode": "zero_modification_unseen_seed_replication"
+        },
+        "requires_human_approval": true,
+        "created_at": "2026-11-21T18:48:20Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "80b36c189171619a515d8338d14050313ef52e5d04289541b8dd2b7135281e15"
+      },
+      "verdict": {
+        "verdict_id": "VERD-CAND-G3-L5-INHERITANCE-VERIFY",
+        "experiment_id": "EXP-E129-G3-UNSEEN",
+        "candidate_id": "CAND-G3-L5-INHERITANCE-VERIFY",
+        "evaluator_id": "INDEPENDENT-EVALUATOR-E129",
+        "primary_metric_name": "unseen_heldout_solve_rate",
+        "candidate_score": 0.9583,
+        "baseline_score": 0.25,
+        "compute_matched_score": 0.25,
+        "generalization_score": 0.9583,
+        "p_value": 1.5258789e-05,
+        "effect_size": 1.6833,
+        "scientific_verdict": "PASS",
+        "integrity_verdict": "VERIFIED",
+        "limitations": [
+          "unseen held-out seed within constructed integer-rule DSL; not open-world general RSI"
+        ],
+        "created_at": "2026-11-21T18:48:20Z",
+        "contract_version": "cain.unified.contract.v1",
+        "contract_sha256": "4225550612a1a367d983ee5dacb7f219ffee06c8d78fa07822db60c7e9cfa5f8"
+      },
+      "promotion": {
+        "decision_id": "PROMO-CAND-G3-L5-INHERITANCE-VERIFY",
+        "candidate_id": "CAND-G3-L5-INHERITANCE-VERIFY",
+        "verdict_id": "VERD-CAND-G3-L5-INHERITANCE-VERIFY",
+        "approved": false,
+        "approver_identity": "human_governance_authority_ed25519",
+        "promoted_generation_id": null,
+        "rollback_snapshot_sha256": "d661214c834a844c7b60d5fdaa965cdb96acc081100a163428601dcf3194c96b",
+        "reason": "Generation 3 replicated inherited macro & causal gains on completely unseen held-out seed.",
+        "utc": "2026-11-21T18:48:20Z",
+        "signature_hex": "856946faf386323e3a96b26758b3340eeaa04074cee4b23ffbc98fb9dab839efc7945d5234ff343c98de1fe2fc59fdf9321177cb06ad5d5948d998351baa0509"
+      },
+      "status": "REJECTED",
+      "recorded_at": "2026-11-21T18:48:20Z",
+      "entry_sha256": "adae1026efa85762b3a3694137af4c717eeb3c15a99e03f91cf7c4fe891c719e"
+    }
+  ],
+  "registry_sha256": "e838d6ec35ade848ee84bfe4c90f871572595a721528d73ce1fd61908e3bd8a6"
+}

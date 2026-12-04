@@ -1,0 +1,89 @@
+{
+  "all_caught": true,
+  "caught": 16,
+  "gate": "byzantine",
+  "scenarios": [
+    {
+      "caught": true,
+      "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+      "name": "forged_state_root"
+    },
+    {
+      "caught": true,
+      "detail": "cert valid, transition refused",
+      "name": "valid_signature_invalid_transition"
+    },
+    {
+      "caught": true,
+      "detail": "wrong-key signatures rejected",
+      "name": "forged_quorum_certificate"
+    },
+    {
+      "caught": true,
+      "detail": "below threshold rejected",
+      "name": "insufficient_quorum"
+    },
+    {
+      "caught": true,
+      "detail": "same (epoch,view,seq) different roots",
+      "name": "equivocation_detected"
+    },
+    {
+      "caught": true,
+      "detail": "rollback refused",
+      "name": "rollback_bypass_authorization"
+    },
+    {
+      "caught": true,
+      "detail": "stale parent refused",
+      "name": "stale_state_injection"
+    },
+    {
+      "caught": true,
+      "detail": "future refused",
+      "name": "future_state_injection"
+    },
+    {
+      "caught": true,
+      "detail": "nonce replay refused",
+      "name": "replayed_transition"
+    },
+    {
+      "caught": true,
+      "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+      "name": "altered_transition_ordering"
+    },
+    {
+      "caught": true,
+      "detail": "checkpoint root must match replay",
+      "name": "malicious_checkpoint"
+    },
+    {
+      "caught": true,
+      "detail": "divergence at index 1",
+      "name": "corrupted_snapshot_detected"
+    },
+    {
+      "caught": true,
+      "detail": "peer-supplied witness rejected",
+      "name": "malicious_state_transfer"
+    },
+    {
+      "caught": true,
+      "detail": "epoch mismatch refused",
+      "name": "conflicting_authorization_epoch"
+    },
+    {
+      "caught": true,
+      "detail": "signatures valid but do not commit to this state",
+      "name": "certificate_over_wrong_state"
+    },
+    {
+      "caught": true,
+      "detail": "consensus eligibility rejected invalid transition",
+      "name": "consensus_eligible_but_invalid"
+    }
+  ],
+  "status": "PASS",
+  "total": 16
+}

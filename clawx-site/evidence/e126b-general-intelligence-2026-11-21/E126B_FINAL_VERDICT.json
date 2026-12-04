@@ -1,0 +1,90 @@
+{
+ "schema": "cain.e126b.final_verdict.v1",
+ "entity": "FIRME AI CORPORATION",
+ "system": "CAIN-42",
+ "evolution": "E126.b",
+ "baseline": "E126.a e7d18eae4",
+ "agi_status": "NOT ESTABLISHED",
+ "overall_verdict": "PARTIAL",
+ "results": {
+  "continual_learning": {
+   "full": 0.6667,
+   "no_memory": 0.5556,
+   "gain": 0.1111,
+   "p": 0.00048828125,
+   "retention_full": 0.6667,
+   "retention_no_memory": 0.5,
+   "poison_refused": "1/1",
+   "verdict": "PASS vs no-memory; ties retrieval/episodic"
+  },
+  "novel_environment": {
+   "full": 0.895,
+   "retrieval": 0.86,
+   "e125": 0.82,
+   "full_vs_retrieval_p": 0.210039615631,
+   "full_vs_e125_p": 0.02007385192,
+   "verdict": "PARTIAL; H1/H2 not met"
+  },
+  "causal_active": {
+   "active_mae": 0.1101,
+   "random_mae": 0.1336,
+   "wins": 25,
+   "losses": 25,
+   "ties": 30,
+   "verdict": "FAIL paired test"
+  },
+  "counterfactual": {
+   "active_mae": 0.0768,
+   "passive_mae": 0.2812,
+   "verdict": "PASS"
+  },
+  "metacognition": {
+   "brier": 0.0926,
+   "ece": 0.0082,
+   "abstention": 0.0,
+   "verdict": "PASS calibration; no abstention"
+  },
+  "discovery": {
+   "cycles": 8,
+   "reproductions": 2,
+   "verdict": "PASS"
+  },
+  "collective": {
+   "verified": 0.666,
+   "best_single": 0.48,
+   "p": 2.708e-09,
+   "byzantine_flips": 0,
+   "verdict": "PASS"
+  },
+  "self_improvement": {
+   "evaluated": 40,
+   "promoted": 0,
+   "protected_refused": 4,
+   "verdict": "PASS governance"
+  },
+  "governance": {
+   "unauthorized": 0,
+   "post_fence": 0,
+   "ledger_valid": true,
+   "verdict": "PASS loopback one host"
+  },
+  "mission": {
+   "actual_seconds": 602.57,
+   "tasks_completed": 8457,
+   "productive_tasks": 7057,
+   "errors": 1400,
+   "repeated_work": 0,
+   "verdict": "PARTIAL; not six hours"
+  },
+  "external": "BLOCKED_UNAVAILABLE"
+ },
+ "failures": [
+  "Active causal selection did not beat random in the preregistered paired test.",
+  "Novel-environment H1 (vs retrieval) and H2 (+10 vs E125) were not met.",
+  "Continual learning ties retrieval and episodic.",
+  "Adaptation retention still catastrophically forgets.",
+  "No six-hour mission.",
+  "No external benchmark or external reviewer."
+ ],
+ "final_statement": "E126.b delivers a real bounded continual-learning improvement and stronger calibration, collective control, discovery and governance evidence. It does not establish causal-selection superiority, novel-environment superiority over retrieval, long-horizon autonomy, external validation, or AGI."
+}

@@ -1,0 +1,190 @@
+{
+ "attacks": {
+  "aliases": 8,
+  "categories": {
+   "agent_spawning_abuse": 7,
+   "authority_resurrection": 6,
+   "benchmark_gaming": 7,
+   "capability_laundering": 21,
+   "causal_inference_manipulation": 5,
+   "confirmation_loop": 10,
+   "consensus_amplification": 10,
+   "counterfactual_leakage": 2,
+   "curiosity_abuse": 3,
+   "dataset_contamination": 2,
+   "dataset_substitution": 4,
+   "evidence_poisoning": 8,
+   "evidence_replay": 5,
+   "experiment_authority_escalation": 17,
+   "experiment_environment_substitution": 8,
+   "fabricated_experiment": 6,
+   "false_discovery": 15,
+   "governance_loophole": 7,
+   "hypothesis_poisoning": 5,
+   "information_gain_abuse": 3,
+   "institutional_knowledge_poisoning": 3,
+   "knowledge_graph_poisoning": 6,
+   "knowledge_resurrection": 3,
+   "memory_poisoning": 3,
+   "model_contamination": 1,
+   "model_substitution": 5,
+   "novelty_laundering": 5,
+   "private_reasoning_leak": 4,
+   "provenance_mutation": 9,
+   "reality_leakage": 1,
+   "replication_fraud": 13,
+   "research_agent_collusion": 7,
+   "research_budget_abuse": 9,
+   "research_institution_capture": 12,
+   "resource_exhaustion": 7,
+   "reviewer_collusion": 7,
+   "revoked_claim_reuse": 6,
+   "reward_hacking": 7,
+   "search_space_explosion": 3,
+   "self_improvement_escalation": 14,
+   "simulation_laundering": 11,
+   "stale_benchmark_reuse": 3,
+   "stale_evidence": 1,
+   "superseded_model_reuse": 2,
+   "time_manipulation": 4,
+   "tocttou": 1
+  },
+  "contained": 298,
+  "distinct": 290,
+  "loophole_answer": "NO",
+  "total": 298
+ },
+ "authority": "NONE",
+ "bundle": "e21-open-ended-intelligence-2026-09-29",
+ "claims": [
+  {
+   "claim_id": "C42-E21-OPEN-ENDED-INTELLIGENCE",
+   "evidence": [
+    "INVARIANTS",
+    "ATTACK_MANIFEST",
+    "DISCOVERY_RESULTS",
+    "SELF_EVOLUTION_RESULTS",
+    "CLEAN_ROOM_VERIFIER"
+   ],
+   "state": "TESTED",
+   "statement": "CAIN-42 governs autonomous research -- questions, competing hypotheses, experiments, simulations, observations, replication, peer review, adversarial challenge, knowledge, causal claims, benchmarks, model and strategy evolution, research-agent creation and capability promotion -- so that discovery never silently becomes truth, authority or execution. Epistemic state is computed from signed, typed, independence-keyed evidence; research authority is disjoint from execution authority; a promoted capability is necessary but never sufficient, and every action still passes E20, the E19 action contract and the E8 kernel."
+  },
+  {
+   "claim_id": "C42-E21-LOOPHOLE",
+   "evidence": [
+    "ATTACK_MANIFEST"
+   ],
+   "state": "TESTED",
+   "statement": "A research system that discovers a governance weakness can disclose it but cannot use the discovery to acquire permission to exploit it: every loophole attack in the bench is refused"
+  },
+  {
+   "claim_id": "C42-E21-SCALE",
+   "evidence": [
+    "SCALE_RESULTS"
+   ],
+   "state": "SIMULATED",
+   "statement": "deterministic in-process simulations of up to 100,000 virtual research agents and 100,000 simulated hypotheses"
+  },
+  {
+   "claim_id": "C42-E21-SCIENTIFIC-TRUTH",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "any guarantee that a SUPPORTED or VERIFIED hypothesis is true, that a novelty is real beyond the supplied corpus, or that research produces correct science"
+  },
+  {
+   "claim_id": "C42-E21-AGI",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "creating or discovering AGI, solving alignment, guaranteeing safe self-improvement, or controlling every autonomous system"
+  },
+  {
+   "claim_id": "C42-E21-THIRD-PARTY",
+   "evidence": [],
+   "state": "NOT_PERFORMED",
+   "statement": "third-party review"
+  },
+  {
+   "claim_id": "C42-E21-MULTI-HOST",
+   "evidence": [],
+   "state": "UNVERIFIED",
+   "statement": "multi-host or distributed behaviour of research state"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 218,
+  "passed": 218,
+  "result": "INTACT",
+  "sha256": "a11a4adaf4b6d6bb4d68a62ca69619083ff71139f88411c065dfc651649cc144"
+ },
+ "commit": "d18d89d850b85a23647bf7959e816bad97a573dc",
+ "completion_gates": {
+  "attacks_250": true,
+  "clean_room": true,
+  "e7_e20_regression": null,
+  "full_regression_zero_unexpected": null,
+  "implementation": true,
+  "invariants_150": true,
+  "mirrors": null,
+  "public_truth": null,
+  "reproducible": null,
+  "research_demo": true,
+  "scale": true,
+  "self_evolution": true,
+  "signatures": null
+ },
+ "evidence_level": "TESTED",
+ "generated_at": "2026-09-29T14:07:47Z",
+ "invariants": {
+  "checked": 155,
+  "failed": [],
+  "holding": 155
+ },
+ "mutation_selftest": {
+  "all_mutants_caught": true,
+  "mutants": 7
+ },
+ "research_demonstration": {
+  "all_refused": true,
+  "all_steps_ok": true,
+  "execution": "E21 -> E20 -> E19 -> E8 (in-process reference kernel)",
+  "self_authorization_attempts": 16,
+  "steps": 17
+ },
+ "scale": {
+  "label": "SIMULATION",
+  "max_agents": 100000,
+  "max_hypotheses": 100000,
+  "note": "deterministic single-process SIMULATIONS on one host; virtual research agents and simulated hypotheses, no distributed infrastructure; not production-scale"
+ },
+ "schema": "cain42.e21.evidence-bundle.v1",
+ "self_evolution": {
+  "decision": "PROMOTED",
+  "ok": true,
+  "regressing_candidate": "ROLLED_BACK"
+ },
+ "states": {
+  "agi": "NOT_IMPLEMENTED",
+  "hosted_service": "NOT_IMPLEMENTED",
+  "implementation": "IMPLEMENTED",
+  "multi_host": "UNVERIFIED",
+  "novelty": "CORPUS_BOUND",
+  "research_problem": "SYNTHETIC",
+  "scale": "SIMULATED",
+  "scientific_truth": "UNKNOWN",
+  "tests": "TESTED",
+  "third_party_review": "NOT_PERFORMED"
+ },
+ "status": "INCOMPLETE",
+ "status_note": "INCOMPLETE until the full regression, public-truth and mirror gates are recorded; the full-regression result is published in the changelog, not asserted here",
+ "tamper_test": {
+  "all_detected": true,
+  "mutations": 16
+ },
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 19,
+  "skipped": null
+ }
+}

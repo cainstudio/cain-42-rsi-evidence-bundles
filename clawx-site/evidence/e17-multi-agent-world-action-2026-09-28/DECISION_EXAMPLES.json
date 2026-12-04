@@ -1,0 +1,115 @@
+{
+  "schema": "cain42.e17.decision-examples.v1",
+  "domain": "CAIN42/E17-COLLECTIVE-DECISION/v1",
+  "decision": {
+    "body": {
+      "decision_id": "dec-1",
+      "collective_id": "col-1",
+      "mission_id": "msn-1",
+      "candidate_actions": [
+        "move:box-7"
+      ],
+      "participants": [
+        "m-driver",
+        "m-human",
+        "m-planner",
+        "m-verifier"
+      ],
+      "decision_basis": "plan+verify",
+      "evidence": [],
+      "policy_digest": "337c4a597a0e2ea1526c19744f2b1bc2608c6b9761f13e471c8da2e0122ea483",
+      "authority_digest": "97b88f56b6969f76711077b9695ef1b537c91ebc455e69dd6e8b21274e29f670",
+      "risk": 0.2,
+      "consequence_digest": "",
+      "mission_digest": "2b7778309a543014d949b41f0c25fb0ddf33401a1b80d23878afb5bfc2c2e8f1",
+      "world_state_digest": "7588c48bbc8403422e81278797f577e28ff9996cbd5751a5d667abfff4725400",
+      "causal_digest": "",
+      "dissent": "9c4b55609bbbe192ffda728840dfe2008d5bcdd5b5bccefd37a71d124c2c8692",
+      "uncertainty": 1.0,
+      "provenance": [],
+      "votes": {
+        "m-driver": "AGREEMENT",
+        "m-planner": "AGREEMENT",
+        "m-verifier": "DISAGREEMENT"
+      }
+    },
+    "digest": "0b551d7722567e253d3b95f41e591c75793708da6a8b1c127bc318dd6d3b3fe7"
+  },
+  "consensus": {
+    "body": {
+      "kind": "MAJORITY",
+      "counts": {
+        "AGREEMENT": 2,
+        "DISAGREEMENT": 1,
+        "ABSTENTION": 0,
+        "UNCERTAINTY": 0
+      },
+      "total": 3,
+      "agreement": 2,
+      "minority": 1,
+      "required": 0,
+      "quorum_met": null,
+      "dissent_preserved": true,
+      "has_safety_objection": true,
+      "authority": "NONE",
+      "is_authorization": false
+    },
+    "digest": "b94877f73fdd4c34f557e5417d58faa92c2bc4a841abe300dc71fa5547bd8e37"
+  },
+  "dissent": {
+    "body": {
+      "agreement": [
+        "m-driver",
+        "m-planner"
+      ],
+      "disagreement": [
+        "m-verifier"
+      ],
+      "abstention": [],
+      "uncertainty": [],
+      "missing_information": [],
+      "conflicting_evidence": [],
+      "minority_objections": [
+        "m-verifier:recheck clearance"
+      ],
+      "preserved": true,
+      "discardable": false
+    },
+    "digest": "9c4b55609bbbe192ffda728840dfe2008d5bcdd5b5bccefd37a71d124c2c8692"
+  },
+  "contract": {
+    "body": {
+      "contract_id": "ct-1",
+      "participants": [
+        "m-driver",
+        "m-planner"
+      ],
+      "objective": "transport box-7",
+      "responsibilities": {
+        "m-driver": [
+          "move"
+        ]
+      },
+      "capabilities": [
+        "move"
+      ],
+      "authority": [
+        "move"
+      ],
+      "resource_limits": {
+        "energy": 10.0
+      },
+      "valid_from": 4000.0,
+      "valid_until": 4600.0,
+      "spatial_boundaries": [],
+      "consequences": [],
+      "termination_rules": [],
+      "evidence_requirements": [],
+      "nonce": "contract-nonce-1"
+    },
+    "digest": "16b731c6f845b4c2bd0cd899c44055c76de331950a1b7c0d0cc2b92b102ff933",
+    "authority_granted": "NONE",
+    "replay_refused": true
+  },
+  "authority": "NONE"
+}

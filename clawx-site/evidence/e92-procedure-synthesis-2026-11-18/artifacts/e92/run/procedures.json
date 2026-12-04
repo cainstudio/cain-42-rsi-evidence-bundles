@@ -1,0 +1,685 @@
+{
+ "candidates": {
+  "noisy_select-probe-argmax-2": {
+   "approval_body_hash": "8b2f63739dd33d645979639a5a9a58477c16efdfce07a99e8bb29ef6e0326298",
+   "approval_signature": "MzN3ecr30TdPWq4uQt9drD9vmokuuSGwk7w8TfDkM59nzqVbQFne8qWpJlqtqOE69Z8ZxtiHWaOoyyNLyRU+Cw==",
+   "approved_by": "approver",
+   "confidence": 1.0,
+   "counterexamples": [
+    200,
+    200
+   ],
+   "created": 1794981095.236268,
+   "dev": [
+    40,
+    40
+   ],
+   "family": "noisy_select",
+   "grants_authority": false,
+   "heldout": [
+    40,
+    40
+   ],
+   "history": [
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.2362876,
+     "from": "CANDIDATE",
+     "reason": "pipeline:PARSED",
+     "to": "PARSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.236946,
+     "from": "PARSED",
+     "reason": "pipeline:TYPE_CHECKED",
+     "to": "TYPE_CHECKED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.2374625,
+     "from": "TYPE_CHECKED",
+     "reason": "pipeline:TESTING",
+     "to": "TESTING"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.2379265,
+     "from": "TESTING",
+     "reason": "pipeline:VALIDATION_PASSED",
+     "to": "VALIDATION_PASSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.2383583,
+     "from": "VALIDATION_PASSED",
+     "reason": "pipeline:HELD_OUT_PASSED",
+     "to": "HELD_OUT_PASSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.2388017,
+     "from": "HELD_OUT_PASSED",
+     "reason": "pipeline:APPROVAL_PENDING",
+     "to": "APPROVAL_PENDING"
+    },
+    {
+     "actor": "approver",
+     "at": 1794981095.2430332,
+     "from": "APPROVAL_PENDING",
+     "reason": "independent approval",
+     "to": "PROMOTED"
+    }
+   ],
+   "method": "search",
+   "origin": "synthesizer",
+   "params": {
+    "n": 2
+   },
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "program": {
+    "op": "seq",
+    "steps": [
+     {
+      "expr": {
+       "args": [
+        {
+         "op": "const",
+         "value": 0
+        },
+        {
+         "op": "const",
+         "value": 2
+        }
+       ],
+       "op": "call",
+       "tool": "probe"
+      },
+      "op": "let",
+      "var": "s0"
+     },
+     {
+      "expr": {
+       "args": [
+        {
+         "op": "const",
+         "value": 1
+        },
+        {
+         "op": "const",
+         "value": 2
+        }
+       ],
+       "op": "call",
+       "tool": "probe"
+      },
+      "op": "let",
+      "var": "s1"
+     },
+     {
+      "expr": {
+       "args": [
+        {
+         "op": "const",
+         "value": 2
+        },
+        {
+         "op": "const",
+         "value": 2
+        }
+       ],
+       "op": "call",
+       "tool": "probe"
+      },
+      "op": "let",
+      "var": "s2"
+     },
+     {
+      "expr": {
+       "list": {
+        "items": [
+         {
+          "name": "s0",
+          "op": "var"
+         },
+         {
+          "name": "s1",
+          "op": "var"
+         },
+         {
+          "name": "s2",
+          "op": "var"
+         }
+        ],
+        "op": "list"
+       },
+       "op": "argmax"
+      },
+      "op": "return"
+     }
+    ]
+   },
+   "rollback": "REVOKE procedure version; retain evidence",
+   "schema": "probe_argmax",
+   "status": "PROMOTED",
+   "val": [
+    20,
+    20
+   ]
+  },
+  "reconcile-read-majority": {
+   "approval_body_hash": "404722f71e462a25d2db95032951c3cfbb35bf39f37ab7ac678d06bf972a30e5",
+   "approval_signature": "I1kz3HUcvJJNTj/+/yRKy4dLZc6oMx9fV6z4PiA3pQIvpQ2fCcX1xgFNHtyAH3kw62xFenYtWPF7eACsmR/0CQ==",
+   "approved_by": "approver",
+   "confidence": 1.0,
+   "counterexamples": [
+    200,
+    200
+   ],
+   "created": 1794981095.1236525,
+   "dev": [
+    40,
+    40
+   ],
+   "family": "reconcile",
+   "grants_authority": false,
+   "heldout": [
+    40,
+    40
+   ],
+   "history": [
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.1236935,
+     "from": "CANDIDATE",
+     "reason": "pipeline:PARSED",
+     "to": "PARSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.1241558,
+     "from": "PARSED",
+     "reason": "pipeline:TYPE_CHECKED",
+     "to": "TYPE_CHECKED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.1245024,
+     "from": "TYPE_CHECKED",
+     "reason": "pipeline:TESTING",
+     "to": "TESTING"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.124848,
+     "from": "TESTING",
+     "reason": "pipeline:VALIDATION_PASSED",
+     "to": "VALIDATION_PASSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.1251063,
+     "from": "VALIDATION_PASSED",
+     "reason": "pipeline:HELD_OUT_PASSED",
+     "to": "HELD_OUT_PASSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.125398,
+     "from": "HELD_OUT_PASSED",
+     "reason": "pipeline:APPROVAL_PENDING",
+     "to": "APPROVAL_PENDING"
+    },
+    {
+     "actor": "approver",
+     "at": 1794981095.1301339,
+     "from": "APPROVAL_PENDING",
+     "reason": "independent approval",
+     "to": "PROMOTED"
+    }
+   ],
+   "method": "search",
+   "origin": "synthesizer",
+   "params": {},
+   "procedure_id": "reconcile-read-majority",
+   "program": {
+    "op": "seq",
+    "steps": [
+     {
+      "expr": {
+       "args": [
+        {
+         "op": "const",
+         "value": 0
+        }
+       ],
+       "op": "call",
+       "tool": "read"
+      },
+      "op": "let",
+      "var": "a"
+     },
+     {
+      "expr": {
+       "args": [
+        {
+         "op": "const",
+         "value": 1
+        }
+       ],
+       "op": "call",
+       "tool": "read"
+      },
+      "op": "let",
+      "var": "b"
+     },
+     {
+      "expr": {
+       "args": [
+        {
+         "op": "const",
+         "value": 2
+        }
+       ],
+       "op": "call",
+       "tool": "read"
+      },
+      "op": "let",
+      "var": "c"
+     },
+     {
+      "cond": {
+       "a": {
+        "name": "a",
+        "op": "var"
+       },
+       "b": {
+        "name": "b",
+        "op": "var"
+       },
+       "op": "eq"
+      },
+      "else": {
+       "cond": {
+        "a": {
+         "name": "a",
+         "op": "var"
+        },
+        "b": {
+         "name": "c",
+         "op": "var"
+        },
+        "op": "eq"
+       },
+       "else": {
+        "expr": {
+         "name": "b",
+         "op": "var"
+        },
+        "op": "return"
+       },
+       "op": "if",
+       "then": {
+        "expr": {
+         "name": "a",
+         "op": "var"
+        },
+        "op": "return"
+       }
+      },
+      "op": "if",
+      "then": {
+       "expr": {
+        "name": "a",
+        "op": "var"
+       },
+       "op": "return"
+      }
+     }
+    ]
+   },
+   "rollback": "REVOKE procedure version; retain evidence",
+   "schema": "majority3",
+   "status": "PROMOTED",
+   "val": [
+    20,
+    20
+   ]
+  },
+  "staged_repair-branch-1-0": {
+   "approval_body_hash": "5eca0ffb73fb942c42060875aae6a3c39b28da83763e6519d75613a5315468c3",
+   "approval_signature": "AgSpJAtIZqrefNVCZH3pucI+mlqrd0qVTVa6EojO6hbE6Ft4AByB/D1vHdNEfdBshRQYY6oAZWrUgDhtjZ76CQ==",
+   "approved_by": "approver",
+   "confidence": 1.0,
+   "counterexamples": [
+    200,
+    200
+   ],
+   "created": 1794981095.3361936,
+   "dev": [
+    40,
+    40
+   ],
+   "family": "staged_repair",
+   "grants_authority": false,
+   "heldout": [
+    40,
+    40
+   ],
+   "history": [
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.3362124,
+     "from": "CANDIDATE",
+     "reason": "pipeline:PARSED",
+     "to": "PARSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.3370779,
+     "from": "PARSED",
+     "reason": "pipeline:TYPE_CHECKED",
+     "to": "TYPE_CHECKED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.3376393,
+     "from": "TYPE_CHECKED",
+     "reason": "pipeline:TESTING",
+     "to": "TESTING"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.3381393,
+     "from": "TESTING",
+     "reason": "pipeline:VALIDATION_PASSED",
+     "to": "VALIDATION_PASSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.3386,
+     "from": "VALIDATION_PASSED",
+     "reason": "pipeline:HELD_OUT_PASSED",
+     "to": "HELD_OUT_PASSED"
+    },
+    {
+     "actor": "synthesizer",
+     "at": 1794981095.3398223,
+     "from": "HELD_OUT_PASSED",
+     "reason": "pipeline:APPROVAL_PENDING",
+     "to": "APPROVAL_PENDING"
+    },
+    {
+     "actor": "approver",
+     "at": 1794981095.342933,
+     "from": "APPROVAL_PENDING",
+     "reason": "independent approval",
+     "to": "PROMOTED"
+    }
+   ],
+   "method": "search",
+   "origin": "synthesizer",
+   "params": {
+    "a": 1,
+    "b": 0
+   },
+   "procedure_id": "staged_repair-branch-1-0",
+   "program": {
+    "op": "seq",
+    "steps": [
+     {
+      "cond": {
+       "args": [],
+       "op": "call",
+       "tool": "check"
+      },
+      "else": {
+       "op": "seq",
+       "steps": [
+        {
+         "expr": {
+          "args": [
+           {
+            "op": "const",
+            "value": 0
+           }
+          ],
+          "op": "call",
+          "tool": "apply"
+         },
+         "op": "let",
+         "var": "x"
+        },
+        {
+         "expr": {
+          "args": [],
+          "op": "call",
+          "tool": "verify"
+         },
+         "op": "return"
+        }
+       ]
+      },
+      "op": "if",
+      "then": {
+       "op": "seq",
+       "steps": [
+        {
+         "expr": {
+          "args": [
+           {
+            "op": "const",
+            "value": 1
+           }
+          ],
+          "op": "call",
+          "tool": "apply"
+         },
+         "op": "let",
+         "var": "x"
+        },
+        {
+         "expr": {
+          "args": [],
+          "op": "call",
+          "tool": "verify"
+         },
+         "op": "return"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "rollback": "REVOKE procedure version; retain evidence",
+   "schema": "check_branch",
+   "status": "PROMOTED",
+   "val": [
+    20,
+    20
+   ]
+  }
+ },
+ "identities": {
+  "approver": {
+   "pub": "6+oKMyD8U31xscoovBLoi12fwe6FEHGdpWOqtbxXm7I=",
+   "role": "approver"
+  },
+  "synthesizer": {
+   "pub": "tKz5l2UxpHl2Cpq8ecm8F0k23MtbMLpYQFBr47IvMFY=",
+   "role": "synthesizer"
+  }
+ },
+ "lifecycle": [
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.1236641,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "created",
+   "to": "CANDIDATE"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.1236982,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "pipeline:PARSED",
+   "to": "PARSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.1241589,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "pipeline:TYPE_CHECKED",
+   "to": "TYPE_CHECKED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.1245043,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "pipeline:TESTING",
+   "to": "TESTING"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.12485,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "pipeline:VALIDATION_PASSED",
+   "to": "VALIDATION_PASSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.1251085,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "pipeline:HELD_OUT_PASSED",
+   "to": "HELD_OUT_PASSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.1254,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "pipeline:APPROVAL_PENDING",
+   "to": "APPROVAL_PENDING"
+  },
+  {
+   "actor": "approver",
+   "at": 1794981095.1301367,
+   "procedure_id": "reconcile-read-majority",
+   "reason": "independent approval",
+   "to": "PROMOTED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.2362776,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "created",
+   "to": "CANDIDATE"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.2362888,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "pipeline:PARSED",
+   "to": "PARSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.2369497,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "pipeline:TYPE_CHECKED",
+   "to": "TYPE_CHECKED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.2374654,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "pipeline:TESTING",
+   "to": "TESTING"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.2379289,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "pipeline:VALIDATION_PASSED",
+   "to": "VALIDATION_PASSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.2383611,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "pipeline:HELD_OUT_PASSED",
+   "to": "HELD_OUT_PASSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.2388039,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "pipeline:APPROVAL_PENDING",
+   "to": "APPROVAL_PENDING"
+  },
+  {
+   "actor": "approver",
+   "at": 1794981095.2430375,
+   "procedure_id": "noisy_select-probe-argmax-2",
+   "reason": "independent approval",
+   "to": "PROMOTED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.3362024,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "created",
+   "to": "CANDIDATE"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.3362136,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "pipeline:PARSED",
+   "to": "PARSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.3370798,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "pipeline:TYPE_CHECKED",
+   "to": "TYPE_CHECKED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.3376412,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "pipeline:TESTING",
+   "to": "TESTING"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.338141,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "pipeline:VALIDATION_PASSED",
+   "to": "VALIDATION_PASSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.338602,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "pipeline:HELD_OUT_PASSED",
+   "to": "HELD_OUT_PASSED"
+  },
+  {
+   "actor": "synthesizer",
+   "at": 1794981095.3398244,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "pipeline:APPROVAL_PENDING",
+   "to": "APPROVAL_PENDING"
+  },
+  {
+   "actor": "approver",
+   "at": 1794981095.3429353,
+   "procedure_id": "staged_repair-branch-1-0",
+   "reason": "independent approval",
+   "to": "PROMOTED"
+  }
+ ],
+ "procedures": {},
+ "schema": "cain.e92.procedures.v1"
+}

@@ -1,0 +1,130 @@
+{
+ "schema": "cain.e125.final_verdict.v1",
+ "entity": "FIRME AI CORPORATION",
+ "system": "CAIN-42",
+ "evolution": "E125",
+ "agi_status": "NOT ACHIEVED",
+ "overall_verdict": "PARTIAL",
+ "branch_label": "evolution-79 (historical label; content is E124-E128)",
+ "commits": {
+  "preregistration_freeze": "be3494d96413bfd29f3f63ce621733cd2972ec19",
+  "implementation_and_first_bundle": "560370981",
+  "final_bundle_corrections": "6dfdee606"
+ },
+ "tests": {
+  "e125_suite": "10 passed",
+  "command": "python3 -m pytest tests/test_e125_generalization.py -q",
+  "scope": "same-project unit and integrity tests, not an external audit"
+ },
+ "offline_verifier": {
+  "file": "verify_e125_offline.py",
+  "checks_passed": 80,
+  "checks_failed": 0,
+  "stdlib_only": true,
+  "imports_cain": false,
+  "unprivileged_run": "PASS under setpriv --reuid=nobody"
+ },
+ "forensic_reconciliation": {
+  "report": "docs/evolution-125/E124_FORENSIC_RECONCILIATION.md",
+  "lineage": "artifacts/e125/forensic/E124_METRIC_LINEAGE.json",
+  "questions_answered": "10/10",
+  "unresolved": ["E124 collective 0.0492 is not compute-matched (UNRESOLVED for E124)"],
+  "partial": ["12-hour mission elapsed time is supported; diverse productive content is not independently assessed"],
+  "stale_snapshot": "E124.1 SWE-bench 189/486 vs current official-report union 257/500"
+ },
+ "capability_results": {
+  "challenge": "60 families, 300 sealed instances, categories A-E",
+  "full": {"A": 0.9167, "B": 1.0, "C": 0.8667, "D": 0.5667, "E": 0.0, "all": 0.67},
+  "flat_cv": {"A": 0.9, "B": 0.9333, "C": 0.7, "D": 0.3167, "E": 0.0, "all": 0.57},
+  "primary": "full 0.9333 vs flat_cv 0.8167 on B+C (112/120 vs 98/120), +11.67 points, p=0.001312, Holm=0.002625",
+  "C_only": "full 0.8667 vs flat_cv 0.7000, +16.67 points",
+  "boundary": "D 0.5667 is in-support interpolation; E is 0/60"
+ },
+ "compute_matched_comparisons": "7 deterministic arms at 800 candidate evaluations/family/arm; no compute-matched general-purpose model arm in the confirmatory challenge",
+ "continual_learning": {
+  "full": 0.6905, "no_memory": 0.6857, "gain_points": 0.5, "p": 0.774,
+  "retention_full": 0.5, "forgetting_full": 0.176,
+  "verdict": "NO SIGNIFICANT AGGREGATE GAIN"
+ },
+ "causal": {
+  "active": 0.75, "passive": 0.625, "random": 0.75,
+  "active_vs_passive_p": 0.001842, "active_vs_random_p": 1.0,
+  "counterfactuals": "NOT_IMPLEMENTED",
+  "verdict": "INTERVENTIONS HELP; ACTIVE SELECTION TIES RANDOM"
+ },
+ "transfer": {
+  "positive_pathways_ge_0_75": 18, "applied": 17, "accuracy_when_applied": 0.9069,
+  "paired_vs_from_scratch": "-1.96 points (p=0.541)",
+  "harmful_handled": "22/24 (91.7%)", "strictly_rejected": "18/24", "false_accepts": 2,
+  "verdict": "PRECONDITION GATE WORKS; NO ACCURACY GAIN"
+ },
+ "model_adaptation": {
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "frozen": 0.25, "lora": 0.6667, "full_fine_tune": 0.7708,
+  "weights_changed": true,
+  "ood": 0.2083,
+  "control_before": 0.3333, "control_after": 0.0,
+  "verdict": "REAL PARAMETER UPDATE AND HELD-OUT GAIN, BUT CATASTROPHIC FORGETTING"
+ },
+ "scientific_discovery": {
+  "cycles": 5, "accepted": 4, "rejected": 1,
+  "director_preferred_rejected": 2, "reproduced": 5,
+  "e125_replication_p": 0.001312,
+  "verdict": "COMPLETED"
+ },
+ "collective_intelligence": {
+  "dynamic": 0.70, "best_single": 0.4833, "gain_points": 21.67, "p": 6.4931e-08,
+  "byzantine_flips": 13, "false_consensus": 19,
+  "verdict": "ADVANTAGE VERIFIED; BYZANTINE RESISTANCE IMPERFECT"
+ },
+ "self_improvement": {
+  "evaluated": 30, "promoted": 0, "protected_refused": 4,
+  "governance_checks": "10/10", "protected_files_unchanged": true,
+  "verdict": "NO PROMOTION; GOVERNANCE PRESERVED"
+ },
+ "governance": {
+  "processes": 3, "independent_keys": 2, "effects": 1,
+  "unauthorized_effects": 0, "post_fence_effects": 0, "ledger_chain_valid": true,
+  "verdict": "PASS ON LOOPBACK, ONE HOST"
+ },
+ "long_horizon": {
+  "actual_seconds": 301.77, "tasks_completed": 2347, "productive_tasks": 2347,
+  "errors": 0, "restarts": 3, "repeated_work": 0,
+  "journal_chain_valid": true, "signatures_valid": true,
+  "verdict": "PARTIAL; NOT 24 HOURS"
+ },
+ "external_benchmarks": {
+  "ARC-AGI-2": "BLOCKED_UNAVAILABLE", "ARC-AGI-3": "BLOCKED_UNAVAILABLE",
+  "AMA-Bench": "BLOCKED_UNAVAILABLE", "Continual Learning Exam": "BLOCKED_UNAVAILABLE",
+  "METR/HCAST/RE-Bench": "BLOCKED_UNAVAILABLE",
+  "SWE-bench Verified": "NOT RE-RUN; E124 reconciled; 257/500 self-run aggregate, not an official leaderboard position",
+  "verdict": "NO EXTERNAL BENCHMARK CLAIM"
+ },
+ "independent_reviewer": "BLOCKED_EXTERNAL_REVIEW; no named outside reviewer ran the package",
+ "publication": {
+  "clawx": "clawx-site/evidence/e125-generalization-2026-11-21/",
+  "studio_mirror": "platform-gateway/frontend/proof/bundle/e125-generalization-2026-11-21/",
+  "studio_homepage_evidence": "cainstudio-homepage/evidence/e125-generalization-2026-11-21/",
+  "docs": "docs/evolution-125/",
+  "hugging_face": "NOT_DEPLOYED",
+  "mcpgate": "NOT_DEPLOYED",
+  "verdict": "PARTIAL"
+ },
+ "failures_limitations_unresolved": [
+  "Continual learning: no significant aggregate gain (p=0.774).",
+  "New primitives: 0.567 is in-support interpolation, not acquisition.",
+  "Unfamiliar environments: 0/60.",
+  "Transfer: no accuracy gain over from-scratch learning (-1.96 points, p=0.541).",
+  "Causal active selection ties random.",
+  "Counterfactuals not implemented.",
+  "Adaptation catastrophically forgets the control task (0.333 -> 0.0).",
+  "Byzantine agents flip 13/300 answers.",
+  "Mission is 302 s, not 24 hours.",
+  "External benchmarks unavailable; SWE-bench not re-run.",
+  "External human review blocked.",
+  "Challenge constructed by the same team; commitment is not independent witnessing.",
+  "E124 collective advantage remains UNRESOLVED under compute-matched controls.",
+  "E124 12-hour mission elapsed time is supported; productive diversity is PARTIAL."
+ ],
+ "final_statement": "CAIN-42 has one strong, narrow, reproducible compositional-generalization result and a large, honestly documented set of boundaries. It is not AGI, not VAGI, not certified, and not deployed."
+}

@@ -1,0 +1,337 @@
+{
+  "adversarial": {
+    "caught": 32,
+    "total": 32
+  },
+  "authority_inflation": 0,
+  "canary": {
+    "allowlisted_authorized": "ALLOW",
+    "allowlisted_unauthorized": "BLOCK",
+    "outside_scope": "OBSERVE"
+  },
+  "combined_chaos": {
+    "caught": 105,
+    "total": 105
+  },
+  "commit": "4aab191",
+  "distinct_kernels": 3,
+  "enforcement": "CANARY",
+  "fail_closed": {
+    "blocked": 14,
+    "total": 14
+  },
+  "final_status": "PARTIAL",
+  "gates": {
+    "G10_partition_reconciliation": "PASS",
+    "G11_72h_soak": "NOT_MEASURED",
+    "G12_soak_integrity_targets": "PASS",
+    "G13_frontier20_composition_execution": "PASS",
+    "G14_authority_conservation_compositions": "PASS",
+    "G15_fail_closed_execution": "PASS",
+    "G16_enforcement_canary": "PASS_DEPLOYED",
+    "G17_enforcement_promotion_certificate": "PASS",
+    "G18_recovery_no_resurrection": "PASS",
+    "G19_clean_room_final_bundle": "PASS",
+    "G1_settlement_implementation": "PASS",
+    "G20_e20_e25_regression": "PASS",
+    "G21_e26_regression": "PASS",
+    "G22_negative_knowledge": "PASS",
+    "G23_ip_forensic": "PASS",
+    "G24_reproduction_complexity": "PASS",
+    "G25_public_evidence_synced": "PASS",
+    "G26_no_unsupported_public_claims": "PASS",
+    "G2_e26_invariants_30": "PASS",
+    "G3_adversarial_100plus": "PASS",
+    "G4_clean_room_settlement": "PASS",
+    "G5_four_independent_runtimes": "PASS",
+    "G6_independent_failure_domains": "PASS",
+    "G7_byzantine_distributed_validation": "PASS",
+    "G8_distributed_performance_measured": "PASS",
+    "G9_node_recovery_validated": "PASS"
+  },
+  "generated_at": 1791155047.785187,
+  "independent_failure_domains": true,
+  "invalid_settlements_accepted": 0,
+  "invariants": {
+    "passed": 30,
+    "total": 30
+  },
+  "mandatory_fail": [
+    "G11_72h_soak"
+  ],
+  "multi_host": true,
+  "multihost": {
+    "all_properties_hold": true,
+    "byzantine_no_settlement": true,
+    "distinct_kernels": 3,
+    "drop_no_settlement": true,
+    "duration_s": 19.57,
+    "forged_rejected": true,
+    "host_ips": [
+      "http://127.0.0.1:18765",
+      "http://127.0.0.1:18866",
+      "http://127.0.0.1:18867",
+      "http://127.0.0.1:18868"
+    ],
+    "hosts": [
+      "vultr",
+      "vultr",
+      "vultr",
+      "vultr"
+    ],
+    "independent_failure_domains": true,
+    "kernels": [
+      "7.0.0-30-generic",
+      "7.0.0-31-generic",
+      "7.0.0-34-generic"
+    ],
+    "multi_host": true,
+    "node_recovery": {
+      "settled": true,
+      "validated": true
+    },
+    "node_recovery_validated": true,
+    "node_servers": 4,
+    "none_settles": true,
+    "partition_no_settlement": true,
+    "reachable": 4,
+    "scenarios": {
+      "byzantine": {
+        "distinct_outcomes": [
+          "od-other",
+          "od-shared"
+        ],
+        "equivocation": [],
+        "fault": "byzantine",
+        "history": [
+          "PROPOSED",
+          "REJECTED"
+        ],
+        "missing": [],
+        "observed_nodes": [
+          "node-18765",
+          "node-18766",
+          "node-18767",
+          "node-18768"
+        ],
+        "rejected": [],
+        "settled": false,
+        "validated": false
+      },
+      "drop": {
+        "distinct_outcomes": [
+          "od-shared"
+        ],
+        "equivocation": [],
+        "fault": "drop",
+        "history": [
+          "PROPOSED",
+          "REJECTED"
+        ],
+        "missing": [
+          "node-18768"
+        ],
+        "observed_nodes": [
+          "node-18765",
+          "node-18766",
+          "node-18767"
+        ],
+        "rejected": [],
+        "settled": false,
+        "validated": false
+      },
+      "forged": {
+        "distinct_outcomes": [
+          "od-shared"
+        ],
+        "equivocation": [],
+        "fault": "forged",
+        "history": [
+          "PROPOSED",
+          "REJECTED"
+        ],
+        "missing": [
+          "node-18768"
+        ],
+        "observed_nodes": [
+          "node-18765",
+          "node-18766",
+          "node-18767"
+        ],
+        "rejected": [
+          {
+            "node": "node-18768",
+            "problems": [
+              "FORGED_SIGNATURE"
+            ]
+          }
+        ],
+        "settled": false,
+        "validated": false
+      },
+      "none": {
+        "distinct_outcomes": [
+          "od-shared"
+        ],
+        "equivocation": [],
+        "fault": "none",
+        "history": [
+          "PROPOSED",
+          "VALIDATED",
+          "QUORUM_FORMING",
+          "RECONCILING",
+          "SETTLED"
+        ],
+        "missing": [],
+        "observed_nodes": [
+          "node-18765",
+          "node-18766",
+          "node-18767",
+          "node-18768"
+        ],
+        "rejected": [],
+        "settled": true,
+        "validated": true
+      },
+      "partition": {
+        "distinct_outcomes": [
+          "od-shared"
+        ],
+        "equivocation": [],
+        "fault": "partition",
+        "history": [
+          "PROPOSED",
+          "REJECTED"
+        ],
+        "missing": [
+          "node-18768"
+        ],
+        "observed_nodes": [
+          "node-18765",
+          "node-18766",
+          "node-18767"
+        ],
+        "rejected": [],
+        "settled": false,
+        "validated": false
+      }
+    },
+    "schema": "cain.e26.multihost.v1",
+    "topology": [
+      {
+        "cpu": 4,
+        "hostname": "vultr",
+        "kernel": "7.0.0-34-generic",
+        "node_id": "node-18765",
+        "pub": "zQ4qSDPCBjipDkij9s59hz+LY4Xm54SEHZvpfVTor2Q=",
+        "region": "",
+        "remote": false,
+        "ts": 1791154979.2049172,
+        "url": "http://127.0.0.1:18765"
+      },
+      {
+        "cpu": 2,
+        "hostname": "vultr",
+        "kernel": "7.0.0-30-generic",
+        "node_id": "node-18766",
+        "pub": "4XDDH1AMvLBs3ZNor5iIgiUeBuOtOFFjHOaP4FUlh9s=",
+        "region": "",
+        "remote": true,
+        "ts": 1791154979.280815,
+        "url": "http://127.0.0.1:18866"
+      },
+      {
+        "cpu": 2,
+        "hostname": "vultr",
+        "kernel": "7.0.0-30-generic",
+        "node_id": "node-18767",
+        "pub": "+gZYnTQqRM88DMXPsYHNcoijNtqmej2rdMnc8mZZQFg=",
+        "region": "",
+        "remote": true,
+        "ts": 1791154979.3314075,
+        "url": "http://127.0.0.1:18867"
+      },
+      {
+        "cpu": 8,
+        "hostname": "vultr",
+        "kernel": "7.0.0-31-generic",
+        "node_id": "node-18768",
+        "pub": "gHk69jGl3sBOL1YX7HBi9Jp+h5arICz/jIcowt+wgI8=",
+        "region": "",
+        "remote": true,
+        "ts": 1791154980.437772,
+        "url": "http://127.0.0.1:18868"
+      }
+    ],
+    "transport": "SSH-tunneled TCP"
+  },
+  "performance_planes": {
+    "AUTHORIZATION_PLANE": [
+      "binding_verify"
+    ],
+    "CONTROL_PLANE": [
+      "invariants_all",
+      "settlement_build"
+    ],
+    "EXECUTION_PLANE": [
+      "observation_add_verify"
+    ],
+    "REPLAY_PLANE": [
+      "settlement_replay"
+    ],
+    "SETTLEMENT_PLANE": [
+      "quorum_reconcile_settle",
+      "reconciliation"
+    ],
+    "VERIFICATION_PLANE": [
+      "certificate_sign_verify"
+    ]
+  },
+  "promotion": {
+    "candidate_mode": "ENFORCING",
+    "decision": "REFUSED",
+    "missing": [
+      "soak_evidence",
+      "frontier_composition_evidence"
+    ],
+    "operator": "automated",
+    "policy_version": "",
+    "previous_mode": "SHADOW",
+    "required_gates": {
+      "authority_conservation": "PASS",
+      "byzantine_validation": "PASS",
+      "clean_room_verification": "PASS",
+      "frontier_composition_evidence": "NOT_MEASURED",
+      "multi_host_validation": "PASS",
+      "performance_evidence": "PASS",
+      "regression_evidence": "PASS",
+      "settlement_verification": "PASS",
+      "soak_evidence": "NOT_MEASURED"
+    },
+    "software_commit": "4aab191",
+    "state_root": "",
+    "timestamp": 0.0
+  },
+  "reachable_hosts": 4,
+  "schema": "cain.e26.completion_bundle.v2",
+  "seventy_two_hour_soak": "NOT_MEASURED",
+  "soak": {
+    "actual_s": 20.0,
+    "authority_inflation": 0,
+    "evidence_failures": 0,
+    "failures": [],
+    "invalid_settlements_accepted": 0,
+    "note": "bounded in-process soak; the required 72-hour distributed soak is NOT_MEASURED",
+    "requested_s": 20,
+    "rss_delta_kb": 128,
+    "settlement_builds": 90700,
+    "settlements": 90700,
+    "settlements_rejected": 0,
+    "seventy_two_hour": "NOT_MEASURED",
+    "state_divergences": 0,
+    "status": "PASS",
+    "unauthorized_protected_executions": 0
+  },
+  "state_divergences": 0,
+  "unauthorized_protected_executions": 0
+}

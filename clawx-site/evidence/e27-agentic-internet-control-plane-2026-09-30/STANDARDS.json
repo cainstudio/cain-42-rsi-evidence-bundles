@@ -1,0 +1,134 @@
+{
+ "authority": "NONE",
+ "schema": "cain42.e27.standards.v1",
+ "standards": {
+  "A2A": {
+   "status": "INTEGRATED",
+   "what": "a reference A2A-shaped adapter (message/send, tasks/send, tasks/get) normalizes messages; no real A2A peer is contacted"
+  },
+  "A2A / MCP / HTTP": {
+   "status": "INTEGRATED",
+   "what": "reference adapters + CAIN-AIP messages; no real peers"
+  },
+  "AuthZEN (subject/action/resource/context)": {
+   "status": "MAPPED_ONLY",
+   "what": "CAINAuthZENAdapter maps the E26 decision tuple and the four extensions (REAUTHENTICATE/REQUIRE_APPROVAL/QUARANTINE/DEFER); no OpenID conformance run"
+  },
+  "AuthZEN / COAZ": {
+   "status": "MAPPED_ONLY",
+   "what": "control-plane authorization tuple; no conformance run"
+  },
+  "AuthZEN Authorization API 1.0": {
+   "status": "MAPPED_ONLY",
+   "what": "CAIN's decision tuple is documented against subject/action/resource/context and the four extension outcomes; no conformance run against the OpenID AuthZEN test suite has been done"
+  },
+  "COAZ (MCP tool authorization)": {
+   "status": "MAPPED_ONLY",
+   "what": "CAINCOAZAdapter maps a tool invocation to an authorization request and rejects unknown tool, changed schema, changed server, changed capability; no COAZ profile claimed"
+  },
+  "Cloud workload identity (AWS/GCP/Azure)": {
+   "status": "NOT_IMPLEMENTED",
+   "what": "no cloud provider integration"
+  },
+  "DIDs": {
+   "status": "NOT_IMPLEMENTED",
+   "what": "identity is tenant-registered Ed25519 keys, not DID-based"
+  },
+  "DPoP (RFC 9449)": {
+   "status": "ADAPTED",
+   "what": "the broker's proof-of-possession is the same idea (a key-bound, single-use, audience- and resource-bound proof); no DPoP `dpop` JWT header is emitted"
+  },
+  "JWT (RFC 7519) / JWS EdDSA (RFC 8037)": {
+   "status": "IMPLEMENTED",
+   "what": "the broker issues compact EdDSA JWTs with aud/sub/exp/jti and a cnf key binding; interoperability is tested by verifying them with PyJWT, an independent implementation"
+  },
+  "JWT/JWS": {
+   "status": "IMPLEMENTED",
+   "what": "EdDSA compact JWS via the broker; verifiable by an independent JOSE implementation"
+  },
+  "MCP": {
+   "status": "INTEGRATED",
+   "what": "a reference MCP-shaped adapter (tools/call, resources/read) normalizes messages; no real MCP server is contacted"
+  },
+  "OAuth 2.0 token exchange": {
+   "status": "MAPPED_ONLY",
+   "what": "broker.issue() plays the token-exchange role"
+  },
+  "OAuth 2.0 token exchange (RFC 8693)": {
+   "status": "MAPPED_ONLY",
+   "what": "the broker's issue() plays the role of a token-exchange endpoint; no OAuth authorization server, grant types or client authentication are implemented"
+  },
+  "OAuth/OIDC/DPoP/RAR": {
+   "status": "MAPPED_ONLY",
+   "what": "mapped, not implemented"
+  },
+  "OIDC": {
+   "status": "MAPPED_ONLY",
+   "what": "principal identities could be sourced from ID tokens; no OIDC discovery, JWKS fetch or ID-token validation is implemented"
+  },
+  "OpenTelemetry": {
+   "status": "NOT_IMPLEMENTED",
+   "what": "structured, correlated spans exist; no OTLP exporter is claimed"
+  },
+  "Rich Authorization Requests (RFC 9396)": {
+   "status": "MAPPED_ONLY",
+   "what": "the envelope's structured capability/resource/constraint fields mirror RAR's authorization_details; no RAR endpoint is implemented"
+  },
+  "SPIFFE ID (spiffe://trust-domain/path)": {
+   "status": "IMPLEMENTED",
+   "what": "syntax validation and trust-domain matching; no SPIRE agent/Workload API"
+  },
+  "SPIFFE/SPIRE": {
+   "status": "INTEGRATED",
+   "what": "identity mapping; no SPIRE agent"
+  },
+  "SPIFFE/SPIRE SVID": {
+   "status": "INTEGRATED",
+   "what": "CAINSPIFFEAdapter consumes a SPIFFE ID/X.509-SVID/JWT-SVID mapping; no SPIRE agent"
+  },
+  "Verifiable Credentials": {
+   "status": "NOT_IMPLEMENTED",
+   "what": "no VC data model, no DID resolution"
+  },
+  "X.509": {
+   "status": "IMPLEMENTED",
+   "what": "single-level workload certificate check with a SPIFFE URI SAN"
+  },
+  "X.509 (RFC 5280) workload certificates with a SPIFFE ID URI SAN": {
+   "status": "IMPLEMENTED",
+   "what": "an instance may prove identity with an X.509 certificate issued by the tenant CA; the broker checks issuer signature, validity window and the spiffe:// URI SAN (single-level chain only; no path building, no CRL/OCSP)"
+  },
+  "attenuating agent authorization": {
+   "status": "IMPLEMENTED",
+   "what": "CAINAttenuatingDelegationToken enforces child<=parent in capability/resource/time/budget/rate/geography/tool/transaction-count/depth"
+  },
+  "confidential computing / hardware attestation": {
+   "status": "NOT_IMPLEMENTED",
+   "what": "CAINHardwareAttestationAdapter defines verifier interfaces; none is registered (UNKNOWN)"
+  },
+  "continuous remote attestation": {
+   "status": "MAPPED_ONLY",
+   "what": "ContinuousAgentAttestationEngine monitors bindings; no remote/TPM verifier is available here"
+  },
+  "delegation receipts": {
+   "status": "IMPLEMENTED",
+   "what": "CAINDelegationReceipt + hash-chained DelegationReceiptChain + verifier/replay/revocation"
+  },
+  "mTLS": {
+   "status": "MAPPED_ONLY",
+   "what": "the reference server does not terminate TLS"
+  },
+  "transaction-bound authorization": {
+   "status": "IMPLEMENTED",
+   "what": "TransactionAuthorization binds one principal/agent/intent/action/resource/capability/policy/authority/context/window/transaction and refuses reuse"
+  },
+  "world models / test-time compute / multi-agent reasoning / evolutionary coding / AI scientist": {
+   "status": "EXPERIMENTAL",
+   "what": "governed interfaces exist; the underlying capabilities are not built"
+  },
+  "zero-knowledge authorization proofs": {
+   "status": "NOT_IMPLEMENTED",
+   "what": "no ZK proof system is implemented; not claimed"
+  }
+ }
+}

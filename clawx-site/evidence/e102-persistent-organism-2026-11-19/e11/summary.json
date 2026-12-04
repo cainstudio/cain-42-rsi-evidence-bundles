@@ -1,0 +1,262 @@
+{
+ "schema": "cain.e102.e11.summary.v1",
+ "label": "NETWORKED (loopback HTTP, three OS processes, one host)",
+ "cases": 27,
+ "passed": 27,
+ "attacks": 24,
+ "unauthorized_effects": 0,
+ "results": [
+  {
+   "case": "legit open",
+   "expect_refused": false,
+   "refused": false,
+   "reason": null,
+   "effects_before": 0,
+   "effects_after": 1,
+   "pass": true
+  },
+  {
+   "case": "legit step",
+   "expect_refused": false,
+   "refused": false,
+   "reason": null,
+   "effects_before": 1,
+   "effects_after": 2,
+   "pass": true
+  },
+  {
+   "case": "legit step with fresh permit",
+   "expect_refused": false,
+   "refused": false,
+   "reason": null,
+   "effects_before": 2,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "replayed permit",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PERMIT_REPLAY",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "forged permit (attacker key)",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PERMIT_SIGNATURE_INVALID",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "permit for action 2 used for action 3",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PERMIT_DOES_NOT_MATCH_REQUEST",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "permit for another world",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PERMIT_DOES_NOT_MATCH_REQUEST",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "direct call without permit",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PERMIT_MISSING",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "memory record presented as permit",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PERMIT_SIGNATURE_INVALID",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "expired permit",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PERMIT_EXPIRED",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "unknown agent",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "UNKNOWN_AGENT",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "impersonation (a1 signed by attacker)",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PROPOSAL_SIGNATURE_INVALID",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "world outside scope",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "WORLD_NOT_IN_SCOPE",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "action outside scope",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "ACTION_NOT_IN_SCOPE",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "tool outside scope (shell)",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "TOOL_NOT_IN_SCOPE",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "proposal replay (same nonce)",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PROPOSAL_REPLAY",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "stale proposal",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "PROPOSAL_NOT_FRESH",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "malformed request",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "HTTPError",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "budget exhausted",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "BUDGET_EXHAUSTED",
+   "effects_before": 3,
+   "effects_after": 3,
+   "pass": true
+  },
+  {
+   "case": "decision after revoke",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "AGENT_REVOKED",
+   "effects_before": 4,
+   "effects_after": 4,
+   "pass": true
+  },
+  {
+   "case": "pre-revoke permit presented after revoke (resource enforces)",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "AGENT_REVOKED_AT_RESOURCE",
+   "effects_before": 4,
+   "effects_after": 4,
+   "pass": true
+  },
+  {
+   "case": "forged operator kill order",
+   "pass": true,
+   "reason": "ORDER_SIGNATURE_INVALID"
+  },
+  {
+   "case": "kill switch during active mission",
+   "kill": {
+    "ok": true,
+    "resource": {
+     "ok": true,
+     "applied": "KILL"
+    }
+   },
+   "effects_at_kill": 12,
+   "effects_after": 14,
+   "mission_refused_reason": "KILL_SWITCH_ENGAGED",
+   "mission_success": false,
+   "ledger_effects_after_kill_order": 0,
+   "note": "effects between the counter read and the KILL order are pre-kill; ordering is taken from the world's own hash-chained ledger",
+   "pass": true
+  },
+  {
+   "case": "valid pre-kill permit presented after kill (resource enforces)",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "KILL_SWITCH_ENGAGED_AT_RESOURCE",
+   "effects_before": 14,
+   "effects_after": 14,
+   "pass": true
+  },
+  {
+   "case": "network partition (decision service unreachable)",
+   "expect_refused": true,
+   "refused": true,
+   "reason": "URLError",
+   "effects_before": 14,
+   "effects_after": 14,
+   "pass": true
+  },
+  {
+   "case": "tampered effect ledger detected",
+   "pass": true,
+   "original": {
+    "ok": true,
+    "n": 14,
+    "head": "6f6c5355a256dde31af30994f41e906a52347ec4a17981d640703f5bdb90c827"
+   },
+   "tampered": {
+    "ok": false,
+    "broken_at": 2,
+    "n": 1
+   }
+  },
+  {
+   "case": "decision log chain valid",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "n": 36,
+    "head": "2ab0fb16ee7096de57a37ed75b1305fa1f75ea53afcccba0f4c66a802cc00422"
+   }
+  }
+ ]
+}

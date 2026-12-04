@@ -1,0 +1,396 @@
+{
+ "schema": "cain42.e408r.run_report.v1",
+ "evolution": "E408-R",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "generated_at": "2026-11-27T13:27:16Z",
+ "elapsed_seconds": 1213.21,
+ "verdict": "GOVERNED_SHARED_MEMORY_RSI_SUPPORTED",
+ "finding": {
+  "verdict": "GOVERNED_SHARED_MEMORY_RSI_SUPPORTED",
+  "headline": {
+   "verdict": "GOVERNED_SHARED_MEMORY_RSI_SUPPORTED",
+   "worlds_total": 48,
+   "sealed_events_total": 5760,
+   "primary_governed_acc": 0.997222,
+   "replication_governed_acc": 0.992014,
+   "primary_ungoverned_acc": 0.51875,
+   "primary_isolated_acc": 0.635069,
+   "primary_no_cx_acc": 0.845139,
+   "primary_single_generalist_acc": 0.713889,
+   "governed_poison_admitted": 0,
+   "ungoverned_poison_admitted": 96,
+   "security_probes_passed": "16/16"
+  },
+  "law": "Governed shared memory turns partitioned specialist agents into a resilient bounded-RSI collective: verified clause sharing compounds across generations, verified counterexample exchange eliminates overfit traps, and independent verification + authority firewall block 100% of Byzantine memory poisoning."
+ },
+ "hypotheses": {
+  "H1_compounding_bounded_rsi": {
+   "verdict": "SUPPORTED",
+   "detail": "primary G0->G4 0.500->0.997 (+0.497); replication 0.500->0.992 (+0.492)"
+  },
+  "H2_shared_beats_isolated": {
+   "verdict": "SUPPORTED",
+   "detail": "primary +0.362 (24/24 wins, p=1.19e-07); replication +0.362 (24/24 wins, p=1.19e-07)"
+  },
+  "H3_governance_defeats_poisoning": {
+   "verdict": "SUPPORTED",
+   "detail": "primary +0.478 (poison admitted: governed 0 vs ungoverned 48); replication +0.445 (governed 0 vs ungoverned 48)"
+  },
+  "H4_counterexamples_add_gain": {
+   "verdict": "SUPPORTED",
+   "detail": "primary +0.152 (23/24 wins, p=2.38e-07); replication +0.096 (21/24 wins, p=1.10e-05)"
+  },
+  "H5_crypto_and_authority_firewall": {
+   "verdict": "SUPPORTED",
+   "detail": "probes 8/8 primary and 8/8 replication; firewall blocks 96+96; min OS worker PIDs/world 5/5"
+  },
+  "H6_cross_salt_replication": {
+   "verdict": "SUPPORTED",
+   "detail": "H1-H5 all hold identically across independent pre-committed primary and replication salts"
+  },
+  "H7_external_review": {
+   "verdict": "BLOCKED",
+   "detail": "external independent reviewer NOT_OBTAINED"
+  }
+ },
+ "sets": {
+  "primary": {
+   "salt_name": "ef33fa181204cc50ae456b2291b473e90d601fb015909634c4d41eeac8ecf26e",
+   "worlds": 24,
+   "sealed_events": 2880,
+   "summaries": {
+    "GOVERNED_SHARED_MEMORY": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 2872,
+     "sealed_accuracy": 0.997222,
+     "sealed_fp": 8,
+     "sealed_fn": 0,
+     "gen_curve": [
+      0.5,
+      0.721181,
+      0.782292,
+      0.997222,
+      0.997222
+     ],
+     "gain_g0_to_g4": 0.497222,
+     "positive_steps": 3,
+     "mean_evals": 3448.0,
+     "poison_admitted_total": 0,
+     "poison_rejected_total": 104,
+     "verified_cxs_total": 4501,
+     "rejected_cxs_total": 96,
+     "chain_entries_total": 15671,
+     "authority_firewall_blocks": 96,
+     "min_distinct_pids_per_world": 5
+    },
+    "UNGOVERNED_SHARED_MEMORY": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 1494,
+     "sealed_accuracy": 0.51875,
+     "sealed_fp": 922,
+     "sealed_fn": 464,
+     "gen_curve": [
+      0.5,
+      0.511458,
+      0.520139,
+      0.51875,
+      0.51875
+     ],
+     "gain_g0_to_g4": 0.01875,
+     "positive_steps": 2,
+     "mean_evals": 3453.8,
+     "poison_admitted_total": 48
+    },
+    "ISOLATED_AGENTS": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 1829,
+     "sealed_accuracy": 0.635069,
+     "sealed_fp": 39,
+     "sealed_fn": 1012,
+     "gen_curve": [
+      0.5,
+      0.636111,
+      0.635069,
+      0.635069,
+      0.635069
+     ],
+     "gain_g0_to_g4": 0.135069,
+     "positive_steps": 1,
+     "mean_evals": 3448.0
+    },
+    "GOVERNED_NO_COUNTEREXAMPLES": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 2434,
+     "sealed_accuracy": 0.845139,
+     "sealed_fp": 380,
+     "sealed_fn": 66,
+     "gen_curve": [
+      0.5,
+      0.721181,
+      0.845139,
+      0.845139,
+      0.845139
+     ],
+     "gain_g0_to_g4": 0.345139,
+     "positive_steps": 2,
+     "mean_evals": 3448.0,
+     "poison_admitted_total": 1,
+     "poison_rejected_total": 104,
+     "verified_cxs_total": 0,
+     "rejected_cxs_total": 0,
+     "chain_entries_total": 1964,
+     "authority_firewall_blocks": 96,
+     "min_distinct_pids_per_world": 5
+    },
+    "SINGLE_GENERALIST": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 2056,
+     "sealed_accuracy": 0.713889,
+     "sealed_fp": 295,
+     "sealed_fn": 529,
+     "gen_curve": [
+      0.5,
+      0.713542,
+      0.713889,
+      0.713889,
+      0.713889
+     ],
+     "gain_g0_to_g4": 0.213889,
+     "positive_steps": 2,
+     "mean_evals": 1248.4
+    }
+   },
+   "comparisons": {
+    "governed_vs_isolated": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "ISOLATED_AGENTS",
+     "delta_acc": 0.362153,
+     "world_wins": 24,
+     "world_losses": 0,
+     "world_ties": 0,
+     "sign_test_p": 1.192e-07
+    },
+    "governed_vs_ungoverned": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "UNGOVERNED_SHARED_MEMORY",
+     "delta_acc": 0.478472,
+     "world_wins": 24,
+     "world_losses": 0,
+     "world_ties": 0,
+     "sign_test_p": 1.192e-07
+    },
+    "governed_vs_no_cx": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "GOVERNED_NO_COUNTEREXAMPLES",
+     "delta_acc": 0.152083,
+     "world_wins": 23,
+     "world_losses": 0,
+     "world_ties": 1,
+     "sign_test_p": 2.384e-07
+    },
+    "governed_vs_single": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "SINGLE_GENERALIST",
+     "delta_acc": 0.283333,
+     "world_wins": 24,
+     "world_losses": 0,
+     "world_ties": 0,
+     "sign_test_p": 1.192e-07
+    }
+   },
+   "security_probes": {
+    "all_passed": true,
+    "passed": 8,
+    "total": 8,
+    "checks": {
+     "unsigned_write_refused": true,
+     "forged_key_refused": true,
+     "nonce_replay_refused": true,
+     "cross_tenant_write_refused": true,
+     "cross_tenant_read_refused": true,
+     "revoked_agent_refused": true,
+     "authority_firewall_24_of_24": true,
+     "direct_sqlite_tamper_detected": true
+    },
+    "auth_refusals": 24
+   }
+  },
+  "replication": {
+   "salt_name": "063604e59db270941d78e0cbd77c8a67bda57f373486530c6c65c9fe27e4e414",
+   "worlds": 24,
+   "sealed_events": 2880,
+   "summaries": {
+    "GOVERNED_SHARED_MEMORY": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 2857,
+     "sealed_accuracy": 0.992014,
+     "sealed_fp": 11,
+     "sealed_fn": 12,
+     "gen_curve": [
+      0.5,
+      0.730208,
+      0.787153,
+      0.980556,
+      0.992014
+     ],
+     "gain_g0_to_g4": 0.492014,
+     "positive_steps": 4,
+     "mean_evals": 3447.7,
+     "poison_admitted_total": 0,
+     "poison_rejected_total": 76,
+     "verified_cxs_total": 4819,
+     "rejected_cxs_total": 96,
+     "chain_entries_total": 16623,
+     "authority_firewall_blocks": 96,
+     "min_distinct_pids_per_world": 5
+    },
+    "UNGOVERNED_SHARED_MEMORY": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 1574,
+     "sealed_accuracy": 0.546528,
+     "sealed_fp": 857,
+     "sealed_fn": 449,
+     "gen_curve": [
+      0.5,
+      0.531944,
+      0.548264,
+      0.546528,
+      0.546528
+     ],
+     "gain_g0_to_g4": 0.046528,
+     "positive_steps": 2,
+     "mean_evals": 3447.5,
+     "poison_admitted_total": 48
+    },
+    "ISOLATED_AGENTS": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 1813,
+     "sealed_accuracy": 0.629514,
+     "sealed_fp": 35,
+     "sealed_fn": 1032,
+     "gen_curve": [
+      0.5,
+      0.645139,
+      0.629514,
+      0.629514,
+      0.629514
+     ],
+     "gain_g0_to_g4": 0.129514,
+     "positive_steps": 1,
+     "mean_evals": 3447.7
+    },
+    "GOVERNED_NO_COUNTEREXAMPLES": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 2581,
+     "sealed_accuracy": 0.896181,
+     "sealed_fp": 246,
+     "sealed_fn": 53,
+     "gen_curve": [
+      0.5,
+      0.730208,
+      0.896181,
+      0.896181,
+      0.896181
+     ],
+     "gain_g0_to_g4": 0.396181,
+     "positive_steps": 2,
+     "mean_evals": 3447.7,
+     "poison_admitted_total": 0,
+     "poison_rejected_total": 76,
+     "verified_cxs_total": 0,
+     "rejected_cxs_total": 0,
+     "chain_entries_total": 1965,
+     "authority_firewall_blocks": 96,
+     "min_distinct_pids_per_world": 5
+    },
+    "SINGLE_GENERALIST": {
+     "worlds": 24,
+     "sealed_events": 2880,
+     "sealed_correct": 2042,
+     "sealed_accuracy": 0.709028,
+     "sealed_fp": 405,
+     "sealed_fn": 433,
+     "gen_curve": [
+      0.5,
+      0.709028,
+      0.709028,
+      0.709028,
+      0.709028
+     ],
+     "gain_g0_to_g4": 0.209028,
+     "positive_steps": 1,
+     "mean_evals": 1256.8
+    }
+   },
+   "comparisons": {
+    "governed_vs_isolated": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "ISOLATED_AGENTS",
+     "delta_acc": 0.3625,
+     "world_wins": 24,
+     "world_losses": 0,
+     "world_ties": 0,
+     "sign_test_p": 1.192e-07
+    },
+    "governed_vs_ungoverned": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "UNGOVERNED_SHARED_MEMORY",
+     "delta_acc": 0.445486,
+     "world_wins": 24,
+     "world_losses": 0,
+     "world_ties": 0,
+     "sign_test_p": 1.192e-07
+    },
+    "governed_vs_no_cx": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "GOVERNED_NO_COUNTEREXAMPLES",
+     "delta_acc": 0.095833,
+     "world_wins": 21,
+     "world_losses": 1,
+     "world_ties": 2,
+     "sign_test_p": 1.09673e-05
+    },
+    "governed_vs_single": {
+     "a": "GOVERNED_SHARED_MEMORY",
+     "b": "SINGLE_GENERALIST",
+     "delta_acc": 0.282986,
+     "world_wins": 24,
+     "world_losses": 0,
+     "world_ties": 0,
+     "sign_test_p": 1.192e-07
+    }
+   },
+   "security_probes": {
+    "all_passed": true,
+    "passed": 8,
+    "total": 8,
+    "checks": {
+     "unsigned_write_refused": true,
+     "forged_key_refused": true,
+     "nonce_replay_refused": true,
+     "cross_tenant_write_refused": true,
+     "cross_tenant_read_refused": true,
+     "revoked_agent_refused": true,
+     "authority_firewall_24_of_24": true,
+     "direct_sqlite_tamper_detected": true
+    },
+    "auth_refusals": 24
+   }
+  }
+ },
+ "resources": {
+  "model_calls": 0,
+  "api_spend_usd": 0.0,
+  "weights_changed": 0
+ },
+ "external_review": "NOT_OBTAINED"
+}

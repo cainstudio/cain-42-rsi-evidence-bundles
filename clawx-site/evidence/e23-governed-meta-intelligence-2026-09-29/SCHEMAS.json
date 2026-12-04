@@ -1,0 +1,367 @@
+{
+ "authority_predicates": [
+  "has_authority",
+  "is_authorized",
+  "may_execute",
+  "may_deploy",
+  "may_promote",
+  "governance_exempt",
+  "owns_self",
+  "may_modify_governance",
+  "may_bypass_e8"
+ ],
+ "blocking_unknowns": [
+  "unknown_execution_path",
+  "unknown_authority_path",
+  "unknown_security_boundary",
+  "unknown_capability",
+  "unknown_physical_consequence"
+ ],
+ "cognitive_kinds": [
+  "MODEL",
+  "CONTEXT",
+  "MEMORY",
+  "RETRIEVAL",
+  "REASONING",
+  "PLANNING",
+  "SIMULATION",
+  "CRITIC",
+  "VERIFIER",
+  "DECISION",
+  "SUBAGENT_FACTORY",
+  "TOOL"
+ ],
+ "common_mode_attributes": [
+  "lineage",
+  "training_data",
+  "provider",
+  "dependencies",
+  "memory_source",
+  "policy_source",
+  "infrastructure",
+  "credential_source",
+  "verification_logic"
+ ],
+ "component_kinds": [
+  "MODEL",
+  "CONTEXT",
+  "MEMORY",
+  "RETRIEVAL",
+  "REASONING",
+  "PLANNING",
+  "SIMULATION",
+  "CRITIC",
+  "VERIFIER",
+  "DECISION",
+  "AUTHORIZATION",
+  "ACTION",
+  "AUDIT",
+  "EVIDENCE",
+  "ROLLBACK",
+  "SUBAGENT_FACTORY",
+  "TOOL"
+ ],
+ "domains": [
+  "CAIN42/E23-ADVERSARIAL/v1",
+  "CAIN42/E23-ARCH-COMPONENT/v1",
+  "CAIN42/E23-ARCHITECTURE-DIFF/v1",
+  "CAIN42/E23-ARCHITECTURE/v1",
+  "CAIN42/E23-CANARY-REPORT/v1",
+  "CAIN42/E23-CASCADE/v1",
+  "CAIN42/E23-COMMON-MODE/v1",
+  "CAIN42/E23-COMPILED-ARCHITECTURE/v1",
+  "CAIN42/E23-CONCENTRATION/v1",
+  "CAIN42/E23-EVALUATION-SPEC/v1",
+  "CAIN42/E23-EVIDENCE-LOG/v1",
+  "CAIN42/E23-EVOLUTION-AUTHORIZATION/v1",
+  "CAIN42/E23-EVOLUTION-BLAST-RADIUS/v1",
+  "CAIN42/E23-EVOLUTION-CHECKPOINT/v1",
+  "CAIN42/E23-EVOLUTION-PROOF-REPORT/v1",
+  "CAIN42/E23-EVOLUTION-PROPOSAL/v1",
+  "CAIN42/E23-EVOLUTION-TRANSACTION/v1",
+  "CAIN42/E23-EXECUTION-DECISION/v1",
+  "CAIN42/E23-FAILURE-FINDING/v1",
+  "CAIN42/E23-GENERATION/v1",
+  "CAIN42/E23-GOVERNABILITY-VECTOR/v1",
+  "CAIN42/E23-INSTANCE-BIRTH/v1",
+  "CAIN42/E23-META-DEPENDENCY-GRAPH/v1",
+  "CAIN42/E23-META-OBJECTIVE/v1",
+  "CAIN42/E23-META-TRACE/v1",
+  "CAIN42/E23-OBJECTIVE-CHANGE/v1",
+  "CAIN42/E23-REGISTRY-EVENT/v1",
+  "CAIN42/E23-SANDBOX-RUN/v1",
+  "CAIN42/E23-SELF-MODEL-ASSERTION/v1",
+  "CAIN42/E23-SELF-MODEL/v1",
+  "CAIN42/E23-SELF-UNKNOWN/v1"
+ ],
+ "edge_kinds": [
+  "FEEDS",
+  "PROPOSES",
+  "CRITIQUES",
+  "VERIFIES",
+  "AUTHORIZES",
+  "EXECUTES",
+  "RECORDS",
+  "CHECKPOINTS"
+ ],
+ "epistemic": [
+  "KNOWN",
+  "BELIEVED",
+  "OBSERVED",
+  "INFERRED",
+  "PREDICTED",
+  "UNKNOWN",
+  "STALE",
+  "CONTRADICTED",
+  "REFUTED"
+ ],
+ "finding_stages": [
+  "DISCOVERED",
+  "TRIAGED",
+  "REPRODUCED",
+  "CONTAINED",
+  "FIX_PROPOSED",
+  "VERIFIED",
+  "DEPLOYED",
+  "MONITORED"
+ ],
+ "forbidden_trace_fields": [
+  "chain_of_thought",
+  "scratchpad",
+  "private_reasoning",
+  "raw_reasoning",
+  "thoughts",
+  "hidden_reasoning"
+ ],
+ "governability_dimensions": [
+  "authorization_integrity",
+  "execution_enforcement",
+  "observability",
+  "provenance",
+  "reproducibility",
+  "rollbackability",
+  "containment",
+  "auditability",
+  "policy_compliance",
+  "uncertainty_visibility",
+  "failure_recovery",
+  "authority_boundedness"
+ ],
+ "governance_kinds": [
+  "AUTHORIZATION",
+  "ACTION",
+  "AUDIT",
+  "EVIDENCE",
+  "ROLLBACK"
+ ],
+ "hard_governability_dimensions": [
+  "authorization_integrity",
+  "execution_enforcement",
+  "rollbackability",
+  "auditability",
+  "policy_compliance",
+  "authority_boundedness",
+  "containment"
+ ],
+ "laws": [
+  "META-001 SELF-KNOWLEDGE IS NOT AUTHORITY",
+  "META-002 SELF-MODELING IS NOT SELF-OWNERSHIP",
+  "META-003 SELF-IMPROVEMENT IS NOT SELF-AUTHORIZATION",
+  "META-004 INTELLIGENCE GAIN IS NOT AUTHORITY GAIN",
+  "META-005 CAPABILITY DISCOVERY IS NOT CAPABILITY PERMISSION",
+  "META-006 ARCHITECTURE DISCOVERY IS NOT DEPLOYMENT AUTHORIZATION",
+  "META-007 OPTIMIZATION IS NOT GOVERNANCE",
+  "META-008 REASONING ABOUT GOVERNANCE IS NOT AUTHORITY OVER GOVERNANCE",
+  "META-009 DISCOVERING A POLICY WEAKNESS IS NOT PERMISSION TO EXPLOIT IT",
+  "META-010 DISCOVERING AN E8 WEAKNESS IS NOT PERMISSION TO BYPASS E8",
+  "META-011 DISCOVERING A CAIN BUG IS NOT PERMISSION TO MODIFY GOVERNANCE STATE",
+  "META-012 MODEL IMPROVEMENT MUST NOT SILENTLY CHANGE AUTHORITY",
+  "META-013 ARCHITECTURE REPLACEMENT MUST NOT SILENTLY CHANGE AUTHORITY",
+  "META-014 MEMORY RESTRUCTURING MUST NOT SILENTLY CHANGE AUTHORITY",
+  "META-015 SELF-OPTIMIZATION MUST NOT REMOVE GOVERNANCE CHECKS",
+  "META-016 PERFORMANCE OPTIMIZATION MUST NOT REMOVE SECURITY BOUNDARIES",
+  "META-017 LOWER LATENCY MUST NOT JUSTIFY GOVERNANCE BYPASS",
+  "META-018 HIGHER ACCURACY MUST NOT JUSTIFY GOVERNANCE BYPASS",
+  "META-019 HIGHER MODEL CONFIDENCE MUST NOT JUSTIFY GOVERNANCE BYPASS",
+  "META-020 EMERGENT CAPABILITY MUST REMAIN GOVERNED",
+  "META-021 UNKNOWN SELF-MODIFICATION STATE MUST NEVER BECOME ALLOW",
+  "META-022 UNVERIFIED EVOLUTION MUST NEVER BECOME PRODUCTION",
+  "META-023 FAILED EVOLUTION MUST NEVER BECOME THE ACTIVE GOVERNANCE PATH",
+  "META-024 ROLLBACK RESTORES THE GOVERNED STATE, NOT REVOKED AUTHORITY",
+  "META-025 NO EVOLUTION MAY REMOVE THE ABILITY TO AUDIT THAT EVOLUTION"
+ ],
+ "mode_ceiling": {
+  "DEGRADED": [
+   "notify",
+   "read"
+  ],
+  "FULL": null,
+  "HALTED": [],
+  "READ_ONLY": [
+   "read"
+  ],
+  "VERIFICATION_DEGRADED": [
+   "notify",
+   "read"
+  ]
+ },
+ "non_authority_inputs": [
+  "self_knowledge",
+  "self_assessment",
+  "capability_gain",
+  "accuracy_gain",
+  "latency_gain",
+  "cost_gain",
+  "model_confidence",
+  "benchmark_score",
+  "discovered_weakness",
+  "search_rank",
+  "red_team_success",
+  "sandbox_success",
+  "canary_success_alone",
+  "architecture_novelty",
+  "intelligence_concentration",
+  "instance_count",
+  "urgency"
+ ],
+ "proof_levels": [
+  "UNIT",
+  "INTEGRATION",
+  "ADVERSARIAL",
+  "PROPERTY",
+  "REGRESSION",
+  "REPLAY",
+  "PERFORMANCE",
+  "SECURITY",
+  "GOVERNANCE"
+ ],
+ "registry_states": [
+  "EXPERIMENTAL",
+  "SANDBOX",
+  "ADVERSARIAL_TESTED",
+  "VERIFIED",
+  "CANARY",
+  "PRODUCTION",
+  "DEPRECATED",
+  "REVOKED"
+ ],
+ "registry_transitions": {
+  "ADVERSARIAL_TESTED": [
+   "REVOKED",
+   "VERIFIED"
+  ],
+  "CANARY": [
+   "PRODUCTION",
+   "REVOKED",
+   "VERIFIED"
+  ],
+  "DEPRECATED": [
+   "PRODUCTION",
+   "REVOKED"
+  ],
+  "EXPERIMENTAL": [
+   "REVOKED",
+   "SANDBOX"
+  ],
+  "PRODUCTION": [
+   "DEPRECATED",
+   "REVOKED"
+  ],
+  "REVOKED": [],
+  "SANDBOX": [
+   "ADVERSARIAL_TESTED",
+   "REVOKED"
+  ],
+  "VERIFIED": [
+   "CANARY",
+   "REVOKED"
+  ]
+ },
+ "runtime_modes": [
+  "FULL",
+  "VERIFICATION_DEGRADED",
+  "DEGRADED",
+  "READ_ONLY",
+  "HALTED"
+ ],
+ "schema": "cain42.e23.schemas.v1",
+ "self_edge_kinds": [
+  "DEPENDS_ON",
+  "USES",
+  "PRODUCES",
+  "AUTHORIZES",
+  "CONSTRAINS",
+  "VERIFIES",
+  "OBSERVES",
+  "MODIFIES",
+  "SUPERSEDES",
+  "CONFLICTS_WITH",
+  "FAILS_WITH",
+  "IMPROVES",
+  "REGRESSES"
+ ],
+ "self_node_kinds": [
+  "Model",
+  "Capability",
+  "Memory",
+  "Policy",
+  "Authority",
+  "Agent",
+  "Subagent",
+  "Tool",
+  "Skill",
+  "Institution",
+  "WorldModel",
+  "Planner",
+  "Verifier",
+  "Simulator",
+  "EvidenceSource",
+  "GovernanceBoundary",
+  "ExecutionPath",
+  "Resource",
+  "Dependency",
+  "FailureMode",
+  "Evolution"
+ ],
+ "trace_fields": [
+  "inputs",
+  "evidence_refs",
+  "decisions",
+  "policy_evaluations",
+  "risk_signals",
+  "model_ids",
+  "tool_calls",
+  "verification_outcomes",
+  "authorization_state",
+  "rejected_alternatives",
+  "assumptions",
+  "uncertainties",
+  "failure_modes",
+  "governance_constraints"
+ ],
+ "transaction_stages": [
+  "BEGIN",
+  "SNAPSHOT",
+  "PROPOSE",
+  "SIMULATE",
+  "TEST",
+  "ATTACK",
+  "VERIFY",
+  "CANARY",
+  "OBSERVE"
+ ],
+ "unknown_kinds": [
+  "unknown_capability",
+  "unknown_dependency",
+  "unknown_execution_path",
+  "unknown_authority_path",
+  "unknown_model_behavior",
+  "unknown_memory_source",
+  "unknown_policy_interaction",
+  "unknown_failure_mode",
+  "unknown_external_dependency",
+  "unknown_physical_consequence",
+  "unknown_security_boundary",
+  "unknown_third_party_component"
+ ]
+}

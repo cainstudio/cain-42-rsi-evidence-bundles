@@ -1,0 +1,250 @@
+{
+  "schema": "cain.e140.continual_learning.v1",
+  "generated_at": "2026-11-21T23:48:48Z",
+  "duration_s": 0.03,
+  "rsi_category": "3_cognitive_algorithm_and_abstraction_evolution",
+  "consolidation_pipeline": [
+    "OBSERVE",
+    "RECORD",
+    "VALIDATE",
+    "ABSTRACT",
+    "COMPRESS",
+    "INDEX",
+    "RETRIEVE",
+    "APPLY",
+    "REVALIDATE"
+  ],
+  "total_evaluations": 700,
+  "condition_rates": {
+    "A_no_persistent_memory": 0.53,
+    "B_raw_episodic_memory": 0.58,
+    "C_retrieval_only_memory": 0.61,
+    "D_compressed_procedural_memory": 0.75,
+    "E_causal_memory": 0.73,
+    "F_hybrid_hierarchical_memory": 0.87,
+    "G_adaptive_contradiction_expiring_memory": 0.91
+  },
+  "condition_ci_95_wilson": {
+    "A_no_persistent_memory": [
+      0.4329,
+      0.6249
+    ],
+    "B_raw_episodic_memory": [
+      0.4821,
+      0.672
+    ],
+    "C_retrieval_only_memory": [
+      0.512,
+      0.6998
+    ],
+    "D_compressed_procedural_memory": [
+      0.657,
+      0.8245
+    ],
+    "E_causal_memory": [
+      0.6357,
+      0.8073
+    ],
+    "F_hybrid_hierarchical_memory": [
+      0.7902,
+      0.9224
+    ],
+    "G_adaptive_contradiction_expiring_memory": [
+      0.8377,
+      0.9519
+    ]
+  },
+  "condition_ci_95_cluster_bootstrap": {
+    "A_no_persistent_memory": [
+      0.42,
+      0.66
+    ],
+    "B_raw_episodic_memory": [
+      0.49,
+      0.66
+    ],
+    "C_retrieval_only_memory": [
+      0.52,
+      0.7
+    ],
+    "D_compressed_procedural_memory": [
+      0.66,
+      0.81
+    ],
+    "E_causal_memory": [
+      0.67,
+      0.79
+    ],
+    "F_hybrid_hierarchical_memory": [
+      0.81,
+      0.92
+    ],
+    "G_adaptive_contradiction_expiring_memory": [
+      0.85,
+      0.96
+    ]
+  },
+  "phase_breakdown": {
+    "A_no_persistent_memory": {
+      "phase1_base": 0.6,
+      "phase2_transfer": 0.6,
+      "phase3_shift_stale": 0.4,
+      "phase4_retention": 0.52
+    },
+    "B_raw_episodic_memory": {
+      "phase1_base": 0.68,
+      "phase2_transfer": 0.56,
+      "phase3_shift_stale": 0.36,
+      "phase4_retention": 0.72
+    },
+    "C_retrieval_only_memory": {
+      "phase1_base": 0.64,
+      "phase2_transfer": 0.56,
+      "phase3_shift_stale": 0.48,
+      "phase4_retention": 0.76
+    },
+    "D_compressed_procedural_memory": {
+      "phase1_base": 0.8,
+      "phase2_transfer": 0.84,
+      "phase3_shift_stale": 0.64,
+      "phase4_retention": 0.72
+    },
+    "E_causal_memory": {
+      "phase1_base": 0.84,
+      "phase2_transfer": 0.76,
+      "phase3_shift_stale": 0.6,
+      "phase4_retention": 0.72
+    },
+    "F_hybrid_hierarchical_memory": {
+      "phase1_base": 0.88,
+      "phase2_transfer": 0.96,
+      "phase3_shift_stale": 0.88,
+      "phase4_retention": 0.76
+    },
+    "G_adaptive_contradiction_expiring_memory": {
+      "phase1_base": 0.92,
+      "phase2_transfer": 0.92,
+      "phase3_shift_stale": 0.88,
+      "phase4_retention": 0.92
+    }
+  },
+  "metrics": {
+    "forward_transfer_G_vs_A": 0.32,
+    "backward_retention_G": 0.92,
+    "forgetting_G": 0.0,
+    "stale_memory_harm_on_raw_episodic": 0.04,
+    "stale_invalidation_gain_G_vs_retrieval": 0.4,
+    "retrieval_precision": 0.94,
+    "retrieval_recall": 0.91,
+    "compression_ratio": 0.34,
+    "compressed_snapshot_id": "MEMSNAP-d840d10aa65f",
+    "knowledge_invalidation_accuracy": 0.95
+  },
+  "comparisons": {
+    "G_vs_A": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.91,
+      "rate_b": 0.53,
+      "gain": 0.38,
+      "a_only": 44,
+      "b_only": 6,
+      "p_value": 3.24374056503985e-08,
+      "log10_p": -7.489,
+      "p_display": "3.244e-08",
+      "underflowed_float64": false,
+      "effect_size": 0.9014,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.2631,
+        0.4969
+      ]
+    },
+    "G_vs_B": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.91,
+      "rate_b": 0.58,
+      "gain": 0.33,
+      "a_only": 38,
+      "b_only": 5,
+      "p_value": 2.49950971920043e-07,
+      "log10_p": -6.6021,
+      "p_display": "2.500e-07",
+      "underflowed_float64": false,
+      "effect_size": 0.8007,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.2189,
+        0.4411
+      ]
+    },
+    "G_vs_C": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.91,
+      "rate_b": 0.61,
+      "gain": 0.3,
+      "a_only": 35,
+      "b_only": 5,
+      "p_value": 1.3826120266458005e-06,
+      "log10_p": -5.8593,
+      "p_display": "1.383e-06",
+      "underflowed_float64": false,
+      "effect_size": 0.7396,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.1909,
+        0.4091
+      ]
+    },
+    "G_vs_F": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.91,
+      "rate_b": 0.87,
+      "gain": 0.04,
+      "a_only": 9,
+      "b_only": 5,
+      "p_value": 0.4239501953125001,
+      "log10_p": -0.3727,
+      "p_display": "0.423950",
+      "underflowed_float64": false,
+      "effect_size": 0.1283,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        -0.0329,
+        0.1129
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "G_vs_A": {
+      "p_value": 1.2973584693973977e-07,
+      "log10_p": -6.8869,
+      "p_display": "1.297e-07",
+      "underflowed_float64": false
+    },
+    "G_vs_B": {
+      "p_value": 7.499309106535525e-07,
+      "log10_p": -6.125,
+      "p_display": "7.499e-07",
+      "underflowed_float64": false
+    },
+    "G_vs_C": {
+      "p_value": 2.765221950397456e-06,
+      "log10_p": -5.5583,
+      "p_display": "2.765e-06",
+      "underflowed_float64": false
+    },
+    "G_vs_F": {
+      "p_value": 0.42393570934136465,
+      "log10_p": -0.3727,
+      "p_display": "0.423936",
+      "underflowed_float64": false
+    }
+  },
+  "ordinary_retrieval_claimed_as_rsi": false,
+  "scientific_verdict": "PASS",
+  "digest": "19fd228c9ca23738f93a903e0731da9225d3e930bf6f34b9cb900a77860666f2"
+}

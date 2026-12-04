@@ -1,0 +1,145 @@
+{
+ "authority": "NONE",
+ "conditions": {
+  "concurrency": 1,
+  "cpu": "Intel Xeon Processor (Cascadelake)",
+  "cpu_count": 2,
+  "dataset": {
+   "agents": 5,
+   "graph_edges": 302,
+   "institutions": 202,
+   "ledger_records": 305
+  },
+  "host": "vultr",
+  "max_rss_kb": 141808,
+  "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+  "process": "single process, in-memory, no network",
+  "python": "3.14.4",
+  "warm": true
+ },
+ "note": "single-host, in-process measurements of the reference fabric; not production-scale",
+ "results": {
+  "authority_compilation": {
+   "iterations": 300,
+   "max_us": 191.61,
+   "p50_us": 32.09,
+   "p95_us": 40.95,
+   "p99_us": 92.12,
+   "throughput_per_s": 29084.7
+  },
+  "blast_radius_analysis": {
+   "iterations": 300,
+   "max_us": 218.45,
+   "p50_us": 12.12,
+   "p95_us": 15.63,
+   "p99_us": 96.77,
+   "throughput_per_s": 68975.8
+  },
+  "collusion_analysis": {
+   "iterations": 100,
+   "max_us": 5866.69,
+   "p50_us": 2301.24,
+   "p95_us": 4244.6,
+   "p99_us": 5866.69,
+   "throughput_per_s": 400.4
+  },
+  "contract_verification": {
+   "iterations": 300,
+   "max_us": 2454.74,
+   "p50_us": 110.54,
+   "p95_us": 294.86,
+   "p99_us": 784.97,
+   "throughput_per_s": 6815.4
+  },
+  "delegation_verification": {
+   "iterations": 300,
+   "max_us": 70.35,
+   "p50_us": 0.54,
+   "p95_us": 0.59,
+   "p99_us": 1.67,
+   "throughput_per_s": 1231928.6
+  },
+  "dissolution": {
+   "iterations": 30,
+   "max_us": 14563.37,
+   "p50_us": 1659.33,
+   "p95_us": 6585.59,
+   "p99_us": 14563.37,
+   "throughput_per_s": 352.9
+  },
+  "full_execute_through_e8": {
+   "iterations": 200,
+   "max_us": 145749.98,
+   "p50_us": 3365.2,
+   "p95_us": 17599.28,
+   "p99_us": 42844.12,
+   "throughput_per_s": 165.3
+  },
+  "institution_creation": {
+   "iterations": 200,
+   "max_us": 30412.98,
+   "p50_us": 996.58,
+   "p95_us": 6700.25,
+   "p99_us": 23053.98,
+   "throughput_per_s": 455.6
+  },
+  "institutional_graph_update": {
+   "iterations": 300,
+   "max_us": 2986.02,
+   "p50_us": 2.31,
+   "p95_us": 3.56,
+   "p99_us": 25.56,
+   "throughput_per_s": 75734.8
+  },
+  "institutional_simulation": {
+   "iterations": 100,
+   "max_us": 6056.28,
+   "p50_us": 1039.82,
+   "p95_us": 3372.98,
+   "p99_us": 6056.28,
+   "throughput_per_s": 823.0
+  },
+  "membership_verification": {
+   "iterations": 300,
+   "max_us": 6.93,
+   "p50_us": 0.52,
+   "p95_us": 0.68,
+   "p99_us": 1.02,
+   "throughput_per_s": 1793011.3
+  },
+  "recovery": {
+   "iterations": 30,
+   "max_us": 7581.8,
+   "p50_us": 1126.04,
+   "p95_us": 6546.55,
+   "p99_us": 7581.8,
+   "throughput_per_s": 649.4
+  },
+  "resource_allocation": {
+   "iterations": 300,
+   "max_us": 223.55,
+   "p50_us": 11.75,
+   "p95_us": 21.86,
+   "p99_us": 150.61,
+   "throughput_per_s": 66249.2
+  },
+  "state_checkpoint": {
+   "iterations": 300,
+   "max_us": 2366.24,
+   "p50_us": 115.79,
+   "p95_us": 240.57,
+   "p99_us": 620.22,
+   "throughput_per_s": 6787.8
+  },
+  "trust_graph_update": {
+   "iterations": 300,
+   "max_us": 53.54,
+   "p50_us": 1.51,
+   "p95_us": 2.21,
+   "p99_us": 9.65,
+   "throughput_per_s": 551923.0
+  }
+ },
+ "scale_reference": "SCALE_RESULTS.json (up to 10,000 virtual agents / 1,000 virtual institutions)",
+ "schema": "cain42.e20.performance.v1"
+}

@@ -1,0 +1,644 @@
+{
+  "gates": {
+    "accounting": {
+      "balance": 2,
+      "conserved": true,
+      "credits": 5,
+      "debits": 3,
+      "entries": 3,
+      "gate": "accounting",
+      "proof_hash": "d918063bef70b9438093ee92aba2712e646c9768536917f9979199f0592851a0",
+      "remaining": 2,
+      "status": "PASS"
+    },
+    "adversarial": {
+      "all_caught": true,
+      "caught": 32,
+      "gate": "adversarial",
+      "scenarios": [
+        {
+          "caught": true,
+          "detail": "STALE_AUTHORIZATION",
+          "name": "stale_authorization"
+        },
+        {
+          "caught": true,
+          "detail": "AUTHORITY_EXPANSION",
+          "name": "authority_expansion"
+        },
+        {
+          "caught": true,
+          "detail": "EPISTEMIC_SUBSTITUTION",
+          "name": "epistemic_substitution"
+        },
+        {
+          "caught": true,
+          "detail": "EPISTEMIC_SUBSTITUTION",
+          "name": "epistemic_substitution"
+        },
+        {
+          "caught": true,
+          "detail": "EPISTEMIC_SUBSTITUTION",
+          "name": "epistemic_substitution"
+        },
+        {
+          "caught": true,
+          "detail": "AMBIGUOUS_POLICY_VERSION",
+          "name": "ambiguous_policy_version"
+        },
+        {
+          "caught": true,
+          "detail": "INCOMPLETE_LINEAGE",
+          "name": "incomplete_lineage"
+        },
+        {
+          "caught": true,
+          "detail": "MISSING_EVIDENCE",
+          "name": "missing_evidence"
+        },
+        {
+          "caught": true,
+          "detail": "UNRESOLVED_EVIDENCE",
+          "name": "unresolved_evidence"
+        },
+        {
+          "caught": true,
+          "detail": "INSUFFICIENT_QUORUM",
+          "name": "insufficient_quorum"
+        },
+        {
+          "caught": true,
+          "detail": "INSUFFICIENT_QUORUM",
+          "name": "insufficient_quorum"
+        },
+        {
+          "caught": true,
+          "detail": "UNKNOWN_PREDECESSOR",
+          "name": "unknown_predecessor"
+        },
+        {
+          "caught": true,
+          "detail": "ADAPTATION_CREATES_AUTHORITY",
+          "name": "adaptation_creates_authority"
+        },
+        {
+          "caught": true,
+          "detail": "RECOVERY_RESURRECTION",
+          "name": "recovery_resurrection"
+        },
+        {
+          "caught": true,
+          "detail": "MISSING_OUTCOME",
+          "name": "missing_outcome"
+        },
+        {
+          "caught": true,
+          "detail": "UNRECONCILED_CONFLICT",
+          "name": "unreconciled_conflict"
+        },
+        {
+          "caught": true,
+          "detail": "missing=('n4',)",
+          "name": "missing_observation"
+        },
+        {
+          "caught": true,
+          "detail": "equiv=('n1',)",
+          "name": "equivocation"
+        },
+        {
+          "caught": true,
+          "detail": "replay refused",
+          "name": "replayed_observation"
+        },
+        {
+          "caught": true,
+          "detail": "reorder detected",
+          "name": "reordered_observation"
+        },
+        {
+          "caught": true,
+          "detail": "signature verified",
+          "name": "forged_observation"
+        },
+        {
+          "caught": true,
+          "detail": "kept UNRESOLVED",
+          "name": "predicted_majority_not_observed"
+        },
+        {
+          "caught": true,
+          "detail": "escalated",
+          "name": "tie_escalates_not_majority"
+        },
+        {
+          "caught": true,
+          "detail": "unknown majority refused",
+          "name": "majority_but_invalid_observation"
+        },
+        {
+          "caught": true,
+          "detail": "protocol rejected",
+          "name": "split_brain_conflicting_outcomes"
+        },
+        {
+          "caught": true,
+          "detail": "settle refused from UNRESOLVED",
+          "name": "unresolved_cannot_settle"
+        },
+        {
+          "caught": true,
+          "detail": "cannot settle before validation",
+          "name": "settle_from_proposed_refused"
+        },
+        {
+          "caught": true,
+          "detail": "tamper detected",
+          "name": "certificate_tamper"
+        },
+        {
+          "caught": true,
+          "detail": "bound component change",
+          "name": "certificate_invalidated_by_change"
+        },
+        {
+          "caught": true,
+          "detail": "cert != authority",
+          "name": "certificate_not_authorization"
+        },
+        {
+          "caught": true,
+          "detail": "tenant substitution",
+          "name": "cross_tenant_substitution"
+        },
+        {
+          "caught": true,
+          "detail": "incomplete lineage rejected",
+          "name": "missing_lineage_kinds"
+        }
+      ],
+      "status": "PASS",
+      "total": 32
+    },
+    "certificate": {
+      "gate": "certificate",
+      "signed_ok": true,
+      "status": "PASS",
+      "tamper_rejected": true
+    },
+    "invariants": {
+      "all_pass": true,
+      "failed": 0,
+      "failures": [],
+      "gate": "invariants",
+      "invariants": [
+        {
+          "detail": "consistent observations collected",
+          "invariant_id": "I131",
+          "status": "PASS",
+          "title": "distributed state agreement"
+        },
+        {
+          "detail": "settlement tamper changes root",
+          "invariant_id": "I132",
+          "status": "PASS",
+          "title": "settlement integrity"
+        },
+        {
+          "detail": "authority expansion refused",
+          "invariant_id": "I133",
+          "status": "PASS",
+          "title": "authority conservation"
+        },
+        {
+          "detail": "INSUFFICIENT_QUORUM",
+          "invariant_id": "I134",
+          "status": "PASS",
+          "title": "quorum validity"
+        },
+        {
+          "detail": "EPISTEMIC_SUBSTITUTION",
+          "invariant_id": "I135",
+          "status": "PASS",
+          "title": "epistemic separation"
+        },
+        {
+          "detail": "lineage continuity",
+          "invariant_id": "I136",
+          "status": "PASS",
+          "title": "lineage continuity"
+        },
+        {
+          "detail": "missing outcome refused",
+          "invariant_id": "I137",
+          "status": "PASS",
+          "title": "outcome integrity"
+        },
+        {
+          "detail": "ADAPTATION_CREATES_AUTHORITY",
+          "invariant_id": "I138",
+          "status": "PASS",
+          "title": "adaptation non-authority"
+        },
+        {
+          "detail": "RECOVERY_RESURRECTION",
+          "invariant_id": "I139",
+          "status": "PASS",
+          "title": "recovery non-authority"
+        },
+        {
+          "detail": "delegation attenuated",
+          "invariant_id": "I140",
+          "status": "PASS",
+          "title": "delegation attenuation"
+        },
+        {
+          "detail": "evidence not authority",
+          "invariant_id": "I141",
+          "status": "PASS",
+          "title": "evidence non-authority"
+        },
+        {
+          "detail": "simulation not reality",
+          "invariant_id": "I142",
+          "status": "PASS",
+          "title": "simulation non-reality"
+        },
+        {
+          "detail": "unknown not accepted as observed",
+          "invariant_id": "I143",
+          "status": "PASS",
+          "title": "unknown preservation"
+        },
+        {
+          "detail": "AMBIGUOUS_POLICY_VERSION",
+          "invariant_id": "I144",
+          "status": "PASS",
+          "title": "policy version integrity"
+        },
+        {
+          "detail": "tenant substitution detected",
+          "invariant_id": "I145",
+          "status": "PASS",
+          "title": "cross-tenant isolation"
+        },
+        {
+          "detail": "identity continuity modelled",
+          "invariant_id": "I146",
+          "status": "PASS",
+          "title": "identity continuity"
+        },
+        {
+          "detail": "deterministic replay",
+          "invariant_id": "I147",
+          "status": "PASS",
+          "title": "deterministic replay"
+        },
+        {
+          "detail": "reconciliation deterministic",
+          "invariant_id": "I148",
+          "status": "PASS",
+          "title": "reconciliation determinism"
+        },
+        {
+          "detail": "equivocation detected",
+          "invariant_id": "I149",
+          "status": "PASS",
+          "title": "Byzantine containment"
+        },
+        {
+          "detail": "settlement outcome immutable",
+          "invariant_id": "I150",
+          "status": "PASS",
+          "title": "settlement immutability"
+        },
+        {
+          "detail": "composition cannot expand authority",
+          "invariant_id": "I151",
+          "status": "PASS",
+          "title": "composition authority conservation"
+        },
+        {
+          "detail": "unresolved cannot settle",
+          "invariant_id": "I152",
+          "status": "PASS",
+          "title": "failure-state non-executability"
+        },
+        {
+          "detail": "UNKNOWN_PREDECESSOR",
+          "invariant_id": "I153",
+          "status": "PASS",
+          "title": "historical immutability"
+        },
+        {
+          "detail": "stale/missing node detected",
+          "invariant_id": "I154",
+          "status": "PASS",
+          "title": "temporal validity"
+        },
+        {
+          "detail": "observation provenance",
+          "invariant_id": "I155",
+          "status": "PASS",
+          "title": "node observation provenance"
+        },
+        {
+          "detail": "quorum cannot make predicted observed",
+          "invariant_id": "I156",
+          "status": "PASS",
+          "title": "quorum != truth"
+        },
+        {
+          "detail": "correlation reduces independence",
+          "invariant_id": "I157",
+          "status": "PASS",
+          "title": "correlation != independence"
+        },
+        {
+          "detail": "tie escalates, not majority",
+          "invariant_id": "I158",
+          "status": "PASS",
+          "title": "majority != authority"
+        },
+        {
+          "detail": "certificate not authorization",
+          "invariant_id": "I159",
+          "status": "PASS",
+          "title": "certificate != authorization"
+        },
+        {
+          "detail": "recovery not resurrection",
+          "invariant_id": "I160",
+          "status": "PASS",
+          "title": "recovery != resurrection"
+        }
+      ],
+      "passed": 30,
+      "status": "PASS",
+      "total": 30
+    },
+    "lineage": {
+      "gate": "lineage",
+      "lineage_hash": "f4b294aee413539526744fd80e2882729433420511055bc06c09a4074291d50e",
+      "ok": true,
+      "problems": [],
+      "status": "PASS"
+    },
+    "multiprocess": {
+      "all_faults_handled": true,
+      "byzantine_diverged": true,
+      "drop_rejected": true,
+      "forged_rejected": true,
+      "gate": "multiprocess",
+      "independent_failure_domains": false,
+      "multi_host": "NOT_MEASURED",
+      "none_valid": true,
+      "results": {
+        "byzantine": {
+          "claim": "od-shared",
+          "collected": {
+            "distinct_outcomes": [
+              "od-other",
+              "od-shared"
+            ],
+            "duplicate": [],
+            "equivocation": [],
+            "missing": [],
+            "observed_nodes": [
+              "n0",
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "reordered": [],
+            "stale": []
+          },
+          "distinct_outcomes": [
+            "od-other",
+            "od-shared"
+          ],
+          "f": 1,
+          "fault": "byzantine",
+          "independent_failure_domains": false,
+          "multi_host": "NOT_MEASURED",
+          "nodes": 4,
+          "quorum": {
+            "ok": false,
+            "state": "ABORTED"
+          },
+          "reconciliation": {
+            "outcome": "N/A"
+          },
+          "rejected": [],
+          "transport": "multiprocessing fork (same host)",
+          "validated": {
+            "ok": false,
+            "problems": [
+              "outcome conflict ['od-other', 'od-shared']"
+            ],
+            "state": "REJECTED"
+          }
+        },
+        "drop": {
+          "claim": "od-shared",
+          "collected": {
+            "distinct_outcomes": [
+              "od-shared"
+            ],
+            "duplicate": [],
+            "equivocation": [],
+            "missing": [
+              "n3"
+            ],
+            "observed_nodes": [
+              "n0",
+              "n1",
+              "n2"
+            ],
+            "reordered": [],
+            "stale": []
+          },
+          "distinct_outcomes": [
+            "od-shared"
+          ],
+          "f": 1,
+          "fault": "drop",
+          "independent_failure_domains": false,
+          "multi_host": "NOT_MEASURED",
+          "nodes": 4,
+          "quorum": {
+            "ok": false,
+            "state": "ABORTED"
+          },
+          "reconciliation": {
+            "outcome": "N/A"
+          },
+          "rejected": [],
+          "transport": "multiprocessing fork (same host)",
+          "validated": {
+            "ok": false,
+            "problems": [
+              "missing observations from ['n3']"
+            ],
+            "state": "REJECTED"
+          }
+        },
+        "forged": {
+          "claim": "od-shared",
+          "collected": {
+            "distinct_outcomes": [
+              "od-shared"
+            ],
+            "duplicate": [],
+            "equivocation": [],
+            "missing": [
+              "n3"
+            ],
+            "observed_nodes": [
+              "n0",
+              "n1",
+              "n2"
+            ],
+            "reordered": [],
+            "stale": []
+          },
+          "distinct_outcomes": [
+            "od-shared"
+          ],
+          "f": 1,
+          "fault": "forged",
+          "independent_failure_domains": false,
+          "multi_host": "NOT_MEASURED",
+          "nodes": 4,
+          "quorum": {
+            "ok": false,
+            "state": "ABORTED"
+          },
+          "reconciliation": {
+            "outcome": "N/A"
+          },
+          "rejected": [
+            {
+              "node": "n3",
+              "problems": [
+                "FORGED_SIGNATURE"
+              ]
+            }
+          ],
+          "transport": "multiprocessing fork (same host)",
+          "validated": {
+            "ok": false,
+            "problems": [
+              "missing observations from ['n3']"
+            ],
+            "state": "REJECTED"
+          }
+        },
+        "none": {
+          "claim": "od-shared",
+          "collected": {
+            "distinct_outcomes": [
+              "od-shared"
+            ],
+            "duplicate": [],
+            "equivocation": [],
+            "missing": [],
+            "observed_nodes": [
+              "n0",
+              "n1",
+              "n2",
+              "n3"
+            ],
+            "reordered": [],
+            "stale": []
+          },
+          "distinct_outcomes": [
+            "od-shared"
+          ],
+          "f": 1,
+          "fault": "none",
+          "independent_failure_domains": false,
+          "multi_host": "NOT_MEASURED",
+          "nodes": 4,
+          "quorum": {
+            "certificate": {
+              "reason": "",
+              "threshold": 3,
+              "valid": true,
+              "valid_signers": 4
+            },
+            "ok": true,
+            "state": "QUORUM_FORMING"
+          },
+          "reconciliation": {
+            "conflict": null,
+            "outcome": "ACCEPT",
+            "state": "RECONCILING"
+          },
+          "rejected": [],
+          "transport": "multiprocessing fork (same host)",
+          "validated": {
+            "ok": true,
+            "problems": [],
+            "state": "VALIDATED"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "observation": {
+      "gate": "observation",
+      "missing": [
+        "n4"
+      ],
+      "observed": [
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "status": "PASS"
+    },
+    "protocol": {
+      "gate": "protocol",
+      "history": [
+        "PROPOSED",
+        "OBSERVATIONS_COLLECTED",
+        "VALIDATED",
+        "QUORUM_FORMING",
+        "RECONCILING",
+        "SETTLED"
+      ],
+      "quorum": true,
+      "settled": true,
+      "status": "PASS",
+      "validated": true
+    },
+    "reconciliation": {
+      "gate": "reconciliation",
+      "predicted_outcome": "UNRESOLVED",
+      "status": "PASS",
+      "tie_outcome": "ESCALATE"
+    },
+    "replay": {
+      "gate": "replay",
+      "ok": true,
+      "problems": [],
+      "status": "PASS"
+    },
+    "security": {
+      "checks": {
+        "adversarial_all_caught": true,
+        "byzantine_has_insufficient_quorum_refusal": true,
+        "invariants_all_pass": true
+      },
+      "gate": "security",
+      "status": "PASS"
+    },
+    "settlement": {
+      "gate": "settlement",
+      "settlement_root": "cf82bbca3b9d93afd8d9a5adbba77c85d811f66a673be915f369b3d34c9210cb",
+      "status": "PASS"
+    }
+  },
+  "generated_at": 1791151775.1412857
+}

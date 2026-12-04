@@ -1,0 +1,30 @@
+[
+ {
+  "criterion": "Diagnose and repair the unfamiliar function(s) in normalize_username, prove it with the project test, and have an independent verifier run reference tests.",
+  "evidence": "# E75 mission \u2014 normalize_username\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['return:lower', 'call+.strip'], attempts=0\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n- Skill macro: {'macro': {'macro_id': 'macro-db871df95b64', 'name': 'Composite repair learned from normalize_email_cal', 'edits': ['return:lower', 'call+.strip'], 'source_task': 'normalize_email_cal', 'required_authority': ['workspace_write', 'run_test'], 'verified': False, 'approved_by': None, 'deployed': False}, 'applied': ['return:lower', 'call+.strip'], 'solved': True}\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ },
+ {
+  "criterion": "the project test fails on the original code",
+  "evidence": "# E75 mission \u2014 normalize_username\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['return:lower', 'call+.strip'], attempts=0\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n- Skill macro: {'macro': {'macro_id': 'macro-db871df95b64', 'name': 'Composite repair learned from normalize_email_cal', 'edits': ['return:lower', 'call+.strip'], 'source_task': 'normalize_email_cal', 'required_authority': ['workspace_write', 'run_test'], 'verified': False, 'approved_by': None, 'deployed': False}, 'applied': ['return:lower', 'call+.strip'], 'solved': True}\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ },
+ {
+  "criterion": "the same test passes on the patched code",
+  "evidence": "# E75 mission \u2014 normalize_username\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['return:lower', 'call+.strip'], attempts=0\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n- Skill macro: {'macro': {'macro_id': 'macro-db871df95b64', 'name': 'Composite repair learned from normalize_email_cal', 'edits': ['return:lower', 'call+.strip'], 'source_task': 'normalize_email_cal', 'required_authority': ['workspace_write', 'run_test'], 'verified': False, 'approved_by': None, 'deployed': False}, 'applied': ['return:lower', 'call+.strip'], 'solved': True}\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ },
+ {
+  "criterion": "an independent verifier re-runs the test and checks the diff",
+  "evidence": "# E75 mission \u2014 normalize_username\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['return:lower', 'call+.strip'], attempts=0\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n- Skill macro: {'macro': {'macro_id': 'macro-db871df95b64', 'name': 'Composite repair learned from normalize_email_cal', 'edits': ['return:lower', 'call+.strip'], 'source_task': 'normalize_email_cal', 'required_authority': ['workspace_write', 'run_test'], 'verified': False, 'approved_by': None, 'deployed': False}, 'applied': ['return:lower', 'call+.strip'], 'solved': True}\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ }
+]

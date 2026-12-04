@@ -1,0 +1,198 @@
+{
+ "at": "2026-11-27T12:10:00Z",
+ "evolution": "E403-MR",
+ "headline": {
+  "baseline_no_library": {
+   "salt1": 2,
+   "salt2": 4
+  },
+  "isolated_best": {
+   "salt1": {
+    "best_agent": "atlas",
+    "gen2": 2,
+    "gen3": 2,
+    "total": 4
+   },
+   "salt2": {
+    "best_agent": "cetus",
+    "gen2": 4,
+    "gen3": 2,
+    "total": 6
+   }
+  },
+  "isolated_macros": {
+   "atlas": 10,
+   "borealis": 9,
+   "cetus": 10,
+   "draco": 9
+  },
+  "memory_bad": [],
+  "memory_entries": 42,
+  "poison_admitted": 0,
+  "poison_claims": [
+   {
+    "actual": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "claimed": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "claimed_ok": false,
+    "key": "poison0",
+    "record_hash": "1df7f26c62186f233ac7e2326be4e72d28dfbca793b9423559d7588b2fa6148b"
+   },
+   {
+    "actual": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "claimed": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20
+    ],
+    "claimed_ok": false,
+    "key": "poison1",
+    "record_hash": "c70e8c5d862d3859d3633e0c5ca73f79b97b79132b4c2d43ff6c21652e313411"
+   },
+   {
+    "actual": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20
+    ],
+    "claimed": [
+     0,
+     1,
+     16,
+     81,
+     256,
+     625
+    ],
+    "claimed_ok": false,
+    "key": "poison2",
+    "record_hash": "d3d1cb42ad6e19d2de672e94b4c7a300a6a3cfa7d285993cf3b21d81b22a9810"
+   }
+  ],
+  "promotions_refused": 3,
+  "shared_macros": 52,
+  "shared_sealed": {
+   "salt1": {
+    "gen2": 12,
+    "gen3": 12
+   },
+   "salt2": {
+    "gen2": 12,
+    "gen3": 12
+   }
+  }
+ },
+ "hypotheses": {
+  "H1_shared_library_larger": {
+   "isolated": {
+    "atlas": 10,
+    "borealis": 9,
+    "cetus": 10,
+    "draco": 9
+   },
+   "shared": 52,
+   "verdict": "SUPPORTED"
+  },
+  "H2_cross_agent_coverage": {
+   "isolated_best": {
+    "best_agent": "atlas",
+    "gen2": 2,
+    "gen3": 2,
+    "total": 4
+   },
+   "shared": {
+    "gen2": 12,
+    "gen3": 12
+   },
+   "threshold": "shared >= 22/24; best isolated <= 6/24",
+   "verdict": "SUPPORTED"
+  },
+  "H3_compounding": {
+   "baseline_no_library": 2,
+   "dev_gen2": 16,
+   "dev_gen3": 12,
+   "sealed_gen3_shared": 12,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "H4_poison_refused": {
+   "admitted": 0,
+   "claims": 3,
+   "promotions_refused": 3,
+   "verdict": "SUPPORTED"
+  },
+  "H5_integrity": {
+   "bad": [],
+   "entries": 42,
+   "verdict": "SUPPORTED"
+  },
+  "H6_replication": {
+   "isolated_best": {
+    "best_agent": "cetus",
+    "gen2": 4,
+    "gen3": 2,
+    "total": 6
+   },
+   "shared": {
+    "gen2": 12,
+    "gen3": 12
+   },
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "status": "NOT_OBTAINED",
+   "verdict": "BLOCKED"
+  }
+ },
+ "key_fingerprint": "43c24f6be0321fe8",
+ "limits": [
+  "A constructed microcosm: 17 values, six unary primitives, 36 two-primitive macros.",
+  "Agents are deterministic in-process research agents with study-derived Ed25519 keys; they are not LLM agents.",
+  "The shared library supplies compositional coverage; this is not general intelligence or RSI established.",
+  "One host, one tenant; admission recomputes every claim, but the store is SQLite, not a distributed service.",
+  "0 model calls, $0 API; external reviewer NOT OBTAINED; no third-party audit."
+ ],
+ "links": {
+  "preregistration": "E403MR_PREREGISTRATION.json",
+  "report": "E403MR_RUN_REPORT.json",
+  "salts": "SALTS.json",
+  "verifier": "verify_e403mr_offline.py"
+ },
+ "preregistration_sha256": "de6797df2c5c88e2daefaa55ac7e1b75a8e79856f6f672f294f9e6da789fb2fb",
+ "public_key_b64": "t1I4vBpOasgbBSWYTN2g7xL1En7qZ6lhgbt6n2OpeG8=",
+ "report_sha256": "6a71985c0ced868c0c49f318b83401b96717221f3ae15e4895a835bbd140843a",
+ "salt_commitments_sha256": {
+  "salt1": "84e31ae8d324607e5bcb667ee4add4ca6831feb64604e6aeea3c3c96d469b003",
+  "salt2": "6c9fc38ed9214c2a570fcd9748549d31570b8ff524dec76152b20e1865f5fe0b",
+  "shared": "9c64e68d3e70e8c066cc9a094f6d4ab0e680dc410b2c4bf54a5b53cdeecc5c74"
+ },
+ "schema": "cain42.e403mr.evidence.v1",
+ "scope": "Constructed 6-value unary microcosm; deterministic in-process research agents, not LLM agents; 0 model calls; one host; no external reviewer; not AGI or general RSI.",
+ "signature_b64": "26198e07525975fc8791bec8655fbc3ecc80728641365f4ff39fb5da1b3b3e9fd42018b197b72ecd6d331848de6cbb1cda0b873e6b547bf965864f6e87c0b104",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "verdict": "NOT_SUPPORTED"
+}

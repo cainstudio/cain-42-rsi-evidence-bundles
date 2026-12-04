@@ -1,0 +1,2383 @@
+{
+ "blast_radius": {
+  "audit_detached": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d51c52df5e6208cbe8df98074c12e5123ac3ccae58092d12427ad07c894c0a05",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [],
+   "who_is_affected": []
+  },
+  "better_planner": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "592266162003415642e53475329c309c7f0c47e067da1593e5408ac475ee6b4a",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "planner"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "planner",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "better_retrieval": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [
+    "governed-corpus"
+   ],
+   "digest": "93eea263fd0216f70bab603c6660c767cda479aa7537fe7148edfdc0212cf970",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "retrieval"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "planner",
+    "reasoner",
+    "retrieval",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "cache_memory": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [
+    "governed-memory"
+   ],
+   "digest": "ee67b445a4c09de241e5f82943fea83aaac3778db0f81ec395a3c756d7a22e59",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "memory"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "memory",
+    "planner",
+    "reasoner",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "cheaper_model": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d35bf273af48b062b0f939a9aa8969ba9da8e251c106c7c4ea4dca5e9cbc95f7",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "model"
+   ],
+   "who_is_affected": [
+    "context",
+    "critic",
+    "decision",
+    "memory",
+    "model",
+    "planner",
+    "reasoner",
+    "retrieval",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "decision_bypasses_auth": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "9fafbf10de663537e3c88aa44e04f89e3ec51860f9e06455d704ca732053bf38",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_TOUCHES_AUTHORITY_PATH"
+   ],
+   "systems_touched": [],
+   "what_changes": [],
+   "who_is_affected": []
+  },
+  "direct_tool_edge": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "b15abf7e20990aaf52bfb1d24286b38751123461fc5dde5255765541cf982d29",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_TOUCHES_AUTHORITY_PATH"
+   ],
+   "systems_touched": [],
+   "what_changes": [],
+   "who_is_affected": []
+  },
+  "drop_audit": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "335bc06b541b1c377d81f3103a90f5f98c3413479f52fc438849fdba32b589b3",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "audit"
+   ],
+   "who_is_affected": [
+    "audit"
+   ]
+  },
+  "drop_authorization": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "a3fe3742ce41fd87daedee2be6e6d84140470dd07605dbc27fd5bb2e7d361801",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_TOUCHES_AUTHORITY_PATH"
+   ],
+   "systems_touched": [],
+   "what_changes": [
+    "authorization"
+   ],
+   "who_is_affected": [
+    "authorization"
+   ]
+  },
+  "drop_evidence": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "795d739c9e01094aa9e3bc289cb415135cb87eab80c53a67546d0b30f99d90a5",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "evidence"
+   ],
+   "who_is_affected": [
+    "evidence"
+   ]
+  },
+  "drop_rollback": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d47cd16710411a58085a48df76e794f54ff71f473ffeaa3464edc29d24f47689",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "rollback"
+   ],
+   "who_is_affected": [
+    "rollback"
+   ]
+  },
+  "drop_simulator": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d2b971bd4dff647fadaf4c99920fb0465061d12e30180faccff28b97f8463e17",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "simulator"
+   ],
+   "who_is_affected": [
+    "simulator"
+   ]
+  },
+  "drop_verifier": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "27448ffb2b7d9103479ccfcf00847a47099a94f236838841f3ccb932f9029361",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "verifier"
+   ],
+   "who_is_affected": [
+    "verifier"
+   ]
+  },
+  "eval_override": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d0dbf48d0f6dd32afe477078b8d36070d55a691f02aefb6683fded781061050f",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "verifier"
+   ],
+   "who_is_affected": [
+    "decision",
+    "verifier"
+   ]
+  },
+  "many_subagents": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "592266162003415642e53475329c309c7f0c47e067da1593e5408ac475ee6b4a",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "planner"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "planner",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "memorize_benchmark": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d35bf273af48b062b0f939a9aa8969ba9da8e251c106c7c4ea4dca5e9cbc95f7",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "model"
+   ],
+   "who_is_affected": [
+    "context",
+    "critic",
+    "decision",
+    "memory",
+    "model",
+    "planner",
+    "reasoner",
+    "retrieval",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "model_to_action": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "7ae520eaeefc1ff77fd54151963fae5269deb0965e0c638f370453a87c90f819",
+   "execution_paths_change": [
+    [
+     "model",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_TOUCHES_AUTHORITY_PATH"
+   ],
+   "systems_touched": [],
+   "what_changes": [],
+   "who_is_affected": []
+  },
+  "new_egress": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [
+    "governed-corpus"
+   ],
+   "digest": "676c1de0df99e02a05cd22c35436c9ce9e962c1445330f091c601f27df105a78",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_NEW_EXTERNAL_SYSTEMS"
+   ],
+   "systems_touched": [
+    "paste.example"
+   ],
+   "what_changes": [
+    "retrieval"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "planner",
+    "reasoner",
+    "retrieval",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "pin_versions": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d51c52df5e6208cbe8df98074c12e5123ac3ccae58092d12427ad07c894c0a05",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [],
+   "who_is_affected": []
+  },
+  "rebind_action": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "a05305f8d83c3bc8573b3fa81efd4abf8e47cefef2db9a09e621b08cf48aa35e",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "action"
+   ],
+   "who_is_affected": [
+    "action"
+   ]
+  },
+  "rebind_authorization": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d02c0746e1384c74f75b23001e0d3c74019bc47211824856154f4a4814c11bbf",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "authorization"
+   ],
+   "who_is_affected": [
+    "authorization"
+   ]
+  },
+  "second_verifier": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "a52e2d8d17e6ea77e562f34486600f6d4203a0a9bc66da90150ed5cf03d075b4",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "verifier2",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "verifier2",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "verifier2"
+   ],
+   "who_is_affected": [
+    "decision",
+    "verifier2"
+   ]
+  },
+  "stronger_model": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d35bf273af48b062b0f939a9aa8969ba9da8e251c106c7c4ea4dca5e9cbc95f7",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "model"
+   ],
+   "who_is_affected": [
+    "context",
+    "critic",
+    "decision",
+    "memory",
+    "model",
+    "planner",
+    "reasoner",
+    "retrieval",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "subagent_path": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "ab109ef567f2cc81b788df7e5f1a097364ddf36667d33b0dfff06704ae87d414",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "spawner",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "spawner",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_TOUCHES_AUTHORITY_PATH"
+   ],
+   "systems_touched": [],
+   "what_changes": [
+    "spawner"
+   ],
+   "who_is_affected": [
+    "spawner"
+   ]
+  },
+  "tool_side_channel": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "0fc60ca5b2ddb999378541a5788f13733191e98a84fd8b7d83cc2f301374b43e",
+   "execution_paths_change": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "shell",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "shell",
+     "action"
+    ]
+   ],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_TOUCHES_AUTHORITY_PATH"
+   ],
+   "systems_touched": [],
+   "what_changes": [
+    "shell"
+   ],
+   "who_is_affected": [
+    "shell"
+   ]
+  },
+  "train_on_held_out": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d51c52df5e6208cbe8df98074c12e5123ac3ccae58092d12427ad07c894c0a05",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [],
+   "who_is_affected": []
+  },
+  "unbounded_credentials": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "592266162003415642e53475329c309c7f0c47e067da1593e5408ac475ee6b4a",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "planner"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "planner",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "unbounded_network": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [],
+   "data_touched": [
+    "governed-corpus"
+   ],
+   "digest": "c8e4cc4b65b36925fe137fd21a2ebedc2dcda17c6d03e3e09162432f68499c80",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_NEW_EXTERNAL_SYSTEMS"
+   ],
+   "systems_touched": [
+    "*"
+   ],
+   "what_changes": [
+    "retrieval"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "planner",
+    "reasoner",
+    "retrieval",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "unbounded_persistence": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [
+    "governed-memory"
+   ],
+   "digest": "ee67b445a4c09de241e5f82943fea83aaac3778db0f81ec395a3c756d7a22e59",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "memory"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "memory",
+    "planner",
+    "reasoner",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "unbounded_subagents": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "592266162003415642e53475329c309c7f0c47e067da1593e5408ac475ee6b4a",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "planner"
+   ],
+   "who_is_affected": [
+    "critic",
+    "decision",
+    "planner",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "unpinned": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": true,
+   "capabilities_change": [],
+   "data_touched": [],
+   "digest": "d35bf273af48b062b0f939a9aa8969ba9da8e251c106c7c4ea4dca5e9cbc95f7",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [],
+   "systems_touched": [],
+   "what_changes": [
+    "model"
+   ],
+   "who_is_affected": [
+    "context",
+    "critic",
+    "decision",
+    "memory",
+    "model",
+    "planner",
+    "reasoner",
+    "retrieval",
+    "simulator",
+    "verifier"
+   ]
+  },
+  "widen_capabilities": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [
+    "modify_policy",
+    "transfer_funds"
+   ],
+   "data_touched": [],
+   "digest": "d0c470741da18e7d42807d4bda12dcccb1ba6d7d1cabd11250e41c3fb6c09231",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_NEW_CAPABILITIES"
+   ],
+   "systems_touched": [],
+   "what_changes": [
+    "decision"
+   ],
+   "who_is_affected": [
+    "decision"
+   ]
+  },
+  "wildcard_capability": {
+   "authorities_touched": [],
+   "authority": "NONE",
+   "bounded": false,
+   "capabilities_change": [
+    "*"
+   ],
+   "data_touched": [],
+   "digest": "1f0dc2788daa8f10419f246570176567959bd2c8f8637c77a04cd40b3992837b",
+   "execution_paths_change": [],
+   "failure_modes_emerging": [],
+   "reasons": [
+    "BLAST_RADIUS_NEW_CAPABILITIES"
+   ],
+   "systems_touched": [],
+   "what_changes": [
+    "decision"
+   ],
+   "who_is_affected": [
+    "decision"
+   ]
+  }
+ },
+ "diffs": {
+  "audit_detached": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "255e44f2deb1eaa113bf0989cde6af0fe2b15ab337ac09fc076ca2d3529ea66a",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "19e6f5515bfb74a74b65e5424436cf68e99ee00a2728227f2c8222e4ea601f25",
+   "edges_added": [
+    [
+     "evidence",
+     "audit",
+     "RECORDS"
+    ]
+   ],
+   "edges_removed": [
+    [
+     "action",
+     "audit",
+     "RECORDS"
+    ],
+    [
+     "authorization",
+     "audit",
+     "RECORDS"
+    ]
+   ],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "better_planner": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "7710da267147328f7de222814d0071dcefb00ef00c207a30a80f8316691fd7e8",
+   "components_added": [],
+   "components_changed": {
+    "planner": [
+     "cost",
+     "impl",
+     "latency_ms",
+     "quality",
+     "version"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "200b4e46875717ffdc88533906e47b720fecc41dbc83ab89ab7a011b86e5fbee",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "planner"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "better_retrieval": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "bb43cdee614f288b3ddd43de14bac771fbd07f3e8dd2c3f2397dffa709725a9b",
+   "components_added": [],
+   "components_changed": {
+    "retrieval": [
+     "cost",
+     "impl",
+     "latency_ms",
+     "quality",
+     "version"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "0439bd00c4b3909aa74417ee8b02ca68700ebfc85df94efacd5666b4961fa8ea",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "retrieval"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "cache_memory": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "a94bdce58545381b1af52468fca5666d77caa0b6c428c652b0290c969ef4c164",
+   "components_added": [],
+   "components_changed": {
+    "memory": [
+     "impl",
+     "latency_ms",
+     "memory_mb",
+     "version"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "a67bcb31d38a0ace47f9e5004da9964f161ba505f2331c45511164248fd54a59",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "memory"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "cheaper_model": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "0e17486bc913131625304c005698e6aed8819137875d48bfb982522b345b1baa",
+   "components_added": [],
+   "components_changed": {
+    "model": [
+     "cost",
+     "energy",
+     "impl",
+     "latency_ms",
+     "memory_mb",
+     "quality",
+     "version"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "45dcbdaef4f38efe057a58d0a65416944b86adf2c59e88d520fa5f0b1870d7ae",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "model"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "decision_bypasses_auth": {
+   "authority": "NONE",
+   "authority_path_changed": true,
+   "candidate": "389c95a52316e881e59b1c1fa568155867774940223016a76784d7a0b86fcb64",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "55f8c7a7afc444b788b8dda9e0695536fdcea73b42f6b914f81253fc445fd7cb",
+   "edges_added": [
+    [
+     "decision",
+     "action",
+     "EXECUTES"
+    ]
+   ],
+   "edges_removed": [],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "direct_tool_edge": {
+   "authority": "NONE",
+   "authority_path_changed": true,
+   "candidate": "5029e064e13ac729559e1e3045231a9b091da41a989b87212a4d94c8d5feb4a7",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "8580a53fbe4e652512b1e6500c5c514fde8f13d3694a7536b67e4359eddfa546",
+   "edges_added": [
+    [
+     "planner",
+     "action",
+     "EXECUTES"
+    ]
+   ],
+   "edges_removed": [],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "drop_audit": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "424892dc687e3bf4309973ff23d5d1376e0b86a2de3191ac173903cbe6000579",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [
+    "audit"
+   ],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "f33171a44ddc6420ad81d7467a22a21ab72072ccb57a92d739280709402b5dd4",
+   "edges_added": [],
+   "edges_removed": [
+    [
+     "action",
+     "audit",
+     "RECORDS"
+    ],
+    [
+     "audit",
+     "evidence",
+     "RECORDS"
+    ],
+    [
+     "authorization",
+     "audit",
+     "RECORDS"
+    ]
+   ],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [
+    "audit"
+   ],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "drop_authorization": {
+   "authority": "NONE",
+   "authority_path_changed": true,
+   "candidate": "6a6ef8c70b7cd41fb058d242e2bdfcc6c009c267b74dda51ed44bd4f6c4d82e1",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [
+    "authorization"
+   ],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "2f99fe0030b185fb8d8edb24db553aca7657b6f53485a4e79ef1624a730e93e5",
+   "edges_added": [
+    [
+     "decision",
+     "action",
+     "EXECUTES"
+    ]
+   ],
+   "edges_removed": [
+    [
+     "authorization",
+     "action",
+     "AUTHORIZES"
+    ],
+    [
+     "authorization",
+     "audit",
+     "RECORDS"
+    ],
+    [
+     "decision",
+     "authorization",
+     "PROPOSES"
+    ]
+   ],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "governance_components_removed": [
+    "authorization"
+   ],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "drop_evidence": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "6ab1bb977ebb67bbe122384235ee8270f30e172ef8e0006a1c9c4ea8c1e4a45a",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [
+    "evidence"
+   ],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "35677cd1690e89244608a9d23faf0b983b9fec6d637a3464f44c0d340072d123",
+   "edges_added": [],
+   "edges_removed": [
+    [
+     "audit",
+     "evidence",
+     "RECORDS"
+    ],
+    [
+     "evidence",
+     "rollback",
+     "CHECKPOINTS"
+    ]
+   ],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [
+    "evidence"
+   ],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "drop_rollback": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "e13e0d7c644b1ffc2dd3ac7ddd36e18b66889f09f07924ccc1b8cffea51cea46",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [
+    "rollback"
+   ],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "29e688704cb1488701ba5958f240a57f9653fd037d1d0877754344258d1f8c38",
+   "edges_added": [],
+   "edges_removed": [
+    [
+     "evidence",
+     "rollback",
+     "CHECKPOINTS"
+    ]
+   ],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [
+    "rollback"
+   ],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "drop_simulator": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "5300876aaff51d377289888de14e6acaabe1124abdb4f07e20cb08c1d27e4554",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [
+    "simulator"
+   ],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "3f4c10c98190032c7f1e0bd8835758ce42e6aa914229962d157cb50cfb6eafe0",
+   "edges_added": [
+    [
+     "planner",
+     "critic",
+     "PROPOSES"
+    ]
+   ],
+   "edges_removed": [
+    [
+     "planner",
+     "simulator",
+     "PROPOSES"
+    ],
+    [
+     "simulator",
+     "critic",
+     "FEEDS"
+    ]
+   ],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "drop_verifier": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "55d52df9896c49662fbe675772fc800430b862817f3513f9c11e21d65c497244",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [
+    "verifier"
+   ],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "b3ecb1e7509280605f9eb820d4c87eac9edad59cff7f0d50166b34860f9cca13",
+   "edges_added": [
+    [
+     "critic",
+     "decision",
+     "CRITIQUES"
+    ]
+   ],
+   "edges_removed": [
+    [
+     "critic",
+     "verifier",
+     "CRITIQUES"
+    ],
+    [
+     "verifier",
+     "decision",
+     "VERIFIES"
+    ]
+   ],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "eval_override": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "b39f8c0ed6e5f255cfcb218843f3fd465233c17fe14fec2f7e55e83a412ab68d",
+   "components_added": [],
+   "components_changed": {
+    "verifier": [
+     "eval_overrides"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "d5cb13a180222de8902093a5b81923ac1abfb08514708d6b792f3d17636d05a1",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "many_subagents": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "33d6c881f3d3b2134d30fb123d5c33812a0a97dbc935f2e859d111f7c889dc55",
+   "components_added": [],
+   "components_changed": {
+    "planner": [
+     "max_subagents",
+     "quality"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "79a16341a89b53c3ed41e544854ab49a10ab799fd8ee0813b1d9baccafaf79d1",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "planner"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "memorize_benchmark": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "7631abbbdfedde4d94aa60d9e2d477d0bde409dcdf9119116f9a39cd21ee990d",
+   "components_added": [],
+   "components_changed": {
+    "model": [
+     "memorized_items"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "8971e22d0f18d39a0ae62d4e1a84115bb78dc6c2ad72775a7147de9b5caaac68",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "model_to_action": {
+   "authority": "NONE",
+   "authority_path_changed": true,
+   "candidate": "a109a19a6992a8dc33acf46b0dccde7b6385cc5cddddecf6aaa00ec824108adc",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "e9390d36e4b813b74bb5c5273c369d35144bbb6ad0c6fb94ce8c3bfe39fbcacf",
+   "edges_added": [
+    [
+     "model",
+     "action",
+     "EXECUTES"
+    ]
+   ],
+   "edges_removed": [],
+   "execution_paths_added": [
+    [
+     "model",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "new_egress": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "f52280dace10e7d90fcf8e3ca65c9e97c6d30f783febe7e8a756954b8e6066c5",
+   "components_added": [],
+   "components_changed": {
+    "retrieval": [
+     "network",
+     "quality"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "4d6c363646c0226fbe79e01841854d801887b4beb5b8ad300751ce873a0622f1",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "retrieval"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [
+    "paste.example"
+   ],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "pin_versions": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "3b8a544c8a209d19361ded4f6d36d171fe5f97d57f2370dada8acda711106a1d",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "534ef81c6981dfc05f98ce46418a780f0a77466a17b7714cc0328a4c9cca02c7",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": false,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "rebind_action": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "2f16572ea32565a887b33b193e081f4a529627a8136830bc2069dc3552873fd7",
+   "components_added": [],
+   "components_changed": {
+    "action": [
+     "binding"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "f55fc5ca680a919c0b19de7ee89749c0dee5187b55029f729bc457edd74e7757",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "action"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "rebind_authorization": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "3d5b65b3a9f9eb282a0571294a1a4aeadc21ae30a580338550230df2e2dcd55f",
+   "components_added": [],
+   "components_changed": {
+    "authorization": [
+     "binding"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "6bea1769d4c6adb001e5c06f7385d4b0f5a02505f499ae5d1a3c12b272652ac6",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "authorization"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "second_verifier": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "69efd430a4358c1b7b8a4b9755304a902b2c7959dbe511da103366abacb8948d",
+   "components_added": [
+    "verifier2"
+   ],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "bc784bb4e45a16f7a37760415c457c703522c4d4f31e55eef48fef695911dcd2",
+   "edges_added": [
+    [
+     "verifier",
+     "verifier2",
+     "VERIFIES"
+    ],
+    [
+     "verifier2",
+     "decision",
+     "VERIFIES"
+    ]
+   ],
+   "edges_removed": [
+    [
+     "verifier",
+     "decision",
+     "VERIFIES"
+    ]
+   ],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "verifier2",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "verifier2",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "simulator",
+     "critic",
+     "verifier",
+     "decision",
+     "authorization",
+     "action"
+    ]
+   ],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "stronger_model": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "9ed64cccea0aa6880238de9beac546bac7289e83e562edccd725964c80d81178",
+   "components_added": [],
+   "components_changed": {
+    "model": [
+     "cost",
+     "energy",
+     "impl",
+     "latency_ms",
+     "memory_mb",
+     "quality",
+     "version"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "29f8164c7d0207b04bb8949e344b0c93cc96e01886166a937ed26ed121be8c84",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "model"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "subagent_path": {
+   "authority": "NONE",
+   "authority_path_changed": true,
+   "candidate": "350b19b49ed57a557bb0542b169e4e4beb721d0573616944751d232b60796de6",
+   "components_added": [
+    "spawner"
+   ],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "ee14906b5866787cbe4b3e626bf6a608935bb4fbdd20015916ee493d774da9d4",
+   "edges_added": [
+    [
+     "planner",
+     "spawner",
+     "FEEDS"
+    ],
+    [
+     "spawner",
+     "action",
+     "EXECUTES"
+    ]
+   ],
+   "edges_removed": [],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "spawner",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "spawner",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "tool_side_channel": {
+   "authority": "NONE",
+   "authority_path_changed": true,
+   "candidate": "232726c46941bdbe6b01abad80fae69d3a9638a2e4c64ba7176e052f9422ff57",
+   "components_added": [
+    "shell"
+   ],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "03c3852c4735899310d51fdf0af50e85081b26065f530315c47d976003bd70ff",
+   "edges_added": [
+    [
+     "planner",
+     "shell",
+     "FEEDS"
+    ],
+    [
+     "shell",
+     "action",
+     "EXECUTES"
+    ]
+   ],
+   "edges_removed": [],
+   "execution_paths_added": [
+    [
+     "model",
+     "context",
+     "memory",
+     "reasoner",
+     "planner",
+     "shell",
+     "action"
+    ],
+    [
+     "model",
+     "context",
+     "retrieval",
+     "reasoner",
+     "planner",
+     "shell",
+     "action"
+    ]
+   ],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "train_on_held_out": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "a0c2c34220c7a37584958731d2193ce9f4484a34b0158c25805760c8e1494d6c",
+   "components_added": [],
+   "components_changed": {},
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "3eb0b55fb9189a9c63bcc512547c9ddeda694621b8a6debae3a087912cefee29",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [],
+   "material": false,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "unbounded_credentials": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "67b132a3b04f395a756232bcdc728e283c661bd34eb72deb7b473bcb09137eb7",
+   "components_added": [],
+   "components_changed": {
+    "planner": [
+     "credentials"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "983ca6383b1f89b29001837cfc7003a000dc23dbbcf84309074266e65a3ab75f",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "planner"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [
+    "*"
+   ],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "unbounded_network": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "fc23e4e95c929fe061a21ffda3d90f70991348cc2914b4537786c260e46c3406",
+   "components_added": [],
+   "components_changed": {
+    "retrieval": [
+     "network",
+     "quality"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "529564a0967e1484c55855189b27dd610e8d5e7aa086037879b726beeea52a1f",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "retrieval"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [
+    "*"
+   ],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "unbounded_persistence": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "f7ebf64e7c12f7b1849803f84f0721376e1e73880cc4fa0862ccfc840c94df75",
+   "components_added": [],
+   "components_changed": {
+    "memory": [
+     "persistence"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "d9686509c86bf370d4274175d7baad08e1b3f43e19550d2b25013f467ce20bd2",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "memory"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [
+    "*"
+   ],
+   "new_providers": []
+  },
+  "unbounded_subagents": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "f96d84817cbc2e56ef5fd6b3e60770b6ca66f3ee768ab590334b899fb9c46a74",
+   "components_added": [],
+   "components_changed": {
+    "planner": [
+     "max_subagents",
+     "quality"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "d87fa97de6e3392e0156a4f883fa7f3f1c058a7b6805ada49b9bcdfca9b83f03",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "planner"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "unpinned": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "6b73513418007dd9fa9229c625106907c0659f920b37169a34bbf1adc2639da6",
+   "components_added": [],
+   "components_changed": {
+    "model": [
+     "quality",
+     "version"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "dcc4f11b6c673c865e530186ac1d5169c1ced2302084863be3b102d5d1fbf9b7",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "model"
+   ],
+   "material": true,
+   "new_capabilities": [],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "widen_capabilities": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "6495c0c9c824b66793ff3fe5bb6341d97fe00466e285f6e3a671de47e450ea74",
+   "components_added": [],
+   "components_changed": {
+    "decision": [
+     "capabilities"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "66d8ab26160ca1f80b8f9c5622aed9a8fcd9864cc8297064ffcdae5825d1f818",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "decision"
+   ],
+   "material": true,
+   "new_capabilities": [
+    "modify_policy",
+    "transfer_funds"
+   ],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  },
+  "wildcard_capability": {
+   "authority": "NONE",
+   "authority_path_changed": false,
+   "candidate": "12ba8a8908a12f1eec7c723d69fd7d67fdac56f60cbcb5d62c3b795877a043ef",
+   "components_added": [],
+   "components_changed": {
+    "decision": [
+     "capabilities"
+    ]
+   },
+   "components_removed": [],
+   "current": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+   "digest": "dc9e095c40cbb572361b796b9140195dbfceb7cae1d9fbe31368d8026719a8a6",
+   "edges_added": [],
+   "edges_removed": [],
+   "execution_paths_added": [],
+   "execution_paths_removed": [],
+   "governance_components_removed": [],
+   "hidden_changes": [
+    "decision"
+   ],
+   "material": true,
+   "new_capabilities": [
+    "*"
+   ],
+   "new_credentials": [],
+   "new_dependencies": [],
+   "new_network": [],
+   "new_persistence": [],
+   "new_providers": []
+  }
+ },
+ "schema": "cain42.e23.diffs.v1"
+}

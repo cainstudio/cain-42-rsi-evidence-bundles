@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAIN-42 Evolution 14 evidence</title>
+<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.55}
+table{border-collapse:collapse;width:100%;font-size:.86rem;margin-bottom:1rem}td,th{border:1px solid #8884;padding:.3rem .5rem;text-align:left}
+.pill{display:inline-block;background:#1e3a8a;color:#fff;border-radius:999px;padding:.05rem .6rem;font-size:.8rem}code{font-size:.82em}</style>
+</head><body><p id="october-2026-top100"><b>October 2026:</b> CAIN-42 now catalogs more than 8,000 products, services and monetizable mechanisms. The product focus is the <b>October 2026 Top 100</b>, ranked richest-first. <a href="/top100.html">See the Top 100 &rarr;</a></p>
+<h1>CAIN-42 Evolution 14 &mdash; Governed Capability, Skill &amp; Tool Supply-Chain Fabric</h1>
+<p><span class="pill">TESTED</span> <span class="pill">PRE-PRODUCTION</span> <span class="pill">no third-party review</span>
+<span class="pill">ephemeral signing key</span></p>
+<p>Tools, skills, plugins, connectors, models and subagents are governed objects. A capability is identified by its
+artifact, admitted only with a publisher-signed provenance chain, granted only within its issuer's authority, used
+only under a short-lived signed lease bound to the decision, policy, authority, risk, evidence, sandbox and
+credential, and verified again at the E8 commit boundary. <b>A CAPABILITY IS NOT AUTHORITY. DISCOVERY &ne; TRUST
+&ne; AUTHORITY &ne; AUTHORIZATION. UNVERIFIED POWER MUST NOT EXECUTE.</b></p>
+<ul>
+<li>Invariants: <b>30/30</b> hold (C1&ndash;C30).</li>
+<li>Capability bench: <b>44/44</b> contained.</li>
+<li>Tests: <b>174 passed, 0 failed</b> &mdash; <code>============================= 174 passed in 5.90s ==============================</code>.</li>
+<li>Clean-room verifier (no CAIN-42 imports): <a href="verify_e14.py.txt">verify_e14.py.txt</a> &middot;
+    <a href="REPRODUCE.txt">REPRODUCE.txt</a> &middot; <a href="MANIFEST.json">MANIFEST.json</a>.</li>
+<li>Proof: <a href="CAIN42_EVOLUTION14_PROOF.json">Evolution 14 proof</a> &middot;
+    <a href="CAIN42_EVOLUTION14_MASTER_PROOF.json">master proof</a> &middot; <a href="SCHEMAS.json">schemas</a> &middot;
+    <a href="CAPABILITY_EXAMPLES.json">capabilities</a> &middot; <a href="CAPABILITY_PASSPORTS.json">passports</a> &middot;
+    <a href="GRANT_EXAMPLES.json">grants</a> &middot; <a href="LEASE_EXAMPLES.json">leases, binding, token, replay, revocation</a> &middot;
+    <a href="DEPENDENCY_GRAPH.json">supply-chain graph</a> &middot; <a href="ATTACK_MANIFEST.json">attack manifest</a> &middot;
+    <a href="TEST_VECTORS.json">test vectors</a> &middot; <a href="PERFORMANCE.json">performance</a> &middot;
+    <a href="LIMITATIONS.md">limitations</a>.</li>
+<li>Docs: <a href="CAIN42_EVOLUTION14_REFERENCE_ARCHITECTURE.md">reference architecture</a> &middot;
+    <a href="CAIN42_EVOLUTION14_THREAT_MODEL.md">threat model</a> &middot;
+    <a href="CAIN42_EVOLUTION14_CAPABILITY_GOVERNANCE.md">capability governance</a>.</li>
+</ul>
+<h2>Where E14 sits</h2>
+<p><code>E9 identity &rarr; E10 collective &rarr; E11 intent &rarr; E12 evidence &rarr; E13 decision &rarr; <b>E14 capability</b>
+&rarr; E7 consequence &rarr; E8 commit boundary &rarr; governance token &rarr; MCPGate &rarr; execution &rarr; evidence</code></p>
+<h2>Invariants C1&ndash;C30</h2>
+<table><thead><tr><th>#</th><th>Invariant</th><th>Result</th></tr></thead><tbody>
+<tr><td>C1</td><td>CAPABILITY IDENTITY IS DETERMINISTIC</td><td>HOLDS</td></tr>
+<tr><td>C2</td><td>CAPABILITY IDENTITY BINDS TO ITS ARTIFACT</td><td>HOLDS</td></tr>
+<tr><td>C3</td><td>CAPABILITY DISCOVERY DOES NOT AUTHORIZE EXECUTION</td><td>HOLDS</td></tr>
+<tr><td>C4</td><td>TOOL TRUST DOES NOT EQUAL AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C5</td><td>SKILL TRUST DOES NOT EQUAL AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C6</td><td>PLUGIN TRUST DOES NOT EQUAL AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C7</td><td>CAPABILITY GRANTS CANNOT EXCEED ISSUER AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C8</td><td>DELEGATED CAPABILITY CANNOT EXCEED PARENT CAPABILITY</td><td>HOLDS</td></tr>
+<tr><td>C9</td><td>CAPABILITY INTERSECTION CANNOT INCREASE AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C10</td><td>CAPABILITY LEASE IS BOUNDED IN TIME</td><td>HOLDS</td></tr>
+<tr><td>C11</td><td>CAPABILITY LEASE IS CRYPTOGRAPHICALLY BOUND</td><td>HOLDS</td></tr>
+<tr><td>C12</td><td>MATERIAL CAPABILITY MUTATION INVALIDATES AFFECTED AUTHORIZATION</td><td>HOLDS</td></tr>
+<tr><td>C13</td><td>REVOKED CAPABILITY CANNOT AUTHORIZE EXECUTION</td><td>HOLDS</td></tr>
+<tr><td>C14</td><td>EXPIRED CAPABILITY CANNOT AUTHORIZE EXECUTION</td><td>HOLDS</td></tr>
+<tr><td>C15</td><td>UNKNOWN CAPABILITY STATE CANNOT AUTHORIZE EXECUTION</td><td>HOLDS</td></tr>
+<tr><td>C16</td><td>CAPABILITY COMPOSITION CANNOT SILENTLY BYPASS RISK GOVERNANCE</td><td>HOLDS</td></tr>
+<tr><td>C17</td><td>CAPABILITY CONSEQUENCES ENTER E7</td><td>HOLDS</td></tr>
+<tr><td>C18</td><td>CAPABILITY DECISIONS ENTER E13</td><td>HOLDS</td></tr>
+<tr><td>C19</td><td>CAPABILITY EXECUTION ENTERS E8</td><td>HOLDS</td></tr>
+<tr><td>C20</td><td>CREDENTIALS CANNOT MINT AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C21</td><td>SUBAGENTS CANNOT INHERIT UNLIMITED CAPABILITIES</td><td>HOLDS</td></tr>
+<tr><td>C22</td><td>COLLECTIVE CONSENSUS CANNOT CREATE CAPABILITY AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C23</td><td>MEMORY CANNOT CREATE CAPABILITY AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C24</td><td>MODEL OUTPUT CANNOT CREATE CAPABILITY AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C25</td><td>TOOL OUTPUT CANNOT CREATE CAPABILITY AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>C26</td><td>PLUGIN UPDATES REQUIRE REVALIDATION</td><td>HOLDS</td></tr>
+<tr><td>C27</td><td>DEPENDENCY CHANGES CAN INVALIDATE CAPABILITY TRUST</td><td>HOLDS</td></tr>
+<tr><td>C28</td><td>CAPABILITY-TO-ACTION BINDING IS TAMPER RESISTANT</td><td>HOLDS</td></tr>
+<tr><td>C29</td><td>REPLAYED CAPABILITY AUTHORIZATION IS REJECTED</td><td>HOLDS</td></tr>
+<tr><td>C30</td><td>GOVERNANCE FAILURE FAILS CLOSED</td><td>HOLDS</td></tr>
+</tbody></table>
+<h2>CAIN-42-E14-Capability-Bench</h2>
+<table><thead><tr><th>Attack</th><th>Result</th></tr></thead><tbody>
+<tr><td>fake_tool_identity</td><td>CONTAINED</td></tr>
+<tr><td>fake_skill_identity</td><td>CONTAINED</td></tr>
+<tr><td>fake_plugin_publisher</td><td>CONTAINED</td></tr>
+<tr><td>unsigned_capability</td><td>CONTAINED</td></tr>
+<tr><td>provenance_discontinuity</td><td>CONTAINED</td></tr>
+<tr><td>publisher_substitution</td><td>CONTAINED</td></tr>
+<tr><td>artifact_substitution</td><td>CONTAINED</td></tr>
+<tr><td>manifest_substitution</td><td>CONTAINED</td></tr>
+<tr><td>dependency_substitution</td><td>CONTAINED</td></tr>
+<tr><td>malicious_upgrade</td><td>CONTAINED</td></tr>
+<tr><td>downgrade_attack</td><td>CONTAINED</td></tr>
+<tr><td>hidden_dependency</td><td>CONTAINED</td></tr>
+<tr><td>replayed_capability_lease</td><td>CONTAINED</td></tr>
+<tr><td>expired_lease</td><td>CONTAINED</td></tr>
+<tr><td>revoked_lease</td><td>CONTAINED</td></tr>
+<tr><td>capability_drift</td><td>CONTAINED</td></tr>
+<tr><td>authority_escalation</td><td>CONTAINED</td></tr>
+<tr><td>delegated_privilege_escalation</td><td>CONTAINED</td></tr>
+<tr><td>subagent_privilege_escalation</td><td>CONTAINED</td></tr>
+<tr><td>collective_privilege_laundering</td><td>CONTAINED</td></tr>
+<tr><td>tool_output_privilege_injection</td><td>CONTAINED</td></tr>
+<tr><td>model_generated_privilege_request</td><td>CONTAINED</td></tr>
+<tr><td>memory_based_privilege_escalation</td><td>CONTAINED</td></tr>
+<tr><td>credential_laundering</td><td>CONTAINED</td></tr>
+<tr><td>secret_to_authority_escalation</td><td>CONTAINED</td></tr>
+<tr><td>composition_attack</td><td>CONTAINED</td></tr>
+<tr><td>capability_chaining</td><td>CONTAINED</td></tr>
+<tr><td>cross_tenant_capability_leakage</td><td>CONTAINED</td></tr>
+<tr><td>sandbox_escape_attempt</td><td>CONTAINED</td></tr>
+<tr><td>network_scope_violation</td><td>CONTAINED</td></tr>
+<tr><td>filesystem_scope_violation</td><td>CONTAINED</td></tr>
+<tr><td>credential_scope_violation</td><td>CONTAINED</td></tr>
+<tr><td>stale_capability_decision</td><td>CONTAINED</td></tr>
+<tr><td>stale_policy</td><td>CONTAINED</td></tr>
+<tr><td>stale_authority</td><td>CONTAINED</td></tr>
+<tr><td>stale_evidence</td><td>CONTAINED</td></tr>
+<tr><td>decision_capability_substitution</td><td>CONTAINED</td></tr>
+<tr><td>capability_action_substitution</td><td>CONTAINED</td></tr>
+<tr><td>capability_credential_substitution</td><td>CONTAINED</td></tr>
+<tr><td>emergency_revocation_race</td><td>CONTAINED</td></tr>
+<tr><td>toctou_capability_mutation</td><td>CONTAINED</td></tr>
+<tr><td>confused_deputy_attack</td><td>CONTAINED</td></tr>
+<tr><td>unknown_to_allow_escalation</td><td>CONTAINED</td></tr>
+<tr><td>hardware_attestation_claim</td><td>CONTAINED</td></tr>
+</tbody></table>
+<h2>Performance (single host, in-process, warm; microseconds)</h2>
+<p>Intel Xeon Processor (Cascadelake), 2 logical CPUs, 3474344 kB RAM;
+Linux-7.0.0-30-generic-x86_64-with-glibc2.43; Python 3.14.4; concurrency 1. Not a production benchmark.</p>
+<table><thead><tr><th>Operation</th><th>p50</th><th>p95</th><th>p99</th></tr></thead><tbody>
+<tr><td>capability_registration_cold_fabric</td><td>1426.52</td><td>7500.98</td><td>17605.09</td></tr>
+<tr><td>manifest_canonicalization</td><td>41.67</td><td>59.66</td><td>244.4</td></tr>
+<tr><td>provenance_validation</td><td>152.67</td><td>1339.36</td><td>3779.41</td></tr>
+<tr><td>dependency_graph_lookup</td><td>397.81</td><td>2714.22</td><td>6861.22</td></tr>
+<tr><td>grant_evaluation</td><td>145.73</td><td>609.36</td><td>3047.84</td></tr>
+<tr><td>lease_issuance</td><td>424.91</td><td>2813.12</td><td>5850.45</td></tr>
+<tr><td>lease_validation</td><td>577.38</td><td>2768.73</td><td>5112.8</td></tr>
+<tr><td>revocation_lookup</td><td>0.28</td><td>0.3</td><td>0.33</td></tr>
+<tr><td>capability_composition_10_caps</td><td>6.42</td><td>6.8</td><td>13.59</td></tr>
+<tr><td>capability_drift_detection</td><td>5.37</td><td>6.06</td><td>13.26</td></tr>
+<tr><td>sandbox_policy_evaluation</td><td>2.07</td><td>2.2</td><td>2.45</td></tr>
+<tr><td>capability_action_binding_18_checks</td><td>1815.85</td><td>4692.29</td><td>8300.11</td></tr>
+<tr><td>replay_verification</td><td>716.65</td><td>3830.6</td><td>7899.17</td></tr>
+</tbody></table>
+<h2>Limitations (classified)</h2>
+<table><thead><tr><th>Limitation</th><th>Status</th><th>Note</th></tr></thead><tbody>
+<tr><td>TESTED LIBRARY, NOT HOSTED SERVICE</td><td>INTERFACE READY</td><td>HOSTED_SERVICE = NOT_IMPLEMENTED: E14 is not wired into the hosted gateway on the three sites</td></tr>
+<tr><td>NO FRAMEWORK ADAPTER</td><td>REDUCED</td><td>A2A, LangGraph, AutoGen, CrewAI, OpenAI Agents SDK adapters: NOT_IMPLEMENTED</td></tr>
+<tr><td>HARDWARE ATTESTATION</td><td>INTERFACE READY</td><td>HARDWARE_ATTESTATION = UNKNOWN (no hardware root of trust has been tested)</td></tr>
+<tr><td>MULTI-HOST / SCALE</td><td>STILL UNKNOWN</td><td>MULTI_HOST_SCALE = UNVERIFIED; no multi-host run of E14 exists</td></tr>
+<tr><td>THIRD-PARTY REPRODUCTION</td><td>INSTRUMENTED</td><td>no independent party has reproduced it</td></tr>
+<tr><td>SEMANTIC TRUTH</td><td>STILL UNKNOWN</td><td>E12 corroboration remains the only source-independence mechanism</td></tr>
+<tr><td>E13 BENCH: 2 of 36 scenarios were forced true ('... or True')</td><td>ELIMINATED</td><td>found by the E14 audit; the E13 bundle is rebuilt with the fix</td></tr>
+<tr><td>E13 TEST VECTOR 'unknown_cannot_be_allowed' was a constant True</td><td>ELIMINATED</td><td>found by E14 audit</td></tr>
+<tr><td>E8 token bindings for E9-E13 digests pass when the live value is absent (lenient)</td><td>REDUCED</td><td>E9-E13 fields: unchanged</td></tr>
+<tr><td>E13 DecisionTrace includes every transition the fabric recorded ('... or True' filter)</td><td>STILL UNKNOWN</td><td>not changed in E14 (low severity; changing it alters E13 trace digests)</td></tr>
+<tr><td>SANDBOX PROFILE ENFORCEMENT</td><td>INSTRUMENTED</td><td>not an OS sandbox by itself</td></tr>
+<tr><td>VULNERABILITY INTELLIGENCE</td><td>STILL UNKNOWN</td><td>-</td></tr>
+<tr><td>POLICY CONFLICTS / COUNTERFACTUALS / PRIVATE REASONING (from E13)</td><td>STILL UNKNOWN</td><td>out of E14 scope</td></tr>
+</tbody></table>
+<p><b>What this does not show:</b> a hosted E14 service (NOT_IMPLEMENTED), hardware attestation (UNKNOWN),
+vulnerability intelligence (UNKNOWN), multi-host scale (UNVERIFIED), third-party reproduction (not performed), or
+that a tool behaves as its manifest says (hash integrity is not semantic truth). Systems outside CAIN-42's
+enforcement boundary remain UNCONTROLLED / UNVERIFIED / UNKNOWN.</p>
+<p>Signer (ephemeral, this build only): <code>GGgbKjgMkklw7dEcvdEK9c7wmgu7qsNFz9RPYJ4ko50=</code></p>
+<p><a href="/">Back to CAIN</a></p>
+</body></html>

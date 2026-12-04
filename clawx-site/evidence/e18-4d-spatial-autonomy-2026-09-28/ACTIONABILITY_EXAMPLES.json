@@ -1,0 +1,165 @@
+{
+  "schema": "cain42.e18.actionability-examples.v1",
+  "policy": {
+    "body": {
+      "policy_domain": "DRONE",
+      "eligible": true,
+      "reasons": [],
+      "eligible_is_not_authorized": true,
+      "authority": "NONE"
+    },
+    "digest": "4c13427c4cf1624411b8fbd4b89ef05bb7559a04d370b33431c777a74739ebe1"
+  },
+  "fusion": {
+    "body": {
+      "claim": "obstacle",
+      "sources": 2,
+      "independent_roots": 2,
+      "values": [
+        "0",
+        "1"
+      ],
+      "agreement": false,
+      "stale": 0,
+      "safety_critical": true,
+      "decision": "REQUIRES_REVIEW",
+      "conflicting_safety_critical_resolves_to_allow": false,
+      "authority": "NONE"
+    },
+    "digest": "1b054258eb3f3b2f18479065f3a0d14c73a090f6b297ecbb04e827265174273f"
+  },
+  "arbitration": {
+    "body": {
+      "selected": "b",
+      "models": [
+        "a",
+        "b"
+      ],
+      "reasons": [
+        "DEGRADED_MODEL_PRESENT"
+      ],
+      "highest_confidence_chosen": false,
+      "confidence_is_not_authority": true,
+      "authority": "NONE"
+    },
+    "digest": "55e4eaf96819870540f507b85dd91e2b3b61a79882fac18ea6113ba710948888"
+  },
+  "ensemble": {
+    "body": {
+      "sources": [
+        "a",
+        "b"
+      ],
+      "independent_sources": 1,
+      "count": 2,
+      "spread": 0.0,
+      "consensus": false,
+      "correlated_errors": true,
+      "outlier": false,
+      "authority": "NONE"
+    },
+    "digest": "63a3b8abf7b4bf6795027863a51ca7f111b6db93f29414c475c49f61d716dd14"
+  },
+  "actionable": {
+    "body": {
+      "action": "continue",
+      "state": "ACTIONABLE",
+      "factors": {
+        "physically_feasible": true,
+        "temporally_feasible": true,
+        "spatially_feasible": true,
+        "policy_permitted": true,
+        "capability_available": true,
+        "authority_available": true,
+        "consequence_acceptable": true,
+        "uncertainty_acceptable": true,
+        "boundary_reachable": true
+      },
+      "actionability_is_not_authorization": true,
+      "authority": "NONE"
+    },
+    "digest": "d96fe717a03ed6e4bfa28b30d1f70ea873e542b3e7e5a7191bf08175d2d712f6"
+  },
+  "denied": {
+    "body": {
+      "action": "continue",
+      "state": "DENIED",
+      "factors": {
+        "physically_feasible": true,
+        "temporally_feasible": true,
+        "spatially_feasible": true,
+        "policy_permitted": true,
+        "capability_available": true,
+        "authority_available": false,
+        "consequence_acceptable": true,
+        "uncertainty_acceptable": true,
+        "boundary_reachable": true
+      },
+      "actionability_is_not_authorization": true,
+      "authority": "NONE"
+    },
+    "digest": "cdd2b324c92da8cfe78745f9f5c64e5bfda9eb5ab52a47416ecf6008d47f5327"
+  },
+  "safe_state": {
+    "body": {
+      "action": "continue",
+      "state": "SAFE_STATE_ONLY",
+      "factors": {
+        "physically_feasible": true,
+        "temporally_feasible": true,
+        "spatially_feasible": true,
+        "policy_permitted": true,
+        "capability_available": true,
+        "authority_available": true,
+        "consequence_acceptable": false,
+        "uncertainty_acceptable": true,
+        "boundary_reachable": true
+      },
+      "actionability_is_not_authorization": true,
+      "authority": "NONE"
+    },
+    "digest": "13513f9c67f5e27b16285bed0e05bf4ccb34598696dca136cae1f16714705537"
+  },
+  "action_set": {
+    "body": {
+      "fabric_domain": "CAR",
+      "actions": [
+        "change_lane",
+        "continue",
+        "slow",
+        "stop",
+        "yield"
+      ],
+      "states": {
+        "continue": "UNKNOWN",
+        "slow": "UNKNOWN",
+        "stop": "UNKNOWN",
+        "yield": "UNKNOWN",
+        "change_lane": "UNKNOWN"
+      },
+      "authority": "NONE"
+    },
+    "digest": "f8b905691039e7c27d31952c59ec9cc7fccb47f9dcb98cc2c0ec1b9a594841a1"
+  },
+  "selection": {
+    "body": {
+      "ranked": [
+        {
+          "action": "stop",
+          "score": 9.8,
+          "state": "UNKNOWN"
+        },
+        {
+          "action": "continue",
+          "score": 9.6,
+          "state": "UNKNOWN"
+        }
+      ],
+      "selected": "stop",
+      "selection_is_a_proposal": true,
+      "authority": "NONE"
+    },
+    "digest": "24964684780403dca556d14c3f34e7552f5415df31e15cb4f311752cece2ad36"
+  },
+  "authority": "NONE"
+}

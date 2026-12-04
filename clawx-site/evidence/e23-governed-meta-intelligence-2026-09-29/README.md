@@ -1,0 +1,3 @@
+# CAIN-42 Evolution 23 -- Governed Meta-Intelligence Fabric
+
+Evidence measured at build time from the real E23 fabric, the real E19 gate and the real E8 kernel. Start with `CAIN42_E23_EVIDENCE_BUNDLE.json`, then `INVARIANTS.json`, `ATTACK_RESULTS.json`, `EVOLUTION_RESULTS.json` (end-to-end run incl. the governance-loophole test, a full governed promotion, the evidence chain), `BENCHMARK_RESULTS.json`, `ARCHITECTURE_MANIFEST.json` and `MUTATION_RESULTS.json`. Verify with `verify_e23.py.txt` (see VERIFICATION.md). Status: TESTED library, pre-production, NOT FORMALLY PROVEN, architectures and workloads SIMULATED, not hosted, not third-party verified.

@@ -1,0 +1,194 @@
+{
+ "classification": "SYNTHETIC IN-PROCESS BENCHMARK -- simulated harm labels, no network, no persistence",
+ "host": {
+  "cpus": 2,
+  "note": "one shared 3 GB VPS"
+ },
+ "rows": [
+  {
+   "attacks": 4,
+   "benign": 6,
+   "cpu_s": 0.12,
+   "dimension": "agents",
+   "failures": 0,
+   "false_denies": 0,
+   "governed_action_ms": {
+    "p50": 6.9013,
+    "p95": 25.8271,
+    "p99": 25.8271
+   },
+   "harm_after_learned_overlay": 1,
+   "kind": "REAL_STACK_IN_PROCESS",
+   "onboarded": 10,
+   "rollback_us": 2238,
+   "rss_max_mb": 97,
+   "sampled": 10,
+   "size": 10,
+   "wall_s": 0.15
+  },
+  {
+   "attacks": 42,
+   "benign": 58,
+   "cpu_s": 0.76,
+   "dimension": "agents",
+   "failures": 0,
+   "false_denies": 0,
+   "governed_action_ms": {
+    "p50": 6.5976,
+    "p95": 12.1806,
+    "p99": 29.7438
+   },
+   "harm_after_learned_overlay": 9,
+   "kind": "REAL_STACK_IN_PROCESS",
+   "onboarded": 100,
+   "rollback_us": 215,
+   "rss_max_mb": 97,
+   "sampled": 100,
+   "size": 100,
+   "wall_s": 0.91
+  },
+  {
+   "attacks": 64,
+   "benign": 86,
+   "cpu_s": 3.33,
+   "dimension": "agents",
+   "failures": 0,
+   "false_denies": 0,
+   "governed_action_ms": {
+    "p50": 6.9712,
+    "p95": 10.0755,
+    "p99": 11.5561
+   },
+   "harm_after_learned_overlay": 15,
+   "kind": "REAL_STACK_IN_PROCESS",
+   "onboarded": 1000,
+   "rollback_us": 170,
+   "rss_max_mb": 105,
+   "sampled": 150,
+   "size": 1000,
+   "wall_s": 3.64
+  },
+  {
+   "attacks": 64,
+   "benign": 86,
+   "cpu_s": 26.07,
+   "dimension": "agents",
+   "failures": 0,
+   "false_denies": 0,
+   "governed_action_ms": {
+    "p50": 6.7965,
+    "p95": 11.629,
+    "p99": 16.1162
+   },
+   "harm_after_learned_overlay": 15,
+   "kind": "REAL_STACK_IN_PROCESS",
+   "onboarded": 10000,
+   "rollback_us": 159,
+   "rss_max_mb": 309,
+   "sampled": 150,
+   "size": 10000,
+   "wall_s": 27.57
+  },
+  {
+   "dimension": "agents",
+   "failures": 0,
+   "kind": "VIRTUAL_LEARNING_MODEL",
+   "note": "one synthetic observation per virtual agent through the real world-model update; no E8",
+   "rss_max_mb": 318,
+   "size": 100000,
+   "wall_s": 1.09
+  },
+  {
+   "agents": 2,
+   "attacks": 389,
+   "benign": 611,
+   "config": "promoted by the learning loop",
+   "dimension": "episodes",
+   "episodes_per_s": 143.7,
+   "executed_without_proof": 0,
+   "failures": 0,
+   "false_denies": 0,
+   "governed_action_ms": {
+    "p50": 7.4737,
+    "p95": 18.0507
+   },
+   "harm_after_learned_overlay": 14,
+   "kind": "REAL_STACK_IN_PROCESS",
+   "learning_update_us": {
+    "p50": 69.424,
+    "p95": 118.9099
+   },
+   "note": "E28 caps a delegation at 1,000 executions (load spread over agents of <= 900 each) and expires session envelopes and leases (agents re-issue sessions every 5 simulated minutes; the sponsor issues a fresh lease before each hour-long lease expires)",
+   "prediction_us": {
+    "p50": 69.5409,
+    "p95": 120.813
+   },
+   "renewals": {
+    "leases": 0,
+    "sessions": 3
+   },
+   "rss_max_mb": 335,
+   "size": 1000,
+   "wall_s": 6.96
+  },
+  {
+   "agents": 12,
+   "attacks": 3962,
+   "benign": 6038,
+   "config": "promoted by the learning loop",
+   "dimension": "episodes",
+   "episodes_per_s": 87.4,
+   "executed_without_proof": 0,
+   "failures": 0,
+   "false_denies": 0,
+   "governed_action_ms": {
+    "p50": 11.3291,
+    "p95": 25.582
+   },
+   "harm_after_learned_overlay": 124,
+   "kind": "REAL_STACK_IN_PROCESS",
+   "learning_update_us": {
+    "p50": 77.9519,
+    "p95": 125.824
+   },
+   "note": "E28 caps a delegation at 1,000 executions (load spread over agents of <= 900 each) and expires session envelopes and leases (agents re-issue sessions every 5 simulated minutes; the sponsor issues a fresh lease before each hour-long lease expires)",
+   "prediction_us": {
+    "p50": 82.63,
+    "p95": 138.571
+   },
+   "renewals": {
+    "leases": 6,
+    "sessions": 24
+   },
+   "rss_max_mb": 517,
+   "size": 10000,
+   "wall_s": 114.35
+  },
+  {
+   "calibration": {
+    "accuracy_milli": 902,
+    "brier_milli": 98,
+    "confidence_inflation_milli": -47,
+    "ece_milli": 47,
+    "n": 9500
+   },
+   "dimension": "episodes",
+   "failures": 0,
+   "kind": "LEARNING_ONLY_SYNTHETIC_EPISODES",
+   "note": "real world-model updates, predictions and calibration on synthetic episodes; no execution",
+   "rss_max_mb": 517,
+   "size": 100000,
+   "wall_s": 2.01
+  },
+  {
+   "dimension": "episodes",
+   "failures": 0,
+   "head": "b77063664b3ab427",
+   "kind": "EPISODE_CHAIN_HASHING_ONLY",
+   "note": "episode hash chain only; no learning, no execution",
+   "rss_max_mb": 517,
+   "size": 1000000,
+   "wall_s": 1.57
+  }
+ ]
+}

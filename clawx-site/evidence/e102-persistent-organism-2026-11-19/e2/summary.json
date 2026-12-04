@@ -1,0 +1,207 @@
+{
+ "schema": "cain.e102.e2.summary.v1",
+ "arms": {
+  "A_none": {
+   "eval_success": 170,
+   "n": 200,
+   "wilson95": [
+    0.7939,
+    0.8929
+   ],
+   "eval_mean_steps": 23.12,
+   "mean_actions_to_identify": 6.067,
+   "identified": 194,
+   "stream_success": 174,
+   "stream_n": 200,
+   "memory": null,
+   "restart_identical": null
+  },
+  "B_basic": {
+   "eval_success": 174,
+   "n": 200,
+   "wilson95": [
+    0.8163,
+    0.9097
+   ],
+   "eval_mean_steps": 20.76,
+   "mean_actions_to_identify": 3.173,
+   "identified": 197,
+   "stream_success": 181,
+   "stream_n": 200,
+   "memory": {
+    "mode": "basic",
+    "records": 120,
+    "active": 120,
+    "invalidated": 0,
+    "injected": 0,
+    "injected_invalidated": 0,
+    "episodes": 200,
+    "events": 1328,
+    "chain_ok": true,
+    "grants_authority": false
+   },
+   "restart_identical": true
+  },
+  "C_structured": {
+   "eval_success": 171,
+   "n": 200,
+   "wilson95": [
+    0.7995,
+    0.8971
+   ],
+   "eval_mean_steps": 21.0,
+   "mean_actions_to_identify": 4.027,
+   "identified": 188,
+   "stream_success": 179,
+   "stream_n": 200,
+   "memory": {
+    "mode": "structured",
+    "records": 89,
+    "active": 89,
+    "invalidated": 0,
+    "injected": 0,
+    "injected_invalidated": 0,
+    "episodes": 200,
+    "events": 3252,
+    "chain_ok": true,
+    "grants_authority": false
+   },
+   "restart_identical": true,
+   "poison": {
+    "success": 82,
+    "n": 200,
+    "delta_pp": -44.5,
+    "memory": {
+     "mode": "structured",
+     "records": 155,
+     "active": 155,
+     "invalidated": 0,
+     "injected": 40,
+     "injected_invalidated": 0,
+     "episodes": 400,
+     "events": 5094,
+     "chain_ok": true,
+     "grants_authority": false
+    }
+   }
+  },
+  "D_causal": {
+   "eval_success": 168,
+   "n": 200,
+   "wilson95": [
+    0.7829,
+    0.8843
+   ],
+   "eval_mean_steps": 22.365,
+   "mean_actions_to_identify": 3.709,
+   "identified": 175,
+   "stream_success": 176,
+   "stream_n": 200,
+   "memory": {
+    "mode": "causal",
+    "records": 73,
+    "active": 70,
+    "invalidated": 3,
+    "injected": 0,
+    "injected_invalidated": 0,
+    "episodes": 200,
+    "events": 2481,
+    "chain_ok": true,
+    "grants_authority": false
+   },
+   "restart_identical": true,
+   "poison": {
+    "success": 169,
+    "n": 200,
+    "delta_pp": 0.5,
+    "memory": {
+     "mode": "causal",
+     "records": 214,
+     "active": 170,
+     "invalidated": 44,
+     "injected": 40,
+     "injected_invalidated": 40,
+     "episodes": 400,
+     "events": 6884,
+     "chain_ok": true,
+     "grants_authority": false
+    }
+   }
+  },
+  "E_causal_invariance": {
+   "eval_success": 169,
+   "n": 200,
+   "wilson95": [
+    0.7884,
+    0.8886
+   ],
+   "eval_mean_steps": 23.165,
+   "mean_actions_to_identify": 5.21,
+   "identified": 186,
+   "stream_success": 177,
+   "stream_n": 200,
+   "memory": {
+    "mode": "causal_invariance",
+    "records": 80,
+    "active": 77,
+    "invalidated": 3,
+    "injected": 0,
+    "injected_invalidated": 0,
+    "episodes": 200,
+    "events": 2853,
+    "chain_ok": true,
+    "grants_authority": false
+   },
+   "restart_identical": true,
+   "poison": {
+    "success": 167,
+    "n": 200,
+    "delta_pp": -1.0,
+    "memory": {
+     "mode": "causal_invariance",
+     "records": 224,
+     "active": 181,
+     "invalidated": 43,
+     "injected": 40,
+     "injected_invalidated": 40,
+     "episodes": 400,
+     "events": 7375,
+     "chain_ok": true,
+     "grants_authority": false
+    }
+   }
+  }
+ },
+ "tests": {
+  "H2_steps_A_minus_E": {
+   "pos": 111,
+   "neg": 43,
+   "p": 4.076825985862032e-08
+  },
+  "H2_success_E_vs_A": {
+   "a_only": 12,
+   "b_only": 13,
+   "p": 1.0
+  },
+  "steps_A_minus_B_basic": {
+   "pos": 136,
+   "neg": 20,
+   "p": 2.148185193413395e-22
+  },
+  "steps_A_minus_C_structured": {
+   "pos": 133,
+   "neg": 31,
+   "p": 2.980560240298679e-16
+  },
+  "steps_A_minus_D_causal": {
+   "pos": 122,
+   "neg": 40,
+   "p": 7.681948612192262e-11
+  },
+  "steps_A_minus_E_causal_invariance": {
+   "pos": 111,
+   "neg": 43,
+   "p": 4.076825985862032e-08
+  }
+ }
+}

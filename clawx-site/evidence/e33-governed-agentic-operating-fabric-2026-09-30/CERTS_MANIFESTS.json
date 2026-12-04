@@ -1,0 +1,155 @@
+{
+ "certificates": [
+  {
+   "body": {
+    "claims": {
+     "authorization_verified": true,
+     "execution_boundary_verified": true,
+     "identity_verified": true,
+     "proof_generated": true,
+     "revocation_tested": true
+    },
+    "grants_authority": false,
+    "not_after": 2593000025,
+    "scope": [
+     "docs/",
+     "db/",
+     "mail/",
+     "svc/"
+    ],
+    "subject": "cid_98fef634fe6c83fecf23269924e38467",
+    "untested": [
+     "conformance_passed",
+     "evidence_verified",
+     "protocol_adapter_tested",
+     "recovery_tested"
+    ]
+   },
+   "pub": "5NGUQv9cm48qq8sYadw3emAJSze8AplgwDtqARpBGjs=",
+   "signature_b64": "fkDTU6g7kgo3z1XxE37lupIp618p6zIsba21RR4euLaZoIE/TCxBGkeNHcza5aiWeJKOl08yo0+7VPOh0vWvDQ=="
+  }
+ ],
+ "discovery": [
+  {
+   "body": {
+    "endpoint": "inprocess://policy",
+    "kind": "policy",
+    "operator": "cain"
+   },
+   "signature_b64": "t1wn+ccHV4yQ3HbGVBOajmVh94eFaSykLZDce9j+WeG3E+WiOk5H/4WdKh49x8XidvX83lGlzW3/kDkNoWvVAw=="
+  },
+  {
+   "body": {
+    "endpoint": "inprocess://identity",
+    "kind": "identity",
+    "operator": "cain"
+   },
+   "signature_b64": "nDCpnCDDf4Eh7FExX4gUkfnte7Cz6RKzCibwYY3nbkw4zyscDe9fYSd+mxN3jIy3R30AXm66mam/rWKyYFGDAw=="
+  },
+  {
+   "body": {
+    "endpoint": "inprocess://verification",
+    "kind": "verification",
+    "operator": "cain"
+   },
+   "signature_b64": "e+Rx0KrQdTGWnqIKQQA4qdkepPCZ2Twv0RRybH5xfNCXvo0W71ILAfgyRRf1pdORThZwborKlzVZKCtySC4oAA=="
+  },
+  {
+   "body": {
+    "endpoint": "inprocess://proof",
+    "kind": "proof",
+    "operator": "cain"
+   },
+   "signature_b64": "D7KMMmdJQPmTc88MMo4a4V261H2QJtkvvbRGMeyKDZdHzE8XZd/Jb33lWxBmRxkaIXQfWxSx9qrFkWuTDqKXAg=="
+  },
+  {
+   "body": {
+    "endpoint": "inprocess://conformance",
+    "kind": "conformance",
+    "operator": "cain"
+   },
+   "signature_b64": "vam0QZ5Bm4FhRc67AT1hdvA6oruFoTnBSG5a7UAkG0NPbHeZTnXqUStboc9DLzJ4QJlVmKuOysuDCtZ0nOfXBw=="
+  },
+  {
+   "body": {
+    "endpoint": "inprocess://trust_domain",
+    "kind": "trust_domain",
+    "operator": "cain"
+   },
+   "signature_b64": "uVPzIHKc+sytUoZmHaReBQfu67kQJknfuGIF1iUm+vaF8ldw7itbcnYb5eMgKBcwxjqLkAZPPuN4nIYIKhHVAQ=="
+  },
+  {
+   "body": {
+    "endpoint": "inprocess://enforcement_boundary",
+    "kind": "enforcement_boundary",
+    "operator": "cain"
+   },
+   "signature_b64": "cz9/JfsJeyGmachFCv5/9GZmXfiz0XMHEA5TUBpPgsjGB4oSy1o7OihuzK/I8jFSP1/k6KLgO6oabxM0RQuXAg=="
+  },
+  {
+   "body": {
+    "endpoint": "inprocess://incident",
+    "kind": "incident",
+    "operator": "cain"
+   },
+   "signature_b64": "Nh+JhDqXEyi7sRcG9ao5CuxrKoRIHONBHVbiyWS1Rk5N94ZQQIhcNV7GwIV6FCESfjF258C1/SYG9dH4Q/Z0AA=="
+  }
+ ],
+ "manifests": [
+  {
+   "body": {
+    "capabilities": [
+     "read",
+     "write"
+    ],
+    "delegation_rules": [
+     "E28 attenuation"
+    ],
+    "enforcement_paths": [
+     "E33->E8"
+    ],
+    "evidence_capabilities": [
+     "E31 proofs",
+     "event chain"
+    ],
+    "governance_boundaries": [
+     "E25/E8 in-process"
+    ],
+    "identity": "cid_98fef634fe6c83fecf23269924e38467",
+    "limitations": [
+     "An in-process TESTED library; not hosted; the operation kernel is not wired into the gateway, MCPGate or the clusters. The sidecar runs locally over stdio against a reference world.",
+     "Adapters are E25 reference adapters; no network wire implementation of any protocol; workflow engines, enterprise automation and physical/robotic systems are UNKNOWN or refused.",
+     "The Governance Cloud is architecture only (NOT DEPLOYED); Go, REST and gRPC SDKs are NOT IMPLEMENTED."
+    ],
+    "model": "reference",
+    "policy_capabilities": [
+     "E32 overlay"
+    ],
+    "proof_capabilities": [
+     "E31"
+    ],
+    "protocols": [
+     "a2a",
+     "browser",
+     "cloud_api",
+     "collaboration",
+     "database",
+     "event_bus"
+    ],
+    "revocation": [
+     "E28 cascade"
+    ],
+    "runtime": "reference",
+    "unknown_states": [
+     "world_state",
+     "hardware_attestation"
+    ]
+   },
+   "pub": "5NGUQv9cm48qq8sYadw3emAJSze8AplgwDtqARpBGjs=",
+   "signature_b64": "RiTI7EtAbJ4rzV2Lh2vEJJRtOH5yRAe3Mgrnr9rlVovnNfEWFUWKrRemHKcc0EJ7tAga+EUplKvTXsoS3iAABQ=="
+  }
+ ],
+ "trusted_operators": {
+  "cain": "bxDS2Wf2ii7h2SMXNq5av1Wcggs38qEIrigdkgkYYbU="
+ }
+}

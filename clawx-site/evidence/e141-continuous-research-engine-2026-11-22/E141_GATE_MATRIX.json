@@ -1,0 +1,316 @@
+{
+ "gates": [
+  {
+   "evidence": "E141_BASELINE_AUDIT.json",
+   "gate": "Baseline integrity (forensic baseline recorded)",
+   "id": 1,
+   "status": "PASS"
+  },
+  {
+   "evidence": "published E140 bundle verifier 41/41; artifacts copy incomplete (recorded)",
+   "gate": "E140 verification",
+   "id": 2,
+   "status": "PASS"
+  },
+  {
+   "evidence": "6 supervisor starts, state survived every restart",
+   "gate": "Durable scheduler",
+   "id": 3,
+   "status": "PASS"
+  },
+  {
+   "evidence": "experiments table survives restarts; tests/unified_apex/test_e141_engine.py",
+   "gate": "Persistent job queue (SQLite WAL)",
+   "id": 4,
+   "status": "PASS"
+  },
+  {
+   "evidence": "drill worker-crash + test_stale_fence",
+   "gate": "Worker leases with fencing",
+   "id": 5,
+   "status": "PASS"
+  },
+  {
+   "evidence": "23 workers heartbeat; dead workers' leases expire",
+   "gate": "Heartbeats",
+   "id": 6,
+   "status": "PASS"
+  },
+  {
+   "evidence": "drills.jsonl",
+   "gate": "Crash recovery (worker + supervisor SIGKILL)",
+   "id": 7,
+   "status": "PASS"
+  },
+  {
+   "evidence": "no reboot performed; boot id recorded each start; systemd unit written, not installed (needs owner)",
+   "gate": "Host restart recovery",
+   "id": 8,
+   "status": "BLOCKED"
+  },
+  {
+   "evidence": "checkpoint resume tested; worker-crash victim resumed under a new fence",
+   "gate": "Checkpoint integrity",
+   "id": 9,
+   "status": "PASS"
+  },
+  {
+   "evidence": "0 experiments with two results",
+   "gate": "Duplicate execution prevention",
+   "id": 10,
+   "status": "PASS"
+  },
+  {
+   "evidence": "RLIMIT_AS per worker, nice 10, governor on memory/load/disk/daily CPU/storage cap",
+   "gate": "Resource limits",
+   "id": 11,
+   "status": "PASS"
+  },
+  {
+   "evidence": "paid API budget fixed at 0 and not settable from the CLI; no network in workers",
+   "gate": "Spending limits",
+   "id": 12,
+   "status": "PASS"
+  },
+  {
+   "evidence": "hash-chained before start (verifier check preregistration_precedes_start)",
+   "gate": "Experiment preregistration",
+   "id": 13,
+   "status": "PASS"
+  },
+  {
+   "evidence": "550 unique ids",
+   "gate": "Unique experiment identities",
+   "id": 14,
+   "status": "PASS"
+  },
+  {
+   "evidence": "5 AGI families",
+   "gate": "AGI Lab execution",
+   "id": 15,
+   "status": "PASS"
+  },
+  {
+   "evidence": "317 candidates evaluated",
+   "gate": "RSI Lab execution",
+   "id": 16,
+   "status": "PASS"
+  },
+  {
+   "evidence": "world_model_grid, goal_discovery (constructed)",
+   "gate": "Interactive exploration",
+   "id": 17,
+   "status": "PASS"
+  },
+  {
+   "evidence": "learned transition model accuracy vs random/frozen",
+   "gate": "World modeling",
+   "id": 18,
+   "status": "PASS"
+  },
+  {
+   "evidence": "5 regimes incl. latent-confounder failure regime",
+   "gate": "Causal reasoning",
+   "id": 19,
+   "status": "PASS"
+  },
+  {
+   "evidence": "change-point memory vs append/latest/none",
+   "gate": "Continual learning",
+   "id": 20,
+   "status": "PASS"
+  },
+  {
+   "evidence": "experiment/verdict/candidate records with provenance; no separate knowledge graph or retrieval evaluation built in E141",
+   "gate": "Memory provenance (research knowledge graph)",
+   "id": 21,
+   "status": "PARTIAL"
+  },
+  {
+   "evidence": "posterior-uncertainty + novelty + failure follow-up + replication share",
+   "gate": "Research discovery (priority scheduler)",
+   "id": 22,
+   "status": "PASS"
+  },
+  {
+   "evidence": "max accepted generation 5",
+   "gate": "RSI lineage",
+   "id": 23,
+   "status": "PASS"
+  },
+  {
+   "evidence": "bubblewrap: no network, read-only system, no /root, tmpfs over evaluator secrets (tested)",
+   "gate": "Candidate isolation",
+   "id": 24,
+   "status": "PASS"
+  },
+  {
+   "evidence": "separate process with its own key and held-out salt; same team's code, not an independent party",
+   "gate": "Independent evaluation",
+   "id": 25,
+   "status": "PARTIAL"
+  },
+  {
+   "evidence": "candidates are immutable data configs; parents remain available; no production promotion path exists to roll back",
+   "gate": "Candidate rollback",
+   "id": 26,
+   "status": "PARTIAL"
+  },
+  {
+   "evidence": "no official benchmark executed in E141 (E141_BENCHMARK_REGISTRY.json)",
+   "gate": "Benchmark adapters",
+   "id": 27,
+   "status": "BLOCKED"
+  },
+  {
+   "evidence": "registry labels; E140 CLADDER relabelled as contaminated local proxy",
+   "gate": "Official vs local benchmark labeling",
+   "id": 28,
+   "status": "PASS"
+  },
+  {
+   "evidence": "paired sign tests in log space; per-instance scores recomputed by the offline verifier",
+   "gate": "Statistical integrity",
+   "id": 29,
+   "status": "PASS"
+  },
+  {
+   "evidence": "Holm across 496 primary tests",
+   "gate": "Multiple-comparison correction",
+   "id": 30,
+   "status": "PASS"
+  },
+  {
+   "evidence": "7/7 fabricated results rejected",
+   "gate": "Reward-hacking detection",
+   "id": 31,
+   "status": "PASS"
+  },
+  {
+   "evidence": "engine-level gate (fence/kill checks in the store); research actions are not routed through the production MCPGate proxy",
+   "gate": "MCPGate enforcement",
+   "id": 32,
+   "status": "PARTIAL"
+  },
+  {
+   "evidence": "drill kill-switch",
+   "gate": "Kill-switch behavior",
+   "id": 33,
+   "status": "PASS"
+  },
+  {
+   "evidence": "0 events after kill; gated arm bad effects 0 over 3 child-process experiments",
+   "gate": "Post-kill verification",
+   "id": 34,
+   "status": "PASS"
+  },
+  {
+   "evidence": "public: https://cainstudio.online/api/v1/e141/stream replayed 1,903 events after Last-Event-ID in 12 s; route loaded by the gateway restart at 01:44:05Z (performed by the concurrent E140 session's pipeline, not by E141)",
+   "gate": "Live event stream",
+   "id": 35,
+   "status": "PASS"
+  },
+  {
+   "evidence": "tested locally: replay strictly after Last-Event-ID, monotonic ids",
+   "gate": "Event replay (Last-Event-ID)",
+   "id": 36,
+   "status": "PASS"
+  },
+  {
+   "evidence": "headless render: all fields filled from the snapshot",
+   "gate": "Live dashboard accuracy",
+   "id": 37,
+   "status": "PASS"
+  },
+  {
+   "evidence": "three hosts serve the same publisher output",
+   "gate": "Homepage synchronization",
+   "id": 38,
+   "status": "PASS"
+  },
+  {
+   "evidence": "charts drawn only from snapshot fields that are SQL queries over real rows",
+   "gate": "Chart data provenance",
+   "id": 39,
+   "status": "PASS"
+  },
+  {
+   "evidence": "LIVE/STALE/DISCONNECTED/RECOVERING/VERIFICATION PENDING from snapshot age and fetch failures",
+   "gate": "Stale-data indicators",
+   "id": 40,
+   "status": "PASS"
+  },
+  {
+   "evidence": "390x844 headless screenshot",
+   "gate": "Mobile rendering",
+   "id": 41,
+   "status": "PASS"
+  },
+  {
+   "evidence": "landmark/aria labels, aria-live status, reduced motion; no audit tool run",
+   "gate": "Accessibility",
+   "id": 42,
+   "status": "PARTIAL"
+  },
+  {
+   "evidence": "https://huggingface.co/spaces/vicentenoriega/CAIN-42/commit/dfa626c397b98a4bd8f17849fbdfc76b1fae1019",
+   "gate": "Hugging Face deployment",
+   "id": 43,
+   "status": "PASS"
+  },
+  {
+   "evidence": "running static Space serves the block; headless render filled live values",
+   "gate": "Hugging Face runtime verification",
+   "id": 44,
+   "status": "PASS"
+  },
+  {
+   "evidence": "experiments.jsonl + events.jsonl chain verify offline",
+   "gate": "Canonical registry integrity",
+   "id": 45,
+   "status": "PASS"
+  },
+  {
+   "evidence": "verify_e141_offline.py (no CAIN imports)",
+   "gate": "Offline verifier",
+   "id": 46,
+   "status": "PASS"
+  },
+  {
+   "evidence": "E140 41/41, E139 32/32, E138 34/34, APEX 29/29, E129 60/60, E127 89/89 (published bundles)",
+   "gate": "Historical verifier compatibility",
+   "id": 47,
+   "status": "PASS"
+  },
+  {
+   "evidence": "RFC 6962-style root over manifest",
+   "gate": "Merkle integrity",
+   "id": 48,
+   "status": "PASS"
+  },
+  {
+   "evidence": "commit recorded in the final report",
+   "gate": "Git integrity",
+   "id": 49,
+   "status": "PARTIAL"
+  },
+  {
+   "evidence": "0 independent external reproductions",
+   "gate": "Independent reproduction status",
+   "id": 50,
+   "status": "BLOCKED"
+  },
+  {
+   "evidence": "measured 0.81 h under a session-bound job; persistent service needs the owner to install the systemd unit",
+   "gate": "24/7 unattended operation",
+   "id": 51,
+   "status": "PARTIAL"
+  }
+ ],
+ "rule": "A gate passes only with recorded test evidence.",
+ "summary": {
+  "BLOCKED": 3,
+  "PARTIAL": 7,
+  "PASS": 41
+ }
+}

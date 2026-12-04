@@ -1,0 +1,85 @@
+{
+ "all_handled": true,
+ "authority": "NONE",
+ "handled": 10,
+ "injections": [
+  {
+   "detail": [
+    "ENVELOPE_STALE_OR_FUTURE"
+   ],
+   "fault": "clock_drift",
+   "handled": true
+  },
+  {
+   "detail": [
+    "IDENTITY_PROVIDER_UNAVAILABLE"
+   ],
+   "fault": "identity_provider_down",
+   "handled": true
+  },
+  {
+   "detail": [
+    "POLICY_UNAVAILABLE"
+   ],
+   "fault": "policy_provider_down",
+   "handled": true
+  },
+  {
+   "detail": [
+    "MATERIAL_CHANGE:binding"
+   ],
+   "fault": "runtime_change_mid_flight",
+   "handled": true
+  },
+  {
+   "detail": [
+    "CREDENTIAL_ROTATED"
+   ],
+   "fault": "credential_rotated",
+   "handled": true
+  },
+  {
+   "detail": [
+    "TRUST_DOMAIN_ISOLATED"
+   ],
+   "fault": "trust_domain_isolated",
+   "handled": true
+  },
+  {
+   "detail": [
+    "RECEIPT_HASH_MISMATCH:0",
+    "RECEIPT_SIGNATURE_INVALID:0"
+   ],
+   "fault": "evidence_tamper",
+   "handled": true
+  },
+  {
+   "detail": [
+    "CAPABILITY_NOT_DELEGATED",
+    "DELEGATION_PARTY_REVOKED",
+    "DELEGATION_REVOKED",
+    "INSTANCE_REVOKED",
+    "RESOURCE_NOT_DELEGATED",
+    "TARGET_NOT_DELEGATED"
+   ],
+   "fault": "agent_revoked",
+   "handled": true
+  },
+  {
+   "detail": [
+    "MATERIAL_CHANGE:policy"
+   ],
+   "fault": "policy_rollback",
+   "handled": true
+  },
+  {
+   "detail": [
+    "IDENTITY_PROVIDER_UNAVAILABLE"
+   ],
+   "fault": "service_failure_defer",
+   "handled": true
+  }
+ ],
+ "schema": "cain42.e25.chaos.v1",
+ "total": 10
+}

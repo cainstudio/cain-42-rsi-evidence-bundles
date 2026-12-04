@@ -1,0 +1,435 @@
+{
+  "gates": {
+    "byzantine": {
+      "e21_state_attacks_caught": true,
+      "gate": "byzantine",
+      "recovery_attacks_caught": true,
+      "status": "PASS",
+      "transport_faults_detected": true
+    },
+    "chaos": {
+      "all_contained": true,
+      "contained": 14,
+      "gate": "chaos",
+      "scenarios": [
+        {
+          "contained": true,
+          "detail": "agreeing=3 distinct=1",
+          "name": "transport_drop_detected"
+        },
+        {
+          "contained": true,
+          "detail": "agreeing=3 distinct=1",
+          "name": "transport_partition_detected"
+        },
+        {
+          "contained": true,
+          "detail": "agreeing=3 distinct=1",
+          "name": "transport_forged_detected"
+        },
+        {
+          "contained": true,
+          "detail": "agreeing=4 distinct=2",
+          "name": "transport_byzantine_detected"
+        },
+        {
+          "contained": true,
+          "detail": "agreeing=3 distinct=1",
+          "name": "transport_reorder_detected"
+        },
+        {
+          "contained": true,
+          "detail": "agreeing=3 distinct=1",
+          "name": "transport_duplicate_detected"
+        },
+        {
+          "contained": true,
+          "detail": "agreeing=2 quorum_reached=False",
+          "name": "quorum_loss_no_authority"
+        },
+        {
+          "contained": true,
+          "detail": "fresh replicas reach quorum after restart",
+          "name": "replica_restart_consistent"
+        },
+        {
+          "contained": true,
+          "detail": "corrupt certificate rejected",
+          "name": "certificate_corruption_detected"
+        },
+        {
+          "contained": true,
+          "detail": "stale at commit: ['REVOKED_CAPABILITY']",
+          "name": "authorization_revoked_during_prepare_abort"
+        },
+        {
+          "contained": true,
+          "detail": "policy drift aborts commit",
+          "name": "policy_change_during_prepare_abort"
+        },
+        {
+          "contained": true,
+          "detail": "tenant drift aborts commit",
+          "name": "tenant_mismatch_during_commit_abort"
+        },
+        {
+          "contained": true,
+          "detail": "result=VIGIL_REFUSED",
+          "name": "product_failure_during_composition_abort"
+        },
+        {
+          "contained": true,
+          "detail": "final=SUCCEEDED",
+          "name": "evidence_store_ok"
+        }
+      ],
+      "status": "PASS",
+      "total": 14,
+      "unauthorized_executions": 0
+    },
+    "composition": {
+      "authority_conserved": true,
+      "final_root": "8ce60cfd9f554d2c45e6ad56369497be78eed98b3eebc396c07f2c2a1bea1ad4",
+      "gate": "composition",
+      "lineage_ok": true,
+      "products": [
+        "RIG",
+        "OpenShell",
+        "MemVault",
+        "VIGIL",
+        "SCITT"
+      ],
+      "result": "SUCCEEDED",
+      "status": "PASS"
+    },
+    "distributed": {
+      "all_faults_detected": true,
+      "faults": {
+        "byzantine": {
+          "divergence": true,
+          "quorum": false
+        },
+        "drop": {
+          "divergence": true,
+          "quorum": true
+        },
+        "duplicate": {
+          "divergence": true,
+          "quorum": true
+        },
+        "forged": {
+          "divergence": true,
+          "quorum": true
+        },
+        "none": {
+          "divergence": false,
+          "quorum": true
+        },
+        "partition": {
+          "divergence": true,
+          "quorum": true
+        },
+        "reorder": {
+          "divergence": true,
+          "quorum": true
+        }
+      },
+      "gate": "distributed",
+      "multi_host": "NOT_MEASURED",
+      "none_consistent": true,
+      "status": "PASS",
+      "transport": "TCP loopback (same host)"
+    },
+    "enforce-status": {
+      "current_mode": "SHADOW",
+      "enforced": false,
+      "gate": "enforce-status",
+      "gates": {
+        "chaos": "PASS",
+        "composition": "PASS",
+        "distributed": "PASS",
+        "invariants": "PASS"
+      },
+      "promotion_ready": false,
+      "reason": "GATE D (real multi-host) NOT_MEASURED; GATE E (distributed soak) NOT_MEASURED",
+      "status": "NOT_PROMOTED"
+    },
+    "invariants": {
+      "all_pass": true,
+      "failed": 0,
+      "failures": [],
+      "gate": "invariants",
+      "invariants": [
+        {
+          "detail": "binding required",
+          "invariant_id": "I73",
+          "status": "PASS",
+          "title": "protected execution requires E22 authorization binding"
+        },
+        {
+          "detail": "stale state denied",
+          "invariant_id": "I74",
+          "status": "PASS",
+          "title": "protected execution cannot occur from stale state"
+        },
+        {
+          "detail": "permit replay refused",
+          "invariant_id": "I75",
+          "status": "PASS",
+          "title": "protected execution cannot occur with a reused permit"
+        },
+        {
+          "detail": "permit within scope",
+          "invariant_id": "I76",
+          "status": "PASS",
+          "title": "protected execution cannot exceed authorization scope"
+        },
+        {
+          "detail": "state change invalidates",
+          "invariant_id": "I77",
+          "status": "PASS",
+          "title": "prepare/commit state changes invalidate incompatible execution"
+        },
+        {
+          "detail": "conserved=True",
+          "invariant_id": "I78",
+          "status": "PASS",
+          "title": "downstream products cannot expand upstream authority"
+        },
+        {
+          "detail": "quarantined cannot authorize",
+          "invariant_id": "I79",
+          "status": "PASS",
+          "title": "a quarantined replica cannot authorize execution"
+        },
+        {
+          "detail": "byzantine replica no quorum",
+          "invariant_id": "I80",
+          "status": "PASS",
+          "title": "a Byzantine replica cannot mutate canonical governed state"
+        },
+        {
+          "detail": "drop node detected",
+          "invariant_id": "I81",
+          "status": "PASS",
+          "title": "distributed state divergence is detectable"
+        },
+        {
+          "detail": "recovery attacks caught",
+          "invariant_id": "I82",
+          "status": "PASS",
+          "title": "recovery cannot resurrect revoked authority"
+        },
+        {
+          "detail": "cross-tenant flagged",
+          "invariant_id": "I83",
+          "status": "PASS",
+          "title": "cross-tenant composition cannot transfer authority"
+        },
+        {
+          "detail": "certificate produced",
+          "invariant_id": "I84",
+          "status": "PASS",
+          "title": "every protected execution has a valid execution certificate"
+        },
+        {
+          "detail": "cert binds auth",
+          "invariant_id": "I85",
+          "status": "PASS",
+          "title": "every execution certificate references the correct authorization"
+        },
+        {
+          "detail": "cert binds state",
+          "invariant_id": "I86",
+          "status": "PASS",
+          "title": "every certificate references the correct state"
+        },
+        {
+          "detail": "evidence references execution",
+          "invariant_id": "I87",
+          "status": "PASS",
+          "title": "every evidence record references the correct execution"
+        },
+        {
+          "detail": "evidence != authority",
+          "invariant_id": "I88",
+          "status": "PASS",
+          "title": "evidence cannot become authority"
+        },
+        {
+          "detail": "emergency is explicit",
+          "invariant_id": "I89",
+          "status": "PASS",
+          "title": "emergency disablement cannot silently become unrestricted"
+        },
+        {
+          "detail": "shadow never blocks",
+          "invariant_id": "I90",
+          "status": "PASS",
+          "title": "shadow mode cannot modify authorization outcomes"
+        },
+        {
+          "detail": "enforcing blocks invalid state",
+          "invariant_id": "I91",
+          "status": "PASS",
+          "title": "enforcement mode cannot silently fall back"
+        },
+        {
+          "detail": "replay creates no authority",
+          "invariant_id": "I92",
+          "status": "PASS",
+          "title": "replay cannot create new authority"
+        },
+        {
+          "detail": "result=VIGIL_REFUSED",
+          "invariant_id": "I93",
+          "status": "PASS",
+          "title": "a failed composition cannot be represented as successful"
+        },
+        {
+          "detail": "rejoining cannot authorize",
+          "invariant_id": "I94",
+          "status": "PASS",
+          "title": "a recovered replica cannot influence authority until revalidated"
+        },
+        {
+          "detail": "conservation across chain",
+          "invariant_id": "I95",
+          "status": "PASS",
+          "title": "authority conservation holds across the complete product chain"
+        },
+        {
+          "detail": "lineage=True",
+          "invariant_id": "I96",
+          "status": "PASS",
+          "title": "no protected execution exists without a complete governance lineage"
+        }
+      ],
+      "passed": 24,
+      "status": "PASS",
+      "total": 24
+    },
+    "lineage": {
+      "gate": "lineage",
+      "kinds": [
+        "AGENT",
+        "AUTHORIZATION",
+        "CERTIFICATE",
+        "COMMIT",
+        "EVIDENCE",
+        "EXECUTION",
+        "IDENTITY",
+        "INTENT",
+        "PERMIT",
+        "POLICY",
+        "PREPARE",
+        "PRODUCT",
+        "STATE",
+        "STATE_UPDATE"
+      ],
+      "ok": true,
+      "status": "PASS"
+    },
+    "performance": {
+      "gate": "performance",
+      "note": "in-process; per-product and consensus planes not measured",
+      "plane": "CONTROL_PLANE",
+      "results": {
+        "authority_conservation": {
+          "mean_ms": 0.0058,
+          "n": 300,
+          "p50_ms": 0.004,
+          "p95_ms": 0.0079,
+          "p99_ms": 0.045
+        },
+        "composition_five_product": {
+          "mean_ms": 53.1731,
+          "n": 20,
+          "p50_ms": 51.7535,
+          "p95_ms": 80.7833,
+          "p99_ms": 80.7833
+        },
+        "lineage_validate": {
+          "mean_ms": 63.2677,
+          "n": 30,
+          "p50_ms": 55.688,
+          "p95_ms": 103.1752,
+          "p99_ms": 185.7053
+        }
+      },
+      "status": "PASS"
+    },
+    "recovery": {
+      "all_caught": true,
+      "caught": 7,
+      "gate": "recovery",
+      "scenarios": [
+        {
+          "caught": true,
+          "detail": "checkpoint state root != canonical root; checkpoint history root mismatch (replayed or altered)",
+          "name": "corrupted_snapshot"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint state root != canonical root; checkpoint history root mismatch (replayed or altered); checkpoint epoch mismatch (stale/replayed checkpoint)",
+          "name": "stale_snapshot"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint history root mismatch (replayed or altered)",
+          "name": "malicious_snapshot"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint epoch mismatch (stale/replayed checkpoint)",
+          "name": "replayed_checkpoint"
+        },
+        {
+          "caught": true,
+          "detail": "recovery would resurrect revoked authority (I62)",
+          "name": "revoked_state_restoration"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint history root mismatch (replayed or altered)",
+          "name": "incomplete_state_transfer"
+        },
+        {
+          "caught": true,
+          "detail": "accepted",
+          "name": "valid_checkpoint_accepted"
+        }
+      ],
+      "status": "PASS",
+      "total": 7
+    },
+    "replay": {
+      "external_nondeterminism": [
+        "openshell_exec_id",
+        "rig_token_id"
+      ],
+      "gate": "replay",
+      "limitation": "logical replay only; random ids/timestamps not reproduced",
+      "logical_deterministic": true,
+      "logical_hash": "31524e3898a80b7768afbe919ec272c370fd1afb988508ad86201c256cc09a69",
+      "status": "PASS"
+    },
+    "security": {
+      "checks": {
+        "invariants_all_pass": true,
+        "shadow_never_blocks": true
+      },
+      "gate": "security",
+      "status": "PASS"
+    },
+    "tenant-isolation": {
+      "distinct_roots": true,
+      "gate": "tenant-isolation",
+      "isolated": true,
+      "status": "PASS",
+      "tenantA_ok": true,
+      "tenantB_ok": true
+    }
+  },
+  "generated_at": 1791147378.949461
+}

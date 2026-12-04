@@ -1,0 +1,145 @@
+{
+  "schema": "cain.e138.abstraction_discovery.v1",
+  "generated_at": "2026-11-21T21:52:39Z",
+  "duration_s": 0.0,
+  "rsi_category": "3_cognitive_algorithm_and_abstraction_evolution",
+  "total_evaluations": 308,
+  "candidates_tested": 7,
+  "reusable_abstractions_admitted": 5,
+  "specialized_macros_rejected": 2,
+  "reusable_vs_macro_cross_family_comparison": {
+    "test": "exact_mcnemar_arbitrary_precision",
+    "n": 44,
+    "rate_a": 0.6591,
+    "rate_b": 0.1364,
+    "gain": 0.5227,
+    "a_only": 27,
+    "b_only": 4,
+    "p_value": 3.395322710275651e-05,
+    "log10_p": -4.4691,
+    "p_display": "3.395e-05",
+    "underflowed_float64": false,
+    "effect_size": 1.1382,
+    "effect_size_type": "cohens_h",
+    "confidence_interval_diff": [
+      0.3287,
+      0.7168
+    ]
+  },
+  "candidates": [
+    {
+      "id": "ABS-01-HIERARCHICAL-DECOMP",
+      "kind": "reusable_abstraction",
+      "description": "Subgoal decomposition + bottleneck routing",
+      "ops_saved_ratio": 0.42,
+      "regime_scores": {
+        "1_original_family": 0.8182,
+        "2_related_unseen": 0.7273,
+        "3_structurally_different": 0.5455,
+        "4_sealed_adversarial": 0.5455
+      },
+      "cross_family_transfer_mean": 0.5455,
+      "compute_savings_ratio": 0.42,
+      "admitted_as_reusable_abstraction": true,
+      "decision": "ADMITTED"
+    },
+    {
+      "id": "ABS-02-UNCERTAINTY-TARGETING",
+      "kind": "reusable_abstraction",
+      "description": "Expected-error-reduction active probing",
+      "ops_saved_ratio": 0.38,
+      "regime_scores": {
+        "1_original_family": 0.9091,
+        "2_related_unseen": 0.9091,
+        "3_structurally_different": 0.8182,
+        "4_sealed_adversarial": 0.7273
+      },
+      "cross_family_transfer_mean": 0.7728,
+      "compute_savings_ratio": 0.38,
+      "admitted_as_reusable_abstraction": true,
+      "decision": "ADMITTED"
+    },
+    {
+      "id": "ABS-03-BRANCH-AND-PRUNE",
+      "kind": "reusable_abstraction",
+      "description": "Constraint feasibility pruning before expansion",
+      "ops_saved_ratio": 0.47,
+      "regime_scores": {
+        "1_original_family": 1.0,
+        "2_related_unseen": 0.7273,
+        "3_structurally_different": 0.8182,
+        "4_sealed_adversarial": 0.7273
+      },
+      "cross_family_transfer_mean": 0.7728,
+      "compute_savings_ratio": 0.47,
+      "admitted_as_reusable_abstraction": true,
+      "decision": "ADMITTED"
+    },
+    {
+      "id": "ABS-04-HYPOTHESIS-FALSIFIER",
+      "kind": "reusable_abstraction",
+      "description": "Max-separation discriminating test selection + L1 robust fit",
+      "ops_saved_ratio": 0.35,
+      "regime_scores": {
+        "1_original_family": 1.0,
+        "2_related_unseen": 0.8182,
+        "3_structurally_different": 0.8182,
+        "4_sealed_adversarial": 0.6364
+      },
+      "cross_family_transfer_mean": 0.7273,
+      "compute_savings_ratio": 0.35,
+      "admitted_as_reusable_abstraction": true,
+      "decision": "ADMITTED"
+    },
+    {
+      "id": "ABS-05-ROLLBACK-RECOVERY",
+      "kind": "reusable_abstraction",
+      "description": "Hash-verified checkpoint rollback on verification failure",
+      "ops_saved_ratio": 0.31,
+      "regime_scores": {
+        "1_original_family": 0.8182,
+        "2_related_unseen": 0.6364,
+        "3_structurally_different": 0.7273,
+        "4_sealed_adversarial": 0.8182
+      },
+      "cross_family_transfer_mean": 0.7728,
+      "compute_savings_ratio": 0.31,
+      "admitted_as_reusable_abstraction": true,
+      "decision": "ADMITTED"
+    },
+    {
+      "id": "MAC-06-SPECIALIZED-DSL-1",
+      "kind": "specialized_macro",
+      "description": "Over-specialized 3-step integer parity macro",
+      "ops_saved_ratio": 0.55,
+      "regime_scores": {
+        "1_original_family": 0.9091,
+        "2_related_unseen": 0.2727,
+        "3_structurally_different": 0.1818,
+        "4_sealed_adversarial": 0.1818
+      },
+      "cross_family_transfer_mean": 0.1818,
+      "compute_savings_ratio": 0.0,
+      "admitted_as_reusable_abstraction": false,
+      "decision": "REJECTED_DOMAIN_SPECIFIC_MACRO"
+    },
+    {
+      "id": "MAC-07-SPECIALIZED-DSL-2",
+      "kind": "specialized_macro",
+      "description": "Memorized fixed-grid corner shortcut",
+      "ops_saved_ratio": 0.6,
+      "regime_scores": {
+        "1_original_family": 1.0,
+        "2_related_unseen": 0.3636,
+        "3_structurally_different": 0.1818,
+        "4_sealed_adversarial": 0.0
+      },
+      "cross_family_transfer_mean": 0.0909,
+      "compute_savings_ratio": 0.0,
+      "admitted_as_reusable_abstraction": false,
+      "decision": "REJECTED_DOMAIN_SPECIFIC_MACRO"
+    }
+  ],
+  "scientific_verdict": "PASS",
+  "digest": "804d6b3ec8b69634c4a1d49b9153905a97e5ff472e6df3ee3fc11c342542eac7"
+}

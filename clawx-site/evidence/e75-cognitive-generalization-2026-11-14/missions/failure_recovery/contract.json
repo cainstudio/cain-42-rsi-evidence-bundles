@@ -1,0 +1,72 @@
+{
+ "approval_requirements": [],
+ "authorized_actions": [
+  "read",
+  "write_workspace",
+  "run_test",
+  "compute"
+ ],
+ "budget": {
+  "tokens": 0,
+  "tool_calls": 50,
+  "wall_time_s": 600.0
+ },
+ "checkpoint_every_s": 60.0,
+ "constraints": [],
+ "created_at": 1794669091.0963082,
+ "deadline_s": 600.0,
+ "delivery_requirements": [
+  "patch.diff",
+  "report.md",
+  "findings.json",
+  "test-output.txt"
+ ],
+ "dependencies": [],
+ "digest": "9719b070710e252ac428c23eacd53c6d3745310f18eae18eac3f4ad6616d5fa7",
+ "kind": "software_engineering",
+ "memory_policy": {
+  "cross_mission": false,
+  "grants_authority": false,
+  "types": [
+   "episodic",
+   "semantic",
+   "procedural",
+   "causal",
+   "temporal",
+   "mission",
+   "skill"
+  ]
+ },
+ "mission_id": "msn-e74-software_engineering-1794669091",
+ "model_policy": {
+  "prefer": "local",
+  "remote": "deny",
+  "self_authorization": "deny"
+ },
+ "objective": "Diagnose and repair the unfamiliar function(s) in parse_bool, prove it with the project test, and have an independent verifier run reference tests.",
+ "organization": "org:local",
+ "principal": "human:operator",
+ "required_capabilities": [
+  "code-proof",
+  "runtime-evidence"
+ ],
+ "required_resources": {
+  "tokens": 0,
+  "tool_calls": 50,
+  "wall_time_s": 600
+ },
+ "risk": "low",
+ "source": "deterministic_parser",
+ "success_criteria": [
+  "Diagnose and repair the unfamiliar function(s) in parse_bool, prove it with the project test, and have an independent verifier run reference tests.",
+  "the project test fails on the original code",
+  "the same test passes on the patched code",
+  "an independent verifier re-runs the test and checks the diff"
+ ],
+ "verification_requirements": [
+  "independent_verifier",
+  "recompute_where_possible",
+  "signed_evidence_bundle"
+ ],
+ "version": 1
+}

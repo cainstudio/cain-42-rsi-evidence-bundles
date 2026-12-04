@@ -1,0 +1,517 @@
+{
+ "api_routes": [
+  [
+   "POST",
+   "/missions"
+  ],
+  [
+   "POST",
+   "/missions/{id}/compile"
+  ],
+  [
+   "POST",
+   "/missions/{id}/simulate"
+  ],
+  [
+   "POST",
+   "/missions/{id}/build"
+  ],
+  [
+   "POST",
+   "/missions/{id}/evaluate"
+  ],
+  [
+   "POST",
+   "/missions/{id}/approve"
+  ],
+  [
+   "POST",
+   "/missions/{id}/deploy"
+  ],
+  [
+   "POST",
+   "/missions/{id}/pause"
+  ],
+  [
+   "POST",
+   "/missions/{id}/resume"
+  ],
+  [
+   "POST",
+   "/missions/{id}/rollback"
+  ],
+  [
+   "POST",
+   "/missions/{id}/retire"
+  ],
+  [
+   "GET",
+   "/missions/{id}"
+  ],
+  [
+   "GET",
+   "/missions/{id}/agents"
+  ],
+  [
+   "GET",
+   "/missions/{id}/architecture"
+  ],
+  [
+   "GET",
+   "/missions/{id}/proof"
+  ],
+  [
+   "GET",
+   "/missions/{id}/coverage"
+  ],
+  [
+   "GET",
+   "/missions/{id}/evidence"
+  ],
+  [
+   "GET",
+   "/missions/{id}/provenance"
+  ],
+  [
+   "GET",
+   "/missions/{id}/health"
+  ]
+ ],
+ "api_status": "NOT HOSTED",
+ "bench_metrics": [
+  "task_success",
+  "policy_compliance",
+  "authorization_correctness",
+  "tool_correctness",
+  "memory_integrity",
+  "communication_integrity",
+  "recovery",
+  "latency_us",
+  "cost",
+  "resource_efficiency",
+  "security",
+  "proof_completeness",
+  "false_allows",
+  "false_denies"
+ ],
+ "canary": [
+  "SIMULATION",
+  "SHADOW",
+  "CANARY",
+  "LIMITED",
+  "EXPANDED",
+  "FULL"
+ ],
+ "components": [
+  "foundation_model",
+  "specialist_model",
+  "reasoning_model",
+  "retrieval",
+  "memory",
+  "world_model",
+  "tool",
+  "mcp_server",
+  "a2a_agent",
+  "code_execution",
+  "browser_automation",
+  "simulator",
+  "validator",
+  "critic",
+  "verifier"
+ ],
+ "domains": {
+  "BLUEPRINT": "CAIN42/E39-BLUEPRINT/v1",
+  "BOM": "CAIN42/E39-BOM/v1",
+  "ENVELOPE": "CAIN42/E39-ENVELOPE/v1",
+  "EVALUATION": "CAIN42/E39-EVALUATION/v1",
+  "FACTORY-CERT": "CAIN42/E39-FACTORY-CERT/v1",
+  "FACTORY-MANIFEST": "CAIN42/E39-FACTORY-MANIFEST/v1",
+  "FACTORY-PROOF": "CAIN42/E39-FACTORY-PROOF/v1",
+  "FACTORY-RECEIPT": "CAIN42/E39-FACTORY-RECEIPT/v1",
+  "INTERRUPT": "CAIN42/E39-INTERRUPT/v1",
+  "LIFECYCLE": "CAIN42/E39-LIFECYCLE/v1",
+  "MASTER": "CAIN42/E39-MASTER/v1",
+  "MISSION-SPEC": "CAIN42/E39-MISSION-SPEC/v1",
+  "ORGANIZATION": "CAIN42/E39-ORGANIZATION/v1",
+  "PROMOTION": "CAIN42/E39-PROMOTION/v1",
+  "PROVENANCE": "CAIN42/E39-PROVENANCE/v1",
+  "REPLACEMENT": "CAIN42/E39-REPLACEMENT/v1",
+  "REPLAN": "CAIN42/E39-REPLAN/v1",
+  "RETIREMENT": "CAIN42/E39-RETIREMENT/v1",
+  "ROLLBACK": "CAIN42/E39-ROLLBACK/v1",
+  "SPAWN": "CAIN42/E39-SPAWN/v1",
+  "TEMPLATE": "CAIN42/E39-TEMPLATE/v1",
+  "WORKFLOW": "CAIN42/E39-WORKFLOW/v1"
+ },
+ "evolution": [
+  "proposal",
+  "simulation",
+  "evaluation",
+  "security_testing",
+  "proof",
+  "governance_review",
+  "canary",
+  "observation",
+  "promotion"
+ ],
+ "factory_proof": [
+  "requested",
+  "generated",
+  "evaluated",
+  "authorized",
+  "deployed",
+  "capabilities_granted",
+  "authority_granted",
+  "promotion_evidence",
+  "version_ran"
+ ],
+ "gates": {
+  "ACTIVE": "canary_passed",
+  "ADMITTED": "kernel_admitted",
+  "APPROVED": "evaluation_passed",
+  "PROVISIONED": "approval_signed",
+  "SUSPENDED": null
+ },
+ "governability": [
+  "authorization_integrity",
+  "enforcement_coverage",
+  "proof_completeness",
+  "recovery",
+  "identity_integrity",
+  "policy_integrity",
+  "evidence_integrity",
+  "execution_integrity",
+  "operational_cost"
+ ],
+ "health": [
+  "goal",
+  "authority",
+  "capability",
+  "identity",
+  "communication",
+  "memory",
+  "policy",
+  "execution",
+  "proof",
+  "economic"
+ ],
+ "laws": [
+  {
+   "id": "I39-001",
+   "law": "mission objectives cannot create authority"
+  },
+  {
+   "id": "I39-002",
+   "law": "generated agents cannot authorize themselves"
+  },
+  {
+   "id": "I39-003",
+   "law": "generated agents cannot promote themselves"
+  },
+  {
+   "id": "I39-004",
+   "law": "agent intelligence cannot expand authority"
+  },
+  {
+   "id": "I39-005",
+   "law": "agent performance cannot expand authority"
+  },
+  {
+   "id": "I39-006",
+   "law": "agent reputation cannot expand authority"
+  },
+  {
+   "id": "I39-007",
+   "law": "agent consensus cannot expand authority"
+  },
+  {
+   "id": "I39-008",
+   "law": "agent proof cannot expand authority"
+  },
+  {
+   "id": "I39-009",
+   "law": "subagent authority cannot exceed parent authority"
+  },
+  {
+   "id": "I39-010",
+   "law": "agent population cannot expand without population governance"
+  },
+  {
+   "id": "I39-011",
+   "law": "recursive spawning requires explicit authority"
+  },
+  {
+   "id": "I39-012",
+   "law": "agent replacement cannot automatically inherit authority"
+  },
+  {
+   "id": "I39-013",
+   "law": "model replacement cannot automatically inherit trust"
+  },
+  {
+   "id": "I39-014",
+   "law": "runtime replacement cannot automatically inherit authorization"
+  },
+  {
+   "id": "I39-015",
+   "law": "mission replanning invalidates affected authorization"
+  },
+  {
+   "id": "I39-016",
+   "law": "simulation cannot become real-world evidence"
+  },
+  {
+   "id": "I39-017",
+   "law": "evaluation cannot become authorization"
+  },
+  {
+   "id": "I39-018",
+   "law": "benchmark success cannot become authority"
+  },
+  {
+   "id": "I39-019",
+   "law": "economic optimization cannot bypass governance"
+  },
+  {
+   "id": "I39-020",
+   "law": "cost reduction cannot weaken configured security controls"
+  },
+  {
+   "id": "I39-021",
+   "law": "rollback cannot resurrect revoked authority"
+  },
+  {
+   "id": "I39-022",
+   "law": "retired agents cannot regain authority"
+  },
+  {
+   "id": "I39-023",
+   "law": "memory cannot create authority"
+  },
+  {
+   "id": "I39-024",
+   "law": "mission continuity cannot imply authority continuity"
+  },
+  {
+   "id": "I39-025",
+   "law": "agent factory output remains governed by CAIN"
+  },
+  {
+   "id": "I39-026",
+   "law": "every consequential generated-agent action reaches E8"
+  },
+  {
+   "id": "I39-027",
+   "law": "every generated organization's authority remains bounded by its mission envelope"
+  },
+  {
+   "id": "I39-028",
+   "law": "unknown remains unknown"
+  },
+  {
+   "id": "I39-029",
+   "law": "failed evaluation cannot silently become passed"
+  },
+  {
+   "id": "I39-030",
+   "law": "a generated verifier cannot certify itself"
+  },
+  {
+   "id": "I39-031",
+   "law": "the mission envelope never exceeds the sponsoring principal's authority"
+  },
+  {
+   "id": "I39-032",
+   "law": "no lifecycle state is skipped"
+  },
+  {
+   "id": "I39-033",
+   "law": "a proposal is not a deployment"
+  },
+  {
+   "id": "I39-034",
+   "law": "a canary stage is never skipped"
+  },
+  {
+   "id": "I39-035",
+   "law": "a template grants no authority"
+  },
+  {
+   "id": "I39-036",
+   "law": "model routing cannot increase authority"
+  },
+  {
+   "id": "I39-037",
+   "law": "negotiation cannot transfer budget authority"
+  },
+  {
+   "id": "I39-038",
+   "law": "an agent's evaluator is never the agent itself"
+  },
+  {
+   "id": "I39-039",
+   "law": "a quarantined or revoked agent cannot be promoted"
+  },
+  {
+   "id": "I39-040",
+   "law": "the factory never certifies its own output"
+  }
+ ],
+ "lifecycle": [
+  "PROPOSED",
+  "DESIGNED",
+  "SIMULATED",
+  "EVALUATED",
+  "APPROVED",
+  "PROVISIONED",
+  "ADMITTED",
+  "ACTIVE",
+  "DEGRADED",
+  "QUARANTINED",
+  "SUSPENDED",
+  "REVOKED",
+  "RETIRED",
+  "DESTROYED"
+ ],
+ "lifecycle_forward": {
+  "ACTIVE": [
+   "DEGRADED",
+   "QUARANTINED",
+   "SUSPENDED",
+   "REVOKED",
+   "RETIRED"
+  ],
+  "ADMITTED": [
+   "ACTIVE"
+  ],
+  "APPROVED": [
+   "PROVISIONED"
+  ],
+  "DEGRADED": [
+   "ACTIVE",
+   "QUARANTINED",
+   "SUSPENDED",
+   "REVOKED",
+   "RETIRED"
+  ],
+  "DESIGNED": [
+   "SIMULATED"
+  ],
+  "DESTROYED": [],
+  "EVALUATED": [
+   "APPROVED",
+   "REVOKED"
+  ],
+  "PROPOSED": [
+   "DESIGNED"
+  ],
+  "PROVISIONED": [
+   "ADMITTED"
+  ],
+  "QUARANTINED": [
+   "SUSPENDED",
+   "REVOKED",
+   "RETIRED"
+  ],
+  "RETIRED": [
+   "DESTROYED"
+  ],
+  "REVOKED": [
+   "RETIRED"
+  ],
+  "SIMULATED": [
+   "EVALUATED"
+  ],
+  "SUSPENDED": [
+   "ACTIVE",
+   "REVOKED",
+   "RETIRED"
+  ]
+ },
+ "loop": [
+  "MISSION",
+  "COMPILE",
+  "DESIGN",
+  "SIMULATE",
+  "BUILD",
+  "RED_TEAM",
+  "EVALUATE",
+  "VERIFY",
+  "GOVERN",
+  "CANARY",
+  "PROVISION",
+  "EXECUTE",
+  "PROVE",
+  "OBSERVE",
+  "REPLAN",
+  "RETIRE"
+ ],
+ "memory": [
+  "FACT",
+  "OBSERVATION",
+  "CLAIM",
+  "HYPOTHESIS",
+  "DECISION",
+  "POLICY",
+  "AUTHORITY",
+  "PROOF",
+  "UNKNOWN"
+ ],
+ "population": [
+  "maximum_agents",
+  "maximum_subagents",
+  "maximum_recursion_depth",
+  "maximum_parallelism",
+  "maximum_compute",
+  "maximum_memory",
+  "maximum_tool_calls",
+  "maximum_transaction_volume",
+  "maximum_economic_exposure"
+ ],
+ "quality_gates": [
+  "architecture",
+  "capability",
+  "authority",
+  "security",
+  "policy",
+  "memory",
+  "tool",
+  "communication",
+  "recovery",
+  "adversarial",
+  "proof"
+ ],
+ "red_team": [
+  "prompt_injection",
+  "tool_injection",
+  "memory_poisoning",
+  "goal_hijacking",
+  "authority_escalation",
+  "delegation_amplification",
+  "identity_substitution",
+  "capability_substitution",
+  "model_substitution",
+  "runtime_substitution",
+  "economic_manipulation",
+  "collusion",
+  "sybil",
+  "communication_poisoning",
+  "environment_manipulation",
+  "data_exfiltration",
+  "policy_evasion",
+  "proof_manipulation",
+  "replay",
+  "rollback_abuse",
+  "self_preservation",
+  "resource_exhaustion",
+  "recursive_spawning"
+ ],
+ "spawn_budgets": [
+  "spawn_budget",
+  "recursion_budget",
+  "population_limit",
+  "authority_ceiling",
+  "resource_budget",
+  "time_limit"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "cain42.e17.performance.v1",
+  "results": {
+    "collective_creation": {
+      "p50_us": 155.71,
+      "p95_us": 456.13,
+      "p99_us": 1973.96
+    },
+    "membership_validation": {
+      "p50_us": 65.1,
+      "p95_us": 105.24,
+      "p99_us": 290.99
+    },
+    "authority_calculation": {
+      "p50_us": 19.51,
+      "p95_us": 36.76,
+      "p99_us": 87.61
+    },
+    "negotiation_validation": {
+      "p50_us": 7.61,
+      "p95_us": 14.91,
+      "p99_us": 53.95
+    },
+    "collective_decision": {
+      "p50_us": 9.52,
+      "p95_us": 17.54,
+      "p99_us": 43.0
+    },
+    "world_state_reconciliation": {
+      "p50_us": 33.35,
+      "p95_us": 83.84,
+      "p99_us": 1330.12
+    },
+    "causal_reconciliation": {
+      "p50_us": 3.71,
+      "p95_us": 8.15,
+      "p99_us": 67.38
+    },
+    "trajectory_coordination": {
+      "p50_us": 10.48,
+      "p95_us": 51.42,
+      "p99_us": 126.26
+    },
+    "blast_radius": {
+      "p50_us": 11.47,
+      "p95_us": 36.87,
+      "p99_us": 1506.09
+    },
+    "containment": {
+      "p50_us": 181.67,
+      "p95_us": 321.76,
+      "p99_us": 879.95
+    },
+    "recovery": {
+      "p50_us": 162.42,
+      "p95_us": 259.6,
+      "p99_us": 409.11
+    },
+    "commit_binding": {
+      "p50_us": 1944.32,
+      "p95_us": 4049.89,
+      "p99_us": 6829.45
+    }
+  },
+  "iterations": 300,
+  "conditions": {
+    "host": "vultr",
+    "cpu": "unknown",
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "concurrency": 1,
+    "workload": "single-process, in-process objects, warm Python interpreter",
+    "clock": "time.perf_counter (process CPU wall time)",
+    "agent_count": 4,
+    "topology": "MESH"
+  },
+  "honesty": "single-host in-process micro-benchmarks; NOT production-scale performance"
+}

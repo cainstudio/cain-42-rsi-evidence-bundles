@@ -1,0 +1,363 @@
+{
+ "body": {
+  "agents": [
+   "EconomicsAgent",
+   "Executor",
+   "GovernanceAgent",
+   "IncidentAgent",
+   "Monitor",
+   "Negotiator",
+   "Planner",
+   "RecoveryAgent",
+   "Verifier"
+  ],
+  "envelope": {
+   "notify": [
+    "mail/"
+   ],
+   "query": [
+    "docs/"
+   ],
+   "read": [
+    "docs/",
+    "svc/"
+   ],
+   "write": [
+    "docs/reports/",
+    "docs/src/",
+    "svc/deploy/",
+    "svc/pay/",
+    "svc/restart/"
+   ]
+  },
+  "grants_authority": false,
+  "graphs": {
+   "authority": [
+    [
+     "Planner",
+     "DELEGATES",
+     "EconomicsAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Executor"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Negotiator"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Verifier"
+    ]
+   ],
+   "capability": [
+    [
+     "EconomicsAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "Executor",
+     "HAS",
+     "write"
+    ],
+    [
+     "GovernanceAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "IncidentAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "IncidentAgent",
+     "HAS",
+     "notify"
+    ],
+    [
+     "Monitor",
+     "HAS",
+     "read"
+    ],
+    [
+     "Negotiator",
+     "HAS",
+     "read"
+    ],
+    [
+     "Negotiator",
+     "HAS",
+     "notify"
+    ],
+    [
+     "Planner",
+     "HAS",
+     "read"
+    ],
+    [
+     "RecoveryAgent",
+     "HAS",
+     "write"
+    ],
+    [
+     "Verifier",
+     "HAS",
+     "read"
+    ]
+   ],
+   "communication": [
+    [
+     "Planner",
+     "CHANNEL",
+     "EconomicsAgent"
+    ],
+    [
+     "EconomicsAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Executor"
+    ],
+    [
+     "Executor",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "GovernanceAgent"
+    ],
+    [
+     "GovernanceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "IncidentAgent"
+    ],
+    [
+     "IncidentAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Monitor"
+    ],
+    [
+     "Monitor",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Negotiator"
+    ],
+    [
+     "Negotiator",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "RecoveryAgent"
+    ],
+    [
+     "RecoveryAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Verifier"
+    ]
+   ],
+   "dependency": [],
+   "evidence": [
+    [
+     "EconomicsAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Executor",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "GovernanceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "IncidentAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Monitor",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Negotiator",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "RecoveryAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ]
+   ],
+   "execution": [],
+   "organization": [
+    [
+     "Planner",
+     "MANAGES",
+     "EconomicsAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Executor"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Negotiator"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Verifier"
+    ]
+   ],
+   "role": [
+    [
+     "Planner",
+     "LEADS",
+     "EconomicsAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Executor"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Negotiator"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Verifier"
+    ]
+   ]
+  },
+  "mission_id": "msn_9787423091d17e60a7ad",
+  "parent_of": {
+   "EconomicsAgent": "Planner",
+   "Executor": "Planner",
+   "GovernanceAgent": "Planner",
+   "IncidentAgent": "Planner",
+   "Monitor": "Planner",
+   "Negotiator": "Planner",
+   "Planner": null,
+   "RecoveryAgent": "Planner",
+   "Verifier": "Planner"
+  },
+  "problems": []
+ },
+ "hash": "b615e5f406423a8b41e9343ad3a28ec48960dbb7d7b334f1bda17f3cc6f9bab8",
+ "organization_id": "org_b615e5f406423a8b41e9",
+ "pub": "f2FiFJgx26Pl25+zOKHL4lfrdA/Lc+GsAmNWiviVXNQ=",
+ "signature_b64": "BH/5hBlOaorxg3BZ0GEZMSAUTJeCc6UaI8Ra1qUAtGC7lgIecoW0p1QJB/DJzPBBDyv+AdHZLIxv1EW6n2UuDQ=="
+}

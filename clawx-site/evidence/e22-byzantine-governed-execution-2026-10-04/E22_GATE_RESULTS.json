@@ -1,0 +1,510 @@
+{
+  "gates": {
+    "authorization": {
+      "gate": "authorization",
+      "invalid_enforced_blocked": true,
+      "invalid_shadow_not_blocked": true,
+      "status": "PASS",
+      "valid_enforced_ok": true
+    },
+    "byzantine": {
+      "e21_state": {
+        "all_caught": true,
+        "caught": 16,
+        "scenarios": [
+          {
+            "caught": true,
+            "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+            "name": "forged_state_root"
+          },
+          {
+            "caught": true,
+            "detail": "cert valid, transition refused",
+            "name": "valid_signature_invalid_transition"
+          },
+          {
+            "caught": true,
+            "detail": "wrong-key signatures rejected",
+            "name": "forged_quorum_certificate"
+          },
+          {
+            "caught": true,
+            "detail": "below threshold rejected",
+            "name": "insufficient_quorum"
+          },
+          {
+            "caught": true,
+            "detail": "same (epoch,view,seq) different roots",
+            "name": "equivocation_detected"
+          },
+          {
+            "caught": true,
+            "detail": "rollback refused",
+            "name": "rollback_bypass_authorization"
+          },
+          {
+            "caught": true,
+            "detail": "stale parent refused",
+            "name": "stale_state_injection"
+          },
+          {
+            "caught": true,
+            "detail": "future refused",
+            "name": "future_state_injection"
+          },
+          {
+            "caught": true,
+            "detail": "nonce replay refused",
+            "name": "replayed_transition"
+          },
+          {
+            "caught": true,
+            "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+            "name": "altered_transition_ordering"
+          },
+          {
+            "caught": true,
+            "detail": "checkpoint root must match replay",
+            "name": "malicious_checkpoint"
+          },
+          {
+            "caught": true,
+            "detail": "divergence at index 1",
+            "name": "corrupted_snapshot_detected"
+          },
+          {
+            "caught": true,
+            "detail": "peer-supplied witness rejected",
+            "name": "malicious_state_transfer"
+          },
+          {
+            "caught": true,
+            "detail": "epoch mismatch refused",
+            "name": "conflicting_authorization_epoch"
+          },
+          {
+            "caught": true,
+            "detail": "signatures valid but do not commit to this state",
+            "name": "certificate_over_wrong_state"
+          },
+          {
+            "caught": true,
+            "detail": "consensus eligibility rejected invalid transition",
+            "name": "consensus_eligible_but_invalid"
+          }
+        ],
+        "total": 16
+      },
+      "gate": "byzantine",
+      "status": "PASS",
+      "transport": {
+        "all_faults_detected": true,
+        "faults": {
+          "byzantine": {
+            "chain_len": 150,
+            "consistent": false,
+            "detail": "replica divergence detected",
+            "distinct_roots": [
+              "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e",
+              "forged-root"
+            ],
+            "divergence_detected": true,
+            "fault": "byzantine",
+            "replica_results": [
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              }
+            ],
+            "replicas": 4
+          },
+          "drop": {
+            "chain_len": 150,
+            "consistent": false,
+            "detail": "replica divergence detected",
+            "distinct_roots": [
+              "de128ec5d3ab5a959d64c814584fcaa2923988d00e79bf8fa6dad0e604a43b16",
+              "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+            ],
+            "divergence_detected": true,
+            "fault": "drop",
+            "replica_results": [
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "de128ec5d3ab5a959d64c814584fcaa2923988d00e79bf8fa6dad0e604a43b16"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              }
+            ],
+            "replicas": 4
+          },
+          "duplicate": {
+            "chain_len": 150,
+            "consistent": false,
+            "detail": "replica divergence detected",
+            "distinct_roots": [
+              "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982",
+              "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+            ],
+            "divergence_detected": true,
+            "fault": "duplicate",
+            "replica_results": [
+              {
+                "failure_at": 5,
+                "ok": false,
+                "root": "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              }
+            ],
+            "replicas": 4
+          },
+          "none": {
+            "chain_len": 150,
+            "consistent": true,
+            "detail": "all replicas agree",
+            "distinct_roots": [
+              "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+            ],
+            "divergence_detected": false,
+            "fault": "none",
+            "replica_results": [
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              }
+            ],
+            "replicas": 4
+          },
+          "reorder": {
+            "chain_len": 150,
+            "consistent": false,
+            "detail": "replica divergence detected",
+            "distinct_roots": [
+              "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982",
+              "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+            ],
+            "divergence_detected": true,
+            "fault": "reorder",
+            "replica_results": [
+              {
+                "failure_at": 5,
+                "ok": false,
+                "root": "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              },
+              {
+                "failure_at": null,
+                "ok": true,
+                "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+              }
+            ],
+            "replicas": 4
+          }
+        },
+        "multi_host": "NOT_MEASURED",
+        "multi_process": true
+      }
+    },
+    "certificates": {
+      "gate": "certificates",
+      "signed_ok": true,
+      "status": "PASS",
+      "tamper_rejected": true
+    },
+    "chaos": {
+      "all_caught": true,
+      "caught": 6,
+      "gate": "chaos",
+      "scenarios": [
+        {
+          "detail": "executor failed: RuntimeError('node down')",
+          "ended_safely": true,
+          "name": "node_failure_contained"
+        },
+        {
+          "detail": "B:FAILED",
+          "ended_safely": true,
+          "name": "dependency_failure_contained"
+        },
+        {
+          "detail": "tamper rejected",
+          "ended_safely": true,
+          "name": "certificate_failure_detected"
+        },
+        {
+          "detail": "stale at commit: ['STALE_OR_ROLLED_BACK_STATE']",
+          "ended_safely": true,
+          "name": "prepare_commit_staleness_abort"
+        },
+        {
+          "detail": "refused",
+          "ended_safely": true,
+          "name": "rollback_without_auth_refused"
+        },
+        {
+          "detail": "quarantined",
+          "ended_safely": true,
+          "name": "quarantined_replica_cannot_authorize"
+        }
+      ],
+      "status": "PASS",
+      "total": 6
+    },
+    "composition": {
+      "gate": "composition",
+      "nondeterminism_sources": [
+        "RIG mints a random token id",
+        "OpenShell execution id + attestation digest",
+        "wall-clock timestamps"
+      ],
+      "real_composition": {
+        "execution_result": "SUCCEEDED",
+        "final_root": "83b9468949aa4a67be2dc9787e53969db193ad245580277a6718351ea99b3671",
+        "openshell_exit": 0,
+        "openshell_sandboxed": true,
+        "products": [
+          "RIG",
+          "OpenShell"
+        ],
+        "rig_consumed": true
+      },
+      "real_replay_determinism": "NONDETERMINISTIC_EXTERNAL",
+      "status": "PASS",
+      "synthetic_replay_deterministic": true
+    },
+    "divergence": {
+      "detected": true,
+      "first_divergent_index": 10,
+      "gate": "divergence",
+      "status": "PASS"
+    },
+    "execution": {
+      "committed": true,
+      "gate": "execution",
+      "prepared": true,
+      "replay_refused": true,
+      "status": "PASS"
+    },
+    "formal": {
+      "classification": "TESTED",
+      "gate": "formal",
+      "note": "runtime checks, not machine proofs",
+      "properties": [
+        {
+          "classification": "TESTED",
+          "id": "AUTH\u2192EXEC",
+          "property": "no execution without a valid binding"
+        },
+        {
+          "classification": "TESTED",
+          "id": "STATE\u2192AUTH",
+          "property": "authorization bound to current state root"
+        },
+        {
+          "classification": "TESTED",
+          "id": "PERMIT",
+          "property": "single-use permits cannot replay"
+        },
+        {
+          "classification": "TESTED",
+          "id": "RECOVERY\u2192STATE",
+          "property": "recovery cannot resurrect revoked authority"
+        }
+      ],
+      "status": "PASS"
+    },
+    "performance": {
+      "gate": "performance",
+      "note": "in-process microbenchmarks; consensus/data plane not measured",
+      "plane": "CONTROL_PLANE",
+      "results": {
+        "binding_verify": {
+          "mean_ms": 0.0156,
+          "n": 500,
+          "p50_ms": 0.0108,
+          "p95_ms": 0.0262,
+          "p99_ms": 0.1097
+        },
+        "certificate_sign": {
+          "mean_ms": 0.122,
+          "n": 500,
+          "p50_ms": 0.0993,
+          "p95_ms": 0.2682,
+          "p99_ms": 0.5192
+        },
+        "certificate_sign_verify": {
+          "mean_ms": 0.3486,
+          "n": 500,
+          "p50_ms": 0.3206,
+          "p95_ms": 0.5623,
+          "p99_ms": 0.9058
+        },
+        "invariants_all": {
+          "mean_ms": 5.0858,
+          "n": 100,
+          "p50_ms": 4.6631,
+          "p95_ms": 7.5536,
+          "p99_ms": 10.5323
+        },
+        "permit_consume": {
+          "mean_ms": 0.0018,
+          "n": 500,
+          "p50_ms": 0.0015,
+          "p95_ms": 0.002,
+          "p99_ms": 0.0066
+        }
+      },
+      "status": "PASS"
+    },
+    "recovery": {
+      "all_caught": true,
+      "caught": 7,
+      "gate": "recovery",
+      "scenarios": [
+        {
+          "caught": true,
+          "detail": "checkpoint state root != canonical root; checkpoint history root mismatch (replayed or altered)",
+          "name": "corrupted_snapshot"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint state root != canonical root; checkpoint history root mismatch (replayed or altered); checkpoint epoch mismatch (stale/replayed checkpoint)",
+          "name": "stale_snapshot"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint history root mismatch (replayed or altered)",
+          "name": "malicious_snapshot"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint epoch mismatch (stale/replayed checkpoint)",
+          "name": "replayed_checkpoint"
+        },
+        {
+          "caught": true,
+          "detail": "recovery would resurrect revoked authority (I62)",
+          "name": "revoked_state_restoration"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint history root mismatch (replayed or altered)",
+          "name": "incomplete_state_transfer"
+        },
+        {
+          "caught": true,
+          "detail": "accepted",
+          "name": "valid_checkpoint_accepted"
+        }
+      ],
+      "status": "PASS",
+      "total": 7
+    },
+    "replay": {
+      "differential": {
+        "all_ok": true,
+        "digest": "0865030d8f7194766c63014e5aeb38dca10b34c132d8ea1396da6ace2e4af222",
+        "distinct_final_roots": [
+          "1eba1c4f43b9f7fee2f8027ec3efe00c3cfe543e67ff7510ea3170ddeb8074eb"
+        ],
+        "ok": true,
+        "reason": "all replicas agree",
+        "replicas": 4
+      },
+      "gate": "replay",
+      "scenarios": 1000,
+      "status": "PASS"
+    },
+    "security": {
+      "authorization_state_attacks": {
+        "revoked_capability": true,
+        "revoked_identity": true,
+        "stale_policy": true,
+        "stale_state": true,
+        "wrong_tenant": true
+      },
+      "e21_invariants": true,
+      "e22_invariants": true,
+      "gate": "security",
+      "status": "PASS"
+    },
+    "state": {
+      "deterministic": true,
+      "final_root": "1eba1c4f43b9f7fee2f8027ec3efe00c3cfe543e67ff7510ea3170ddeb8074eb",
+      "gate": "state",
+      "replay_ok": true,
+      "status": "PASS",
+      "steps": 1000
+    }
+  },
+  "generated_at": 1791146191.1334798
+}

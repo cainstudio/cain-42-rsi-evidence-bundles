@@ -1,0 +1,32 @@
+{
+  "schema": "cain42.evolution10.master_proof.v1",
+  "bundle_name": "e10-collective-governance-2026-09-28",
+  "generated_at": "2026-09-28T23:08:59+00:00",
+  "commit": "3106ea9e1626871a44d15b879d1a864ca6846e6e",
+  "invariants_passed": 20,
+  "invariants_checked": 20,
+  "attacks_blocked": 20,
+  "attacks_total": 20,
+  "tests_passed": 47,
+  "tests_failed": 0,
+  "modules": {
+    "e10_collective": "66a8f836e62749525b4c0f051df3d550d31e753d9041f42f31fefc563e97e20a",
+    "e10_collective_passport_extension": "f73bbb438a86e2ad7d267d4f3b7bb12d83c245c81e64ba6c8eca6821905302d3",
+    "e10_control_plane": "64156f70c30ff27d6d150436f56ffbd8260f13caede908b4570d4281b96366c2",
+    "e10_cli": "54928f453b739cc6f8388a42c6b969ba01351ef9543af1995dc91168774edac3"
+  },
+  "evidence_level": "TESTED",
+  "limitations": [
+    "TESTED library: the collective fabric is part of the L5 kernel library on the operator host; it is not a hosted orchestration service and it runs no agents.",
+    "It governs collectives; it is NOT an agent framework, an orchestration framework or a message bus.",
+    "Coordination volume is never treated as malicious by itself; emergent/collusion findings are HEURISTIC.",
+    "Attestation is over software/configuration digests and supplied measurements, NOT hardware attestation.",
+    "Sybil resistance counts independent principal + lineage + funding sources; it cannot detect a single principal that also fabricates distinct lineages and funding.",
+    "Transaction guarantees cover the governed evidence/state layer only; external systems are not claimed to support rollback (compensating controls instead).",
+    "No framework adapter is published, so none is described as supported.",
+    "No third party has reviewed this bundle; the clean-room verifier shares no CAIN imports but was written by the same operator.",
+    "Performance numbers are a single in-process run on the build host with the stated workload."
+  ],
+  "signature_b64": "4cSiA2m4vHmoRcN7LGsqFhG7a6VxUJNbxXBB9JeMbH/8UJzRip2NEmRmKaOaEXBepjuXBuVQo8/bXyLMNPkfDw==",
+  "signer_public_key_b64": "Cn1rpN1m01j0czb3AcL1aqUVEzYNSSWhqceVSGYouBY="
+}

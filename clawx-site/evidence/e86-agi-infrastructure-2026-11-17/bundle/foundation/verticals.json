@@ -1,0 +1,54 @@
+{
+ "evidence_class": "LOCAL",
+ "passed": 3,
+ "schema": "cain2027.e86.verticals.v1",
+ "total": 3,
+ "utc": 1794897280.385405,
+ "verticals": [
+  {
+   "after_exit": 0,
+   "before_exit": 1,
+   "evidence": {
+    "module_sha256": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+    "test_sha256": "eddcc1ed4f16ee62b6a489ea265e7d7caae484bbce42889abf637d4454dba250"
+   },
+   "fixed": true,
+   "independent_exit": 0,
+   "input": "calc.add returns a-b",
+   "limits": [
+    "synthetic two-line defect",
+    "not a real repository patch"
+   ],
+   "name": "software_repair"
+  },
+  {
+   "correct": true,
+   "expected": [
+    "prompt_injection",
+    "raw_command_parameter"
+   ],
+   "findings": [
+    "prompt_injection",
+    "raw_command_parameter"
+   ],
+   "input": "labelled MCP tool fixture",
+   "limits": [
+    "deterministic regex/schema heuristics on one fixture",
+    "not a replacement for a human security review"
+   ],
+   "name": "security_review",
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  {
+   "limits": [
+    "local file only",
+    "not a third-party evidence review"
+   ],
+   "name": "evidence_pack",
+   "sha256": "fc34850ccb7ee7d7858d71784faaa359126f51a31108a849b3330ad071966d7a",
+   "tamper_detected": true,
+   "verified_before_tamper": true
+  }
+ ]
+}

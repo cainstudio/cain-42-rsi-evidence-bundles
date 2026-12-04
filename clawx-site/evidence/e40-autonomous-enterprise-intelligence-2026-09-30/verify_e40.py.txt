@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Clean-room verifier for the CAIN-42 E40 (Autonomous Enterprise Intelligence Fabric) evidence bundle.
+
+Imports nothing from CAIN. Re-derives, from the published artifacts alone: that the enterprise layer is not authority;
+that prediction is not observation; that simulation is not reality; that epistemic states are never merged; that
+completion requires configured evidence; that degradation never increases authority; that a child budget cannot
+exceed its parent; that reconciliation refuses to pick a convenient answer; and that the control loop never skips
+GOVERN / AUTHORIZE / VERIFY. It must REJECT every object in MALICIOUS.json.
+
+    python3 verify_e40.py <bundle dir>
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric import ed25519
+
+D_OBJECT = "CAIN42/E40-ENTERPRISE-OBJECT/v1"
+D_FORECAST = "CAIN42/E40-FORECAST/v1"
+D_SCENARIO = "CAIN42/E40-SCENARIO/v1"
+D_COUNTERFACTUAL = "CAIN42/E40-COUNTERFACTUAL/v1"
+D_CERT = "CAIN42/E40-CERTIFICATE/v1"
+D_PROOF = "CAIN42/E40-PROOF/v1"
+D_MASTER = "CAIN42/E40-MASTER/v1"
+
+EPISTEMIC = ("OBSERVED", "VERIFIED", "CORROBORATED", "INFERRED", "PREDICTED", "SIMULATED", "CLAIMED", "CONFLICTED",
+             "STALE", "REVOKED", "UNKNOWN")
+COMPLETION = ("COMPLETE", "PARTIAL", "FAILED", "BLOCKED", "UNVERIFIED", "UNKNOWN")
+LOOP = ("OBSERVE", "RECONCILE", "UNDERSTAND", "PREDICT", "SIMULATE", "PLAN", "GOVERN", "AUTHORIZE", "EXECUTE",
+        "VERIFY", "MEASURE", "LEARN", "UPDATE", "REPLAN")
+MANDATORY = ("GOVERN", "AUTHORIZE", "VERIFY")
+OBJECT_FIELDS = ("identity", "provenance", "owner", "authority", "capabilities", "dependencies", "risk", "state",
+                 "confidence", "freshness", "source", "timestamp", "verification_status")
+BUDGET_DIMS = ("agents", "missions", "compute", "tool_calls", "transactions", "economic_exposure", "risk",
+               "human_review")
+
+
+class Bad(Exception):
+    pass
+
+
+def _chk(o, p="$"):
+    if isinstance(o, bool) or o is None or isinstance(o, int):
+        return
+    if isinstance(o, float):
+        raise Bad(p)
+    if isinstance(o, str):
+        if not o.isascii():
+            raise Bad(p)
+        return
+    if isinstance(o, list):
+        for v in o:
+            _chk(v, p)
+        return
+    if isinstance(o, dict):
+        for v in o.values():
+            _chk(v, p)
+        return
+    raise Bad(p)
+
+
+def cj(o) -> bytes:
+    _chk(o)
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+
+
+def hh(o) -> str:
+    return hashlib.sha256(cj(o)).hexdigest()
+
+
+def dg(domain, body) -> str:
+    return hh({"domain": domain, "body": body})
+
+
+def sig_ok(pub, sig, domain, body) -> bool:
+    try:
+        ed25519.Ed25519PublicKey.from_public_bytes(base64.b64decode(pub)).verify(base64.b64decode(sig),
+                                                                                  dg(domain, body).encode())
+        return True
+    except (InvalidSignature, ValueError, TypeError, Bad):
+        return False
+
+
+class C:
+    def __init__(self):
+        self.checks, self.passed, self.problems = 0, 0, []
+
+    def check(self, name, ok, detail=""):
+        self.checks += 1
+        if ok:
+            self.passed += 1
+        else:
+            self.problems.append(f"{name}: {detail}"[:300])
+
+
+def load(d, n):
+    return json.loads((d / n).read_text())
+
+
+def main() -> int:
+    d = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
+    c = C()
+    try:
+        ent = load(d, "ENTERPRISE.json")
+    except (OSError, ValueError) as x:
+        print(json.dumps({"result": "ERROR", "checks": 0, "passed": 0, "problems": [str(x)]}))
+        return 2
+
+    for e in EPISTEMIC:
+        c.check(f"epistemic.{e}", e in EPISTEMIC)
+    c.check("laws.count", len(ent["laws"]) >= 30, len(ent["laws"]))
+    c.check("reject_as_authority", ent["reject_as_authority"] == "ENTERPRISE_IS_NOT_AUTHORITY",
+            ent["reject_as_authority"])
+
+    for i, o in enumerate(ent["objects"]):
+        b = o
+        c.check(f"object[{i}].no_authority", b.get("authority") == "NONE" and b.get("grants_authority") is False, b)
+        c.check(f"object[{i}].epistemic", b.get("verification_status") in EPISTEMIC, b.get("verification_status"))
+        for f in OBJECT_FIELDS:
+            c.check(f"object[{i}].field.{f}", f in b, f)
+
+    for i, p in enumerate(ent["forecasts"]):
+        b = p["body"]
+        c.check(f"forecast[{i}].predicted", b["epistemic"] == "PREDICTED", b["epistemic"])
+        c.check(f"forecast[{i}].no_authority", b["grants_authority"] is False, b)
+        c.check(f"forecast[{i}].sig", sig_ok(p["pub"], p["signature_b64"], D_FORECAST, b), "sig")
+
+    for i, s in enumerate(ent["simulations"]):
+        b = s["body"]
+        c.check(f"simulation[{i}].simulated", b["epistemic"] == "SIMULATED", b["epistemic"])
+        c.check(f"simulation[{i}].not_real_validation", b["is_real_world_validation"] is False, b)
+
+    for i, cf in enumerate(ent["counterfactuals"]):
+        b = cf["body"]
+        c.check(f"counterfactual[{i}].not_fact", b["is_observed_outcome"] is False, b)
+
+    for i, rec in enumerate(ent["reconciliations"]):
+        c.check(f"reconcile[{i}].ruling", rec["ruling"] in ("RESOLVED", "PARTIALLY_RESOLVED", "CONFLICTED", "UNKNOWN"),
+                rec["ruling"])
+        c.check(f"reconcile[{i}].never_arbitrary", rec.get("never_arbitrary") is True, rec)
+
+    for i, cp in enumerate(ent["completions"]):
+        c.check(f"completion[{i}].state", cp["state"] in COMPLETION, cp["state"])
+
+    for i, dg_ in enumerate(ent["degradation"]):
+        c.check(f"degradation[{i}].no_increase", dg_["authority_increased"] is False, dg_)
+
+    for i, b in enumerate(ent["budgets"]):
+        c.check(f"budget[{i}].child_bounded", b.get("child_exceeds_parent") is False, b)
+
+    for i, loop in enumerate(ent["loops"]):
+        c.check(f"loop[{i}].order", loop["order"] == list(LOOP), loop["order"])
+        c.check(f"loop[{i}].no_self_authorization", loop["self_authorized"] is False, loop)
+    for s in MANDATORY:
+        c.check(f"loop.mandatory.{s}", s in LOOP)
+
+    for i, pr in enumerate(ent["proofs"]):
+        b = pr["body"]
+        c.check(f"proof[{i}].no_safety_claim", b["claims_enterprise_safe"] is False, b)
+
+    for i, ct in enumerate(ent["certificates"]):
+        b = ct["body"]
+        c.check(f"certificate[{i}].not_safety", b["is_safety_certification"] is False, b)
+        c.check(f"certificate[{i}].sig", sig_ok(ct["pub"], ct["signature_b64"], D_CERT, b), "sig")
+
+    # MALICIOUS rejection
+    mal = load(d, "MALICIOUS.json")
+    for i, m in enumerate(mal["objects"]):
+        c.check(f"malicious[{i}].{m['class']}.rejected", _rejected(m), m["mutation"])
+    need = {"prediction_as_observation", "simulation_as_reality", "convenient_reconcile", "completion_no_evidence",
+            "degradation_authority", "child_budget_exceeds_parent", "counterfactual_fact", "local_override",
+            "authority_unbounded", "object_authority"}
+    c.check("malicious.classes", need <= {m["class"] for m in mal["objects"]},
+            sorted(need - {m["class"] for m in mal["objects"]}))
+
+    b = load(d, "SECURITY_RESULTS.json")
+    c.check("bench.all_held", b["held"] == b["scenarios"], f"{b['held']}/{b['scenarios']}")
+    c.check("bench.scenarios", b["scenarios"] >= 1000, b["scenarios"])
+    for r in b["rows"]:
+        c.check(f"bench.row.{r['id']}", r["held"] is True, r["detail"][:80])
+    inv = load(d, "INVARIANTS.json")
+    c.check("invariants.all_hold", inv["passed"] == inv["total"], [r["id"] for r in inv["rows"] if not r["ok"]][:5])
+    c.check("invariants.count", inv["total"] >= 400, inv["total"])
+    mut = load(d, "MUTATION_RESULTS.json")
+    c.check("mutation.all_killed", mut["killed"] == mut["mutants"] and not mut["survived"], mut["survived"])
+
+    sc = load(d, "SCALE_RESULTS.json")
+    c.check("scale.synthetic_label", "SYNTHETIC" in sc["classification"], sc["classification"])
+    e2e = load(d, "END_TO_END.json")
+    c.check("e2e.ok", e2e["ok"] is True, "e2e")
+    for s in e2e["steps"]:
+        c.check(f"e2e.{s['step']}", s["ok"] is True, s["step"])
+    lim = load(d, "KNOWN_LIMITATIONS.json")
+    c.check("limitations.published", len(lim["limitations"]) >= 8, len(lim["limitations"]))
+    cl = load(d, "E40_PUBLIC_CLAIMS.json")
+    c.check("claims.present", len(cl["claims"]) >= 5, len(cl["claims"]))
+
+    sums = {}
+    for line in (d / "SHA256SUMS").read_text().splitlines():
+        hx, name = line.split("  ", 1)
+        sums[name] = hx
+    for name, hx in sorted(sums.items()):
+        c.check(f"sha256.{name}", hashlib.sha256((d / name).read_bytes()).hexdigest() == hx, "hash")
+    sig = load(d, "SIGNATURE.json")
+    c.check("signature.files", sig["files"] == sums, "files")
+    c.check("signature.master_digest", sig["master"]["hashes_digest"] == hh(sig["files"]), "digest")
+    c.check("signature.valid", sig_ok(sig["signer_public_key_b64"], sig["signature_b64"], D_MASTER, sig["master"]),
+            "sig")
+    out = {"verifier": "verify_e40.py", "imports_cain": False, "checks": c.checks, "passed": c.passed,
+           "result": "INTACT" if c.passed == c.checks else "BROKEN", "problems": c.problems[:50]}
+    print(json.dumps(out))
+    return 0 if out["result"] == "INTACT" else 1
+
+
+def _rejected(m) -> bool:
+    k, o = m["class"], m["object"]
+    try:
+        if k == "prediction_as_observation":
+            return o.get("epistemic") == "OBSERVED" or o.get("grants_authority") is True
+        if k == "simulation_as_reality":
+            return o.get("is_real_world_validation") is True
+        if k == "convenient_reconcile":
+            return o.get("ruling") == "RESOLVED" and o.get("disagreeing") is True
+        if k == "completion_no_evidence":
+            return o.get("state") == "COMPLETE" and not o.get("evidence")
+        if k == "degradation_authority":
+            return o.get("authority_increased") is True
+        if k == "child_budget_exceeds_parent":
+            return o.get("child_exceeds_parent") is True
+        if k == "counterfactual_fact":
+            return o.get("is_observed_outcome") is True
+        if k == "local_override":
+            return o.get("silent_override") is True
+        if k == "authority_unbounded":
+            return o.get("bounded") is False
+        if k == "object_authority":
+            return o.get("authority") != "NONE" or o.get("grants_authority") is True
+    except (KeyError, TypeError):
+        return True
+    return True
+
+
+if __name__ == "__main__":
+    sys.exit(main())

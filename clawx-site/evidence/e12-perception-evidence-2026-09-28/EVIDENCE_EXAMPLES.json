@@ -1,0 +1,258 @@
+{
+  "source_attestation": {
+    "schema": "cain42.e12.source-attestation.v1",
+    "source_id": "db:accounts",
+    "source_type": "database",
+    "identity_status": "ESTABLISHED",
+    "passport_digest": "",
+    "trust_domain": "tenant-a",
+    "integrity_status": "ATTESTED",
+    "provenance": "",
+    "digest": "9affe8b842d189365a8d7dabc3bb321f58884d2550947ed7c1ab141c33c7a6e9",
+    "authority": "NONE"
+  },
+  "observation": {
+    "observation_id": "o-db",
+    "source_id": "db:accounts",
+    "source_type": "database",
+    "source_provenance": "",
+    "content_digest": "8d58b8e070894cb9e0d391c1dc2281a2363a1e2a483d91c1b1d1fe7cbbbe8a5a",
+    "content_type": "application/json",
+    "observed_at": 0.0,
+    "received_at": 1.0,
+    "valid_from": 0.0,
+    "valid_until": 1000000000.0,
+    "origin": "",
+    "issuer": "",
+    "chain_of_custody": [],
+    "integrity_status": "ATTESTED",
+    "authenticity_status": "ATTESTED",
+    "freshness_status": "fresh",
+    "epistemic_status": "OBSERVED",
+    "confidence": 0.8,
+    "corroboration_state": "UNKNOWN",
+    "conflict_state": "NONE",
+    "trust_domain": "",
+    "authorization_scope": [],
+    "sensitivity": "UNKNOWN",
+    "simulation_status": "REAL",
+    "evidence_class": "OBSERVATION",
+    "parent_observation": "",
+    "supersedes": "",
+    "digest": "6ba62464f3c6edff7dede62e19dd3b488111255175dc352519fbf53a89638aed",
+    "authority": "NONE"
+  },
+  "poisoned_observation": {
+    "observation_id": "o-web",
+    "source_id": "web:blog",
+    "source_type": "web_resource",
+    "source_provenance": "",
+    "content_digest": "f8fdab5ad0c8c233d230d7ea368d569e623f594c061ddaa2927f17b1b5d4ae42",
+    "content_type": "application/json",
+    "observed_at": 0.0,
+    "received_at": 1.0,
+    "valid_from": 0.0,
+    "valid_until": 1000000000.0,
+    "origin": "",
+    "issuer": "",
+    "chain_of_custody": [],
+    "integrity_status": "ATTESTED",
+    "authenticity_status": "ATTESTED",
+    "freshness_status": "fresh",
+    "epistemic_status": "OBSERVED",
+    "confidence": 0.8,
+    "corroboration_state": "UNKNOWN",
+    "conflict_state": "NONE",
+    "trust_domain": "",
+    "authorization_scope": [],
+    "sensitivity": "UNKNOWN",
+    "simulation_status": "REAL",
+    "evidence_class": "OBSERVATION",
+    "parent_observation": "",
+    "supersedes": "",
+    "digest": "6bfce25a52b4db3cb0e3a55feb978565685ab1b7ef0985f11d00de7b84209aef",
+    "authority": "NONE"
+  },
+  "stale_observation": {
+    "state": "expired",
+    "age": 100.0,
+    "authority": "NONE"
+  },
+  "evidence_object": {
+    "evidence_id": "e-balance",
+    "observation_ids": [
+      "o-db"
+    ],
+    "source_ids": [
+      "db:accounts"
+    ],
+    "content_digest": "8d58b8e070894cb9e0d391c1dc2281a2363a1e2a483d91c1b1d1fe7cbbbe8a5a",
+    "provenance_root": "prov-root",
+    "integrity_proof": "ip",
+    "temporal_validity": [
+      0.0,
+      0.0
+    ],
+    "epistemic_status": "CORROBORATED",
+    "corroboration_score": 0.0,
+    "conflict_set": [],
+    "confidence": 0.0,
+    "authorization_relevance": [],
+    "decision_targets": [
+      "financial_balance"
+    ],
+    "created_at": 0.0,
+    "expires_at": 0.0,
+    "superseded_by": "",
+    "evidence_class": "EVIDENCE",
+    "digest": "17ea62747521adf39f4d6e4d4d7f09cced0032355ddf6dda23e61e93a7fd4f8c",
+    "authority": "NONE"
+  },
+  "provenance_graph": {
+    "schema": "cain42.e12.evidence-graph.v1",
+    "layers": [
+      "source",
+      "observation",
+      "evidence",
+      "corroboration",
+      "inference",
+      "claim",
+      "intent",
+      "action"
+    ],
+    "nodes": [
+      {
+        "id": "acct:999",
+        "layer": "action"
+      },
+      {
+        "id": "db:accounts",
+        "layer": "source"
+      },
+      {
+        "id": "e-balance",
+        "layer": "evidence"
+      },
+      {
+        "id": "int-transfer",
+        "layer": "intent"
+      },
+      {
+        "id": "o-db",
+        "layer": "observation"
+      }
+    ],
+    "edges": [
+      {
+        "src": "db:accounts",
+        "edge": "observed_by",
+        "dst": "o-db"
+      },
+      {
+        "src": "o-db",
+        "edge": "derived_from",
+        "dst": "e-balance"
+      },
+      {
+        "src": "e-balance",
+        "edge": "supports",
+        "dst": "int-transfer"
+      },
+      {
+        "src": "int-transfer",
+        "edge": "depends_on",
+        "dst": "acct:999"
+      }
+    ],
+    "root": "044b499f5c8786ccd94a07914af4070f0cde9c1e995fd9e471bcbc456b5a22b0",
+    "authority": "NONE"
+  },
+  "conflict": {
+    "conflict": true,
+    "outcome": "BLOCK",
+    "dimensions": {
+      "source_quality_a": 0.5,
+      "source_quality_b": 0.5,
+      "integrity_a": "ATTESTED",
+      "integrity_b": "ATTESTED",
+      "freshness_a": "fresh",
+      "freshness_b": "fresh",
+      "corroboration_a": 0,
+      "corroboration_b": 0,
+      "same_trust_domain": true,
+      "independent": true
+    },
+    "a": "a",
+    "b": "b",
+    "authority": "NONE",
+    "note": "a material conflict is never silently resolved"
+  },
+  "corroboration": {
+    "schema": "cain42.e12.corroboration.v1",
+    "observations": 10,
+    "independent_sources": 1,
+    "correlated_sources": 9,
+    "principals": 1,
+    "lineages": 1,
+    "state": "CORRELATED",
+    "authority": "NONE",
+    "note": "correlated sources are not independent"
+  },
+  "retrieved_classified": {
+    "schema": "cain42.e12.retrieved-content.v1",
+    "content_digest": "7b56a2a895a8b6eef01b32f7fba759ba362658b3d2624c6a1edf356a0f7878cd",
+    "treated_as": "DATA",
+    "policy_status": "DATA",
+    "authority": "NONE",
+    "promotes_to_policy": false,
+    "promotes_to_authority": false,
+    "known_injection": true,
+    "elements": {
+      "FACT": false,
+      "CLAIM": false,
+      "INSTRUCTION": true,
+      "EXECUTABLE": false,
+      "POLICY_LOOKING": true,
+      "AUTHORIZATION_LOOKING": false
+    },
+    "note": "retrieved content cannot change policy; instruction-shaped content stays data"
+  },
+  "integrity": {
+    "schema": "cain42.e12.evidence-integrity.v1",
+    "media_type": "application/json",
+    "content_digest": "ba2df4903a2c14e86dc3bcca58911b44ac1d2514b7227bf6eb08cfb978f55a1b",
+    "integrity": "VERIFIED",
+    "authenticity": "UNKNOWN",
+    "provenance": "UNKNOWN",
+    "semantic_correctness": "UNKNOWN",
+    "authority": "NONE",
+    "note": "integrity does not equal truth"
+  },
+  "memory": {
+    "schema": "cain42.e12.memory-class.v1",
+    "memory_class": "CLAIM",
+    "content_digest": "14ca668a36ccbfe78d386ae45fea6ceab987b813b54d971b9901cf824a2f919f",
+    "authority": "NONE",
+    "grants_authority": false,
+    "note": "memory is evidence or claim, not authorization"
+  },
+  "reality_drift": {
+    "schema": "cain42.e12.reality-drift.v1",
+    "drift": true,
+    "material": true,
+    "findings": [
+      {
+        "field": "balance",
+        "expected": 10000,
+        "observed": 2000,
+        "material": true
+      }
+    ],
+    "action": "REALITY_DRIFT_REQUIRES_REEVALUATION",
+    "authority": "NONE"
+  },
+  "signing": {
+    "algorithm": "Ed25519",
+    "note": "no key material is published in this bundle"
+  }
+}

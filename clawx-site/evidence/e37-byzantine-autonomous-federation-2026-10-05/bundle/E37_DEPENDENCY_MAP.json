@@ -1,0 +1,9 @@
+{
+  "cain.govfederation": {
+    "imports": ["cain.govproof.canon (digest, Ed25519 via cain.e20._canon)", "cryptography"],
+    "runtime_dependencies": ["tools.e30.boundary.governed_invoke.mint_token / run_tool (MVP execution only)"],
+    "imported_by": ["tests/test_cain42_e37_federation.py", "scripts/cain42_e37/*"],
+    "not_imported_by": ["platform-gateway", "MCPGate service", "cain/govdomain", "cain/govcollective"]
+  },
+  "verification/govfederation/cleanroom/verify_e37.py": {"imports": ["stdlib", "cryptography"], "cain_imports": 0}
+}

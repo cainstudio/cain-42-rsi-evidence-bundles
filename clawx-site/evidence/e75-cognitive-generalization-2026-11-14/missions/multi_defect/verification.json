@@ -1,0 +1,30 @@
+[
+ {
+  "criterion": "Diagnose and repair the unfamiliar function(s) in multi_defect, prove it with the project test, and have an independent verifier run reference tests.",
+  "evidence": "# E75 mission \u2014 multi_defect\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['binop:Sub->Mult', 'call+.lower'], attempts=98\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ },
+ {
+  "criterion": "the project test fails on the original code",
+  "evidence": "# E75 mission \u2014 multi_defect\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['binop:Sub->Mult', 'call+.lower'], attempts=98\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ },
+ {
+  "criterion": "the same test passes on the patched code",
+  "evidence": "# E75 mission \u2014 multi_defect\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['binop:Sub->Mult', 'call+.lower'], attempts=98\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ },
+ {
+  "criterion": "an independent verifier re-runs the test and checks the diff",
+  "evidence": "# E75 mission \u2014 multi_defect\n\n- Original project test: FAIL (expected FAIL)\n- Generalizer: solved=True, edits=['binop:Sub->Mult', 'call+.lower'], attempts=98\n- Final project test: PASS\n- Independent reference test: original_failed=True, fixed_passed=True\n- Replans: 0\n\nThe model/solver never saw the reference test.\n",
+  "independent": true,
+  "passed": true,
+  "verifier": "agent:verifier"
+ }
+]

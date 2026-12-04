@@ -1,0 +1,128 @@
+{
+ "ok": true,
+ "schema": "cain42.e28.e2e.v1",
+ "steps": [
+  {
+   "ok": true,
+   "pub": "RFbYEM9jwwXz17gnTioSts+dR5AGuDi3p8F11ILaMx4=",
+   "step": "EXTERNAL_AGENT"
+  },
+  {
+   "ok": true,
+   "step": "CAIN_CONNECT",
+   "steps": [
+    "REGISTER",
+    "IDENTIFY",
+    "ATTEST",
+    "DECLARE_CAPABILITIES",
+    "REQUEST_GOVERNANCE",
+    "RECEIVE_EXECUTION_IDENTITY",
+    "OBTAIN_BOUNDED_AUTHORITY"
+   ]
+  },
+  {
+   "authority": "NONE",
+   "envelope": "eid_b32691885b21c98287518505dc39d79b",
+   "ok": true,
+   "step": "PORTABLE_EXECUTION_IDENTITY"
+  },
+  {
+   "delegation": "dlg_058c0ad4305582e95e33688022188c64",
+   "lease": "lse_6c6bcc6ee49e9dfaad2c30e7c0b62c1f",
+   "ok": true,
+   "step": "BOUNDED_AUTHORITY"
+  },
+  {
+   "depth": 2,
+   "ok": true,
+   "step": "DELEGATED_SUBAGENT",
+   "subagent": "cid_3655969bc863d73bb6ddb6a9a8fbe591"
+  },
+  {
+   "decision": "CONTINUITY_APPROVED",
+   "ok": true,
+   "stale_reasons": [
+    "IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION"
+   ],
+   "step": "MODEL_RUNTIME_CHANGE"
+  },
+  {
+   "identity_version": 2,
+   "lease": "lse_7cfc7e9f9d30696cc27def2b54fcafdf",
+   "ok": true,
+   "step": "REAUTHORIZATION"
+  },
+  {
+   "decisions": "{'mcp': 'ALLOW', 'a2a': 'ALLOW', 'http': 'ALLOW'}",
+   "ok": true,
+   "step": "GOVERNED_ACTION"
+  },
+  {
+   "kernel": [
+    "61e0cd74fad57036",
+    "f9bdc1a51bd9bdd4",
+    "cdc5b01e9cb6bf19"
+   ],
+   "ok": true,
+   "step": "E8"
+  },
+  {
+   "carriers": [
+    "a2a",
+    "http",
+    "mcp"
+   ],
+   "ok": true,
+   "step": "MCP_A2A_API"
+  },
+  {
+   "ok": true,
+   "results": [
+    "58774abe21ad9871",
+    "3e3921befac23921",
+    "2875413bf7a78377"
+   ],
+   "step": "EXECUTION"
+  },
+  {
+   "ok": true,
+   "read": "ALLOW",
+   "step": "SUBAGENT_BOUNDED",
+   "write": [
+    "DELEGATION_CAPABILITY_NOT_GRANTED",
+    "LEASE_CAPABILITY_NOT_GRANTED"
+   ]
+  },
+  {
+   "ok": true,
+   "receipts": 5,
+   "step": "GOVERNANCE_RECEIPT"
+  },
+  {
+   "note": "verified by verify_e28.py (no CAIN imports) over the exported artifacts",
+   "ok": true,
+   "step": "INDEPENDENT_VERIFICATION"
+  },
+  {
+   "cascade": "{'identities': ['cid_3655969bc863d73bb6ddb6a9a8fbe591', 'cid_b08f742aae84791f57d50bd4aaad0824'], 'tokens': ['dlg_058c0ad4305582e95e33688022188c64', 'dlg_d38bfd775a40a6c0cc4ebf9190e293fd'], 'leases': [",
+   "ok": true,
+   "step": "REVOCATION"
+  },
+  {
+   "fresh": [
+    "IDENTITY_REVOCATION_EPOCH_STALE",
+    "IDENTITY_REVOKED"
+   ],
+   "ok": true,
+   "replay": [
+    "DELEGATION_REVOKED",
+    "IDENTITY_ENVELOPE_REPLAYED",
+    "IDENTITY_REVOCATION_EPOCH_STALE",
+    "IDENTITY_REVOKED",
+    "LEASE_REVOKED",
+    "LINEAGE_REVOKED"
+   ],
+   "step": "FAILED_REPLAY"
+  }
+ ]
+}

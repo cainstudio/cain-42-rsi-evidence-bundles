@@ -1,0 +1,22 @@
+{
+  "schema": "cain.e111.dependency_register.v1",
+  "created": "2026-11-19",
+  "dependencies": [
+    {"id": "D1_wall_clock", "need": "21,600 s of real elapsed time", "available": true,
+     "note": "the E111 mission is a real wall-clock run; no accelerated clock is accepted"},
+    {"id": "D2_second_host", "need": "a machine other than the build host", "available": true,
+     "endpoint": "45.76.169.191 over SSH", "note": "same owner/administrative domain: PARTIAL only"},
+    {"id": "D3_public_datasets", "need": "real public data", "available": true,
+     "note": "scikit-learn bundled Iris and Diabetes; the project's own operational data"},
+    {"id": "D4_network", "need": "outbound HTTPS for public sources", "available": true,
+     "note": "used only for source checks and the evidence pages"},
+    {"id": "D5_external_reviewer", "need": "an independent technical reviewer", "available": false,
+     "note": "no reviewer engaged; G7 remains BLOCKED"},
+    {"id": "D6_owner_approval", "need": "approval to enable the promoted self-improvement candidate", "available": false,
+     "note": "promotion is recorded as AWAITING_OWNER_APPROVAL; nothing is enabled"},
+    {"id": "D7_production_deploy", "need": "authorization to touch production services", "available": false,
+     "note": "only static evidence pages and mirrors were written; no governance policy was changed"},
+    {"id": "D8_independent_administration", "need": "a second administrative domain/account", "available": false,
+     "note": "physical independence is PARTIAL, administrative independence BLOCKED"}
+  ]
+}

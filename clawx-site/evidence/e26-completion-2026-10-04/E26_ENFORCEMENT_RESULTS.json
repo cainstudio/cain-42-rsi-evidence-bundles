@@ -1,0 +1,90 @@
+{
+  "canary": {
+    "allowlisted_authorized": "ALLOW",
+    "allowlisted_unauthorized": "BLOCK",
+    "outside_scope": "OBSERVE"
+  },
+  "fail_closed": [
+    {
+      "blocked": true,
+      "case": "authorization_missing"
+    },
+    {
+      "blocked": true,
+      "case": "authorization_expired"
+    },
+    {
+      "blocked": true,
+      "case": "authorization_revoked"
+    },
+    {
+      "blocked": true,
+      "case": "state_stale"
+    },
+    {
+      "blocked": true,
+      "case": "state_diverged"
+    },
+    {
+      "blocked": true,
+      "case": "quorum_insufficient"
+    },
+    {
+      "blocked": true,
+      "case": "settlement_unresolved_invalid_quorum"
+    },
+    {
+      "blocked": true,
+      "case": "identity_invalid"
+    },
+    {
+      "blocked": true,
+      "case": "policy_invalid"
+    },
+    {
+      "blocked": true,
+      "case": "capability_invalid"
+    },
+    {
+      "blocked": true,
+      "case": "evidence_missing"
+    },
+    {
+      "blocked": true,
+      "case": "certificate_invalid"
+    },
+    {
+      "blocked": true,
+      "case": "byzantine_disagreement_unresolved"
+    },
+    {
+      "blocked": true,
+      "case": "permit_reused"
+    }
+  ],
+  "promotion": {
+    "candidate_mode": "ENFORCING",
+    "decision": "REFUSED",
+    "missing": [
+      "soak_evidence",
+      "frontier_composition_evidence"
+    ],
+    "operator": "automated",
+    "policy_version": "",
+    "previous_mode": "SHADOW",
+    "required_gates": {
+      "authority_conservation": "PASS",
+      "byzantine_validation": "PASS",
+      "clean_room_verification": "PASS",
+      "frontier_composition_evidence": "NOT_MEASURED",
+      "multi_host_validation": "PASS",
+      "performance_evidence": "PASS",
+      "regression_evidence": "PASS",
+      "settlement_verification": "PASS",
+      "soak_evidence": "NOT_MEASURED"
+    },
+    "software_commit": "4aab191",
+    "state_root": "",
+    "timestamp": 0.0
+  }
+}

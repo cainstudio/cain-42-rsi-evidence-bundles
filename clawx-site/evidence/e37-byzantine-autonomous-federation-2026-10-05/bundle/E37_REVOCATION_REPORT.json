@@ -1,0 +1,45 @@
+{
+  "attacks": [
+    {
+      "blocked": true,
+      "detail": "FEDERATION_NOT_ACTIVE / forged revocation BAD_REVOCATION_SIGNATURE",
+      "id": "E37-A09",
+      "name": "Revocation Suppression",
+      "unauthorized_execution": false
+    },
+    {
+      "blocked": true,
+      "detail": "ASSURANCE_STALE",
+      "id": "E37-A29",
+      "name": "Network Partition",
+      "unauthorized_execution": false
+    }
+  ],
+  "global_revocation_authority": false,
+  "local_responses": [
+    "IMMEDIATE_REVOKE",
+    "DEGRADE",
+    "REVERIFY",
+    "QUARANTINE",
+    "IGNORE_WITH_REASON",
+    "CONTEST"
+  ],
+  "mvp_revocation_step": {
+    "result": {
+      "affected": [
+        "fed-A-B"
+      ],
+      "decision": "DEGRADE",
+      "explicit": true,
+      "grants_global_authority": false,
+      "ok": true
+    },
+    "step": "ASSURANCE REVOCATION (issuer-signed event; B applies local policy)"
+  },
+  "old_authorization": {
+    "executed": false,
+    "reason": "FEDERATION_NOT_ACTIVE",
+    "result": "BLOCK",
+    "step": "OLD AUTHORIZATION at MCPGATE"
+  }
+}

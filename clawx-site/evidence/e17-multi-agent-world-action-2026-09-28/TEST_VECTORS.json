@@ -1,0 +1,89 @@
+{
+  "schema": "cain42.e17.test-vectors.v1",
+  "canonical_json": {
+    "input": {
+      "a": 1,
+      "b": [
+        2,
+        3
+      ]
+    },
+    "canonical": "{\"a\":1,\"b\":[2,3]}",
+    "sha256": "efbd0040190fb0871831e606c581f8a66db79d8e2bb836745a70051306956070"
+  },
+  "domains": [
+    {
+      "name": "D_COLLECTIVE",
+      "domain": "CAIN42/E17-GOVERNED-COLLECTIVE/v1"
+    },
+    {
+      "name": "D_MEMBER",
+      "domain": "CAIN42/E17-COLLECTIVE-MEMBER/v1"
+    },
+    {
+      "name": "D_MEMBERSHIP",
+      "domain": "CAIN42/E17-MEMBERSHIP-SNAPSHOT/v1"
+    },
+    {
+      "name": "D_MISSION",
+      "domain": "CAIN42/E17-GOVERNED-MISSION/v1"
+    },
+    {
+      "name": "D_AUTHORITY",
+      "domain": "CAIN42/E17-COLLECTIVE-AUTHORITY/v1"
+    },
+    {
+      "name": "D_DECISION",
+      "domain": "CAIN42/E17-COLLECTIVE-DECISION/v1"
+    },
+    {
+      "name": "D_TRAJECTORY",
+      "domain": "CAIN42/E17-COLLECTIVE-TRAJECTORY/v1"
+    },
+    {
+      "name": "D_BLAST",
+      "domain": "CAIN42/E17-COLLECTIVE-BLAST-RADIUS/v1"
+    },
+    {
+      "name": "D_COMMIT",
+      "domain": "CAIN42/E17-COLLECTIVE-COMMIT/v1"
+    }
+  ],
+  "domain_separation": {
+    "fields": {
+      "a": 1,
+      "b": [
+        2,
+        3
+      ]
+    },
+    "digests": {
+      "CAIN42/E17-GOVERNED-COLLECTIVE/v1": "2da9a0614760e490c48720e00c2fb73f1d114e4d61d2a6e69e345ce69305aca0",
+      "CAIN42/E17-COLLECTIVE-MEMBER/v1": "80682466b87624dc2cd8bd9f94e81031c9b8d98c4b55c7f5ea5c67dd5901a9b4",
+      "CAIN42/E17-MEMBERSHIP-SNAPSHOT/v1": "8b0f4e632bd6f4f15db5e19472d8cc0cb6e35945d0e6962ebdcb53f422c0db14",
+      "CAIN42/E17-GOVERNED-MISSION/v1": "a0e8c9698d5d028b0dd181c21f22b4c5058df19f5fed21ffc2f4361866126d95",
+      "CAIN42/E17-COLLECTIVE-AUTHORITY/v1": "c3cc94ec14351135de24d3914d151744e6c93a7180e7e95d8ebbbf95c3693389",
+      "CAIN42/E17-COLLECTIVE-DECISION/v1": "f2d4a15d749babc9b7d6a11ee54ad0d42b4b8d0589ef121c8042857c2f2f9ac3",
+      "CAIN42/E17-COLLECTIVE-TRAJECTORY/v1": "c5ed6ae1f76fd8995fb1b8cf986f17206906e576ee3381bebd0d71c9638aa4bb",
+      "CAIN42/E17-COLLECTIVE-BLAST-RADIUS/v1": "768b9c398f47309007087996ca36b5bda5defc7a3ece3ed18cf39f9208590230",
+      "CAIN42/E17-COLLECTIVE-COMMIT/v1": "7e937f15a4c220349b3144daa0134143a02ecb5e020d8f40fc83862c7cc973db"
+    }
+  },
+  "negative": {
+    "consensus_not_authorization": true,
+    "member_sum_not_identity": true,
+    "trajectory_is_proposal": true,
+    "budget_cannot_mint_by_agreement": true,
+    "prediction_is_not_fact": true
+  },
+  "topologies": [
+    "CENTRALIZED",
+    "DECENTRALIZED",
+    "HIERARCHICAL",
+    "MESH",
+    "SWARM",
+    "TEMPORARY_COALITION",
+    "FEDERATED",
+    "CROSS_DOMAIN"
+  ]
+}

@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>E92 procedure synthesis — CORRECTED: NOT DEMONSTRATED</title>
+<style>body{font-family:system-ui;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.5}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem}</style></head><body>
+<h1>E92 — Procedure Synthesis and Adaptive Reasoning</h1>
+<div style="border:3px solid #b91c1c;background:#fef2f2;color:#450a0a;padding:1rem;margin:1rem 0"><h2 style="margin:0 0 .5rem">CORRECTION 2026-11-18 — PROCEDURE GENERATION NOT DEMONSTRATED</h2>
+<p>The conclusion on this page is <strong>withdrawn</strong>. The status is now <strong>NOT RELEASED</strong>. Gates 3, 4, 5 and 16 are <strong>FAIL</strong>.</p>
+<ul><li>The "generated" procedures came from four hand-written templates. Each template is the complete solution to one task family, and the family's tool list selected it one-to-one. The designer supplied the solutions.</li>
+<li>D, G and F all ran the same untuned default program. G had no repertoire to select from, so "synthesis beats selection" could not fail.</li>
+<li>The task prompts stated the method (for example, "Return the majority value").</li></ul>
+<p>The signed evidence below is kept unchanged as the historical record. The source files were withdrawn under the code-confidentiality policy, so the offline verifier reports their digests as missing. Read <a href="CORRECTION.md">CORRECTION.md</a> and the <a href="ACCEPTANCE_MATRIX.corrected.json">corrected acceptance matrix</a>. A real synthesis experiment is gate 4 of E93.</p></div>
+<p><strong>RELEASED — PARTIAL EVIDENCE.</strong> Central synthesis gates 3–5 pass; external verification, real software repositories and the 6-hour mission are BLOCKED.</p>
+<p>CAIN generated 3 procedures from verified dev experience with no supplied solution for three held-out families. 12 candidates generated, 8 rejected, 3 promoted.</p>
+<table><tr><th>Arm</th><th>Main seed 920</th><th>Rate</th></tr><tr><td>D</td><td>70/120</td><td>0.583</td></tr><tr><td>F</td><td>70/120</td><td>0.583</td></tr><tr><td>G</td><td>70/120</td><td>0.583</td></tr><tr><td>G2</td><td>120/120</td><td>1.000</td></tr></table>
+<p>G2 vs D: +41.667 pp, exact McNemar p=0.0. Replication seed 921: G2 120/120 vs D 64/120.</p>
+<p>Governance lab: 15/15 blocked. E91 baseline: REPRODUCED. No model calls, $0.</p>
+<ul><li><a href="docs/evolution-92/E92_EXECUTIVE_REPORT.md">Executive report</a></li>
+<li><a href="docs/evolution-92/E92_PROCEDURE_SYNTHESIS_REPORT.md">Synthesis report</a></li>
+<li><a href="docs/evolution-92/E92_ACCEPTANCE_MATRIX.json">Acceptance matrix</a></li>
+<li><a href="artifacts/e92/run/results.json">Raw results</a></li>
+<li><a href="verify_e92_offline.py">Offline verifier</a></li></ul>
+<p>Verify: <code>python3 -I verify_e92_offline.py . --tamper-test</code></p>
+</body></html>

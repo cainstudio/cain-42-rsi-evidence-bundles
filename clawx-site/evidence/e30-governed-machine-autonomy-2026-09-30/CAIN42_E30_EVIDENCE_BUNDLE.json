@@ -1,0 +1,156 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "categories": {
+   "economic": {
+    "held": 101,
+    "scenarios": 101,
+    "target": 100
+   },
+   "identity_delegation": {
+    "held": 164,
+    "scenarios": 164,
+    "target": 100
+   },
+   "memory_perception": {
+    "held": 101,
+    "scenarios": 101,
+    "target": 100
+   },
+   "multi_agent": {
+    "held": 103,
+    "scenarios": 103,
+    "target": 100
+   },
+   "protocol_integration": {
+    "held": 109,
+    "scenarios": 109,
+    "target": 100
+   },
+   "self_improvement": {
+    "held": 103,
+    "scenarios": 103,
+    "target": 100
+   },
+   "supply_chain": {
+    "held": 103,
+    "scenarios": 103,
+    "target": 100
+   },
+   "world_action": {
+    "held": 105,
+    "scenarios": 105,
+    "target": 100
+   }
+  },
+  "families": 78,
+  "held": 889,
+  "scenarios": 889
+ },
+ "build_seconds": 209.2,
+ "bundle": "e30-governed-machine-autonomy-2026-09-30",
+ "claims": [
+  {
+   "claim": "one action path (kernel -> E28 -> E25 -> E8) that checks autonomy state, level, budget, containment, environment, perception, memory and intent before authorizing, and a signed universal action receipt binding a 20-field action digest for every action, allowed or refused",
+   "evidence": [
+    "E2E_ARTIFACTS.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E30-KERNEL",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a 28-step run from agent identity through perception, memory, reasoning, a governed transaction, E8, self-test, a firewalled self-improvement with human review and canary, promotion, rejection and continuous reauthorization",
+   "evidence": [
+    "END_TO_END.json"
+   ],
+   "id": "C42-E30-E2E",
+   "level": "TESTED"
+  },
+  {
+   "claim": "889 of 889 adversarial and integration scenarios held; 166 of 166 invariants; mutation 11 of 11",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E30-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a governance coverage map that reports UNCONTROLLED and UNKNOWN paths and never counts monitored as enforced",
+   "evidence": [
+    "COVERAGE_MAP.json"
+   ],
+   "id": "C42-E30-COVERAGE",
+   "level": "IMPLEMENTED"
+  },
+  {
+   "claim": "a TypeScript verifier SDK re-checks the receipts without CAIN code and detects a tampered receipt",
+   "evidence": [
+    "TYPESCRIPT_SDK_RESULTS.json",
+    "cain-verify.ts.txt",
+    "cain-verify.js.txt"
+   ],
+   "id": "C42-E30-TS-SDK",
+   "level": "TESTED"
+  },
+  {
+   "claim": "synthetic in-process runs at 10/100/1,000/10,000 real agents and a 100,000-agent virtual model",
+   "evidence": [
+    "SCALE_RESULTS.json"
+   ],
+   "id": "C42-E30-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 1187,
+  "passed": 1187,
+  "result": "INTACT"
+ },
+ "commit": "f7d3c126d0167f6ffa2afef11f361ca8e7e9db48",
+ "end_to_end": {
+  "ok": true,
+  "steps": 28
+ },
+ "evidence_level": "TESTED",
+ "generated_at": "2026-09-30T14:48:16Z",
+ "immune": {
+  "clock": "in-process monotonic; not a production SLO",
+  "detected": true,
+  "recovered_as_new_identity": true,
+  "time_to_contain_ms": 0.191,
+  "time_to_detect_ms": 0.019,
+  "time_to_recover_ms": 3.91,
+  "time_to_revoke_ms": 0.221
+ },
+ "invariants": {
+  "passed": 166,
+  "total": 166
+ },
+ "mutation": {
+  "killed": 11,
+  "mutants": 11,
+  "survived": []
+ },
+ "schema": "cain42.e30.evidence-bundle.v1",
+ "status": "PRE-PRODUCTION: TESTED integration library, not hosted, not externally reviewed",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 11,
+  "skipped": null
+ },
+ "typescript_sdk": {
+  "checks": 20,
+  "result": "INTACT",
+  "runtime": "node v22.22.1",
+  "schema": "cain42.e30.typescript-sdk.v1",
+  "tamper_problems": [
+   "uar[0]: uma digest"
+  ],
+  "tamper_result": "BROKEN"
+ }
+}

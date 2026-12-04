@@ -1,0 +1,224 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "categories": {
+   "authority": {
+    "held": 20,
+    "scenarios": 20
+   },
+   "autonomy_budget": {
+    "held": 40,
+    "scenarios": 40
+   },
+   "autonomy_gradient": {
+    "held": 10,
+    "scenarios": 10
+   },
+   "calibration": {
+    "held": 10,
+    "scenarios": 10
+   },
+   "causal": {
+    "held": 23,
+    "scenarios": 23
+   },
+   "certificate": {
+    "held": 12,
+    "scenarios": 12
+   },
+   "checkpoint": {
+    "held": 10,
+    "scenarios": 10
+   },
+   "clock": {
+    "held": 14,
+    "scenarios": 14
+   },
+   "completion": {
+    "held": 118,
+    "scenarios": 118
+   },
+   "counterfactual": {
+    "held": 12,
+    "scenarios": 12
+   },
+   "degradation": {
+    "held": 15,
+    "scenarios": 15
+   },
+   "drift": {
+    "held": 32,
+    "scenarios": 32
+   },
+   "epistemic": {
+    "held": 96,
+    "scenarios": 96
+   },
+   "false_completion": {
+    "held": 20,
+    "scenarios": 20
+   },
+   "forecast": {
+    "held": 14,
+    "scenarios": 14
+   },
+   "human": {
+    "held": 16,
+    "scenarios": 16
+   },
+   "law": {
+    "held": 314,
+    "scenarios": 314
+   },
+   "loop": {
+    "held": 37,
+    "scenarios": 37
+   },
+   "objective": {
+    "held": 22,
+    "scenarios": 22
+   },
+   "proof": {
+    "held": 16,
+    "scenarios": 16
+   },
+   "reconcile": {
+    "held": 40,
+    "scenarios": 40
+   },
+   "reject": {
+    "held": 60,
+    "scenarios": 60
+   },
+   "replan": {
+    "held": 20,
+    "scenarios": 20
+   },
+   "resource": {
+    "held": 40,
+    "scenarios": 40
+   },
+   "risk": {
+    "held": 48,
+    "scenarios": 48
+   },
+   "scale": {
+    "held": 40,
+    "scenarios": 40
+   },
+   "simulation": {
+    "held": 28,
+    "scenarios": 28
+   },
+   "time_machine": {
+    "held": 10,
+    "scenarios": 10
+   },
+   "world_model": {
+    "held": 217,
+    "scenarios": 217
+   }
+  },
+  "families": 54,
+  "held": 1354,
+  "scenarios": 1354
+ },
+ "build_seconds": 730.8,
+ "bundle": "e40-autonomous-enterprise-intelligence-2026-09-30",
+ "claims": [
+  {
+   "claim": "an enterprise intelligence substrate maintains a continuously updated machine-verifiable representation of enterprise state and connects it to OBSERVE -> RECONCILE -> UNDERSTAND -> PREDICT -> SIMULATE -> PLAN -> GOVERN -> AUTHORIZE -> EXECUTE -> VERIFY -> LEARN -> REPLAN, and never authorizes",
+   "evidence": [
+    "ENTERPRISE.json",
+    "END_TO_END.json"
+   ],
+   "id": "C42-E40-ENTERPRISE-INTELLIGENCE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "epistemic states are never merged; a prediction is never an observation; a simulation is never reality; completion requires configured evidence and false completion is detected",
+   "evidence": [
+    "ENTERPRISE.json",
+    "E40_COMPLETION_TESTS.json"
+   ],
+   "id": "C42-E40-EPISTEMIC-COMPLETION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "conflicting enterprise systems are never silently resolved to the convenient answer; a CONFLICT is emitted and reasoned about",
+   "evidence": [
+    "E40_STATE_MODEL.json"
+   ],
+   "id": "C42-E40-RECONCILE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a child budget never exceeds its parent; degradation never increases authority; autonomy never increases because an agent requests it",
+   "evidence": [
+    "ENTERPRISE.json"
+   ],
+   "id": "C42-E40-BOUNDED",
+   "level": "TESTED"
+  },
+  {
+   "claim": "1354 of 1354 enterprise scenarios across 29 categories held; 506 of 506 invariants; mutation 10 of 10",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E40-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "an independent verifier that imports none of CAIN re-derives the E40 invariants and rejects every crafted forgery",
+   "evidence": [
+    "verify_e40.py.txt",
+    "MALICIOUS.json"
+   ],
+   "id": "C42-E40-CLEANROOM",
+   "level": "TESTED"
+  },
+  {
+   "claim": "the enterprise layer is an in-process TESTED library with no live ERP/CRM/cloud integration; enterprise objects are registry entries; simulations are not real-world validation; no customers, revenue or adoption is claimed",
+   "evidence": [
+    "REGISTERS.json",
+    "KNOWN_LIMITATIONS.json"
+   ],
+   "id": "C42-E40-HONEST-SCOPE",
+   "level": "TESTED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 1518,
+  "passed": 1518,
+  "result": "INTACT"
+ },
+ "commit": "f279d852dc267a2e023e1219eec16fe094955d89",
+ "end_to_end": {
+  "ok": true,
+  "steps": 27
+ },
+ "evidence_level": "TESTED",
+ "generated_at": "2026-09-30T23:54:09Z",
+ "invariants": {
+  "passed": 506,
+  "total": 506
+ },
+ "malicious_objects": 10,
+ "mutation": {
+  "killed": 10,
+  "mode": "targeted bench subset per mutant",
+  "mutants": 10,
+  "survived": []
+ },
+ "schema": "cain42.e40.evidence-bundle.v1",
+ "status": "PRE-PRODUCTION: TESTED library; not hosted",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 12,
+  "skipped": null
+ }
+}

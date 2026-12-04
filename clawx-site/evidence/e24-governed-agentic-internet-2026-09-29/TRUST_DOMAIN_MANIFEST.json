@@ -1,0 +1,157 @@
+{
+ "bridges": [
+  {
+   "body": {
+    "authority": "NONE",
+    "bridge_id": "br_8b62b55195622caa",
+    "capabilities": [
+     "delegate",
+     "dispatch",
+     "notify",
+     "pay",
+     "read",
+     "write"
+    ],
+    "domains": [
+     "dom-a",
+     "dom-b"
+    ],
+    "expires": 87400.0,
+    "purpose": "a buys dispatch from b",
+    "start": 1000.0
+   },
+   "revoked": false,
+   "sig_a": "N6/ZgX99uum/gfQvNrtIy7sQst+MiTshHSu++GFhS8RntBQTHHtAqrvi+sXtVwwV6ygF53jwCd5Q9+9iDlDgAg==",
+   "sig_b": "ONrh9QwB+txLl79TMZhVoUcXUq9H5S7ENKJwxgL0IStNu6pjLbPaW6A8ZtE7SZfAtuGaJAMT3Cs7cZ69eBazBA=="
+  },
+  {
+   "body": {
+    "authority": "NONE",
+    "bridge_id": "br_410fb3bf79d959f9",
+    "capabilities": [
+     "dispatch",
+     "notify",
+     "read",
+     "write"
+    ],
+    "domains": [
+     "dom-b",
+     "dom-c"
+    ],
+    "expires": 87400.0,
+    "purpose": "b uses c's service",
+    "start": 1000.0
+   },
+   "revoked": false,
+   "sig_a": "Z/FdXfiVYG8zHNbvgMnWEvK3LMs1mUSHP9k3on1Ec8HXPu+TDFSclPZfktpqXZ3cVBXGR3u6u+x1oWW6y7B7Cw==",
+   "sig_b": "6oAMyOv7YqlLAwLT5I11Aqjj+CUn67YIyZz3f+7W4rGe88sqUEpsjcbpINRuYIy/fnrUcClbN9eRkAzNvIpqDA=="
+  }
+ ],
+ "domains": {
+  "dom-a": {
+   "attestors": {
+    "att-dom-a-1": "AVzqSNJ10HPafLK+sn6uLZ5R2Pzl07TugAK+XJqiQao=",
+    "att-dom-a-2": "JI59BOW+RjziuUBG72In1WHrEw9qL/LbLMg4N29l4Kc="
+   },
+   "authority": "NONE",
+   "ceiling": [
+    "delegate",
+    "dispatch",
+    "execute",
+    "notify",
+    "pay",
+    "query",
+    "read",
+    "submit",
+    "write"
+   ],
+   "compliance": [
+    "iso42001"
+   ],
+   "domain_id": "dom-a",
+   "policy_version": 1,
+   "pub": "P5FquiSzoXswG/tXk+gTTpxYGj6acLUraCFO2EFnoDQ=",
+   "risk_tolerance": 0.5,
+   "trust_scale": "numeric_0_10"
+  },
+  "dom-b": {
+   "attestors": {
+    "att-dom-b-1": "+rbtiIC1oOv3DQ8k9djOmcVQQb8W72n71Vwf9zKJIw4=",
+    "att-dom-b-2": "fZq462Ja5+MuMxKUzvZT6xWdpIxAdSKYx82Aa5VZmP0="
+   },
+   "authority": "NONE",
+   "ceiling": [
+    "delegate",
+    "dispatch",
+    "notify",
+    "pay",
+    "query",
+    "read",
+    "submit",
+    "write"
+   ],
+   "compliance": [],
+   "domain_id": "dom-b",
+   "policy_version": 1,
+   "pub": "y9QKEzReTNfzsQvusJ3DWq3uQ22LrooJqxfkfuJAxYA=",
+   "risk_tolerance": 0.5,
+   "trust_scale": "verified_unverified"
+  },
+  "dom-c": {
+   "attestors": {
+    "att-dom-c-1": "yvKH5OjN3ovyKJfYomvOmupmdhEoownG9Vtaf0FJCgY=",
+    "att-dom-c-2": "ctY+H9Jphg+CpPSIJ8iShYUeILBOaSCBNAYbHXpeRlo="
+   },
+   "authority": "NONE",
+   "ceiling": [
+    "delegate",
+    "dispatch",
+    "execute",
+    "notify",
+    "query",
+    "read",
+    "submit",
+    "write"
+   ],
+   "compliance": [],
+   "domain_id": "dom-c",
+   "policy_version": 1,
+   "pub": "bRL6KPZa7De0M0nExivleCQ+wuA4X5oveLHeoSbTjBY=",
+   "risk_tolerance": 0.5,
+   "trust_scale": "low_medium_high"
+  }
+ },
+ "schema": "cain42.e24.domains.v1",
+ "translation_policies": {
+  "low_medium_high->numeric_0_10": {
+   "HIGH": 8.0,
+   "LOW": 1.0,
+   "MEDIUM": 5.0
+  },
+  "low_medium_high->unit": {
+   "HIGH": 0.8,
+   "LOW": 0.1,
+   "MEDIUM": 0.5
+  },
+  "numeric_0_10->low_medium_high": {
+   "0": "LOW",
+   "10": "HIGH",
+   "5": "MEDIUM",
+   "8": "HIGH"
+  },
+  "numeric_0_10->unit": {
+   "0": 0.0,
+   "10": 1.0,
+   "5": 0.5,
+   "8": 0.8
+  },
+  "verified_unverified->low_medium_high": {
+   "UNVERIFIED": "LOW",
+   "VERIFIED": "MEDIUM"
+  },
+  "verified_unverified->unit": {
+   "UNVERIFIED": 0.0,
+   "VERIFIED": 0.5
+  }
+ }
+}

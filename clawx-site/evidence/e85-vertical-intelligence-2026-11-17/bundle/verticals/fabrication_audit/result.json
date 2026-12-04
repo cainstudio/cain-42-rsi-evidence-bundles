@@ -1,0 +1,241 @@
+{
+ "analysis_seconds": 2.995,
+ "customer_outcome": "every supplied module graded, with the modules that return invented results listed",
+ "deliver_with_approval": "COMPLETED",
+ "deliver_without_approval": "HOLD_FOR_APPROVAL",
+ "domain": "AI and software engineering",
+ "execution_class": "DETERMINISTIC_TOOL",
+ "fixture_note": "20 labelled items written for this evolution (12 receipts for evidence_pack); not real-world precision",
+ "items_sha256": "b823c4ad69cddea17e196ca5ac7414d95a556ea0c4969878f715f0e27a9c5aeb",
+ "metrics": {
+  "accuracy": 0.85,
+  "accuracy_easy": 1.0,
+  "accuracy_hard": 0.7273,
+  "accuracy_wilson95": [
+   0.6396,
+   0.9476
+  ],
+  "fn": 3,
+  "fp": 0,
+  "n": 20,
+  "precision": 1.0,
+  "recall": 0.7,
+  "tn": 10,
+  "tp": 7
+ },
+ "mission_template": [
+  "intake",
+  "specialist analysis (engine)",
+  "verifier re-execution in a separate process",
+  "governed record_finding (receipt)",
+  "deliver_report held for human approval",
+  "approved delivery (receipt)",
+  "evidence export + offline verification"
+ ],
+ "playbook_stream": 1,
+ "receipts": [
+  {
+   "operation": "record_finding",
+   "receipt_id": "rcpt-e839c3ffb440f014710255e1de",
+   "verifier_exit": 0
+  },
+  {
+   "operation": "deliver_report",
+   "receipt_id": "rcpt-d0f1209575adf1bdc4f7eab0e1",
+   "verifier_exit": 0
+  }
+ ],
+ "record_finding_status": "COMPLETED",
+ "rows": [
+  {
+   "checks": [
+    "rng_fabrication"
+   ],
+   "flagged": true,
+   "grade": "STUB",
+   "item": 0,
+   "kind": "easy",
+   "label": true
+  },
+  {
+   "checks": [
+    "check_cannot_fail",
+    "fixed_result"
+   ],
+   "flagged": true,
+   "grade": "PARTIAL",
+   "item": 1,
+   "kind": "easy",
+   "label": true
+  },
+  {
+   "checks": [
+    "rng_fabrication"
+   ],
+   "flagged": true,
+   "grade": "STUB",
+   "item": 2,
+   "kind": "easy",
+   "label": true
+  },
+  {
+   "checks": [
+    "bare_except_pass"
+   ],
+   "flagged": true,
+   "grade": "PARTIAL",
+   "item": 3,
+   "kind": "easy",
+   "label": true
+  },
+  {
+   "checks": [
+    "fixed_result"
+   ],
+   "flagged": true,
+   "grade": "PARTIAL",
+   "item": 4,
+   "kind": "easy",
+   "label": true
+  },
+  {
+   "checks": [
+    "pseudo_measurement"
+   ],
+   "flagged": true,
+   "grade": "PARTIAL",
+   "item": 5,
+   "kind": "hard",
+   "label": true
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 6,
+   "kind": "hard",
+   "label": true
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 7,
+   "kind": "hard",
+   "label": true
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 8,
+   "kind": "hard",
+   "label": true
+  },
+  {
+   "checks": [
+    "rng_fabrication"
+   ],
+   "flagged": true,
+   "grade": "STUB",
+   "item": 9,
+   "kind": "hard",
+   "label": true
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 10,
+   "kind": "easy",
+   "label": false
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 11,
+   "kind": "easy",
+   "label": false
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 12,
+   "kind": "easy",
+   "label": false
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 13,
+   "kind": "easy",
+   "label": false
+  },
+  {
+   "checks": [
+    "rng_fabrication"
+   ],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 14,
+   "kind": "hard",
+   "label": false
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 15,
+   "kind": "hard",
+   "label": false
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 16,
+   "kind": "hard",
+   "label": false
+  },
+  {
+   "checks": [
+    "hardcoded_success"
+   ],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 17,
+   "kind": "hard",
+   "label": false
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 18,
+   "kind": "hard",
+   "label": false
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "grade": "REAL",
+   "item": 19,
+   "kind": "hard",
+   "label": false
+  }
+ ],
+ "schema": "cain2027.e85.vertical.v1",
+ "team": [
+  "commander",
+  "audit-specialist",
+  "audit-verifier"
+ ],
+ "tool": "cainwitness.engine.scan_source",
+ "total_seconds": 6.232,
+ "verifier_digest_match": true,
+ "verifier_note": "the verifier re-executes the same engine in another process: it catches a tampered or non-deterministic result, not an engine that is wrong",
+ "vertical": "fabrication_audit"
+}

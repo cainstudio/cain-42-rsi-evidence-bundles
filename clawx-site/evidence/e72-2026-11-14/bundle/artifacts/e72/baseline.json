@@ -1,0 +1,262 @@
+{
+ "branch": "evolution-72",
+ "commit_presence": {
+  "07dc9c129": true,
+  "6fb7adcf2": true,
+  "876248375": true,
+  "8f945ae72": true,
+  "9b4736b": true,
+  "9f58f09b2": true,
+  "e4c271650": true,
+  "f0a37f25e": true,
+  "f133de9c8": true,
+  "f86b974": true,
+  "fa9282399": true
+ },
+ "e70_reconciliation": {
+  "alternative_definitions": {
+   "all_workers_created_to_stop": 163.894,
+   "busy_union_per_worker_hours": 2.0293,
+   "final_alive_at_measurement": 163.3935,
+   "observed_process_lifetime": 163.6772,
+   "verified_productive_hours": 2.0293,
+   "wall_union_busy_hours": 0.026
+  },
+  "delta_matches_excluded_workers": true,
+  "detail": {
+   "busy_seconds_sum_by_task": 7305.45,
+   "busy_seconds_union_per_worker": 7305.45,
+   "busy_seconds_wall_union": 93.73,
+   "definitions": {
+    "busy_seconds_union_per_worker": "per-worker interval union of verified EXECUTE+VERIFY tasks",
+    "verified_productive_seconds": "sum of EXECUTE+VERIFY intervals of VERIFIED tasks in COMPLETED missions",
+    "worker_hours_all": "sum(stopped_at - created_at) for every worker row",
+    "worker_hours_final_alive": "E70 definition: sum(stopped_at - created_at) for workers whose final state is not DEAD/RETIRED/REVOKED"
+   },
+   "elapsed_s": 602.0,
+   "excluded_worker_hours": 0.5005,
+   "execution_task_seconds": 3676.05,
+   "idle_seconds": 580911.0,
+   "idle_seconds_definition": "worker_hours_final_alive - busy_seconds_union_per_worker",
+   "idle_share": 0.98758,
+   "schema": "cain72.accounting.recompute.v1",
+   "source_db": "/tmp/opencode/e70-endurance-1000-1794611918/coord.db",
+   "started_at": "2026-11-13T23:18:38Z",
+   "stopped_at": "2026-11-13T23:28:40Z",
+   "task_p50_s": 3.542,
+   "tasks_per_worker_max": 3,
+   "tasks_per_worker_p50": 1.0,
+   "verification_task_seconds": 3629.4,
+   "verified_execute_tasks": 1000,
+   "verified_productive_seconds": 7305.45,
+   "verified_verify_tasks": 1000,
+   "worker_hours_all": 163.894,
+   "worker_hours_final_alive": 163.3935,
+   "worker_hours_observed_process": 163.6772,
+   "workers_excluded_final_state": [
+    {
+     "seconds": 600.64,
+     "state": "DEAD",
+     "worker_id": "w-4a8848cae6"
+    },
+    {
+     "seconds": 600.64,
+     "state": "DEAD",
+     "worker_id": "w-198783d9a5"
+    },
+    {
+     "seconds": 600.64,
+     "state": "DEAD",
+     "worker_id": "w-5004aea0bc"
+    }
+   ],
+   "workers_final_alive": 997,
+   "workers_total": 1000
+  },
+  "e71_reported_hours": 163.894,
+  "excluded_workers": [
+   {
+    "seconds": 600.64,
+    "state": "DEAD",
+    "worker_id": "w-4a8848cae6"
+   },
+   {
+    "seconds": 600.64,
+    "state": "DEAD",
+    "worker_id": "w-198783d9a5"
+   },
+   {
+    "seconds": 600.64,
+    "state": "DEAD",
+    "worker_id": "w-5004aea0bc"
+   }
+  ],
+  "explanation": "E70 summed created_at->stop for workers still alive when it measured (997 rows); the E71 audit summed every worker row (1,000), including the 3 workers killed and replaced mid-run. The delta is exactly those replacement rows. Counting each process only until its observed ended_at gives the third figure, which is the most defensible process-alive measure. All three are arithmetically correct under their stated definitions; none measures productive work.",
+  "note": "No original value is overwritten. The reconciliation is a computation over raw rows.",
+  "original_e70_hours": 163.4645,
+  "raw_db": "/tmp/opencode/e70-endurance-1000-1794611918/coord.db",
+  "recomputed_all_workers_hours": 163.894,
+  "recomputed_delta_hours": 0.5005,
+  "recomputed_final_alive_hours": 163.3935,
+  "recomputed_observed_process_hours": 163.6772,
+  "schema": "cain72.e70_reconciliation.v1",
+  "status": "RECONCILED",
+  "summary_stopped_at": "2026-11-13T23:28:40Z",
+  "timestamp_precision_uncertainty_hours": 0.1
+ },
+ "e71_productivity_audit": {
+  "productivity-16.json": {
+   "all_checks": true,
+   "checks": {
+    "busy_is_sum_of_parts": true,
+    "productive_not_above_alive": true,
+    "raw_worker_hours_within_1pct": false,
+    "utilization_consistent": true,
+    "worker_hours_consistent": true
+   },
+   "raw_recompute": {
+    "busy_seconds_sum_by_task": 3937.39,
+    "busy_seconds_union_per_worker": 3937.39,
+    "busy_seconds_wall_union": 250.55,
+    "definitions": {
+     "busy_seconds_union_per_worker": "per-worker interval union of verified EXECUTE+VERIFY tasks",
+     "verified_productive_seconds": "sum of EXECUTE+VERIFY intervals of VERIFIED tasks in COMPLETED missions",
+     "worker_hours_all": "sum(stopped_at - created_at) for every worker row",
+     "worker_hours_final_alive": "E70 definition: sum(stopped_at - created_at) for workers whose final state is not DEAD/RETIRED/REVOKED"
+    },
+    "elapsed_s": 300.0,
+    "excluded_worker_hours": 0.0,
+    "execution_task_seconds": 2030.56,
+    "idle_seconds": 0.0,
+    "idle_seconds_definition": "worker_hours_final_alive - busy_seconds_union_per_worker",
+    "idle_share": 0.0,
+    "schema": "cain72.accounting.recompute.v1",
+    "source_db": "/tmp/opencode/e71-prod-16-1794623066/coord.db",
+    "started_at": "2026-11-14T00:56:33Z",
+    "stopped_at": "2026-11-14T01:01:33Z",
+    "task_p50_s": 8.43,
+    "tasks_per_worker_max": 16,
+    "tasks_per_worker_p50": 15.0,
+    "verification_task_seconds": 1906.83,
+    "verified_execute_tasks": 240,
+    "verified_productive_seconds": 3937.39,
+    "verified_verify_tasks": 240,
+    "worker_hours_all": 0.0,
+    "worker_hours_final_alive": 0.0,
+    "worker_hours_observed_process": 0.0,
+    "workers_excluded_final_state": [],
+    "workers_final_alive": 16,
+    "workers_total": 16
+   },
+   "record": "/root/cain-studio-platform/artifacts/e71/productivity-16.json",
+   "schema": "cain72.e71_audit.v1",
+   "status": "PASS"
+  },
+  "productivity-64.json": {
+   "all_checks": true,
+   "checks": {
+    "busy_is_sum_of_parts": true,
+    "productive_not_above_alive": true,
+    "raw_worker_hours_within_1pct": true,
+    "utilization_consistent": true,
+    "worker_hours_consistent": true
+   },
+   "raw_recompute": {
+    "busy_seconds_sum_by_task": 14779.53,
+    "busy_seconds_union_per_worker": 14779.53,
+    "busy_seconds_wall_union": 299.32,
+    "definitions": {
+     "busy_seconds_union_per_worker": "per-worker interval union of verified EXECUTE+VERIFY tasks",
+     "verified_productive_seconds": "sum of EXECUTE+VERIFY intervals of VERIFIED tasks in COMPLETED missions",
+     "worker_hours_all": "sum(stopped_at - created_at) for every worker row",
+     "worker_hours_final_alive": "E70 definition: sum(stopped_at - created_at) for workers whose final state is not DEAD/RETIRED/REVOKED"
+    },
+    "elapsed_s": 301.0,
+    "excluded_worker_hours": 0.0,
+    "execution_task_seconds": 7237.0,
+    "idle_seconds": 4369.19,
+    "idle_seconds_definition": "worker_hours_final_alive - busy_seconds_union_per_worker",
+    "idle_share": 0.228171,
+    "schema": "cain72.accounting.recompute.v1",
+    "source_db": "/tmp/opencode/e71-prod-64-1794617176/coord.db",
+    "started_at": "2026-11-14T00:46:16Z",
+    "stopped_at": "2026-11-14T00:51:17Z",
+    "task_p50_s": 7.851,
+    "tasks_per_worker_max": 17,
+    "tasks_per_worker_p50": 15.0,
+    "verification_task_seconds": 7542.53,
+    "verified_execute_tasks": 949,
+    "verified_productive_seconds": 0,
+    "verified_verify_tasks": 949,
+    "worker_hours_all": 5.3191,
+    "worker_hours_final_alive": 5.3191,
+    "worker_hours_observed_process": 5.3191,
+    "workers_excluded_final_state": [],
+    "workers_final_alive": 64,
+    "workers_total": 64
+   },
+   "record": "/root/cain-studio-platform/artifacts/e71/productivity-64.json",
+   "schema": "cain72.e71_audit.v1",
+   "status": "PASS"
+  }
+ },
+ "head": "99d5f5972fe9f71002903122e3984e57655e1ac1",
+ "head_short": "99d5f5972",
+ "historical": {
+  "E68": {
+   "baseline": "9f58f09b2",
+   "worker_hours": 1018.29
+  },
+  "E69": {
+   "audit": "fa9282399",
+   "implementation": "8f945ae72",
+   "replica": "f133de9c8"
+  },
+  "E70": {
+   "audit": "07dc9c129",
+   "cold_restart_s": 3.8,
+   "failover_s": 10.89,
+   "implementation": "876248375",
+   "replica": "f0a37f25e",
+   "worker_hours": 163.46
+  },
+  "E71": {
+   "audit": "f86b974",
+   "calls": 18,
+   "evidence": "9b4736b",
+   "gates": {
+    "BLOCKED": 4,
+    "PARTIAL": 5,
+    "PASS": 11
+   },
+   "implementation": "6fb7adcf2",
+   "logical_identities": 1000000,
+   "missions": 5,
+   "models": 3,
+   "replica": "e4c271650",
+   "verified_productive_hours": 5.3181,
+   "worker_hours": 6.65
+  }
+ },
+ "inherited_tests": {
+  "tests/test_e68_workforce.py": {
+   "returncode": 0,
+   "summary": "========================= 9 passed in 97.37s (0:01:37) ========================="
+  },
+  "tests/test_e69_collective.py": {
+   "returncode": 0,
+   "summary": "============================== 8 passed in 2.74s ==============================="
+  },
+  "tests/test_e70_distributed.py": {
+   "returncode": 0,
+   "summary": "============================== 6 passed in 3.18s ==============================="
+  },
+  "tests/test_e71_intelligence.py": {
+   "returncode": 0,
+   "summary": "============================== 6 passed in 1.57s ==============================="
+  }
+ },
+ "inherited_tests_all_pass": true,
+ "note": "Historical figures are references, not assumptions. The E70 reconciliation is computed from the raw SQLite rows; both original definitions are preserved.",
+ "schema": "cain72.baseline.v1"
+}

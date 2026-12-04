@@ -1,0 +1,35 @@
+{
+  "schema": "cain42.rsi_depth2.prereg.v1",
+  "study": "RSI-DEPTH-2",
+  "entity": "FIRME AI CORPORATION",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "frozen_at": "2026-12-01T14:25:30Z",
+  "salt_commitment": "b7cc50b5e065e998eda1d6af7266a5847cf6ac12d4cef611061af6adcf9b85d8",
+  "arms": [
+    "RSI_DEPTH_1",
+    "FLAT_SEARCH",
+    "EXPANDED_FIXED_LIB",
+    "AUTO_DISCOVERED",
+    "AUTO_COMPOSED",
+    "ADAPTIVE_REP_EXP",
+    "RANDOM_MECH_DISC",
+    "ABLATED_NO_DIAG"
+  ],
+  "dim": 10,
+  "world_eval_budget": 220,
+  "max_levels": 16,
+  "n_dev_worlds": 6,
+  "n_seal_worlds": 16,
+  "n_transfer_worlds": 12,
+  "held_depth_min": 0.015,
+  "sesoi": 0.04,
+  "hypotheses": [
+    "H1_ADAPTIVE_REP_gt_RSI_DEPTH_1: Adaptive representation expansion beats RSI-DEPTH-1 on held-out sealed worlds (>= SESOI)",
+    "H2_ADAPTIVE_REP_gt_FLAT_SEARCH: Adaptive representation expansion beats compute-matched 4x flat search on held-out sealed worlds",
+    "H3_ADAPTIVE_REP_gt_EXPANDED_FIXED: Adaptive representation expansion beats expanded fixed library",
+    "H4_ADAPTIVE_REP_gt_ABLATED: Adaptive representation expansion beats diagnostic/rep-expansion ablation",
+    "H5_ADAPTIVE_REP_TRANSFER_gt_FLAT: Adaptive representation expansion transfers to shifted non-quadratic worlds better than 4x flat search",
+    "H6_FUNCTIONAL_DEPTH_EXCEEDS_RSI1: Functional depth of ADAPTIVE_REP_EXP strictly exceeds RSI_DEPTH_1 on both salts"
+  ],
+  "prereg_sha256": "930b95e2ce763bb41839202af7bbe515d550d53fe62b3552a732aed239cd0014"
+}

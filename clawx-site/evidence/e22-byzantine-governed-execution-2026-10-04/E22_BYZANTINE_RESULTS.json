@@ -1,0 +1,267 @@
+{
+  "e21_state": {
+    "all_caught": true,
+    "caught": 16,
+    "scenarios": [
+      {
+        "caught": true,
+        "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+        "name": "forged_state_root"
+      },
+      {
+        "caught": true,
+        "detail": "cert valid, transition refused",
+        "name": "valid_signature_invalid_transition"
+      },
+      {
+        "caught": true,
+        "detail": "wrong-key signatures rejected",
+        "name": "forged_quorum_certificate"
+      },
+      {
+        "caught": true,
+        "detail": "below threshold rejected",
+        "name": "insufficient_quorum"
+      },
+      {
+        "caught": true,
+        "detail": "same (epoch,view,seq) different roots",
+        "name": "equivocation_detected"
+      },
+      {
+        "caught": true,
+        "detail": "rollback refused",
+        "name": "rollback_bypass_authorization"
+      },
+      {
+        "caught": true,
+        "detail": "stale parent refused",
+        "name": "stale_state_injection"
+      },
+      {
+        "caught": true,
+        "detail": "future refused",
+        "name": "future_state_injection"
+      },
+      {
+        "caught": true,
+        "detail": "nonce replay refused",
+        "name": "replayed_transition"
+      },
+      {
+        "caught": true,
+        "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+        "name": "altered_transition_ordering"
+      },
+      {
+        "caught": true,
+        "detail": "checkpoint root must match replay",
+        "name": "malicious_checkpoint"
+      },
+      {
+        "caught": true,
+        "detail": "divergence at index 1",
+        "name": "corrupted_snapshot_detected"
+      },
+      {
+        "caught": true,
+        "detail": "peer-supplied witness rejected",
+        "name": "malicious_state_transfer"
+      },
+      {
+        "caught": true,
+        "detail": "epoch mismatch refused",
+        "name": "conflicting_authorization_epoch"
+      },
+      {
+        "caught": true,
+        "detail": "signatures valid but do not commit to this state",
+        "name": "certificate_over_wrong_state"
+      },
+      {
+        "caught": true,
+        "detail": "consensus eligibility rejected invalid transition",
+        "name": "consensus_eligible_but_invalid"
+      }
+    ],
+    "total": 16
+  },
+  "gate": "byzantine",
+  "status": "PASS",
+  "transport": {
+    "all_faults_detected": true,
+    "faults": {
+      "byzantine": {
+        "chain_len": 150,
+        "consistent": false,
+        "detail": "replica divergence detected",
+        "distinct_roots": [
+          "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e",
+          "forged-root"
+        ],
+        "divergence_detected": true,
+        "fault": "byzantine",
+        "replica_results": [
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          }
+        ],
+        "replicas": 4
+      },
+      "drop": {
+        "chain_len": 150,
+        "consistent": false,
+        "detail": "replica divergence detected",
+        "distinct_roots": [
+          "de128ec5d3ab5a959d64c814584fcaa2923988d00e79bf8fa6dad0e604a43b16",
+          "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+        ],
+        "divergence_detected": true,
+        "fault": "drop",
+        "replica_results": [
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "de128ec5d3ab5a959d64c814584fcaa2923988d00e79bf8fa6dad0e604a43b16"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          }
+        ],
+        "replicas": 4
+      },
+      "duplicate": {
+        "chain_len": 150,
+        "consistent": false,
+        "detail": "replica divergence detected",
+        "distinct_roots": [
+          "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982",
+          "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+        ],
+        "divergence_detected": true,
+        "fault": "duplicate",
+        "replica_results": [
+          {
+            "failure_at": 5,
+            "ok": false,
+            "root": "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          }
+        ],
+        "replicas": 4
+      },
+      "none": {
+        "chain_len": 150,
+        "consistent": true,
+        "detail": "all replicas agree",
+        "distinct_roots": [
+          "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+        ],
+        "divergence_detected": false,
+        "fault": "none",
+        "replica_results": [
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          }
+        ],
+        "replicas": 4
+      },
+      "reorder": {
+        "chain_len": 150,
+        "consistent": false,
+        "detail": "replica divergence detected",
+        "distinct_roots": [
+          "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982",
+          "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+        ],
+        "divergence_detected": true,
+        "fault": "reorder",
+        "replica_results": [
+          {
+            "failure_at": 5,
+            "ok": false,
+            "root": "0a952954cd211a6d88de3bfc62c197e25135466e0116bd4b60d530463f085982"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          },
+          {
+            "failure_at": null,
+            "ok": true,
+            "root": "fc53d30ac1560862980d0b280d92334b934ff62e793f65d163deca484b6f184e"
+          }
+        ],
+        "replicas": 4
+      }
+    },
+    "multi_host": "NOT_MEASURED",
+    "multi_process": true
+  }
+}

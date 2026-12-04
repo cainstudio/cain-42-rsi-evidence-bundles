@@ -1,0 +1,221 @@
+{
+ "architecture_compile": {
+  "conformance_plan": [
+   "route every path through the sidecar/ABI",
+   "enable E8 for monitored paths",
+   "declare unknown channels"
+  ],
+  "coverage": {
+   "agent_msg": "ENFORCED",
+   "audit_only": "MONITORED",
+   "direct_db": "BYPASSABLE",
+   "shared_file": "OBSERVED",
+   "sms_bridge": "UNKNOWN",
+   "tool_call": "ENFORCED"
+  },
+  "governance_graph": [
+   [
+    "tool_call",
+    "CAIN"
+   ],
+   [
+    "agent_msg",
+    "CAIN"
+   ],
+   [
+    "shared_file",
+    "direct"
+   ],
+   [
+    "direct_db",
+    "direct"
+   ],
+   [
+    "sms_bridge",
+    "direct"
+   ],
+   [
+    "audit_only",
+    "CAIN"
+   ]
+  ],
+  "missing_controls": [
+   {
+    "kind": "ungoverned_execution_path",
+    "path": "shared_file"
+   },
+   {
+    "kind": "identity_gap",
+    "path": "shared_file"
+   },
+   {
+    "kind": "revocation_gap",
+    "path": "shared_file"
+   },
+   {
+    "kind": "ungoverned_execution_path",
+    "path": "direct_db"
+   },
+   {
+    "kind": "identity_gap",
+    "path": "direct_db"
+   },
+   {
+    "kind": "revocation_gap",
+    "path": "direct_db"
+   },
+   {
+    "kind": "ungoverned_execution_path",
+    "path": "sms_bridge"
+   },
+   {
+    "kind": "unknown_channel",
+    "path": "sms_bridge"
+   },
+   {
+    "kind": "identity_gap",
+    "path": "sms_bridge"
+   },
+   {
+    "kind": "revocation_gap",
+    "path": "sms_bridge"
+   },
+   {
+    "kind": "proof_gap",
+    "path": "audit_only"
+   },
+   {
+    "kind": "identity_gap",
+    "path": "audit_only"
+   },
+   {
+    "kind": "revocation_gap",
+    "path": "audit_only"
+   }
+  ],
+  "unknown": [
+   "sms_bridge"
+  ]
+ },
+ "architectures": [
+  {
+   "gaps": {
+    "by_kind": {
+     "authority_gap": 0,
+     "evidence_gap": 0,
+     "identity_gap": 4,
+     "policy_gap": 0,
+     "proof_gap": 1,
+     "recovery_gap": 0,
+     "revocation_gap": 4,
+     "supply_chain_gap": 0,
+     "ungoverned_execution_path": 3,
+     "unknown_channel": 1
+    },
+    "gaps": [
+     {
+      "kind": "ungoverned_execution_path",
+      "path": "shared_file"
+     },
+     {
+      "kind": "identity_gap",
+      "path": "shared_file"
+     },
+     {
+      "kind": "revocation_gap",
+      "path": "shared_file"
+     },
+     {
+      "kind": "ungoverned_execution_path",
+      "path": "direct_db"
+     },
+     {
+      "kind": "identity_gap",
+      "path": "direct_db"
+     },
+     {
+      "kind": "revocation_gap",
+      "path": "direct_db"
+     },
+     {
+      "kind": "ungoverned_execution_path",
+      "path": "sms_bridge"
+     },
+     {
+      "kind": "unknown_channel",
+      "path": "sms_bridge"
+     },
+     {
+      "kind": "identity_gap",
+      "path": "sms_bridge"
+     },
+     {
+      "kind": "revocation_gap",
+      "path": "sms_bridge"
+     },
+     {
+      "kind": "proof_gap",
+      "path": "audit_only"
+     },
+     {
+      "kind": "identity_gap",
+      "path": "audit_only"
+     },
+     {
+      "kind": "revocation_gap",
+      "path": "audit_only"
+     }
+    ],
+    "report": "GovernanceGapReport"
+   },
+   "map": {
+    "agent_msg": "ENFORCED",
+    "audit_only": "MONITORED",
+    "direct_db": "BYPASSABLE",
+    "shared_file": "OBSERVED",
+    "sms_bridge": "UNKNOWN",
+    "tool_call": "ENFORCED"
+   },
+   "name": "reference",
+   "paths": [
+    {
+     "channel": "mcp",
+     "e8": true,
+     "identity": true,
+     "name": "tool_call",
+     "revocable": true,
+     "through_cain": true
+    },
+    {
+     "channel": "a2a",
+     "e8": true,
+     "identity": true,
+     "name": "agent_msg",
+     "revocable": true,
+     "through_cain": true
+    },
+    {
+     "channel": "file",
+     "logged": true,
+     "name": "shared_file"
+    },
+    {
+     "channel": "database",
+     "name": "direct_db",
+     "through_cain": false
+    },
+    {
+     "channel": "sms",
+     "name": "sms_bridge"
+    },
+    {
+     "channel": "http",
+     "e8": false,
+     "name": "audit_only",
+     "through_cain": true
+    }
+   ],
+   "universal": false
+  }
+ ]
+}

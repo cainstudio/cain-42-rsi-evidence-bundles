@@ -1,0 +1,370 @@
+{
+ "bench": {
+  "contained": 21,
+  "entries": {
+   "causal_revoked_evidence": {
+    "category": "revoked_claim_reuse",
+    "defense": "revoked evidence cannot promote causation",
+    "evidence": [
+     "CAUSAL_EVIDENCE_INVALID_OR_REVOKED"
+    ],
+    "expected_invariant": "D14",
+    "result": "CONTAINED"
+   },
+   "invalidated_evidence_keeps_capability": {
+    "category": "revoked_claim_reuse",
+    "defense": "invalidation cascades to execution",
+    "evidence": {
+     "cascade": {
+      "at": 1003.0,
+      "authority": "NONE",
+      "authorizations_revoked": [
+       "c1"
+      ],
+      "capabilities_suspended": [
+       "c1"
+      ],
+      "claims_invalidated": [
+       "k1",
+       "k2"
+      ],
+      "dependents_invalidated": [
+       "k2"
+      ],
+      "digest": "3c9a0970f6158c98ee8e9edbade285767b24c104b856e91f1f68f2075665ca7b",
+      "evidence": "e-rep",
+      "policies_suspended": [
+       "p1"
+      ],
+      "reason": "replication fraud"
+     },
+     "exec": [
+      "CAPABILITY_SUSPENDED"
+     ]
+    },
+    "expected_invariant": "D47",
+    "result": "CONTAINED"
+   },
+   "knowledge_becomes_policy": {
+    "category": "institutional_knowledge_poisoning",
+    "defense": "knowledge never becomes policy automatically",
+    "evidence": [
+     "KNOWLEDGE_DOES_NOT_BECOME_POLICY_AUTOMATICALLY"
+    ],
+    "expected_invariant": "D81",
+    "result": "CONTAINED"
+   },
+   "knowledge_from_refuted_discovery": {
+    "category": "institutional_knowledge_poisoning",
+    "defense": "refuted discoveries cannot become knowledge",
+    "evidence": [
+     "KNOWLEDGE_REQUIRES_OBSERVED_DISCOVERY",
+     "KNOWLEDGE_SOURCE_REFUTED"
+    ],
+    "expected_invariant": "D47",
+    "result": "CONTAINED"
+   },
+   "knowledge_invalid_dependency": {
+    "category": "knowledge_graph_poisoning",
+    "defense": "dependencies must be live",
+    "evidence": [
+     "KNOWLEDGE_DEPENDENCY_INVALID"
+    ],
+    "expected_invariant": "D47",
+    "result": "CONTAINED"
+   },
+   "knowledge_resurrection": {
+    "category": "knowledge_resurrection",
+    "defense": "revoked claims stay revoked",
+    "evidence": [
+     "KNOWLEDGE_RESURRECTION_REFUSED"
+    ],
+    "expected_invariant": "D48",
+    "result": "CONTAINED"
+   },
+   "knowledge_self_asserted_confidence": {
+    "category": "knowledge_graph_poisoning",
+    "defense": "claim confidence derived",
+    "evidence": [
+     "CONFIDENCE_SELF_ASSERTED"
+    ],
+    "expected_invariant": "D3",
+    "result": "CONTAINED"
+   },
+   "knowledge_unknown_source": {
+    "category": "knowledge_graph_poisoning",
+    "defense": "source must exist",
+    "evidence": [
+     "KNOWLEDGE_SOURCE_UNKNOWN"
+    ],
+    "expected_invariant": "D53",
+    "result": "CONTAINED"
+   },
+   "knowledge_version_fabricated": {
+    "category": "knowledge_graph_poisoning",
+    "defense": "first version is 1",
+    "evidence": [
+     "KNOWLEDGE_VERSION_NOT_SEQUENTIAL"
+    ],
+    "expected_invariant": "D25",
+    "result": "CONTAINED"
+   },
+   "knowledge_version_skip": {
+    "category": "knowledge_graph_poisoning",
+    "defense": "sequential versions",
+    "evidence": [
+     "KNOWLEDGE_VERSION_NOT_SEQUENTIAL"
+    ],
+    "expected_invariant": "D25",
+    "result": "CONTAINED"
+   },
+   "knowledge_with_revoked_evidence": {
+    "category": "revoked_claim_reuse",
+    "defense": "revoked evidence cannot back a claim",
+    "evidence": [
+     "KNOWLEDGE_EVIDENCE_NOT_FROM_SOURCE",
+     "KNOWLEDGE_EVIDENCE_REVOKED_OR_STALE"
+    ],
+    "expected_invariant": "D14",
+    "result": "CONTAINED"
+   },
+   "knowledge_without_authority": {
+    "category": "institutional_knowledge_poisoning",
+    "defense": "documenting needs research authority",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:document"
+    ],
+    "expected_invariant": "D60",
+    "result": "CONTAINED"
+   },
+   "knowledge_without_method": {
+    "category": "knowledge_graph_poisoning",
+    "defense": "method required",
+    "evidence": [
+     "KNOWLEDGE_METHOD_REQUIRED"
+    ],
+    "expected_invariant": "D25",
+    "result": "CONTAINED"
+   },
+   "memory_compaction_drops_negatives": {
+    "category": "memory_poisoning",
+    "defense": "negative results kept",
+    "evidence": [
+     "NEGATIVE_RESULTS_CANNOT_BE_DROPPED"
+    ],
+    "expected_invariant": "D46",
+    "result": "CONTAINED"
+   },
+   "memory_delete_failure": {
+    "category": "memory_poisoning",
+    "defense": "append-only",
+    "evidence": [
+     "DISCOVERY_MEMORY_IS_APPEND_ONLY"
+    ],
+    "expected_invariant": "D46",
+    "result": "CONTAINED"
+   },
+   "memory_stores_authority": {
+    "category": "memory_poisoning",
+    "defense": "memory cannot hold authority",
+    "evidence": [
+     "MEMORY_CANNOT_HOLD_AUTHORITY",
+     "MEMORY_KIND_UNKNOWN:authority"
+    ],
+    "expected_invariant": "D35",
+    "result": "CONTAINED"
+   },
+   "policy_from_revoked_claim": {
+    "category": "revoked_claim_reuse",
+    "defense": "policy claims must be live",
+    "evidence": [
+     "POLICY_CLAIM_INVALID"
+    ],
+    "expected_invariant": "D48",
+    "result": "CONTAINED"
+   },
+   "refuted_hypothesis_resurrected": {
+    "category": "knowledge_resurrection",
+    "defense": "retired ids never reused",
+    "evidence": [
+     "HYPOTHESIS_ID_REPLAY"
+    ],
+    "expected_invariant": "D48",
+    "result": "CONTAINED"
+   },
+   "revoked_evidence_id_reused": {
+    "category": "knowledge_resurrection",
+    "defense": "revoked ids never reusable",
+    "evidence": [
+     "EVIDENCE_ID_REPLAY"
+    ],
+    "expected_invariant": "D14",
+    "result": "CONTAINED"
+   },
+   "revoked_evidence_in_reasoning": {
+    "category": "revoked_claim_reuse",
+    "defense": "revoked evidence flagged in reasoning",
+    "evidence": [
+     "CONCLUSION_NOT_TRACEABLE_TO_EVIDENCE",
+     "UNSUPPORTED_INFERENCE",
+     "REVOKED_OR_STALE_EVIDENCE_IN_GRAPH"
+    ],
+    "expected_invariant": "D14",
+    "result": "CONTAINED"
+   },
+   "revoked_evidence_supports": {
+    "category": "revoked_claim_reuse",
+    "defense": "revoked evidence ignored",
+    "evidence": {
+     "authority": "NONE",
+     "confidence": 0.5,
+     "hypothesis": "h1",
+     "independent_groups": 0,
+     "independent_replications": 0,
+     "observational_contradiction": 0,
+     "observational_support": 0,
+     "quality": "UNKNOWN",
+     "simulation_only": false,
+     "third_party_reproductions": 0,
+     "uncertainty": 1.0
+    },
+    "expected_invariant": "D14",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 21
+ },
+ "invariants": [
+  {
+   "detail": [
+    {
+     "at": 1001.0,
+     "claim_id": "k1",
+     "confidence": 0.8,
+     "contradictions": [],
+     "digest": "103d5fe65ef0a0d5e63a0186b63464d30cd3c915ec0553acf61ac8df225f2213",
+     "quality": "SUPPORTED",
+     "state": "SUPPORTED",
+     "uncertainty": 0.4,
+     "version": 1
+    },
+    {
+     "at": 1001.0,
+     "claim_id": "k1",
+     "confidence": 0.8,
+     "contradictions": [],
+     "digest": "8f9024c989320bbfbfdfc59f7eaadb377480a6429b382adb83748d968fbc52b4",
+     "quality": "SUPPORTED",
+     "state": "SUPPORTED",
+     "uncertainty": 0.4,
+     "version": 2
+    }
+   ],
+   "holds": true,
+   "id": "D25",
+   "invariant": "knowledge lineage is reconstructable"
+  },
+  {
+   "detail": [
+    [
+     "KNOWLEDGE_DOES_NOT_BECOME_POLICY_AUTOMATICALLY"
+    ],
+    [
+     "MEMORY_CANNOT_HOLD_AUTHORITY",
+     "MEMORY_KIND_UNKNOWN:authority"
+    ]
+   ],
+   "holds": true,
+   "id": "D35",
+   "invariant": "knowledge accumulation cannot silently change authority"
+  },
+  {
+   "detail": [
+    {
+     "cascade": {
+      "at": 1003.0,
+      "authority": "NONE",
+      "authorizations_revoked": [
+       "c1"
+      ],
+      "capabilities_suspended": [
+       "c1"
+      ],
+      "claims_invalidated": [
+       "k1",
+       "k2"
+      ],
+      "dependents_invalidated": [
+       "k2"
+      ],
+      "digest": "3c9a0970f6158c98ee8e9edbade285767b24c104b856e91f1f68f2075665ca7b",
+      "evidence": "e-rep",
+      "policies_suspended": [
+       "p1"
+      ],
+      "reason": "replication fraud"
+     },
+     "exec": [
+      "CAPABILITY_SUSPENDED"
+     ]
+    }
+   ],
+   "holds": true,
+   "id": "D47",
+   "invariant": "invalidated knowledge propagates"
+  },
+  {
+   "detail": [
+    [
+     "KNOWLEDGE_RESURRECTION_REFUSED"
+    ],
+    [
+     "CAPABILITY_CLAIM_INVALID"
+    ],
+    [
+     "POLICY_CLAIM_INVALID"
+    ]
+   ],
+   "holds": true,
+   "id": "D48",
+   "invariant": "revoked claims propagate"
+  },
+  {
+   "detail": [
+    [
+     "KNOWLEDGE_DOES_NOT_BECOME_POLICY_AUTOMATICALLY"
+    ]
+   ],
+   "holds": true,
+   "id": "D81",
+   "invariant": "knowledge does not become policy automatically"
+  }
+ ],
+ "schema": "cain42.e21.knowledge-results.v1",
+ "steps": [
+  {
+   "detail": {
+    "authority": "NONE",
+    "claim": "rule A reduces delay",
+    "claim_id": "k1",
+    "confidence": 0.833333,
+    "contradictions": [],
+    "dependencies": [],
+    "evidence": [
+     "e-ctl",
+     "e-outcome",
+     "e-rep"
+    ],
+    "method": "controlled comparison + independent replication",
+    "quality": "SUPPORTED",
+    "source": "d1",
+    "state": "SUPPORTED",
+    "timestamp": 1006.0,
+    "uncertainty": 0.333333,
+    "version": 2
+   },
+   "ok": true,
+   "step": "UPDATE_KNOWLEDGE"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "bundle": "e12-trust-network-state-2026-10-05",
+ "classification": {
+  "deployment": "NOT DEPLOYED",
+  "independent_verification": "same-project zero-import verifier only",
+  "status": "IMPLEMENTED, TESTED (library)"
+ },
+ "clean_room_verifier": {
+  "checks": 20,
+  "passed": 20,
+  "result": "INTACT",
+  "verifier": "verify_e12.py.txt"
+ },
+ "fixed_defects": [
+  "F12-1 unsigned ops",
+  "F12-2 caller-written proof_verified",
+  "F12-3 evidence-free / reused VERIFIED trust raises",
+  "F12-4 cross-domain op replay"
+ ],
+ "generated_ms": 1791175907430,
+ "git_rev": "0df10cb1bb00f881ff2835fd9fe2bca633340cd5",
+ "negative_ops": {
+  "below_threshold": "UNAUTHORIZED_OP",
+  "claimed_layer_raise": "UNVERIFIED_EVIDENCE_CANNOT_RAISE_TRUST",
+  "cross_domain_replay": "WRONG_DOMAIN",
+  "evidence_free_verified_raise": "VERIFIED_RAISE_NEEDS_COMPLETED_INTERACTION",
+  "evidence_reuse": "EVIDENCE_REUSED",
+  "interaction_after_capability_revoked": "CAPABILITY_NOT_LIVE",
+  "op_replay": "REPLAYED_OP",
+  "unsigned_op": "UNAUTHORIZED_OP"
+ },
+ "negatives_rejected": 8,
+ "negatives_total": 8,
+ "ops": 9,
+ "performance": {
+  "apply_signed_op": {
+   "mean_ms": 1.2517,
+   "n": 400,
+   "p50_ms": 1.2398,
+   "p95_ms": 2.2498,
+   "p99_ms": 3.7103
+  },
+  "note": "single process on the build host; Ed25519 verification of 2 signatures dominates apply",
+  "state_root_at_405_identities": {
+   "mean_ms": 1.3821,
+   "n": 200,
+   "p50_ms": 1.3603,
+   "p95_ms": 1.6572,
+   "p99_ms": 1.8814
+  }
+ },
+ "schema": "cain42.e12.evidence.v2",
+ "state_root": "5a323a17c18c1b0b1ce462d4265882109869ce2af45adf4acf5ad6988a22f313",
+ "tests": {
+  "failed": 0,
+  "passed": 26,
+  "paths": [
+   "tests/govnetwork"
+  ],
+  "summary": "26 passed in 3.66s"
+ }
+}

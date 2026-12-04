@@ -1,0 +1,329 @@
+{
+  "gates": {
+    "byzantine": {
+      "all_caught": true,
+      "caught": 16,
+      "gate": "byzantine",
+      "scenarios": [
+        {
+          "caught": true,
+          "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+          "name": "forged_state_root"
+        },
+        {
+          "caught": true,
+          "detail": "cert valid, transition refused",
+          "name": "valid_signature_invalid_transition"
+        },
+        {
+          "caught": true,
+          "detail": "wrong-key signatures rejected",
+          "name": "forged_quorum_certificate"
+        },
+        {
+          "caught": true,
+          "detail": "below threshold rejected",
+          "name": "insufficient_quorum"
+        },
+        {
+          "caught": true,
+          "detail": "same (epoch,view,seq) different roots",
+          "name": "equivocation_detected"
+        },
+        {
+          "caught": true,
+          "detail": "rollback refused",
+          "name": "rollback_bypass_authorization"
+        },
+        {
+          "caught": true,
+          "detail": "stale parent refused",
+          "name": "stale_state_injection"
+        },
+        {
+          "caught": true,
+          "detail": "future refused",
+          "name": "future_state_injection"
+        },
+        {
+          "caught": true,
+          "detail": "nonce replay refused",
+          "name": "replayed_transition"
+        },
+        {
+          "caught": true,
+          "detail": "declared proposed_state_root != recomputed at step 0 (determinism)",
+          "name": "altered_transition_ordering"
+        },
+        {
+          "caught": true,
+          "detail": "checkpoint root must match replay",
+          "name": "malicious_checkpoint"
+        },
+        {
+          "caught": true,
+          "detail": "divergence at index 1",
+          "name": "corrupted_snapshot_detected"
+        },
+        {
+          "caught": true,
+          "detail": "peer-supplied witness rejected",
+          "name": "malicious_state_transfer"
+        },
+        {
+          "caught": true,
+          "detail": "epoch mismatch refused",
+          "name": "conflicting_authorization_epoch"
+        },
+        {
+          "caught": true,
+          "detail": "signatures valid but do not commit to this state",
+          "name": "certificate_over_wrong_state"
+        },
+        {
+          "caught": true,
+          "detail": "consensus eligibility rejected invalid transition",
+          "name": "consensus_eligible_but_invalid"
+        }
+      ],
+      "status": "PASS",
+      "total": 16
+    },
+    "certificates": {
+      "commits_to_transition": true,
+      "gate": "certificates",
+      "status": "PASS",
+      "tampered_rejected": true,
+      "valid_accepted": true
+    },
+    "compositions": {
+      "declared": 11,
+      "executed": 0,
+      "gate": "compositions",
+      "reason": "composition machinery verified structurally; no product path executed end-to-end",
+      "status": "NOT_MEASURED",
+      "structural_ok": true
+    },
+    "divergence": {
+      "detected": true,
+      "first_divergent_index": 10,
+      "gate": "divergence",
+      "status": "PASS"
+    },
+    "invariants": {
+      "all_pass": true,
+      "digest": "735a8c136f1c4b723b8ae7b2477058e21afba9c7c6ba4f694aa2f92a03cbcee5",
+      "failed": 0,
+      "failures": [],
+      "gate": "invariants",
+      "invariants": [
+        {
+          "detail": "missing field rejected",
+          "invariant_id": "I27",
+          "status": "PASS",
+          "title": "invalid state transition rejection"
+        },
+        {
+          "detail": "parent_state_root does not bind current state at step 0",
+          "invariant_id": "I28",
+          "status": "PASS",
+          "title": "state-root continuity"
+        },
+        {
+          "detail": "parent binding",
+          "invariant_id": "I29",
+          "status": "PASS",
+          "title": "parent-state binding"
+        },
+        {
+          "detail": "nonce replay rejected",
+          "invariant_id": "I30",
+          "status": "PASS",
+          "title": "transition uniqueness"
+        },
+        {
+          "detail": "deterministic evaluation",
+          "invariant_id": "I31",
+          "status": "PASS",
+          "title": "deterministic transition evaluation"
+        },
+        {
+          "detail": "authority needs auth",
+          "invariant_id": "I32",
+          "status": "PASS",
+          "title": "authority-state consistency"
+        },
+        {
+          "detail": "policy bound",
+          "invariant_id": "I33",
+          "status": "PASS",
+          "title": "policy-state consistency"
+        },
+        {
+          "detail": "revoked identity rejected",
+          "invariant_id": "I34",
+          "status": "PASS",
+          "title": "identity-state consistency"
+        },
+        {
+          "detail": "future rejected",
+          "invariant_id": "I35",
+          "status": "PASS",
+          "title": "temporal-state consistency"
+        },
+        {
+          "detail": "evidence binding",
+          "invariant_id": "I36",
+          "status": "PASS",
+          "title": "evidence-state consistency"
+        },
+        {
+          "detail": "quorum != validity",
+          "invariant_id": "I37",
+          "status": "PASS",
+          "title": "quorum cannot legitimize invalid transition"
+        },
+        {
+          "detail": "replica cannot forge root",
+          "invariant_id": "I38",
+          "status": "PASS",
+          "title": "Byzantine replica cannot unilaterally mutate canonical state"
+        },
+        {
+          "detail": "earliest divergence found",
+          "invariant_id": "I39",
+          "status": "PASS",
+          "title": "conflicting canonical states cannot coexist"
+        },
+        {
+          "detail": "rollback needs auth",
+          "invariant_id": "I40",
+          "status": "PASS",
+          "title": "state rollback cannot bypass authorization"
+        },
+        {
+          "detail": "recovery cannot resurrect revoked authority",
+          "invariant_id": "I41",
+          "status": "PASS",
+          "title": "state recovery cannot resurrect revoked authority"
+        },
+        {
+          "detail": "history immutable",
+          "invariant_id": "I42",
+          "status": "PASS",
+          "title": "historical state immutability"
+        },
+        {
+          "detail": "tenant isolated",
+          "invariant_id": "I43",
+          "status": "PASS",
+          "title": "tenant state isolation"
+        },
+        {
+          "detail": "delegation attenuated",
+          "invariant_id": "I44",
+          "status": "PASS",
+          "title": "delegation-state attenuation"
+        },
+        {
+          "detail": "epistemic separated",
+          "invariant_id": "I45",
+          "status": "PASS",
+          "title": "epistemic-state separation"
+        },
+        {
+          "detail": "prediction cannot mutate observed truth",
+          "invariant_id": "I46",
+          "status": "PASS",
+          "title": "prediction cannot mutate observed truth"
+        },
+        {
+          "detail": "simulation cannot mutate authority",
+          "invariant_id": "I47",
+          "status": "PASS",
+          "title": "simulation cannot mutate real authority"
+        },
+        {
+          "detail": "learning cannot mutate authority",
+          "invariant_id": "I48",
+          "status": "PASS",
+          "title": "learning cannot directly mutate authority state"
+        },
+        {
+          "detail": "reputation cannot mutate authority",
+          "invariant_id": "I49",
+          "status": "PASS",
+          "title": "reputation cannot mutate authority state"
+        },
+        {
+          "detail": "evidence cannot silently mutate state",
+          "invariant_id": "I50",
+          "status": "PASS",
+          "title": "evidence cannot silently mutate governance state"
+        }
+      ],
+      "passed": 24,
+      "status": "PASS",
+      "total": 24
+    },
+    "performance": {
+      "gate": "performance",
+      "reason": "no reproducible latency benchmark executed this session",
+      "status": "NOT_MEASURED"
+    },
+    "products": {
+      "fleet_size": 20,
+      "gate": "products",
+      "note": "reachability only",
+      "reachable": 20,
+      "status": "PASS"
+    },
+    "replay": {
+      "differential": {
+        "all_ok": true,
+        "digest": "0865030d8f7194766c63014e5aeb38dca10b34c132d8ea1396da6ace2e4af222",
+        "distinct_final_roots": [
+          "1eba1c4f43b9f7fee2f8027ec3efe00c3cfe543e67ff7510ea3170ddeb8074eb"
+        ],
+        "ok": true,
+        "reason": "all replicas agree",
+        "replicas": 4
+      },
+      "gate": "replay",
+      "scenarios": 1000,
+      "status": "PASS"
+    },
+    "security": {
+      "checks": {
+        "byzantine_all_caught": true,
+        "illegal_lifecycle_shortcut_blocked": true,
+        "invariants_all_pass": true
+      },
+      "gate": "security",
+      "status": "PASS"
+    },
+    "state": {
+      "deterministic": true,
+      "final_root": "1eba1c4f43b9f7fee2f8027ec3efe00c3cfe543e67ff7510ea3170ddeb8074eb",
+      "gate": "state",
+      "replay_ok": true,
+      "status": "PASS",
+      "steps": 1000
+    },
+    "transitions": {
+      "deterministic": true,
+      "gate": "transitions",
+      "invalid_rejected": true,
+      "stage_of_rejection": "INPUT_VALIDATION",
+      "status": "PASS",
+      "valid": true
+    },
+    "witnesses": {
+      "gate": "witnesses",
+      "status": "PASS",
+      "tampered_rejected": true,
+      "valid_accepted": true
+    }
+  },
+  "generated_at": 1791145093.4720578
+}

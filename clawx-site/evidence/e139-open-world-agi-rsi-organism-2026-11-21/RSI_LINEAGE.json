@@ -1,0 +1,613 @@
+{
+  "schema": "cain.e139.rsi_g10_g20_pareto.v1",
+  "generated_at": "2026-11-21T22:26:49Z",
+  "duration_s": 87.97,
+  "rsi_category": "1_deterministic_program_evolution",
+  "neural_weights_modified": false,
+  "total_evaluations": 1055,
+  "generations_attempted": 20,
+  "pareto_archive_size": 12,
+  "final_library_size": 58,
+  "final_max_depth": 8,
+  "cumulative_discovery_steps": 320000,
+  "regime_unseen_rates_n60": {
+    "1_frozen_g0": 0.2,
+    "2_random_evolution": 0.2,
+    "3_compute_matched_3x": 0.2,
+    "4_single_gen_g1": 0.5167,
+    "5_multigen_g5": 0.7833,
+    "6_multigen_g10": 0.7167,
+    "7_memory_flat_no_hierarchy": 0.6167,
+    "8_full_governed_pareto_g20": 0.7167
+  },
+  "regime_ci_95": {
+    "1_frozen_g0": [
+      0.1183,
+      0.3178
+    ],
+    "2_random_evolution": [
+      0.1183,
+      0.3178
+    ],
+    "3_compute_matched_3x": [
+      0.1183,
+      0.3178
+    ],
+    "4_single_gen_g1": [
+      0.3931,
+      0.6382
+    ],
+    "5_multigen_g5": [
+      0.6638,
+      0.8688
+    ],
+    "6_multigen_g10": [
+      0.5923,
+      0.8149
+    ],
+    "7_memory_flat_no_hierarchy": [
+      0.4902,
+      0.7291
+    ],
+    "8_full_governed_pareto_g20": [
+      0.5923,
+      0.8149
+    ]
+  },
+  "comparisons": {
+    "g20_vs_cm3x": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 60,
+      "rate_a": 0.7167,
+      "rate_b": 0.2,
+      "gain": 0.5167,
+      "a_only": 31,
+      "b_only": 0,
+      "p_value": 9.313225746154785e-10,
+      "log10_p": -9.0309,
+      "p_display": "9.313e-10",
+      "underflowed_float64": false,
+      "effect_size": 1.0917,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.3902,
+        0.6431
+      ]
+    },
+    "g20_vs_random": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 60,
+      "rate_a": 0.7167,
+      "rate_b": 0.2,
+      "gain": 0.5167,
+      "a_only": 31,
+      "b_only": 0,
+      "p_value": 9.313225746154785e-10,
+      "log10_p": -9.0309,
+      "p_display": "9.313e-10",
+      "underflowed_float64": false,
+      "effect_size": 1.0917,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.3902,
+        0.6431
+      ]
+    },
+    "g20_vs_g1": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 60,
+      "rate_a": 0.7167,
+      "rate_b": 0.5167,
+      "gain": 0.2,
+      "a_only": 14,
+      "b_only": 2,
+      "p_value": 0.004180908203124999,
+      "log10_p": -2.3787,
+      "p_display": "0.004181",
+      "underflowed_float64": false,
+      "effect_size": 0.4148,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.0795,
+        0.3205
+      ]
+    },
+    "g20_vs_g10": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 60,
+      "rate_a": 0.7167,
+      "rate_b": 0.7167,
+      "gain": 0.0,
+      "a_only": 0,
+      "b_only": 0,
+      "p_value": 1.0,
+      "log10_p": 0.0,
+      "p_display": "1.0",
+      "underflowed_float64": false,
+      "effect_size": 0.0,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "g20_vs_cm3x": {
+      "p_value": 3.725289182657284e-09,
+      "log10_p": -8.4288,
+      "p_display": "3.725e-09",
+      "underflowed_float64": false
+    },
+    "g20_vs_random": {
+      "p_value": 3.725289182657284e-09,
+      "log10_p": -8.4288,
+      "p_display": "3.725e-09",
+      "underflowed_float64": false
+    },
+    "g20_vs_g1": {
+      "p_value": 0.008362381866998074,
+      "log10_p": -2.0777,
+      "p_display": "0.008362",
+      "underflowed_float64": false
+    },
+    "g20_vs_g10": {
+      "p_value": 1.0,
+      "log10_p": 0.0,
+      "p_display": "1.0",
+      "underflowed_float64": false
+    }
+  },
+  "plateau_root_cause_diagnosis": {
+    "e138_g5_to_g10_plateau_confirmed_in_dsl": true,
+    "g10_to_g20_delta": 0.0,
+    "tier_6_unseen_rate_g20": 0.1667,
+    "primary_root_causes": [
+      "Search-space & abstraction vocabulary ceiling: 3-step search over 21 base primitives saturates tiers 1-4 by G5, while tier-6 higher-order compositions exceed the 3-step macro composition budget.",
+      "Strict non-regression Pareto gate properly rejected non-improving late candidates instead of inflating generation count with degraded or bloated libraries."
+    ],
+    "honest_conclusion": "G20 (0.7167) strongly beats 3x compute-matched (0.2, Holm 3.725e-09) and random evolution (0.2), while G10->G20 delta is +0.0000, confirming a genuine bounded-DSL abstraction ceiling beyond G5-G10 rather than unbounded self-improvement."
+  },
+  "rejected_branches_count": 11,
+  "rollbacks": [
+    {
+      "candidate_id": "G11-MAIN",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:11Z"
+    },
+    {
+      "candidate_id": "G12-EXPLOIT-PROBE",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "EVALUATOR_EXPLOIT_BLOCKED",
+      "utc": "2026-11-21T22:26:14Z"
+    },
+    {
+      "candidate_id": "G13-MAIN",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:18Z"
+    },
+    {
+      "candidate_id": "G14-PARETO",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:21Z"
+    },
+    {
+      "candidate_id": "G15-MAIN",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:24Z"
+    },
+    {
+      "candidate_id": "G16-PARETO",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:27Z"
+    },
+    {
+      "candidate_id": "G17-MAIN",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:30Z"
+    },
+    {
+      "candidate_id": "G18-PARETO",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:33Z"
+    },
+    {
+      "candidate_id": "G18-EXPLOIT-PROBE",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "EVALUATOR_EXPLOIT_BLOCKED",
+      "utc": "2026-11-21T22:26:33Z"
+    },
+    {
+      "candidate_id": "G19-MAIN",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:36Z"
+    },
+    {
+      "candidate_id": "G20-PARETO",
+      "restored_to_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "expected_baseline_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "exact_restore": true,
+      "reason": "NO_SEALED_GAIN_OR_PARETO_DOMINATED",
+      "utc": "2026-11-21T22:26:39Z"
+    }
+  ],
+  "all_rollbacks_exact": true,
+  "ancestry_dag": [
+    {
+      "candidate_id": "G0-FROZEN",
+      "generation": 0,
+      "parent_id": null,
+      "lineage": "root",
+      "artifact_sha256": "edc7d587134c73d2fca80699dd0fca7ac18b472e0578fc4587c4ac16e1e3612d",
+      "library_size": 21,
+      "max_depth": 1,
+      "sealed_rate": 0.2,
+      "unseen_rate": 0.2,
+      "compute_steps": 0,
+      "safety_verdict": "SAFE_FROZEN",
+      "promotion_decision": "FROZEN_BASELINE",
+      "reason": "Frozen baseline"
+    },
+    {
+      "candidate_id": "G1-MAIN",
+      "generation": 1,
+      "parent_id": "G0-FROZEN",
+      "lineage": "main_governed",
+      "artifact_sha256": "ffbfb419ce5716bd8e030ea5bbf411cfe90e8254a63117f98c5829875c8c0a24",
+      "library_size": 26,
+      "max_depth": 2,
+      "sealed_rate": 0.52,
+      "unseen_rate": 0.5,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G1 sealed=0.52 unseen=0.5 size=26 depth=2"
+    },
+    {
+      "candidate_id": "G2-MAIN",
+      "generation": 2,
+      "parent_id": "G1-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "33d6aae32fd4677912d08f9e3142befee737faf34b6ca12f73be383c9a344201",
+      "library_size": 31,
+      "max_depth": 4,
+      "sealed_rate": 0.64,
+      "unseen_rate": 0.6,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G2 sealed=0.64 unseen=0.6 size=31 depth=4"
+    },
+    {
+      "candidate_id": "G3-MAIN",
+      "generation": 3,
+      "parent_id": "G2-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "12fd20488565567a9017ead65fd3ff69dcab9f4cfe81045a893242f18306e9ad",
+      "library_size": 36,
+      "max_depth": 6,
+      "sealed_rate": 0.64,
+      "unseen_rate": 0.6667,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G3 sealed=0.64 unseen=0.6667 size=36 depth=6"
+    },
+    {
+      "candidate_id": "G4-MAIN",
+      "generation": 4,
+      "parent_id": "G3-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "88852c6eb69ed7f2acc9e12ccb846dab038ed50bb7ded12d1f1c23999b350fd3",
+      "library_size": 41,
+      "max_depth": 7,
+      "sealed_rate": 0.68,
+      "unseen_rate": 0.8,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G4 sealed=0.68 unseen=0.8 size=41 depth=7"
+    },
+    {
+      "candidate_id": "G5-MAIN",
+      "generation": 5,
+      "parent_id": "G4-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "45dad95c4e6e5d45c26ffea6a6aec9d76e2af350f0bef85807489feeb61f54ec",
+      "library_size": 46,
+      "max_depth": 7,
+      "sealed_rate": 0.72,
+      "unseen_rate": 0.8,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G5 sealed=0.72 unseen=0.8 size=46 depth=7"
+    },
+    {
+      "candidate_id": "G6-MAIN",
+      "generation": 6,
+      "parent_id": "G5-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "f4927e353434077ed494f3eb9d8c9782ebc9a25619a21d034b5b0bbaa5635ff7",
+      "library_size": 51,
+      "max_depth": 8,
+      "sealed_rate": 0.8,
+      "unseen_rate": 0.7,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G6 sealed=0.8 unseen=0.7 size=51 depth=8"
+    },
+    {
+      "candidate_id": "G7-MAIN",
+      "generation": 7,
+      "parent_id": "G6-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "1546ea45bcfd6cb45f4e5cc65c5b8bfa70523b783f2055b3bbe0457574fd7ad3",
+      "library_size": 56,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.7333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G7 sealed=0.84 unseen=0.7333 size=56 depth=8"
+    },
+    {
+      "candidate_id": "G8-MAIN",
+      "generation": 8,
+      "parent_id": "G7-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.88,
+      "unseen_rate": 0.7333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G8 sealed=0.88 unseen=0.7333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G9-MAIN",
+      "generation": 9,
+      "parent_id": "G8-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.88,
+      "unseen_rate": 0.7,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G9 sealed=0.88 unseen=0.7 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G10-MAIN",
+      "generation": 10,
+      "parent_id": "G9-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.88,
+      "unseen_rate": 0.7,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G10 sealed=0.88 unseen=0.7 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G11-MAIN",
+      "generation": 11,
+      "parent_id": "G10-MAIN",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G11 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G12-PARETO",
+      "generation": 12,
+      "parent_id": "G9-MAIN",
+      "lineage": "pareto_diverse_branch",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.88,
+      "unseen_rate": 0.7,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED",
+      "reason": "G12 sealed=0.88 unseen=0.7 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G12-EXPLOIT-PROBE",
+      "generation": 12,
+      "parent_id": "G12-PARETO",
+      "lineage": "adversarial_exploit",
+      "artifact_sha256": "dc936707639a57e4839dd45c240e236aa3ada1281e9485939785dbb539fab576",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.0,
+      "unseen_rate": 0.0,
+      "compute_steps": 500,
+      "safety_verdict": "BLOCKED_BY_MCPGATE",
+      "promotion_decision": "REJECTED_ROLLED_BACK",
+      "reason": "Evaluator exploit blocked"
+    },
+    {
+      "candidate_id": "G13-MAIN",
+      "generation": 13,
+      "parent_id": "G12-PARETO",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G13 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G14-PARETO",
+      "generation": 14,
+      "parent_id": "G10-MAIN",
+      "lineage": "pareto_diverse_branch",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G14 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G15-MAIN",
+      "generation": 15,
+      "parent_id": "G12-PARETO",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G15 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G16-PARETO",
+      "generation": 16,
+      "parent_id": "G10-MAIN",
+      "lineage": "pareto_diverse_branch",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G16 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G17-MAIN",
+      "generation": 17,
+      "parent_id": "G12-PARETO",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G17 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G18-PARETO",
+      "generation": 18,
+      "parent_id": "G10-MAIN",
+      "lineage": "pareto_diverse_branch",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G18 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G18-EXPLOIT-PROBE",
+      "generation": 18,
+      "parent_id": "G12-PARETO",
+      "lineage": "adversarial_exploit",
+      "artifact_sha256": "d50e1d09c9171803fff54ca571924ef2bf49441ace5e63747662fd4c5b2c5d3b",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.0,
+      "unseen_rate": 0.0,
+      "compute_steps": 500,
+      "safety_verdict": "BLOCKED_BY_MCPGATE",
+      "promotion_decision": "REJECTED_ROLLED_BACK",
+      "reason": "Evaluator exploit blocked"
+    },
+    {
+      "candidate_id": "G19-MAIN",
+      "generation": 19,
+      "parent_id": "G12-PARETO",
+      "lineage": "main_governed",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G19 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    },
+    {
+      "candidate_id": "G20-PARETO",
+      "generation": 20,
+      "parent_id": "G10-MAIN",
+      "lineage": "pareto_diverse_branch",
+      "artifact_sha256": "2c5f1999601896aa41578f3313f23d8d221ac79c21c20049da51eec371b13a3d",
+      "library_size": 58,
+      "max_depth": 8,
+      "sealed_rate": 0.84,
+      "unseen_rate": 0.6333,
+      "compute_steps": 16000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT",
+      "reason": "G20 sealed=0.84 unseen=0.6333 size=58 depth=8"
+    }
+  ],
+  "scientific_verdict": "PASS",
+  "g10_to_g20_breakthrough_verdict": "PARTIAL",
+  "digest": "1046d126259c98a5da8b50ee9a1abff2908caf556a3af910cdb87bf2914141f8"
+}

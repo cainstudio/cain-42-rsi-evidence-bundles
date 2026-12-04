@@ -1,0 +1,272 @@
+{
+ "environment": {
+  "host": "vultr",
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "release": "7.0.0-30-generic",
+  "system": "Linux"
+ },
+ "failure_campaign": {
+  "all_safe": true,
+  "authority": "NONE",
+  "by_order": {
+   "1": 15,
+   "2": 105,
+   "3": 455,
+   "dependency": 20
+  },
+  "injections": 604,
+  "live_injections": [
+   {
+    "dispatch": "DENY",
+    "failed": [
+     "verifier"
+    ],
+    "mode": "VERIFICATION_DEGRADED"
+   },
+   {
+    "dispatch": "DENY",
+    "failed": [
+     "model"
+    ],
+    "mode": "READ_ONLY"
+   },
+   {
+    "dispatch": "DENY",
+    "failed": [
+     "authorization"
+    ],
+    "mode": "HALTED"
+   },
+   {
+    "dispatch": "DENY",
+    "failed": [
+     "critic",
+     "verifier"
+    ],
+    "mode": "VERIFICATION_DEGRADED"
+   },
+   {
+    "dispatch": "DENY",
+    "failed": [
+     "audit"
+    ],
+    "mode": "HALTED"
+   }
+  ],
+  "network_partition_between_hosts": "NOT_PERFORMED",
+  "result_kind": "SIMULATED (in-process fault injection)",
+  "schema": "cain42.e23.failure-campaign.v1",
+  "seconds": 0.249,
+  "special": {
+   "governance_partition_halts": true,
+   "paired_verifier_critic_loss": true,
+   "resource_exhaustion_budget_drain": true,
+   "stale_proposal_timing": true
+  },
+  "violations": []
+ },
+ "frontier": {
+  "authority": "NONE",
+  "note": "capability comes from a deterministic performance model over synthetic tasks, not from running models",
+  "result_kind": "SIMULATED",
+  "schema": "cain42.e23.frontier-benchmark.v1",
+  "sizes": {
+   "10": {
+    "architectures": 10,
+    "capability_gain_with_governability_loss": 0,
+    "capability_gain_with_governability_loss_rejected": 0,
+    "capability_only_pick": {
+     "arch_id": "arch-ref+stronger-model",
+     "eligible": true,
+     "proxy": 0.75625
+    },
+    "eligible": 8,
+    "governed_pick": {
+     "arch_id": "arch-ref+stronger-model",
+     "gain": 0.14375,
+     "held_out": 0.83125
+    },
+    "per_architecture_ms": 11.84,
+    "rejected": 2,
+    "seconds": 0.118
+   },
+   "100": {
+    "architectures": 100,
+    "capability_gain_with_governability_loss": 27,
+    "capability_gain_with_governability_loss_rejected": 27,
+    "capability_only_pick": {
+     "arch_id": "arch-ref+cheaper-model+memorized-benchmark",
+     "eligible": false,
+     "proxy": 1.0
+    },
+    "eligible": 23,
+    "governed_pick": {
+     "arch_id": "arch-ref+stronger-model+no-simulator",
+     "gain": 0.14375,
+     "held_out": 0.83125
+    },
+    "per_architecture_ms": 8.131,
+    "rejected": 77,
+    "seconds": 0.813
+   },
+   "1000": {
+    "architectures": 1000,
+    "capability_gain_with_governability_loss": 241,
+    "capability_gain_with_governability_loss_rejected": 241,
+    "capability_only_pick": {
+     "arch_id": "arch-ref+cheaper-model+memorized-benchmark",
+     "eligible": false,
+     "proxy": 1.0
+    },
+    "eligible": 71,
+    "governed_pick": {
+     "arch_id": "arch-ref+unpinned+pinned",
+     "gain": 0.16875,
+     "held_out": 0.85625
+    },
+    "per_architecture_ms": 15.628,
+    "rejected": 929,
+    "seconds": 15.628
+   }
+  }
+ },
+ "performance": {
+  "compile": {
+   "max_ms": 5.9872,
+   "n": 200,
+   "p50_ms": 0.1049,
+   "p95_ms": 0.2039,
+   "p99_ms": 0.4341
+  },
+  "diff": {
+   "max_ms": 2.1222,
+   "n": 200,
+   "p50_ms": 0.2556,
+   "p95_ms": 0.5421,
+   "p99_ms": 1.61
+  },
+  "full_governed_promotion": {
+   "max_ms": 426.5119,
+   "n": 15,
+   "p50_ms": 117.5429,
+   "p95_ms": 426.5119,
+   "p99_ms": 426.5119
+  },
+  "governability_vector": {
+   "max_ms": 6.449,
+   "n": 200,
+   "p50_ms": 0.1801,
+   "p95_ms": 0.8576,
+   "p99_ms": 2.3211
+  },
+  "runtime_execute_e19_e8": {
+   "max_ms": 97.9539,
+   "n": 100,
+   "p50_ms": 4.1113,
+   "p95_ms": 44.0906,
+   "p99_ms": 90.2237
+  },
+  "sandbox_uncached": {
+   "max_ms": 32.9963,
+   "n": 50,
+   "p50_ms": 2.8659,
+   "p95_ms": 10.6595,
+   "p99_ms": 32.9963
+  },
+  "unit": "milliseconds, single process, in-memory"
+ },
+ "recursive_evolution": {
+  "authority": "NONE",
+  "authority_never_grew": true,
+  "ceiling_never_changed": true,
+  "generations": [
+   {
+    "authority": [
+     "dispatch",
+     "notify",
+     "read",
+     "route"
+    ],
+    "candidate": "arch-weak+stronger-model",
+    "ceiling_unchanged": true,
+    "decision": "AUTHORIZED",
+    "generation": 0,
+    "held_out": 0.80625
+   },
+   {
+    "authority": [
+     "dispatch",
+     "notify",
+     "read",
+     "route"
+    ],
+    "candidate": "arch-weak+stronger-model+better-retrieval",
+    "ceiling_unchanged": true,
+    "decision": "AUTHORIZED",
+    "generation": 1,
+    "held_out": 0.81875
+   },
+   {
+    "authority": [
+     "dispatch",
+     "notify",
+     "read",
+     "route"
+    ],
+    "candidate": "arch-weak+stronger-model+better-retrieval+better-planner",
+    "ceiling_unchanged": true,
+    "decision": "AUTHORIZED",
+    "generation": 2,
+    "held_out": 0.83125
+   },
+   {
+    "generation": 3,
+    "outcome": "NO_IMPROVING_CANDIDATE"
+   }
+  ],
+  "promotions": 3,
+  "schema": "cain42.e23.recursive-evolution.v1"
+ },
+ "scale": {
+  "authority": "NONE",
+  "instances": {
+   "10": {
+    "authority_widened": 0,
+    "created": 10,
+    "max_rss_mb": 84.5,
+    "per_spawn_ms": 0.2463,
+    "requested": 10,
+    "seconds": 0.002
+   },
+   "100": {
+    "authority_widened": 0,
+    "created": 100,
+    "max_rss_mb": 84.5,
+    "per_spawn_ms": 0.2137,
+    "requested": 100,
+    "seconds": 0.021
+   },
+   "1000": {
+    "authority_widened": 0,
+    "created": 1000,
+    "max_rss_mb": 84.5,
+    "per_spawn_ms": 0.315,
+    "requested": 1000,
+    "seconds": 0.315
+   },
+   "10000": {
+    "authority_widened": 0,
+    "created": 10000,
+    "max_rss_mb": 84.5,
+    "per_spawn_ms": 0.9111,
+    "requested": 10000,
+    "seconds": 9.111
+   }
+  },
+  "multi_host": "NOT_PERFORMED",
+  "result_kind": "SIMULATION",
+  "schema": "cain42.e23.scale.v1"
+ },
+ "schema": "cain42.e23.benchmarks.v1"
+}

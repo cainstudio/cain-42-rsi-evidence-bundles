@@ -1,0 +1,51 @@
+[
+ {
+  "id": "F13-0",
+  "severity": "CRITICAL (not deployed)",
+  "status": "REMOVED before any run",
+  "what": "a bcc kprobe that denied open/exec/connect for EVERY process on the host without a permit",
+  "where": "earlier draft cain/govbpf/gate.py"
+ },
+ {
+  "id": "F13-1",
+  "severity": "HIGH",
+  "status": "FIXED eb6aea7, LIVE",
+  "what": "scope by process name: prctl(PR_SET_NAME) left confinement",
+  "where": "cain/ebpf_enforcer.py (live via cain_ebpf_guardian)"
+ },
+ {
+  "id": "F13-2",
+  "severity": "HIGH",
+  "status": "FIXED eb6aea7, LIVE",
+  "what": "'/..' traversal passed the prefix check",
+  "where": "cain/ebpf_enforcer.py"
+ },
+ {
+  "id": "F13-3",
+  "severity": "MEDIUM",
+  "status": "FIXED eb6aea7, LIVE",
+  "what": "prefix '/a/allowed' matched '/a/allowed_evil/'",
+  "where": "cain/ebpf_enforcer.py"
+ },
+ {
+  "id": "F13-4",
+  "severity": "HIGH",
+  "status": "FIXED eb6aea7, LIVE",
+  "what": "path truncation hid a late '/..'",
+  "where": "cain/ebpf_enforcer.py"
+ },
+ {
+  "id": "F13-5",
+  "severity": "MEDIUM",
+  "status": "FIXED: replica-signed checkpoint + receipt root binding",
+  "what": "a dropped revocation event was not detected",
+  "where": "E13 clean-room verifier (pre-publication)"
+ },
+ {
+  "id": "F13-6",
+  "severity": "MEDIUM",
+  "status": "FIXED: receipts are hash-chained (seq, prev_receipt_digest) and the replica checkpoint signs the chain head and count",
+  "what": "deleting any RECEIPT event (an execution and its kernel denials) still verified INTACT",
+  "where": "published E13 bundle + verify_e13 (found by peer session -21)"
+ }
+]

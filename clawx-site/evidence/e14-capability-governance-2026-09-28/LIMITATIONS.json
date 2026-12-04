@@ -1,0 +1,121 @@
+{
+  "schema": "cain42.evolution14.limitations.v1",
+  "classes": [
+    "ELIMINATED",
+    "REDUCED",
+    "INSTRUMENTED",
+    "INTERFACE READY",
+    "STILL UNKNOWN"
+  ],
+  "limitations": [
+    {
+      "limitation": "TESTED LIBRARY, NOT HOSTED SERVICE",
+      "status": "INTERFACE READY",
+      "evidence": "cain45.hypervisor capability_gate hook (restriction-only, fail-closed) runs before E7/E8 and the real MCPGate interceptor (cain.mcp_proxy); end-to-end test drives hv.call_tool through it",
+      "test": "tests/test_cain42_e14_end_to_end.py",
+      "note": "HOSTED_SERVICE = NOT_IMPLEMENTED: E14 is not wired into the hosted gateway on the three sites"
+    },
+    {
+      "limitation": "NO FRAMEWORK ADAPTER",
+      "status": "REDUCED",
+      "evidence": "CapabilityAdapter contract + MCPProtocolAdapter (tools/list -> DISCOVERED capability with a schema-bound artifact digest; tools/call -> CanonicalAction)",
+      "test": "tests/test_cain42_e14_capability.py::test_mcp_adapter_*",
+      "note": "A2A, LangGraph, AutoGen, CrewAI, OpenAI Agents SDK adapters: NOT_IMPLEMENTED"
+    },
+    {
+      "limitation": "HARDWARE ATTESTATION",
+      "status": "INTERFACE READY",
+      "evidence": "AttestationProvider interface; SoftwareConfigurationAttestationProvider implemented; TPM / TEE / SECURE_BOOT / CONFIDENTIAL_COMPUTING slots return NOT_IMPLEMENTED and admit nothing",
+      "test": "tests/test_cain42_e14_capability.py::test_hardware_providers_are_honest_slots",
+      "note": "HARDWARE_ATTESTATION = UNKNOWN (no hardware root of trust has been tested)"
+    },
+    {
+      "limitation": "MULTI-HOST / SCALE",
+      "status": "STILL UNKNOWN",
+      "evidence": "PERFORMANCE.json: single host, single process (plus a single-host multi-process run)",
+      "test": "scripts/cain45/build_evolution14_bundle.py measure()",
+      "note": "MULTI_HOST_SCALE = UNVERIFIED; no multi-host run of E14 exists"
+    },
+    {
+      "limitation": "THIRD-PARTY REPRODUCTION",
+      "status": "INSTRUMENTED",
+      "evidence": "REPRODUCE.txt + clean-room verifier with no CAIN imports",
+      "test": "python3 verify_e14.py <bundle>",
+      "note": "no independent party has reproduced it"
+    },
+    {
+      "limitation": "SEMANTIC TRUTH",
+      "status": "STILL UNKNOWN",
+      "evidence": "HASH_INTEGRITY != SEMANTIC_TRUTH: digests prove what was bound, not that a tool behaves as its manifest says; behaviour-signature drift is only used where measured",
+      "test": "-",
+      "note": "E12 corroboration remains the only source-independence mechanism"
+    },
+    {
+      "limitation": "E13 BENCH: 2 of 36 scenarios were forced true ('... or True')",
+      "status": "ELIMINATED",
+      "evidence": "trajectory_rollback and state_root_mismatch now exercise a cache that saw the later sequence / committed root; both genuinely contained",
+      "test": "tests/test_cain42_e14_capability.py::test_e13_bench_rollback_and_state_root_scenarios_are_real",
+      "note": "found by the E14 audit; the E13 bundle is rebuilt with the fix"
+    },
+    {
+      "limitation": "E13 TEST VECTOR 'unknown_cannot_be_allowed' was a constant True",
+      "status": "ELIMINATED",
+      "evidence": "the vector now attempts UNKNOWN -> ALLOWED and records whether it is refused",
+      "test": "scripts/cain45/build_evolution13_bundle.py _unknown_cannot_be_allowed",
+      "note": "found by E14 audit"
+    },
+    {
+      "limitation": "E8 token bindings for E9-E13 digests pass when the live value is absent (lenient)",
+      "status": "REDUCED",
+      "evidence": "the six E14 capability bindings are STRICT (absent live value -> *_UNVERIFIED refusal); the E9-E13 fields keep their existing lenient semantics to avoid changing earlier evolutions",
+      "test": "cain45.l5.capability _c28 (CAPABILITY_DIGEST_UNVERIFIED)",
+      "note": "E9-E13 fields: unchanged"
+    },
+    {
+      "limitation": "E13 DecisionTrace includes every transition the fabric recorded ('... or True' filter)",
+      "status": "STILL UNKNOWN",
+      "evidence": "found by the E14 audit; the trace over-includes, it never omits",
+      "test": "-",
+      "note": "not changed in E14 (low severity; changing it alters E13 trace digests)"
+    },
+    {
+      "limitation": "SANDBOX PROFILE ENFORCEMENT",
+      "status": "INSTRUMENTED",
+      "evidence": "profiles are evaluated by policy at lease/commit; confinement_mapping() states per control what cain45.confine enforces at OS level (cgroup cpu/memory, deny-all network, seccomp) and what is policy-evaluated only (allowlisted egress, per-path allowlists, browser/GUI/cloud/db)",
+      "test": "tests/test_cain42_e14_capability.py::test_sandbox_*",
+      "note": "not an OS sandbox by itself"
+    },
+    {
+      "limitation": "VULNERABILITY INTELLIGENCE",
+      "status": "STILL UNKNOWN",
+      "evidence": "no vulnerability database is integrated; VULNERABILITY_INTELLIGENCE = UNKNOWN everywhere",
+      "test": "tests/test_cain42_e14_capability.py::test_transitive_privilege_escalation_is_found",
+      "note": "-"
+    },
+    {
+      "limitation": "POLICY CONFLICTS / COUNTERFACTUALS / PRIVATE REASONING (from E13)",
+      "status": "STILL UNKNOWN",
+      "evidence": "unchanged by E14: deterministic precedence (not a prover), bounded counterfactuals, no chain-of-thought read or stored",
+      "test": "-",
+      "note": "out of E14 scope"
+    }
+  ],
+  "status": {
+    "E14": "TESTED",
+    "HOSTED_SERVICE": "NOT_IMPLEMENTED",
+    "HARDWARE_ATTESTATION": "UNKNOWN",
+    "VULNERABILITY_INTELLIGENCE": "UNKNOWN",
+    "MULTI_HOST_SCALE": "UNVERIFIED",
+    "THIRD_PARTY_REPRODUCTION": "NOT_PERFORMED",
+    "FRAMEWORK_ADAPTERS": {
+      "MCP": "IMPLEMENTED (protocol-level reference adapter, tools/list + tools/call)",
+      "A2A": "NOT_IMPLEMENTED",
+      "LangGraph": "NOT_IMPLEMENTED",
+      "AutoGen": "NOT_IMPLEMENTED",
+      "CrewAI": "NOT_IMPLEMENTED",
+      "OpenAI Agents SDK": "NOT_IMPLEMENTED"
+    },
+    "SEMANTIC_TRUTH": "HASH_INTEGRITY != SEMANTIC_TRUTH",
+    "OUTSIDE_THE_BOUNDARY": "UNCONTROLLED / UNVERIFIED / UNKNOWN"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "id": "E20-IP-001",
+      "mechanism": "immutable state + per-transition hash tuple + refusal to relabel PREDICTED/SIMULATED as OBSERVED without an observation event",
+      "patentability": "NOT_ASSESSED",
+      "problem": "State transitions that mix observed and predicted facts let foresight contaminate authority",
+      "reproduction_difficulty": "MEDIUM",
+      "source": "cain/e20/state/governed_state.py",
+      "status": "IMPLEMENTED_TESTED",
+      "test": "tests/e20/test_e20_state.py",
+      "title": "Hash-chained governed autonomous state with atomic fact-layer non-collapse"
+    },
+    {
+      "id": "E20-IP-002",
+      "mechanism": "append-only timeline + as-of-T live set + historical knowledge store that is blind to knowledge timestamped after T",
+      "patentability": "NOT_ASSESSED",
+      "problem": "Retrospective analysis uses knowledge that did not exist when the action was authorized",
+      "reproduction_difficulty": "MEDIUM",
+      "source": "cain/e20/temporal_trust/authorization.py",
+      "status": "IMPLEMENTED_TESTED",
+      "test": "tests/e20/test_e20_temporal.py",
+      "title": "Temporal authorization replay with hindsight isolation"
+    },
+    {
+      "id": "E20-IP-003",
+      "mechanism": "subset-scope delegation, inherited principal, clamped validity, depth+fan-out limits, chain trace and per-chain scope check",
+      "patentability": "NOT_ASSESSED",
+      "problem": "Delegated authority can silently exceed or outlive the authority that created it",
+      "reproduction_difficulty": "MEDIUM",
+      "source": "cain/e20/delegation.py",
+      "status": "IMPLEMENTED_TESTED",
+      "test": "tests/e20/test_e20_invariants.py",
+      "title": "Attenuating temporal delegation graph with traceable principal and depth/fan-out limits"
+    },
+    {
+      "id": "E20-IP-004",
+      "mechanism": "OBSERVED/INFERRED/PREDICTED/SIMULATED/UNKNOWN layers + separate EXISTS/SUFFICIENT/TRUE + certainty promotion requires a verification event",
+      "patentability": "NOT_ASSESSED",
+      "problem": "Uncertain evidence silently treated as certain, and existence confused with sufficiency or truth",
+      "reproduction_difficulty": "MEDIUM",
+      "source": "cain/e20/evidence_quality.py; cain/e20/state/governed_state.py",
+      "status": "IMPLEMENTED_TESTED",
+      "test": "tests/e20/test_e20_invariants.py",
+      "title": "Five-layer fact segregation with verification-gated certainty promotion"
+    },
+    {
+      "id": "E20-IP-005",
+      "mechanism": "signed, hash-bound per-product reachability + payload digests, explicitly separated from correctness claims",
+      "patentability": "NOT_ASSESSED",
+      "problem": "Fleet health claims rest on hand-edited headline numbers rather than reproducible probes",
+      "reproduction_difficulty": "LOW",
+      "source": "cain/e20/fleet.py",
+      "status": "IMPLEMENTED_TESTED",
+      "test": "tests/e20/test_e20_fleet.py",
+      "title": "Live fleet evidence bundle with cryptographic reachability ledger"
+    },
+    {
+      "id": "E20-IP-006",
+      "mechanism": "minimal adversarial object construction per invariant with PASS/FAIL/NOT_APPLICABLE results",
+      "patentability": "NOT_ASSESSED",
+      "problem": "Governance invariants asserted in prose but never executable",
+      "reproduction_difficulty": "HIGH",
+      "source": "cain/e20/formal/invariants.py",
+      "status": "IMPLEMENTED_TESTED",
+      "test": "tests/e20/test_e20_invariants.py",
+      "title": "Runtime invariant suite I13-I26 for authority non-escalation across temporal, delegation, evidence and adaptation surfaces"
+    }
+  ],
+  "count": 6,
+  "generated_at": 1791144091.5218792,
+  "note": "engineering inventory only; NOT a patentability or novelty determination"
+}

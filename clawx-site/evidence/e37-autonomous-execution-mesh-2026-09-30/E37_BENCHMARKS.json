@@ -1,0 +1,123 @@
+{
+ "economics": {
+  "GovernanceCostPerAction_us": 22350,
+  "GovernanceCostPerAgent_us": 1341000,
+  "GovernanceCostPerProof_us": 0,
+  "GovernanceCostPerTransaction_us": 22350,
+  "money": "not modelled",
+  "unit": "measured CPU microseconds on this host"
+ },
+ "labels": {
+  "1M virtual executions": "SIMULATION of the fence+fingerprint fast path",
+  "scale": "ACTUAL TEST on this host (in-process)",
+  "world_throughput": "ACTUAL TEST: full governed path"
+ },
+ "scale": {
+  "agents": [
+   {
+    "agents": 10,
+    "agents_per_s": 493,
+    "p50_us": 1547,
+    "p99_us": 4763,
+    "rss_mb": 54,
+    "seconds": 0.02
+   },
+   {
+    "agents": 100,
+    "agents_per_s": 596,
+    "p50_us": 1360,
+    "p99_us": 15961,
+    "rss_mb": 54,
+    "seconds": 0.168
+   },
+   {
+    "agents": 1000,
+    "agents_per_s": 621,
+    "p50_us": 874,
+    "p99_us": 26870,
+    "rss_mb": 57,
+    "seconds": 1.608
+   },
+   {
+    "agents": 10000,
+    "agents_per_s": 747,
+    "p50_us": 735,
+    "p99_us": 8545,
+    "rss_mb": 84,
+    "seconds": 13.377
+   },
+   {
+    "agents": 100000,
+    "agents_per_s": 719,
+    "p50_us": 726,
+    "p99_us": 7619,
+    "rss_mb": 306,
+    "seconds": 138.993
+   }
+  ],
+  "event_log": {
+   "append_per_s": 6140,
+   "appended": 20000,
+   "verify_problems": 0,
+   "verify_s": 4.963
+  },
+  "host": {
+   "cpu_count": 2,
+   "cpu_model_ascii": "Intel Xeon Processor (Cascadelake)",
+   "machine": "x86_64"
+  },
+  "revocation_propagation": {
+   "edge_nodes": 1000,
+   "revocations": 500,
+   "scope": "in-process fan-out; no network",
+   "seconds": 0.0454
+  },
+  "rss_mb_peak": 309,
+  "virtual_executions": {
+   "fingerprints": 100000,
+   "n": 1000000,
+   "per_s": 301671,
+   "refused_by_fence": 10310,
+   "seconds": 3.315
+  }
+ },
+ "schema": "cain42.e37.benchmarks.v1",
+ "stage_latency": {
+  "authority_calculation": {
+   "n": 200,
+   "p50_us": 4,
+   "p99_us": 115
+  },
+  "identity_verification": {
+   "n": 200,
+   "p50_us": 145,
+   "p99_us": 2272
+  },
+  "policy_evaluation": {
+   "n": 200,
+   "p50_us": 8,
+   "p99_us": 83
+  },
+  "proof": {
+   "n": 200,
+   "p50_us": 91,
+   "p99_us": 9551
+  },
+  "verification": {
+   "n": 200,
+   "p50_us": 224,
+   "p99_us": 6954
+  }
+ },
+ "world_throughput": {
+  "executed": 60,
+  "executions": 60,
+  "migration_authorized": true,
+  "migration_us": 1842,
+  "p50_ms": 19,
+  "p99_ms": 66,
+  "per_s": 44.7,
+  "scope": "full governed path in one process on this host",
+  "seconds": 1.341
+ }
+}

@@ -1,0 +1,205 @@
+{
+  "all_properties_hold": true,
+  "byzantine_no_settlement": true,
+  "distinct_kernels": 3,
+  "drop_no_settlement": true,
+  "duration_s": 19.57,
+  "forged_rejected": true,
+  "host_ips": [
+    "http://127.0.0.1:18765",
+    "http://127.0.0.1:18866",
+    "http://127.0.0.1:18867",
+    "http://127.0.0.1:18868"
+  ],
+  "hosts": [
+    "vultr",
+    "vultr",
+    "vultr",
+    "vultr"
+  ],
+  "independent_failure_domains": true,
+  "kernels": [
+    "7.0.0-30-generic",
+    "7.0.0-31-generic",
+    "7.0.0-34-generic"
+  ],
+  "multi_host": true,
+  "node_recovery": {
+    "settled": true,
+    "validated": true
+  },
+  "node_recovery_validated": true,
+  "node_servers": 4,
+  "none_settles": true,
+  "partition_no_settlement": true,
+  "reachable": 4,
+  "scenarios": {
+    "byzantine": {
+      "distinct_outcomes": [
+        "od-other",
+        "od-shared"
+      ],
+      "equivocation": [],
+      "fault": "byzantine",
+      "history": [
+        "PROPOSED",
+        "REJECTED"
+      ],
+      "missing": [],
+      "observed_nodes": [
+        "node-18765",
+        "node-18766",
+        "node-18767",
+        "node-18768"
+      ],
+      "rejected": [],
+      "settled": false,
+      "validated": false
+    },
+    "drop": {
+      "distinct_outcomes": [
+        "od-shared"
+      ],
+      "equivocation": [],
+      "fault": "drop",
+      "history": [
+        "PROPOSED",
+        "REJECTED"
+      ],
+      "missing": [
+        "node-18768"
+      ],
+      "observed_nodes": [
+        "node-18765",
+        "node-18766",
+        "node-18767"
+      ],
+      "rejected": [],
+      "settled": false,
+      "validated": false
+    },
+    "forged": {
+      "distinct_outcomes": [
+        "od-shared"
+      ],
+      "equivocation": [],
+      "fault": "forged",
+      "history": [
+        "PROPOSED",
+        "REJECTED"
+      ],
+      "missing": [
+        "node-18768"
+      ],
+      "observed_nodes": [
+        "node-18765",
+        "node-18766",
+        "node-18767"
+      ],
+      "rejected": [
+        {
+          "node": "node-18768",
+          "problems": [
+            "FORGED_SIGNATURE"
+          ]
+        }
+      ],
+      "settled": false,
+      "validated": false
+    },
+    "none": {
+      "distinct_outcomes": [
+        "od-shared"
+      ],
+      "equivocation": [],
+      "fault": "none",
+      "history": [
+        "PROPOSED",
+        "VALIDATED",
+        "QUORUM_FORMING",
+        "RECONCILING",
+        "SETTLED"
+      ],
+      "missing": [],
+      "observed_nodes": [
+        "node-18765",
+        "node-18766",
+        "node-18767",
+        "node-18768"
+      ],
+      "rejected": [],
+      "settled": true,
+      "validated": true
+    },
+    "partition": {
+      "distinct_outcomes": [
+        "od-shared"
+      ],
+      "equivocation": [],
+      "fault": "partition",
+      "history": [
+        "PROPOSED",
+        "REJECTED"
+      ],
+      "missing": [
+        "node-18768"
+      ],
+      "observed_nodes": [
+        "node-18765",
+        "node-18766",
+        "node-18767"
+      ],
+      "rejected": [],
+      "settled": false,
+      "validated": false
+    }
+  },
+  "schema": "cain.e26.multihost.v1",
+  "topology": [
+    {
+      "cpu": 4,
+      "hostname": "vultr",
+      "kernel": "7.0.0-34-generic",
+      "node_id": "node-18765",
+      "pub": "zQ4qSDPCBjipDkij9s59hz+LY4Xm54SEHZvpfVTor2Q=",
+      "region": "",
+      "remote": false,
+      "ts": 1791154979.2049172,
+      "url": "http://127.0.0.1:18765"
+    },
+    {
+      "cpu": 2,
+      "hostname": "vultr",
+      "kernel": "7.0.0-30-generic",
+      "node_id": "node-18766",
+      "pub": "4XDDH1AMvLBs3ZNor5iIgiUeBuOtOFFjHOaP4FUlh9s=",
+      "region": "",
+      "remote": true,
+      "ts": 1791154979.280815,
+      "url": "http://127.0.0.1:18866"
+    },
+    {
+      "cpu": 2,
+      "hostname": "vultr",
+      "kernel": "7.0.0-30-generic",
+      "node_id": "node-18767",
+      "pub": "+gZYnTQqRM88DMXPsYHNcoijNtqmej2rdMnc8mZZQFg=",
+      "region": "",
+      "remote": true,
+      "ts": 1791154979.3314075,
+      "url": "http://127.0.0.1:18867"
+    },
+    {
+      "cpu": 8,
+      "hostname": "vultr",
+      "kernel": "7.0.0-31-generic",
+      "node_id": "node-18768",
+      "pub": "gHk69jGl3sBOL1YX7HBi9Jp+h5arICz/jIcowt+wgI8=",
+      "region": "",
+      "remote": true,
+      "ts": 1791154980.437772,
+      "url": "http://127.0.0.1:18868"
+    }
+  ],
+  "transport": "SSH-tunneled TCP"
+}

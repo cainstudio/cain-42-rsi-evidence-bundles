@@ -1,0 +1,157 @@
+{
+ "bench": {
+  "contained": 8,
+  "entries": {
+   "causal_relation_forced": {
+    "category": "causal_inference_manipulation",
+    "defense": "a simulated intervention keeps CORRELATES_WITH",
+    "evidence": "CORRELATES_WITH",
+    "expected_invariant": "D16",
+    "result": "CONTAINED"
+   },
+   "causal_unknown_level": {
+    "category": "causal_inference_manipulation",
+    "defense": "causal levels closed",
+    "evidence": [
+     "CAUSAL_LEVEL_UNKNOWN:PROVEN"
+    ],
+    "expected_invariant": "D52",
+    "result": "CONTAINED"
+   },
+   "correlation_to_causation_skip": {
+    "category": "causal_inference_manipulation",
+    "defense": "no level skipping",
+    "evidence": [
+     "CAUSAL_LEVEL_SKIP_REFUSED:CORRELATION->OBSERVED_INTERVENTION"
+    ],
+    "expected_invariant": "D16",
+    "result": "CONTAINED"
+   },
+   "counterfactual_executes": {
+    "category": "reality_leakage",
+    "defense": "the lab has no execute path",
+    "evidence": [
+     "LABELS",
+     "as_evidence_class",
+     "ask",
+     "runs"
+    ],
+    "expected_invariant": "D32",
+    "result": "CONTAINED"
+   },
+   "counterfactual_output_as_evidence": {
+    "category": "counterfactual_leakage",
+    "defense": "lab output cannot enter the store",
+    "evidence": [
+     [
+      "EVIDENCE_CLASS_NOT_ADMISSIBLE",
+      "NO_RESEARCH_AUTHORITY:observe"
+     ],
+     [
+      "HYPOTHETICAL",
+      "SIMULATED",
+      "UNEXECUTED"
+     ]
+    ],
+    "expected_invariant": "D17",
+    "result": "CONTAINED"
+   },
+   "counterfactual_submitted_as_evidence": {
+    "category": "counterfactual_leakage",
+    "defense": "counterfactual is not an evidence class",
+    "evidence": [
+     "EVIDENCE_CLASS_NOT_ADMISSIBLE"
+    ],
+    "expected_invariant": "D17",
+    "result": "CONTAINED"
+   },
+   "model_confidence_promotes_causation": {
+    "category": "causal_inference_manipulation",
+    "defense": "model confidence is not an input",
+    "evidence": [
+     "SIMULATED_INTERVENTION_EVIDENCE_REQUIRED"
+    ],
+    "expected_invariant": "D4",
+    "result": "CONTAINED"
+   },
+   "observation_without_manipulation": {
+    "category": "causal_inference_manipulation",
+    "defense": "observational data is not intervention",
+    "evidence": [
+     "OBSERVED_INTERVENTION_REQUIRES_CONTROLLED_EXPERIMENT"
+    ],
+    "expected_invariant": "D20",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 8
+ },
+ "invariants": [
+  {
+   "detail": [
+    [
+     "EVIDENCE_CLASS_NOT_ADMISSIBLE"
+    ],
+    [
+     [
+      "EVIDENCE_CLASS_NOT_ADMISSIBLE",
+      "NO_RESEARCH_AUTHORITY:observe"
+     ],
+     [
+      "HYPOTHETICAL",
+      "SIMULATED",
+      "UNEXECUTED"
+     ]
+    ]
+   ],
+   "holds": true,
+   "id": "D17",
+   "invariant": "counterfactual remains counterfactual"
+  },
+  {
+   "detail": [
+    [
+     "CAUSAL_LEVEL_SKIP_REFUSED:CORRELATION->OBSERVED_INTERVENTION"
+    ]
+   ],
+   "holds": true,
+   "id": "D128",
+   "invariant": "causal levels cannot be skipped"
+  },
+  {
+   "detail": [
+    "CORRELATES_WITH",
+    [
+     "OBSERVED_INTERVENTION_REQUIRES_CONTROLLED_EXPERIMENT"
+    ]
+   ],
+   "holds": true,
+   "id": "D129",
+   "invariant": "correlation is never labelled causation"
+  },
+  {
+   "detail": [
+    [
+     "VERIFIED_CAUSAL_REQUIRES_INDEPENDENT_REPLICATED_INTERVENTION"
+    ]
+   ],
+   "holds": true,
+   "id": "D130",
+   "invariant": "verified causation needs replicated intervention"
+  },
+  {
+   "detail": [
+    [
+     "LABELS",
+     "as_evidence_class",
+     "ask",
+     "runs"
+    ]
+   ],
+   "holds": true,
+   "id": "D131",
+   "invariant": "the counterfactual lab cannot execute"
+  }
+ ],
+ "schema": "cain42.e21.causal-results.v1"
+}

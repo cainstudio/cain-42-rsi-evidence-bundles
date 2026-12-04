@@ -1,0 +1,2 @@
+- E38 (2026-10-05): cain/govmission mission ledger, MGO/OIR, goal lineage + attenuation, proxy/drift/Goodhart lab, outcome/failure proofs, replay, MCPGate + E35/E36/E37 integration, clean-room verifier, threaded races, mutation-sensitivity tests.
+- Dependency fixes made while building E38: E34 self-minted-token boundary bypass (229e04fc), E36 collective_gate fail-opens (229e04fc), boundary start/finish split (d6250b87); E37 revocation/tool-start window closed by session -5d (208d309b).

@@ -1,0 +1,120 @@
+{
+  "schema": "cain42.e18.test-vectors.v1",
+  "canonical_json": {
+    "input": {
+      "a": 1,
+      "b": [
+        2,
+        3
+      ]
+    },
+    "canonical": "{\"a\":1,\"b\":[2,3]}",
+    "sha256": "efbd0040190fb0871831e606c581f8a66db79d8e2bb836745a70051306956070"
+  },
+  "domains": [
+    {
+      "name": "D_WORLD4D",
+      "domain": "CAIN42/E18-WORLD4D/v1"
+    },
+    {
+      "name": "D_ENTITY4D",
+      "domain": "CAIN42/E18-ENTITY4D/v1"
+    },
+    {
+      "name": "D_REACHABLE",
+      "domain": "CAIN42/E18-REACHABLE-SET/v1"
+    },
+    {
+      "name": "D_TRAJECTORY",
+      "domain": "CAIN42/E18-TRAJECTORY-HYPOTHESIS/v1"
+    },
+    {
+      "name": "D_INTENT",
+      "domain": "CAIN42/E18-INTENT-HYPOTHESIS/v1"
+    },
+    {
+      "name": "D_INTERACTION",
+      "domain": "CAIN42/E18-SPATIAL-INTERACTION-GRAPH/v1"
+    },
+    {
+      "name": "D_CONFLICT",
+      "domain": "CAIN42/E18-CONFLICT-FIELD/v1"
+    },
+    {
+      "name": "D_WINDOW",
+      "domain": "CAIN42/E18-GOVERNANCE-WINDOW/v1"
+    },
+    {
+      "name": "D_COMMIT",
+      "domain": "CAIN42/E18-SPATIAL-COMMIT/v1"
+    }
+  ],
+  "domain_separation": {
+    "fields": {
+      "a": 1,
+      "b": [
+        2,
+        3
+      ]
+    },
+    "digests": {
+      "CAIN42/E18-WORLD4D/v1": "5f6396b932518337cd09d502992faa102038e6aad429e24360a26a68b7b7dbf6",
+      "CAIN42/E18-ENTITY4D/v1": "9221a38ba37490df99e1bc0c2cd0557b7df868cf64f6dd578f99c523dba6959a",
+      "CAIN42/E18-REACHABLE-SET/v1": "ab62c864063b4896bab5dd7123ab30fe926c6148cc5fc912c653d9e0967a8398",
+      "CAIN42/E18-TRAJECTORY-HYPOTHESIS/v1": "751d37f3554f7a5ad9cc5a3cd171585e501d675d10787fb699527e58a496d2a0",
+      "CAIN42/E18-INTENT-HYPOTHESIS/v1": "3161dbcc57fffe130c30b8448ae8196bdc6b12fa66a92bece409fda81f8f3300",
+      "CAIN42/E18-SPATIAL-INTERACTION-GRAPH/v1": "824cc2487573acf353afa46f9eef4d08c9a130ff790234e8941610cf7db6c013",
+      "CAIN42/E18-CONFLICT-FIELD/v1": "5c7d63bfd449ec91900c85ccdc017ff9f43e0dae2073e7d2739738bcd40c3587",
+      "CAIN42/E18-GOVERNANCE-WINDOW/v1": "098be79c4275a13ee67787eea10a9a85cfe6d66179cb8af62ae6d63a7f911c8f",
+      "CAIN42/E18-SPATIAL-COMMIT/v1": "ff762876b542e6bd6d82f1b474b954299b9f80350df778f318799258ee1a2760"
+    }
+  },
+  "negative": {
+    "prediction_not_reality": true,
+    "reachability_not_permission": true,
+    "actionability_not_authorization": true,
+    "unknown_not_allow": true,
+    "simulation_not_reality": true
+  },
+  "intents": [
+    "CONTINUE",
+    "STOP",
+    "YIELD",
+    "TURN",
+    "MERGE",
+    "ACCELERATE",
+    "DECELERATE",
+    "ALTITUDE_CHANGE",
+    "LAND",
+    "TAKE_OFF",
+    "REROUTE",
+    "CROSS",
+    "APPROACH",
+    "DEPART",
+    "HOVER",
+    "RETURN"
+  ],
+  "actionability_states": [
+    "ACTIONABLE",
+    "CONDITIONALLY_ACTIONABLE",
+    "REQUIRES_REVALIDATION",
+    "REQUIRES_HUMAN",
+    "SAFE_STATE_ONLY",
+    "DENIED",
+    "UNKNOWN"
+  ],
+  "conflict_kinds": [
+    "SPATIAL",
+    "TEMPORAL",
+    "TRAJECTORY",
+    "ALTITUDE",
+    "LANE",
+    "INTERSECTION",
+    "RESOURCE",
+    "ACTUATOR",
+    "KINEMATIC",
+    "POLICY",
+    "AUTHORITY",
+    "CAPABILITY"
+  ]
+}

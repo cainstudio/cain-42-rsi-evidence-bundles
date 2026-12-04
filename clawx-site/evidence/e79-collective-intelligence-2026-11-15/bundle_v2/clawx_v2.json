@@ -1,0 +1,218 @@
+{
+ "actual_executing_agents": 15,
+ "auth": {
+  "all_views_authenticated": true,
+  "cross_tenant": 403,
+  "tampered_evidence": true,
+  "unauthenticated": 401
+ },
+ "deployment": "LOCAL_BACKEND_ONLY_NOT_DEPLOYED",
+ "grants_authority": false,
+ "model_calls": 986,
+ "schema": "cain2027.e79.clawx_state.v2",
+ "validation": {
+  "all_15_views_authenticated": true,
+  "audit_events": 16,
+  "cross_tenant_blocked": true,
+  "cross_tenant_status_code": 403,
+  "deployment_status": "LOCAL_BACKEND_ONLY_NOT_DEPLOYED",
+  "grants_authority": false,
+  "independent_evidence_verified": true,
+  "researcher_cannot_see_token_cost": false,
+  "schema": "cain2027.e79.clawx_validation.v2",
+  "secrets_redacted": true,
+  "static_html_is_not_integration": true,
+  "tampered_evidence_rejected": true,
+  "unauthenticated_blocked": true,
+  "unauthenticated_status_code": 401,
+  "view_count": 15
+ },
+ "views": {
+  "actual_executing_agents": {
+   "agents_that_made_real_model_calls": 15,
+   "note": "Registered agents are not displayed as active; only agents with real calls are counted.",
+   "registered_not_executing": 0
+  },
+  "agent_collaboration": {
+   "arm_accuracy": {
+    "A_deterministic": 0.0962,
+    "B_single": 0.3365,
+    "C_pair": 0.375,
+    "D_four": 0.25,
+    "E_eight": 0.3125,
+    "SC2_self_consistency": 0.3438,
+    "T_tool_single": 0.1346
+   },
+   "messages": 40,
+   "protocols": [
+    "four_specialists",
+    "eight_specialists"
+   ],
+   "signature_verified": 40
+  },
+  "evidence_exchange": {
+   "evidence_refs_per_deliverable": 8.7,
+   "raw_rows": {
+    "bench/A_deterministic.jsonl": {
+     "rows": 104,
+     "sha256": "c9bd93799081e1b342383041fffa3dc4e1e2a92f30c76c1bc3e81ebb728abd42"
+    },
+    "bench/B_single.jsonl": {
+     "rows": 104,
+     "sha256": "3bc211d7abb9479d7f3a47ea5cd959f3a4242712b267936cf538855f33c43a17"
+    },
+    "bench/C_pair.jsonl": {
+     "rows": 32,
+     "sha256": "63bf1c5d9a619fd910b3324b65858cba95948a31828e7081ae1a70c71ec5da20"
+    },
+    "bench/D_four.jsonl": {
+     "rows": 32,
+     "sha256": "08abff89417a444e433d15ad5dae864ab4196beb11fe649e79023274d6428032"
+    },
+    "bench/E_eight.jsonl": {
+     "rows": 32,
+     "sha256": "7e1475556e872aa16459d91b123dc5c9385f6017fd53a737a0615b89c4fa5690"
+    },
+    "bench/SC2_self_consistency.jsonl": {
+     "rows": 32,
+     "sha256": "cdca10430bb73da3925fcd49294c782d38218e1ac742ddd09f28424d585a2ee6"
+    },
+    "bench/T_tool_single.jsonl": {
+     "rows": 104,
+     "sha256": "56497ab18c6a4d384f2a1b33e4346b8e49fa286d731ba56be0df43654a02fa37"
+    },
+    "bench_replication/A_deterministic.jsonl": {
+     "rows": 32,
+     "sha256": "3596639704d2e1e1e78bad7f9fb3cf3c9f1f4a40e4cdbcea03c40cfd7ec0564a"
+    },
+    "bench_replication/B_single.jsonl": {
+     "rows": 32,
+     "sha256": "58197d9ea0fa68c522e245cb2b9a6c90f96dbf7480576d9be1e584cf4242017f"
+    },
+    "bench_replication/T_tool_single.jsonl": {
+     "rows": 32,
+     "sha256": "e0c3556e7a6b54e9b7804ffffdef66d9c58e255ddd7b27cc0faea4c5515896b8"
+    }
+   }
+  },
+  "independent_review": {
+   "caveat": "The verifier shares the producer's model family; agreement is weak evidence.",
+   "false_accepts": {
+    "A_deterministic": 0,
+    "B_single": 10,
+    "C_pair": 0,
+    "D_four": 13,
+    "E_eight": 13,
+    "SC2_self_consistency": 0,
+    "T_tool_single": 5
+   },
+   "verifier_agent": "agent-verification"
+  },
+  "kill_switch_status": {
+   "enforced": true,
+   "evidence": "security_lab.governance.kill_switch_blocks_model_call",
+   "state": "CLEAR_FOR_MISSION"
+  },
+  "memory_provenance": {
+   "authority": "none",
+   "poisoned": 1,
+   "records": 10,
+   "verified": 8
+  },
+  "mission_assignments": {
+   "missions": [
+    "msn-e79-transcript-four_specialists",
+    "msn-e79-transcript-eight_specialists"
+   ],
+   "subset_tasks": 32,
+   "tasks": 104
+  },
+  "mission_progress": {
+   "arms_completed": 7,
+   "tasks_graded": 440
+  },
+  "model_provider_activity": {
+   "calls": 986,
+   "cloud_calls": 0,
+   "cloud_status": "BLOCKED_BILLING",
+   "input_tokens": 155310,
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "output_tokens": 11862,
+   "provider": "self_hosted_hf"
+  },
+  "research_investigations": {
+   "question": "Does an authorized calculator tool, and does multi-specialist collaboration, change exact-match accuracy on a paired closed-form benchmark compared with a single specialist?",
+   "replicated": false,
+   "scientific_discovery": "NOT_CLAIMED"
+  },
+  "security_events": {
+   "blocked": 57,
+   "bypassed": 0,
+   "scenarios": 57,
+   "tool_denials": 15
+  },
+  "signed_evidence_packages": {
+   "field_count": 22,
+   "package_path": "artifacts/e79/evidence_v2.json",
+   "signed": true
+  },
+  "specialist_organizations": {
+   "all_signed": true,
+   "organizations": {
+    "org-business": 1,
+    "org-coordinator": 1,
+    "org-cyber": 1,
+    "org-data": 1,
+    "org-engineering": 1,
+    "org-finance": 1,
+    "org-healthcare": 1,
+    "org-infrastructure": 1,
+    "org-legal": 1,
+    "org-math": 1,
+    "org-research": 1,
+    "org-robotics": 1,
+    "org-strategy": 1,
+    "org-verification": 2
+   },
+   "specialists_configured": 15
+  },
+  "token_cost_consumption": {
+   "host_wall_sec": 5685.5,
+   "model_cost_usd": 0.0,
+   "tokens": 163295
+  },
+  "verification_results": {
+   "arms": {
+    "A_deterministic": {
+     "false_accepts": 0,
+     "verified_accepted": 0
+    },
+    "B_single": {
+     "false_accepts": 10,
+     "verified_accepted": 20
+    },
+    "C_pair": {
+     "false_accepts": 0,
+     "verified_accepted": 0
+    },
+    "D_four": {
+     "false_accepts": 13,
+     "verified_accepted": 20
+    },
+    "E_eight": {
+     "false_accepts": 13,
+     "verified_accepted": 21
+    },
+    "SC2_self_consistency": {
+     "false_accepts": 0,
+     "verified_accepted": 0
+    },
+    "T_tool_single": {
+     "false_accepts": 5,
+     "verified_accepted": 9
+    }
+   }
+  }
+ },
+ "views_count": 15
+}

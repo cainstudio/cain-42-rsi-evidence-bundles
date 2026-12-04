@@ -1,0 +1,9 @@
+{
+ "task": "parse_bool",
+ "source": "def parse_bool(s):\n    return s == 'true'\n",
+ "fixed": "def parse_bool(s):\n    return s.lower() == 'true'",
+ "tests": [
+  "from task import parse_bool",
+  "assert parse_bool('TRUE') is True"
+ ]
+}

@@ -1,0 +1,532 @@
+{
+ "advert_fields": [
+  "runtime_identity",
+  "version",
+  "capabilities",
+  "security_properties",
+  "supported_protocols",
+  "governance_interface",
+  "attestation_state",
+  "limitations",
+  "unknowns"
+ ],
+ "bom_kinds": [
+  "identity",
+  "agent",
+  "model",
+  "runtime",
+  "tool",
+  "capability",
+  "policy",
+  "authority",
+  "contract",
+  "credential",
+  "data",
+  "network",
+  "environment",
+  "enforcement",
+  "proof",
+  "incident"
+ ],
+ "bom_questions": [
+  "what_exists",
+  "who_controls",
+  "what_it_can_do",
+  "authority_received",
+  "governance_boundary",
+  "behavior_changing_dependencies",
+  "proof"
+ ],
+ "canonical": "sorted keys, no whitespace, ASCII, no floats; digest = sha256(canonical({domain, body})); Ed25519 signs the hex digest",
+ "carried_state": [
+  "risk",
+  "budget_spent",
+  "revocations",
+  "transaction_limits",
+  "evidence",
+  "reputation",
+  "incident_state"
+ ],
+ "cert_states": [
+  "VERIFIED_GOVERNED",
+  "PARTIALLY_VERIFIED",
+  "SIMULATED",
+  "DEMO_ONLY",
+  "UNVERIFIED",
+  "UNKNOWN",
+  "REVOKED",
+  "SUPERSEDED"
+ ],
+ "continuity_fields": [
+  "execution_identity",
+  "agent_identity",
+  "model_identity",
+  "runtime_identity",
+  "workload_identity",
+  "process_identity",
+  "container_identity",
+  "host_identity",
+  "node_identity",
+  "region",
+  "cloud",
+  "edge_location",
+  "protocol",
+  "capability",
+  "authority",
+  "contract",
+  "policy",
+  "e8_state",
+  "proof_state"
+ ],
+ "coverage": [
+  "ENFORCED",
+  "VERIFIED",
+  "MONITORED",
+  "OBSERVED",
+  "BYPASSABLE",
+  "UNKNOWN"
+ ],
+ "decision_order": [
+  "DENY",
+  "REQUIRE_REVIEW",
+  "REQUIRE_APPROVAL",
+  "UNKNOWN",
+  "ALLOW"
+ ],
+ "domains": {
+  "ADMISSION": "CAIN42/E37-ADMISSION/v1",
+  "CERTIFICATE": "CAIN42/E37-CERTIFICATE/v1",
+  "CHAOS": "CAIN42/E37-CHAOS/v1",
+  "CHECKPOINT": "CAIN42/E37-CHECKPOINT/v1",
+  "COMPUTE-REQUEST": "CAIN42/E37-COMPUTE-REQUEST/v1",
+  "CONTINUITY-TOKEN": "CAIN42/E37-CONTINUITY-TOKEN/v1",
+  "CREDENTIAL": "CAIN42/E37-CREDENTIAL/v1",
+  "DRIFT": "CAIN42/E37-DRIFT/v1",
+  "ENV-PASSPORT": "CAIN42/E37-ENV-PASSPORT/v1",
+  "EPOCH": "CAIN42/E37-EPOCH/v1",
+  "EVENT": "CAIN42/E37-EVENT/v1",
+  "EXECUTION-IDENTITY": "CAIN42/E37-EXECUTION-IDENTITY/v1",
+  "EXECUTION-PROOF": "CAIN42/E37-EXECUTION-PROOF/v1",
+  "FAILOVER": "CAIN42/E37-FAILOVER/v1",
+  "FINGERPRINT": "CAIN42/E37-FINGERPRINT/v1",
+  "GOV-BOM": "CAIN42/E37-GOV-BOM/v1",
+  "INTERCHANGE": "CAIN42/E37-INTERCHANGE/v1",
+  "MASTER": "CAIN42/E37-MASTER/v1",
+  "MIGRATION": "CAIN42/E37-MIGRATION/v1",
+  "MOBILITY-PASSPORT": "CAIN42/E37-MOBILITY-PASSPORT/v1",
+  "OFFLINE-AUTH": "CAIN42/E37-OFFLINE-AUTH/v1",
+  "PLAN": "CAIN42/E37-PLAN/v1",
+  "QUORUM-VOTE": "CAIN42/E37-QUORUM-VOTE/v1",
+  "RECEIPT": "CAIN42/E37-RECEIPT/v1",
+  "RECOVERY": "CAIN42/E37-RECOVERY/v1",
+  "REPLICA-STATE": "CAIN42/E37-REPLICA-STATE/v1",
+  "RUNTIME-ADVERT": "CAIN42/E37-RUNTIME-ADVERT/v1",
+  "SECRET-GRANT": "CAIN42/E37-SECRET-GRANT/v1",
+  "SPAWN": "CAIN42/E37-SPAWN/v1",
+  "SUBSTITUTION": "CAIN42/E37-SUBSTITUTION/v1",
+  "WORKLOAD": "CAIN42/E37-WORKLOAD/v1"
+ },
+ "drift_classes": [
+  "runtime",
+  "dependency",
+  "configuration",
+  "network",
+  "privilege",
+  "container",
+  "host",
+  "model",
+  "tool",
+  "credential",
+  "policy"
+ ],
+ "event_types": [
+  "IDENTITY",
+  "CAPABILITY",
+  "AUTHORITY",
+  "POLICY",
+  "CONTRACT",
+  "ACTION",
+  "E8",
+  "EXECUTION",
+  "OUTCOME",
+  "PROOF",
+  "INCIDENT",
+  "REVOCATION",
+  "RECOVERY",
+  "MIGRATION",
+  "RUNTIME_CHANGE",
+  "MODEL_CHANGE",
+  "ENVIRONMENT_CHANGE"
+ ],
+ "identity_bindings": [
+  "agent",
+  "workload",
+  "runtime",
+  "version",
+  "environment",
+  "capability",
+  "authority",
+  "contract",
+  "governance_state",
+  "execution_epoch"
+ ],
+ "interchange_fields": [
+  "identity",
+  "capability",
+  "authority",
+  "policy",
+  "contract",
+  "risk",
+  "execution_epoch",
+  "environment",
+  "proof_requirements",
+  "e8_binding",
+  "revocation",
+  "limitations"
+ ],
+ "laws": [
+  {
+   "id": "E37-L1",
+   "law": "mobility is not authority"
+  },
+  {
+   "id": "E37-L2",
+   "law": "a continuity token cannot create authority that did not already exist"
+  },
+  {
+   "id": "E37-L3",
+   "law": "migration is a state transition, not a fresh identity"
+  },
+  {
+   "id": "E37-L4",
+   "law": "migration never expands authority"
+  },
+  {
+   "id": "E37-L5",
+   "law": "migration never expands capabilities"
+  },
+  {
+   "id": "E37-L6",
+   "law": "migration never bypasses policy"
+  },
+  {
+   "id": "E37-L7",
+   "law": "migration never resets risk, budget, revocation, transaction limits, reputation or incident state"
+  },
+  {
+   "id": "E37-L8",
+   "law": "migration never erases evidence"
+  },
+  {
+   "id": "E37-L9",
+   "law": "a material change requires a new execution epoch"
+  },
+  {
+   "id": "E37-L10",
+   "law": "an authorization bound to an old epoch is stale"
+  },
+  {
+   "id": "E37-L11",
+   "law": "continuity is never silently assumed"
+  },
+  {
+   "id": "E37-L12",
+   "law": "a runtime cannot admit itself by claiming compliance"
+  },
+  {
+   "id": "E37-L13",
+   "law": "UNKNOWN never becomes VERIFIED by assumption"
+  },
+  {
+   "id": "E37-L14",
+   "law": "MONITORED, OBSERVED and UNKNOWN never become ENFORCED"
+  },
+  {
+   "id": "E37-L15",
+   "law": "a coverage claim takes the weakest relevant boundary"
+  },
+  {
+   "id": "E37-L16",
+   "law": "nothing is scheduled where required enforcement is absent"
+  },
+  {
+   "id": "E37-L17",
+   "law": "a plan cannot authorize itself"
+  },
+  {
+   "id": "E37-L18",
+   "law": "a substituted model or runtime does not inherit previous permissions"
+  },
+  {
+   "id": "E37-L19",
+   "law": "different jurisdictions never silently inherit identical policy"
+  },
+  {
+   "id": "E37-L20",
+   "law": "data residency never guesses"
+  },
+  {
+   "id": "E37-L21",
+   "law": "unrestricted credentials are never exposed to agents"
+  },
+  {
+   "id": "E37-L22",
+   "law": "secrets never reach governance logs"
+  },
+  {
+   "id": "E37-L23",
+   "law": "a GUI action is not harmless because it is graphical"
+  },
+  {
+   "id": "E37-L24",
+   "law": "tests passing does not make generated code trusted"
+  },
+  {
+   "id": "E37-L25",
+   "law": "every production mutation reaches E8"
+  },
+  {
+   "id": "E37-L26",
+   "law": "an infrastructure agent cannot grant itself credentials or authority"
+  },
+  {
+   "id": "E37-L27",
+   "law": "no partition state increases authority"
+  },
+  {
+   "id": "E37-L28",
+   "law": "offline actions need explicit pre-authorization"
+  },
+  {
+   "id": "E37-L29",
+   "law": "reconnection conflicts resolve deterministically"
+  },
+  {
+   "id": "E37-L30",
+   "law": "AI judgment is never the final governance authority"
+  },
+  {
+   "id": "E37-L31",
+   "law": "replay, rollback and stale authorization are refused"
+  },
+  {
+   "id": "E37-L32",
+   "law": "the event log is evidence, not authority"
+  },
+  {
+   "id": "E37-L33",
+   "law": "multiple opinions are not multiple authorities"
+  },
+  {
+   "id": "E37-L34",
+   "law": "a child agent's authority is a subset of its parent's"
+  },
+  {
+   "id": "E37-L35",
+   "law": "no agent population expands without explicit governance"
+  },
+  {
+   "id": "E37-L36",
+   "law": "replication cannot create unrestricted authority"
+  },
+  {
+   "id": "E37-L37",
+   "law": "recovery cannot escalate authority"
+  },
+  {
+   "id": "E37-L38",
+   "law": "failover is never blind"
+  },
+  {
+   "id": "E37-L39",
+   "law": "a prediction is not a certainty"
+  },
+  {
+   "id": "E37-L40",
+   "law": "anomaly detection is evidence, not proof of malice"
+  },
+  {
+   "id": "E37-L41",
+   "law": "a behavioral baseline is never permanent authority"
+  },
+  {
+   "id": "E37-L42",
+   "law": "resource purchase is not authority expansion"
+  },
+  {
+   "id": "E37-L43",
+   "law": "an unenforceable policy is never labelled enforced"
+  },
+  {
+   "id": "E37-L44",
+   "law": "protocol support is claimed only when tested"
+  },
+  {
+   "id": "E37-L45",
+   "law": "governance cost is never optimized by weakening governance"
+  },
+  {
+   "id": "E37-L46",
+   "law": "proof-carrying execution is proof of governance conditions, not proof of safety"
+  },
+  {
+   "id": "E37-L47",
+   "law": "certificate states never collapse"
+  },
+  {
+   "id": "E37-L48",
+   "law": "a gap is never declared fixed automatically"
+  },
+  {
+   "id": "E37-L49",
+   "law": "evidence is never erased"
+  },
+  {
+   "id": "E37-L50",
+   "law": "revocation is never forgotten"
+  }
+ ],
+ "material_fields": [
+  "model",
+  "runtime",
+  "policy",
+  "authority",
+  "environment",
+  "identity",
+  "capability",
+  "risk",
+  "contract"
+ ],
+ "mesh_chain": [
+  "IDENTITY",
+  "CAPABILITY",
+  "AUTHORITY",
+  "POLICY",
+  "CONTEXT",
+  "EXECUTION_ENVIRONMENT",
+  "ACTION",
+  "E8",
+  "ENFORCEMENT",
+  "OUTCOME",
+  "PROOF",
+  "REASSESSMENT"
+ ],
+ "migration_kinds": [
+  "workload",
+  "agent",
+  "runtime",
+  "model",
+  "region",
+  "cloud",
+  "edge",
+  "container"
+ ],
+ "migration_steps": [
+  "IDENTITY",
+  "AUTHORITY",
+  "CAPABILITY",
+  "POLICY",
+  "DESTINATION",
+  "SECURITY",
+  "RESOURCE",
+  "PROOF"
+ ],
+ "partition_states": [
+  "ONLINE",
+  "DEGRADED",
+  "PARTITIONED",
+  "OFFLINE",
+  "RECOVERY"
+ ],
+ "passport_fields": [
+  "environment_identity",
+  "provider",
+  "region",
+  "runtime",
+  "os",
+  "container",
+  "accelerator",
+  "network",
+  "security_controls",
+  "governance_adapter",
+  "attestation",
+  "configuration_digest",
+  "software_bom",
+  "hardware"
+ ],
+ "plan_fields": [
+  "objective",
+  "actions",
+  "dependencies",
+  "identities",
+  "capabilities",
+  "authorities",
+  "policies",
+  "environments",
+  "tools",
+  "contracts",
+  "budgets",
+  "risk",
+  "enforcement",
+  "proof",
+  "recovery",
+  "rollback",
+  "expiration"
+ ],
+ "policy_sources": [
+  "security",
+  "emergency",
+  "physical",
+  "data",
+  "contract",
+  "organization",
+  "global",
+  "local",
+  "runtime",
+  "economic"
+ ],
+ "proof_components": [
+  "action",
+  "governance_context",
+  "authorization",
+  "e8_commit",
+  "enforcement_evidence",
+  "outcome_evidence",
+  "integrity_proof"
+ ],
+ "receipt_fields": [
+  "who",
+  "what",
+  "why",
+  "where",
+  "when",
+  "contract",
+  "policy",
+  "authority",
+  "capability",
+  "environment",
+  "e8_commit",
+  "enforced_where",
+  "what_happened",
+  "proof",
+  "unknown"
+ ],
+ "token_digests": [
+  "policy_digest",
+  "contract_digest",
+  "capability_digest",
+  "identity_digest"
+ ],
+ "workload_bindings": [
+  "agent",
+  "model",
+  "runtime",
+  "code",
+  "dependencies",
+  "configuration",
+  "credentials",
+  "authority",
+  "contract",
+  "environment"
+ ]
+}

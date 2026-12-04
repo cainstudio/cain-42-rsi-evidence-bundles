@@ -1,0 +1,22 @@
+PASS no_engine_source_leak: py=['verify_e408r_offline.py']
+PASS manifest_mirror_match: MANIFEST.json matches E408-R_MANIFEST.json
+PASS file_hashes_match: files=24
+PASS merkle_root_match: cef2d260871d39f0
+PASS signed_body_canonical: canonical JSON match
+PASS manifest_signature_valid: pub=6cc72a63e63b1f87
+PASS prereg_freeze_hash: b92805a5cc1e9e2c
+PASS salt_commitments_match: primary+replication
+PASS exported_chains_present: chains=4
+PASS memory_chains_crypto_valid: verified_rows=2642
+PASS sealed_ast_reexecution_exact: ast_evals=28800
+PASS paired_statistics_exact: 8 paired sign tests
+PASS hypotheses_match_recomputation: h_count=7
+PASS verdict_matches_rule: GOVERNED_SHARED_MEMORY_RSI_SUPPORTED
+PASS headline_consistent: report+manifest headline
+PASS law_no_authority_from_memory: law checked
+PASS zero_model_calls: {'model_calls': 0, 'api_spend_usd': 0.0, 'weights_changed': 0}
+PASS external_review_honest: NOT_OBTAINED
+PASS acceptance_registry_consistent: acceptance match
+PASS final_report_consistent: final report
+PASS public_summary_consistent: public summary
+21/21 checks passed

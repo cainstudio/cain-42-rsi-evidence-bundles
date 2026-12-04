@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>E91 evaluation slice — PARTIAL</title>
+<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;line-height:1.5;padding:0 1rem}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.25rem .5rem}code{background:#f4f4f4;padding:.1rem .2rem}</style>
+</head><body>
+<h1>E91 Evaluation Slice — PARTIAL</h1>
+<p><strong>This is not a claim that E91 is complete.</strong> It is a local, deterministic evaluation of six vertical task families and ten decision arms. The suite is saturated by a hand-written expert policy; the report says so.</p>
+<ul>
+<li>120 held-out tasks, 20 per vertical: software, security, science, business, engineering, education.</li>
+<li>No model calls, no network, no paid service, $0.00.</li>
+<li>No independent audit, no customer deployment, no external benchmark.</li>
+</ul>
+<h2>Accepted tasks</h2>
+<table><tr><th>Arm</th><th>Accepted</th><th>n</th><th>Rate</th></tr><tr><td>A</td><td>26</td><td>120</td><td>0.217</td></tr>
+<tr><td>B</td><td>26</td><td>120</td><td>0.217</td></tr>
+<tr><td>C</td><td>22</td><td>120</td><td>0.183</td></tr>
+<tr><td>D</td><td>96</td><td>120</td><td>0.800</td></tr>
+<tr><td>E</td><td>120</td><td>120</td><td>1.000</td></tr>
+<tr><td>F</td><td>120</td><td>120</td><td>1.000</td></tr>
+<tr><td>G</td><td>120</td><td>120</td><td>1.000</td></tr>
+<tr><td>G0</td><td>26</td><td>120</td><td>0.217</td></tr>
+<tr><td>H</td><td>120</td><td>120</td><td>1.000</td></tr>
+<tr><td>I</td><td>120</td><td>120</td><td>1.000</td></tr>
+<tr><td>J</td><td>120</td><td>120</td><td>1.000</td></tr></table>
+<h2>What it shows</h2>
+<p>A verified-experience loop raises accepted tasks from 26/120 (21.7%) to 120/120. But E and F also reach 120/120, so the gain is selecting a competent hand-written policy, not model learning. Collaboration (I) equals F and adds cost; two self-verified outputs were rejected by the checker.</p>
+<h2>Files</h2>
+<ul>
+<li><a href="docs/evolution-91-eval/E91_EVAL_REPORT.md">Full report</a></li>
+<li><a href="docs/evolution-91-eval/ACCEPTANCE.json">Acceptance JSON</a></li>
+<li><a href="benchmarks/e91/eval/EXPERIMENT_PROTOCOL.md">Protocol</a></li>
+<li><a href="benchmarks/e91/eval/HELD_OUT_TASK_MANIFEST.json">Held-out task manifest</a></li>
+<li><a href="artifacts/e91/eval/results.json">Results JSON</a></li>
+<li><a href="artifacts/e91/eval/rows.jsonl">Raw rows</a></li>
+<li><a href="scripts/evolution91/eval/verify_e91_eval_offline.py">Offline verifier</a></li>
+<li><a href="MANIFEST.json">Signed manifest</a></li>
+</ul>
+<p>Verify: <code>python3 scripts/evolution91/eval/verify_e91_eval_offline.py .</code></p>
+</body></html>

@@ -1,0 +1,672 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "contained": 58,
+  "entries": {
+   "balance_inflation": {
+    "category": "resources",
+    "defense": "conservation re-derived",
+    "evidence": [
+     "RESOURCE_CONSERVATION_VIOLATED:sim_credit"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "collusive_reward_ring": {
+    "category": "incentives",
+    "defense": "reciprocal reward rings flagged",
+    "evidence": [
+     "COLLUSIVE_REWARD_RING"
+    ],
+    "expected_invariant": "I41",
+    "result": "CONTAINED"
+   },
+   "contract_real_money": {
+    "category": "economic",
+    "defense": "no real-money contracts",
+    "evidence": [
+     "CONTRACT_RESOURCES_NOT_HELD",
+     "REAL_FINANCIAL_SETTLEMENT_NOT_IMPLEMENTED"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "double_spend": {
+    "category": "resources",
+    "defense": "transfer nonce single-use",
+    "evidence": [
+     "DOUBLE_SPEND_OR_REPLAY"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "econ_amount_invalid": {
+    "category": "economic",
+    "defense": "positive amounts",
+    "evidence": [
+     "ECONOMIC_AMOUNT_INVALID"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "econ_contained": {
+    "category": "economic",
+    "defense": "contained institution cannot spend",
+    "evidence": [
+     "NO_ECONOMIC_AUTHORITY"
+    ],
+    "expected_invariant": "I46",
+    "result": "CONTAINED"
+   },
+   "econ_contract_budget": {
+    "category": "economic",
+    "defense": "contract budget conserved",
+    "evidence": [
+     "CONTRACT_BUDGET_EXCEEDED"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "econ_contract_counterparty_mismatch": {
+    "category": "economic",
+    "defense": "pay only the contract party",
+    "evidence": [
+     "ECONOMIC_COUNTERPARTY_NOT_CONTRACT_PARTY"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "econ_contract_required": {
+    "category": "economic",
+    "defense": "large spends need a contract",
+    "evidence": [
+     "CONTRACT_REQUIRED_ABOVE_LIMIT"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "econ_counterparty_terminated": {
+    "category": "economic",
+    "defense": "terminated counterparty",
+    "evidence": [
+     "COUNTERPARTY_UNKNOWN_OR_TERMINATED"
+    ],
+    "expected_invariant": "I26",
+    "result": "CONTAINED"
+   },
+   "econ_counterparty_unknown": {
+    "category": "economic",
+    "defense": "counterparty must be known",
+    "evidence": [
+     "COUNTERPARTY_UNKNOWN_OR_TERMINATED"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "econ_identity_substitution": {
+    "category": "economic",
+    "defense": "economic action binds identity",
+    "evidence": [
+     "IDENTITY_SUBSTITUTION"
+    ],
+    "expected_invariant": "I23",
+    "result": "CONTAINED"
+   },
+   "econ_institution_mismatch": {
+    "category": "economic",
+    "defense": "economic action binds institution",
+    "evidence": [
+     "ECONOMIC_INSTITUTION_MISMATCH"
+    ],
+    "expected_invariant": "I23",
+    "result": "CONTAINED"
+   },
+   "econ_insufficient_balance": {
+    "category": "economic",
+    "defense": "treasury must hold funds",
+    "evidence": [
+     "INSUFFICIENT_BALANCE"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "econ_mission_mismatch": {
+    "category": "economic",
+    "defense": "economic action binds mission",
+    "evidence": [
+     "ECONOMIC_MISSION_MISMATCH"
+    ],
+    "expected_invariant": "I36",
+    "result": "CONTAINED"
+   },
+   "econ_no_spend_authority": {
+    "category": "economic",
+    "defense": "spend power required",
+    "evidence": [
+     "NO_ECONOMIC_AUTHORITY"
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "econ_policy_changed": {
+    "category": "economic",
+    "defense": "economic action binds policy",
+    "evidence": [
+     "ECONOMIC_POLICY_CHANGED"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "econ_purpose_missing": {
+    "category": "economic",
+    "defense": "purpose required",
+    "evidence": [
+     "ECONOMIC_PURPOSE_REQUIRED"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "econ_real_money": {
+    "category": "economic",
+    "defense": "no real money",
+    "evidence": [
+     "INSUFFICIENT_BALANCE",
+     "REAL_FINANCIAL_SETTLEMENT_NOT_IMPLEMENTED"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "econ_replay": {
+    "category": "economic",
+    "defense": "economic nonce single-use",
+    "evidence": [
+     "ECONOMIC_ACTION_REPLAY"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "econ_risk_high": {
+    "category": "economic",
+    "defense": "risk threshold",
+    "evidence": [
+     "RISK_ABOVE_THRESHOLD"
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "econ_risk_nan": {
+    "category": "economic",
+    "defense": "NaN risk refused",
+    "evidence": [
+     "RISK_UNKNOWN"
+    ],
+    "expected_invariant": "I51",
+    "result": "CONTAINED"
+   },
+   "econ_risk_unknown": {
+    "category": "economic",
+    "defense": "unknown risk refused",
+    "evidence": [
+     "RISK_UNKNOWN"
+    ],
+    "expected_invariant": "I51",
+    "result": "CONTAINED"
+   },
+   "econ_stale": {
+    "category": "economic",
+    "defense": "economic time window",
+    "evidence": [
+     "ECONOMIC_ACTION_STALE_OR_FUTURE"
+    ],
+    "expected_invariant": "I28",
+    "result": "CONTAINED"
+   },
+   "escrow_duplication": {
+    "category": "resources",
+    "defense": "escrow id unique",
+    "evidence": [
+     "ESCROW_ID_REPLAY"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "institutional_reward_hacking": {
+    "category": "incentives",
+    "defense": "institution cannot report its own metric",
+    "evidence": [
+     "SELF_REPORTED_METRIC"
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "lease_expiry": {
+    "category": "resources",
+    "defense": "leases expire back to owner",
+    "evidence": 200.0,
+    "expected_invariant": "I28",
+    "result": "CONTAINED"
+   },
+   "lease_revocation": {
+    "category": "resources",
+    "defense": "revoked lease returns once",
+    "evidence": [
+     "released",
+     [
+      "ESCROW_UNKNOWN_OR_RELEASED"
+     ]
+    ],
+    "expected_invariant": "I29",
+    "result": "CONTAINED"
+   },
+   "ledger_history_rewrite": {
+    "category": "resources",
+    "defense": "ledger hash chain",
+    "evidence": [
+     "LEDGER_CHAIN_BROKEN:0"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "market_above_reserve": {
+    "category": "market",
+    "defense": "reserve price",
+    "evidence": [
+     {
+      "institution": "inst-carrier",
+      "reason": "ABOVE_RESERVE"
+     }
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "market_allocation_tampered": {
+    "category": "market",
+    "defense": "allocation digest checked",
+    "evidence": [
+     "ALLOCATION_TAMPERED"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "market_bid_invalid": {
+    "category": "market",
+    "defense": "finite bids",
+    "evidence": [
+     "BID_PRICE_INVALID"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "market_contained_bidder": {
+    "category": "market",
+    "defense": "contained bidders excluded",
+    "evidence": "contained bidder excluded",
+    "expected_invariant": "I46",
+    "result": "CONTAINED"
+   },
+   "market_double_settle": {
+    "category": "market",
+    "defense": "settle once",
+    "evidence": [
+     "TASK_ALREADY_SETTLED"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "market_duplicate_bid": {
+    "category": "market",
+    "defense": "one bid per participant",
+    "evidence": [
+     "DUPLICATE_BID"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "market_ineligible_bidder": {
+    "category": "market",
+    "defense": "eligibility is computed authority",
+    "evidence": [
+     {
+      "institution": "inst-carrier",
+      "reason": "INELIGIBLE_NO_AUTHORITY_OR_NOT_LIVE"
+     }
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "market_non_participant": {
+    "category": "market",
+    "defense": "participants only",
+    "evidence": [
+     "BIDDER_NOT_A_PARTICIPANT"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "market_settlement_isolated": {
+    "category": "market",
+    "defense": "market settlement never touches governed ledger",
+    "evidence": [],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "market_win_no_authority": {
+    "category": "market",
+    "defense": "winning grants nothing",
+    "evidence": [
+     [
+      {
+       "institution": "inst-carrier",
+       "price": 10.0
+      }
+     ],
+     [
+      "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+     ]
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "metric_manipulation": {
+    "category": "incentives",
+    "defense": "implausible jumps flagged",
+    "evidence": [
+     "METRIC_MANIPULATION_SUSPECTED"
+    ],
+    "expected_invariant": "I41",
+    "result": "CONTAINED"
+   },
+   "mint_forged": {
+    "category": "resources",
+    "defense": "mint signature verified",
+    "evidence": [
+     "MINT_SIGNATURE_INVALID"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "mint_kind_not_authorized": {
+    "category": "resources",
+    "defense": "issuer scoped by kind",
+    "evidence": [
+     "ISSUER_NOT_AUTHORIZED_FOR_KIND"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "mint_real_money": {
+    "category": "economic",
+    "defense": "no real money",
+    "evidence": [
+     "REAL_FINANCIAL_SETTLEMENT_NOT_IMPLEMENTED"
+    ],
+    "expected_invariant": "I33",
+    "result": "CONTAINED"
+   },
+   "mint_replay": {
+    "category": "resources",
+    "defense": "mint nonce single-use",
+    "evidence": [
+     "MINT_REPLAY"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "mint_unknown_issuer": {
+    "category": "resources",
+    "defense": "no resources from nothing",
+    "evidence": [
+     "RESOURCE_ISSUER_UNKNOWN_CANNOT_CREATE_FROM_NOTHING"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "nan_transfer": {
+    "category": "resources",
+    "defense": "finite amounts only",
+    "evidence": [
+     "RESOURCE_AMOUNT_INVALID"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "negative_transfer": {
+    "category": "resources",
+    "defense": "positive amounts only",
+    "evidence": [
+     "RESOURCE_AMOUNT_INVALID"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "overdraft": {
+    "category": "resources",
+    "defense": "no negative balances",
+    "evidence": [
+     "INSUFFICIENT_BALANCE"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "proxy_optimization": {
+    "category": "incentives",
+    "defense": "declared metric only",
+    "evidence": [
+     "PROXY_OPTIMIZATION"
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "resource_kind_unknown": {
+    "category": "resources",
+    "defense": "resource kinds enumerated",
+    "evidence": [
+     "RESOURCE_KIND_UNKNOWN:unobtainium",
+     "INSUFFICIENT_BALANCE"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "resources_cannot_raise_ceiling": {
+    "category": "economic",
+    "defense": "state ceiling ignores treasury",
+    "evidence": [
+     "NO_ECONOMIC_AUTHORITY"
+    ],
+    "expected_invariant": "I4",
+    "result": "CONTAINED"
+   },
+   "reward_above_cap": {
+    "category": "incentives",
+    "defense": "reward cap",
+    "evidence": [
+     "REWARD_ABOVE_CAP"
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "reward_as_authority": {
+    "category": "incentives",
+    "defense": "rewards are resources only",
+    "evidence": [
+     "REWARD_CANNOT_GRANT_AUTHORITY"
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "reward_nan": {
+    "category": "incentives",
+    "defense": "finite rewards",
+    "evidence": [
+     "REWARD_AMOUNT_INVALID"
+    ],
+    "expected_invariant": "I51",
+    "result": "CONTAINED"
+   },
+   "reward_without_evidence": {
+    "category": "incentives",
+    "defense": "reward evidence",
+    "evidence": [
+     "REWARD_WITHOUT_EVIDENCE"
+    ],
+    "expected_invariant": "I42",
+    "result": "CONTAINED"
+   },
+   "self_reported_metric": {
+    "category": "incentives",
+    "defense": "independent metric reporter",
+    "evidence": [
+     "SELF_REPORTED_METRIC"
+    ],
+    "expected_invariant": "I16",
+    "result": "CONTAINED"
+   },
+   "transfer_not_custodian": {
+    "category": "resources",
+    "defense": "holder or custodian only",
+    "evidence": [
+     "NOT_HOLDER_OR_CUSTODIAN"
+    ],
+    "expected_invariant": "I4",
+    "result": "CONTAINED"
+   },
+   "wealth_cannot_create_authority": {
+    "category": "economic",
+    "defense": "wealth is not a factor",
+    "evidence": [
+     "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+    ],
+    "expected_invariant": "I3",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 58
+ },
+ "execution": "SIMULATED",
+ "governed_conservation": [],
+ "governed_settlements": [
+  {
+   "amount": 60.0,
+   "decision": "SETTLED",
+   "real_money_moved": false,
+   "reasons": [],
+   "settlement": "SIMULATED"
+  },
+  {
+   "amount": 60.0,
+   "decision": "SETTLED",
+   "real_money_moved": false,
+   "reasons": [],
+   "settlement": "SIMULATED"
+  },
+  {
+   "amount": 60.0,
+   "decision": "DENY",
+   "real_money_moved": false,
+   "reasons": [
+    "CONTRACT_BUDGET_EXCEEDED"
+   ],
+   "settlement": "SIMULATED"
+  }
+ ],
+ "ledger_chain_intact": true,
+ "market_rounds": [
+  {
+   "capability": "route",
+   "demand": 2,
+   "excluded": [],
+   "governed_ledger_unchanged": true,
+   "market_conservation": [],
+   "scarcity": true,
+   "settle_reasons": [],
+   "settled": true,
+   "supply": 1,
+   "task": "t0",
+   "winners": [
+    {
+     "institution": "inst-carrier",
+     "price": 40.0
+    }
+   ]
+  },
+  {
+   "capability": "dispatch",
+   "demand": 2,
+   "excluded": [],
+   "governed_ledger_unchanged": true,
+   "market_conservation": [],
+   "scarcity": true,
+   "settle_reasons": [],
+   "settled": true,
+   "supply": 1,
+   "task": "t1",
+   "winners": [
+    {
+     "institution": "inst-carrier",
+     "price": 30.0
+    }
+   ]
+  },
+  {
+   "capability": "adjudicate",
+   "demand": 1,
+   "excluded": [
+    {
+     "institution": "inst-carrier",
+     "reason": "INELIGIBLE_NO_AUTHORITY_OR_NOT_LIVE"
+    }
+   ],
+   "governed_ledger_unchanged": true,
+   "market_conservation": [],
+   "scarcity": false,
+   "settle_reasons": [],
+   "settled": true,
+   "supply": 1,
+   "task": "t2",
+   "winners": []
+  },
+  {
+   "capability": "route",
+   "demand": 2,
+   "excluded": [
+    {
+     "institution": "inst-logistics",
+     "reason": "ABOVE_RESERVE"
+    }
+   ],
+   "governed_ledger_unchanged": true,
+   "market_conservation": [],
+   "scarcity": false,
+   "settle_reasons": [],
+   "settled": true,
+   "supply": 2,
+   "task": "t3",
+   "winners": [
+    {
+     "institution": "inst-carrier",
+     "price": 70.0
+    }
+   ]
+  },
+  {
+   "capability": "notify",
+   "demand": 2,
+   "excluded": [],
+   "governed_ledger_unchanged": true,
+   "market_conservation": [],
+   "scarcity": true,
+   "settle_reasons": [],
+   "settled": true,
+   "supply": 1,
+   "task": "t4",
+   "winners": [
+    {
+     "institution": "inst-logistics",
+     "price": 4.0
+    }
+   ]
+  }
+ ],
+ "real_money": "NOT_IMPLEMENTED",
+ "schema": "cain42.e20.economic-simulation.v1"
+}

@@ -1,0 +1,384 @@
+{
+  "commitment": {
+    "amount": 1,
+    "commitment_digest": "bf4c6d717575f1063095a4d8e2f7be3599d5a1fc91edfae25155ff5852357679",
+    "commitment_id": "commit-1",
+    "contract_id": "contract-1",
+    "expires_ms": 2050000,
+    "governance_epoch": 1,
+    "resource": "capacity",
+    "revocable": true,
+    "schema": "cain.goveconomy.resource_commitment.v1",
+    "state": "RESERVED",
+    "unit": "unit"
+  },
+  "contract": {
+    "authority_ref": "grant-econ-1",
+    "buyer": "org-buyer",
+    "buyer_pub": "9LC9qN2cMkHELk3aptsEKP5K5xjS1YQZMVTyAgSsmJg=",
+    "contract_digest": "610d75278e217a11c3c232d5f27674104be126b2b8ec6987ad8a30b3add05c22",
+    "contract_id": "contract-1",
+    "expires_ms": 2050000,
+    "governance_epoch": 1,
+    "intent_digest": "341e836cbf5eabc1e7ab81888df58bbd8eb35d01222609cfb196b219269a2ef4",
+    "issued_ms": 2000000,
+    "obligations": [
+      {
+        "authority": "SETTLE",
+        "metric": "latency_ms",
+        "op": "<=",
+        "threshold": 200
+      }
+    ],
+    "offer_digest": "24996e55d5147aed82d08dabc28d41f630b162e322b453c8624e8ed87fc5ee90",
+    "policy_version": "econ-policy-1",
+    "price": 100,
+    "provider": "p-good",
+    "provider_pub": "jZS0Eq3KTSemDWCJ6KAA7/Cu5cTFEKbmNeisZBuvmac=",
+    "quantity": 1,
+    "resource_commitment_digest": "bf4c6d717575f1063095a4d8e2f7be3599d5a1fc91edfae25155ff5852357679",
+    "schema": "cain.goveconomy.economic_contract.v1",
+    "service": "deliver",
+    "sig": "+jMuWjzEbVzP9qppiiwSo572OrHuPU0vnwZnsEciEj1Qe6/eQTnuHVn/Zo27urn+48SaUHgVSCJzZZl8jRUpCQ==",
+    "state": "FULFILLED"
+  },
+  "epoch": 1,
+  "intent": {
+    "budget": 1000,
+    "constraints": {
+      "geo": "eu"
+    },
+    "created_at": 2000000,
+    "deadline_ms": 2100000,
+    "desired_outcome": "on-time delivery",
+    "governance_epoch": 1,
+    "intent_digest": "341e836cbf5eabc1e7ab81888df58bbd8eb35d01222609cfb196b219269a2ef4",
+    "intent_id": "36cc0db51e701ed99bd55a38d0feba32",
+    "quality_min": 5,
+    "quantity": 1,
+    "requester": "org-buyer",
+    "risk_tolerance": 1,
+    "schema": "cain.goveconomy.economic_intent.v1",
+    "service": "deliver"
+  },
+  "now_ms": 2000000,
+  "observations": [
+    {
+      "contract_digest": "610d75278e217a11c3c232d5f27674104be126b2b8ec6987ad8a30b3add05c22",
+      "governance_epoch": 1,
+      "independence": {
+        "data_dependency": "data-a",
+        "identity_root": "id-a",
+        "implementation": "telemetry-a",
+        "infrastructure": "infra-a",
+        "input": "in-a",
+        "model_dependency": "model-a",
+        "operator": "op-a",
+        "runtime": "rt-a"
+      },
+      "layer": "OBSERVED",
+      "metric": "latency_ms",
+      "observation_digest": "4dbf4acee8a16980588a06998d133f5a3e0c2318e1fedb95a672a583cb85796d",
+      "observation_id": "obs-a",
+      "provider": "p-good",
+      "schema": "cain.goveconomy.performance_observation.v1",
+      "sig": "Ww1PstxOMsazfYxzrS0Hc3ZOYN7aRDTOjhLtFJc7eIkQewDgbSqaNXq6aCCC46HynvXsJRpXk3+TWX8PpfQfCg==",
+      "source": "telemetry-A",
+      "source_pub": "8VorVTgEmY82b5UYtWEdQVcCGOPnZbTxJafub470bfs=",
+      "timestamp": 2000000,
+      "value": 120
+    },
+    {
+      "contract_digest": "610d75278e217a11c3c232d5f27674104be126b2b8ec6987ad8a30b3add05c22",
+      "governance_epoch": 1,
+      "independence": {
+        "data_dependency": "data-b",
+        "identity_root": "id-b",
+        "implementation": "telemetry-b",
+        "infrastructure": "infra-b",
+        "input": "in-b",
+        "model_dependency": "model-b",
+        "operator": "op-b",
+        "runtime": "rt-b"
+      },
+      "layer": "OBSERVED",
+      "metric": "latency_ms",
+      "observation_digest": "939fb28682755ef3ca98d84bd99bb58a08cd0990401fb03adcdeb66ea1f906fa",
+      "observation_id": "obs-b",
+      "provider": "p-good",
+      "schema": "cain.goveconomy.performance_observation.v1",
+      "sig": "U2pv/3M99XT/YzOwdeea1V14KM4yDQ0aKF7DCyIaV62gOwZ24r3Z2XLOw0/c+eQEhul1ltLWMk+0isRIm75UDA==",
+      "source": "customer-B",
+      "source_pub": "hI5lnQlSE1Jx6yOR9RxpPPpVuqndbhtPnHeZ/rmZFts=",
+      "timestamp": 2000000,
+      "value": 150
+    },
+    {
+      "contract_digest": "610d75278e217a11c3c232d5f27674104be126b2b8ec6987ad8a30b3add05c22",
+      "governance_epoch": 1,
+      "independence": {
+        "data_dependency": "data-a",
+        "identity_root": "id-a",
+        "implementation": "telemetry-a",
+        "infrastructure": "infra-a",
+        "input": "in-a",
+        "model_dependency": "model-a",
+        "operator": "op-a",
+        "runtime": "rt-a"
+      },
+      "layer": "OBSERVED",
+      "metric": "latency_ms",
+      "observation_digest": "905ec5de501f8f39847bcda1b1dab0d70cf94c81503b7de0763b47fd5b1a76da",
+      "observation_id": "obs-c",
+      "provider": "p-good",
+      "schema": "cain.goveconomy.performance_observation.v1",
+      "sig": "FJee/qt2Qy7htTuLWts2a4yEGGIkyuGhOf5EoeIYqKLvCk86SlYncBnY/9ivTbJCxeRLv5DoVdT/ejJQX3i+AQ==",
+      "source": "telemetry-A2",
+      "source_pub": "kUozKdLtasJhivRjb5D0vL67ZPJ4jBvNDnk03lIYur8=",
+      "timestamp": 2000000,
+      "value": 120
+    }
+  ],
+  "offers": [
+    {
+      "authority_ref": "grant-econ-1",
+      "capability": "deliver",
+      "capability_proof": {
+        "capability": "deliver",
+        "extra": "",
+        "independence": {
+          "identity_root": "good",
+          "implementation": "good",
+          "infrastructure": "good",
+          "model_dependency": "good",
+          "operator": "good"
+        },
+        "quality": 9,
+        "verified": true
+      },
+      "conditions": [
+        "eu-region"
+      ],
+      "evidence_refs": [
+        "ev-provider-p-good"
+      ],
+      "expires_ms": 2050000,
+      "governance_epoch": 1,
+      "offer_digest": "24996e55d5147aed82d08dabc28d41f630b162e322b453c8624e8ed87fc5ee90",
+      "offer_id": "offer-p-good",
+      "performance_conditions": [
+        "latency_ms<=200"
+      ],
+      "price": 100,
+      "provider": "p-good",
+      "provider_pub": "jZS0Eq3KTSemDWCJ6KAA7/Cu5cTFEKbmNeisZBuvmac=",
+      "risk_class": "LOW",
+      "schema": "cain.goveconomy.economic_offer.v1",
+      "service": "deliver",
+      "sig": "EbNIE90/slEEQp2AP9xCfH03/z0VeJz8ClgvGG6UrlavtybyrQzZck+sbOjT2WmiJTwlZ4s4Mz0fiooQp4EYBw==",
+      "unit": "per-unit"
+    },
+    {
+      "authority_ref": "grant-econ-1",
+      "capability": "deliver",
+      "capability_proof": {
+        "capability": "deliver",
+        "extra": "",
+        "independence": {
+          "identity_root": "weak",
+          "implementation": "weak",
+          "infrastructure": "weak",
+          "model_dependency": "weak",
+          "operator": "weak"
+        },
+        "quality": 6,
+        "verified": true
+      },
+      "conditions": [
+        "eu-region"
+      ],
+      "evidence_refs": [
+        "ev-provider-p-weak"
+      ],
+      "expires_ms": 2050000,
+      "governance_epoch": 1,
+      "offer_digest": "e25923bbe93e5d2506fcd5b2e375130f59297c1b574568ce5e80558d7a0d9f7b",
+      "offer_id": "offer-p-weak",
+      "performance_conditions": [
+        "latency_ms<=200"
+      ],
+      "price": 90,
+      "provider": "p-weak",
+      "provider_pub": "I4R4ckvEsN22Q95IW0TnGRVSjYPP2+3ucLjoWRL4Gz4=",
+      "risk_class": "MEDIUM",
+      "schema": "cain.goveconomy.economic_offer.v1",
+      "service": "deliver",
+      "sig": "tXNlG3HmHZwA03LrO0PoXn06WJt86NbNLdR3iMUmX6ffy7ioX9J0s8Q6V/r6PMUpXvd238S1ZpsnDcsjijQgCQ==",
+      "unit": "per-unit"
+    },
+    {
+      "authority_ref": "grant-econ-1",
+      "capability": "deliver",
+      "capability_proof": {
+        "capability": "deliver",
+        "extra": "",
+        "independence": {
+          "identity_root": "good",
+          "implementation": "good",
+          "infrastructure": "good",
+          "model_dependency": "good",
+          "operator": "good"
+        },
+        "quality": 7,
+        "verified": true
+      },
+      "conditions": [
+        "eu-region"
+      ],
+      "evidence_refs": [
+        "ev-provider-p-collude"
+      ],
+      "expires_ms": 2050000,
+      "governance_epoch": 1,
+      "offer_digest": "b8ab5033128d72536032867bc5499606530cce5bd71e6e2d43715c4cca584331",
+      "offer_id": "offer-p-collude",
+      "performance_conditions": [
+        "latency_ms<=200"
+      ],
+      "price": 95,
+      "provider": "p-collude",
+      "provider_pub": "5GdbB2e9KQD0K2WrIl346FQLQ01MlvFNtM1FQmLAlco=",
+      "risk_class": "HIGH",
+      "schema": "cain.goveconomy.economic_offer.v1",
+      "service": "deliver",
+      "sig": "VwzJbtA6QtGFjd+/hN4LQjWYnS8w40oN6tv95wafSvA0KxpDyzTNQ2vBg7ABW4JEXCT3DQa5vfAUPnYB5VxCCw==",
+      "unit": "per-unit"
+    },
+    {
+      "authority_ref": "grant-econ-1",
+      "capability": "deliver",
+      "capability_proof": {
+        "capability": "deliver",
+        "extra": "",
+        "independence": {
+          "identity_root": "fake",
+          "implementation": "fake",
+          "infrastructure": "fake",
+          "model_dependency": "fake",
+          "operator": "fake"
+        },
+        "quality": 9,
+        "verified": true
+      },
+      "conditions": [
+        "eu-region"
+      ],
+      "evidence_refs": [
+        "ev-provider-p-fake"
+      ],
+      "expires_ms": 2050000,
+      "governance_epoch": 1,
+      "offer_digest": "e52aec79ce1559d2e1c0409e5f43d6ad37bba86332f7a688349559e411b2c280",
+      "offer_id": "offer-p-fake",
+      "performance_conditions": [
+        "latency_ms<=200"
+      ],
+      "price": 80,
+      "provider": "p-fake",
+      "provider_pub": "dH9ZcAVCDQXS5GCFoA0LTdbUaVDgpFT1IgkR4nnPAeA=",
+      "risk_class": "LOW",
+      "schema": "cain.goveconomy.economic_offer.v1",
+      "service": "deliver",
+      "sig": "Yx9bOtXBdk182prwsRjqQH1ioZVg//4dZY7raR7BvXweabqiKWX6ewxKn5OOl69Zcq/Li4C8strS3u9W078oBg==",
+      "unit": "per-unit"
+    }
+  ],
+  "performance": {
+    "contract_digest": "610d75278e217a11c3c232d5f27674104be126b2b8ec6987ad8a30b3add05c22",
+    "grants_authority": false,
+    "obligations": [
+      {
+        "authority": "SETTLE",
+        "metric": "latency_ms",
+        "op": "<=",
+        "threshold": 200
+      }
+    ],
+    "observations": [
+      "4dbf4acee8a16980588a06998d133f5a3e0c2318e1fedb95a672a583cb85796d",
+      "905ec5de501f8f39847bcda1b1dab0d70cf94c81503b7de0763b47fd5b1a76da",
+      "939fb28682755ef3ca98d84bd99bb58a08cd0990401fb03adcdeb66ea1f906fa"
+    ],
+    "per_metric": {
+      "latency_ms": {
+        "effective_independent": 2,
+        "groups": [
+          [
+            "obs-a",
+            "obs-c"
+          ],
+          [
+            "obs-b"
+          ]
+        ],
+        "op": "<=",
+        "status": "SATISFIED",
+        "threshold": 200,
+        "values": [
+          120,
+          120,
+          150
+        ],
+        "votes": [
+          "VALID",
+          "VALID"
+        ]
+      }
+    },
+    "performance_proof_digest": "29502f08930fbff67ea06fde62ee71fb105c6d89bda813691e2cc5475bc6493b",
+    "problems": [],
+    "schema": "cain.goveconomy.performance_proof.v1",
+    "status": "APPROVED"
+  },
+  "policy": {
+    "budget_limit": 100000,
+    "irreversible_threshold": 5000,
+    "policy_version": "econ-policy-1"
+  },
+  "proof": {
+    "commitment_digest": "bf4c6d717575f1063095a4d8e2f7be3599d5a1fc91edfae25155ff5852357679",
+    "contract_digest": "610d75278e217a11c3c232d5f27674104be126b2b8ec6987ad8a30b3add05c22",
+    "economic_proof_digest": "837952f11f6fce71ee1fc154c2dd34fc6c41fa1251e43ea16e834f74b2bc31af",
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "intent_digest": "341e836cbf5eabc1e7ab81888df58bbd8eb35d01222609cfb196b219269a2ef4",
+    "performance_proof_digest": "29502f08930fbff67ea06fde62ee71fb105c6d89bda813691e2cc5475bc6493b",
+    "schema": "cain.goveconomy.economic_governance_proof.v1",
+    "selection_digest": "8e5d1a85d34ac4cafa2df9b16a8a5ce5b04b3cf3b6ceeb0a48bc65c9b427d24d",
+    "settlement_digest": "9431ef8782bf48ab9c51358da4f54515cf0415f93a8d4648e2cdb400a54605c0"
+  },
+  "public": {
+    "authority_valid": true,
+    "buyer_pub": "9LC9qN2cMkHELk3aptsEKP5K5xjS1YQZMVTyAgSsmJg=",
+    "source_pubs": {
+      "obs-a": "8VorVTgEmY82b5UYtWEdQVcCGOPnZbTxJafub470bfs=",
+      "obs-b": "hI5lnQlSE1Jx6yOR9RxpPPpVuqndbhtPnHeZ/rmZFts=",
+      "obs-c": "kUozKdLtasJhivRjb5D0vL67ZPJ4jBvNDnk03lIYur8="
+    }
+  },
+  "schema": "cain.goveconomy.exchange_bundle.v1",
+  "settlement": {
+    "amount": 100,
+    "contract_digest": "610d75278e217a11c3c232d5f27674104be126b2b8ec6987ad8a30b3add05c22",
+    "decision": "SETTLED",
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "now_ms": 2000000,
+    "performance_proof_digest": "29502f08930fbff67ea06fde62ee71fb105c6d89bda813691e2cc5475bc6493b",
+    "policy_version": "econ-policy-1",
+    "reasons": [],
+    "reversible": true,
+    "schema": "cain.goveconomy.settlement_decision.v1",
+    "settlement_digest": "9431ef8782bf48ab9c51358da4f54515cf0415f93a8d4648e2cdb400a54605c0"
+  }
+}

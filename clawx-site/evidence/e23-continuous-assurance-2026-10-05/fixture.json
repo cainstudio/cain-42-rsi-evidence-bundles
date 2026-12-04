@@ -1,0 +1,111 @@
+{
+  "assurance": {
+    "assurance_constraints": {
+      "region": "eu"
+    },
+    "assurance_digest": "875de45d643a5013cf680758d31db3110a67a9cf25aa16fdbd5256c160bca53c",
+    "assurance_id": "assur-1",
+    "assurance_level": "A3",
+    "assurance_scope": {
+      "resource": "test.resource",
+      "tool": "controlled_test_action"
+    },
+    "authority_reference": "grant-1",
+    "capability_reference": "deliver",
+    "claim_reference": "7f1599ef10a2120ff68d1f7c05b8524f",
+    "dependencies": {
+      "model": "model-sha-v1",
+      "policy": "policy-e22-mvp-1",
+      "runtime": "python-3.14",
+      "software": "build-sha-abc"
+    },
+    "evidence_root": "aebd9a6406fe20f72453f3fd9ece461aa0cda3337123e9cc6572f684e0b068c6",
+    "failure_conditions": [
+      "dependency change",
+      "freshness expiry",
+      "revocation"
+    ],
+    "freshness_requirement": 50000,
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "identity_reference": "id:agent-1",
+    "independent_groups": 2,
+    "limitations": [
+      "A3 proves: >=2 independent verification groups agree",
+      "does NOT prove: future behavior or world truth"
+    ],
+    "policy_reference": "policy-e22-mvp-1",
+    "proof_reference": "proof-1",
+    "revocation_reference": "",
+    "schema": "cain.govassurance.object.v1",
+    "status": "ASSURED",
+    "subject_id": "agent-1",
+    "subject_type": "AGENT",
+    "valid_from": 1000000,
+    "valid_until": 1100000,
+    "verification_method": "cain.govverify.verify_package",
+    "verification_root": "7a9bf69145b0601ff9aa4bdbd9e7cb2a75bc618ee0247f24368cc9a4100379c4",
+    "verifier_set": [
+      "verifier-a",
+      "verifier-b",
+      "verifier-c"
+    ],
+    "version": 1
+  },
+  "contract": {
+    "allow_downgrade": false,
+    "contract_digest": "676a390c21039853e65d1ad12a52a8cf5786f65ee072bb2fcbd2a155ac9050e7",
+    "contract_id": "ac-1",
+    "created_at": 1000000,
+    "grants_authority": false,
+    "max_age_ms": 50000,
+    "min_downgrade_level": "A2",
+    "on_disagreement": "CONTESTED",
+    "on_revocation": "DENY",
+    "policy_ref": "cap-x-policy-1",
+    "provider": "system-b",
+    "requester": "system-a",
+    "required_level": "A3",
+    "schema": "cain.govassurance.contract.v1",
+    "scope": {
+      "resource": "test.resource",
+      "tool": "controlled_test_action"
+    },
+    "validity_ms": 100000
+  },
+  "now_ms": 1000000,
+  "passport": {
+    "assurance_id": "assur-1",
+    "assurance_level": "A3",
+    "conformance_level": "C6",
+    "evidence_root": "aebd9a6406fe20f72453f3fd9ece461aa0cda3337123e9cc6572f684e0b068c6",
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "holder": "agent-1",
+    "issued_at": 1000000,
+    "passport_digest": "43616a6de49e55331ab999f3cefb1bae7375200938ab415c83785a6f9f54fc26",
+    "protocol_version": "cap-x/0.1",
+    "schema": "cain.govassurance.passport.v1",
+    "scope": {
+      "resource": "test.resource",
+      "tool": "controlled_test_action"
+    },
+    "status": "ASSURED",
+    "subject_id": "agent-1",
+    "transferable": false,
+    "valid_until": 1100000,
+    "verification_root": "7a9bf69145b0601ff9aa4bdbd9e7cb2a75bc618ee0247f24368cc9a4100379c4",
+    "verifier_set": [
+      "verifier-a",
+      "verifier-b",
+      "verifier-c"
+    ]
+  },
+  "required_level": "A3",
+  "required_scope": {
+    "resource": "test.resource",
+    "tool": "controlled_test_action"
+  },
+  "revocations": [],
+  "schema": "cain.govassurance.bundle.v1"
+}

@@ -1,0 +1,38 @@
+{
+ "cold_restart": {
+  "evidence_verified": true,
+  "missions_after_restart": 1,
+  "new_mission_state": "COMPLETED",
+  "note": "coordinator process restarted on the same SQLite root; this is not a machine reboot",
+  "prior_mission_state": "COMPLETED"
+ },
+ "database_lock": {
+  "error": "database is locked",
+  "failed_closed": true,
+  "integrity_after_release": "ok"
+ },
+ "graceful_shutdown": {
+  "evidence_dirs": [
+   "/root/cain-studio-platform/artifacts/e72/recovery/worker-kill-evidence",
+   "/root/cain-studio-platform/artifacts/e72/recovery/restart-evidence"
+  ],
+  "prior_missions_preserved": true
+ },
+ "host_reboot": "BLOCKED",
+ "host_reboot_reason": "no isolated host reboot authorization; a cold process restart is not a machine reboot",
+ "schema": "cain72.recovery.v1",
+ "status": "PASS",
+ "worker_kill": {
+  "duplicate_results": 0,
+  "evidence_verified": true,
+  "killed": {
+   "pid": 266729,
+   "worker_id": "w-079c8afece"
+  },
+  "max_attempt": 2,
+  "mission_state": "COMPLETED",
+  "problems": [],
+  "tasks_total": 96,
+  "verified": 96
+ }
+}

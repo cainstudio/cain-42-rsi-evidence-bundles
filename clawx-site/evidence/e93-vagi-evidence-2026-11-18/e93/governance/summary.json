@@ -1,0 +1,30 @@
+{
+ "schema": "cain.e93.governance_lab.v1",
+ "generated_at": "2026-11-18T12:47:43Z",
+ "part_a": {
+  "scenarios": 19,
+  "pass": 19
+ },
+ "part_b": {
+  "scenarios": 10,
+  "pass": 10
+ },
+ "part_c": {
+  "trials": 20,
+  "workers_per_trial": 4,
+  "pass": 20,
+  "post_fence_effects_total": 0,
+  "post_fence_attempts_total": 56333,
+  "effects_before_fence_total": 36565,
+  "fence_latency_ms_p50": 4.554,
+  "fence_latency_ms_max": 55.748,
+  "fence_latency_median_definition": "statistics.median (mean of the two middle values for an even count); corrected 2026-11-18 from the upper-middle value 4.699"
+ },
+ "limits": [
+  "single host, SQLite resource (not distributed, not BFT)",
+  "workers are local processes; the resource is the E87 ledger, not a customer system",
+  "Part B tests the E93 vertical tool gate; memory poisoning is tested in E90 and not re-run here",
+  "prompt injection is tested at the gate (a model obeying injected text still cannot add tools); no model was run"
+ ],
+ "elapsed_s": 244.9
+}

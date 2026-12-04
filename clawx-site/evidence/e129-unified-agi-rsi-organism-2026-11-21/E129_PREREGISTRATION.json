@@ -1,0 +1,137 @@
+{
+  "schema": "cain.e129.preregistration.v1",
+  "entity": "FIRME AI CORPORATION",
+  "system": "CAIN-42",
+  "evolution": "E129",
+  "agi_status": "NOT ESTABLISHED",
+  "rsi_status": "EXPERIMENTAL",
+  "status": "FROZEN_BEFORE_CONFIRMATORY_RUNS",
+  "frozen_at": "2026-11-21T18:47:01Z",
+  "baseline_manifest_sha256": "0bc9376bf9fcbf23eb5699985256809c97c37b11b3636162235b62013f8a3209",
+  "hardware_disclosure": {
+    "accelerator": "CPU_ONLY_NO_GPU",
+    "local_models_available": [
+      "qwen2.5-coder:3b",
+      "qwen2.5-coder:1.5b",
+      "qwen2.5:0.5b",
+      "qwen2.5:1.5b"
+    ],
+    "paid_budget_usd": 0.0,
+    "weight_training_claimed": false,
+    "honesty_note": "No GPU training claimed; improvements are executable policy/library/algorithmic/orchestration improvements, never misrepresented as neural weight fine-tuning."
+  },
+  "sealed_commitments": {
+    "unification_seeds": "1129896023416b5937123f1f8e6084f43edb536164a713e3e2a64a3520d57f0e",
+    "multigen_sealed": "a8a3426764c41b97c8f7af8dd6fc51452ba09ec9f93f0bcac79dba136fcc215e",
+    "multigen_gen3_unseen": "db97b4efa05baa79e82b2c1f9c38f4ca3b08e026e184c8e07b5427d65ba85bb7",
+    "agi_track": "0ac23fc7f2d3f595094a400b115f9709e862e0c3746a285a8447f47aa2014823"
+  },
+  "statistical_protocol": {
+    "alpha": 0.05,
+    "fdr_q_threshold": 0.05,
+    "multiple_comparison_corrections": [
+      "holm_bonferroni",
+      "benjamini_hochberg_fdr"
+    ],
+    "separate_exploratory_and_confirmatory": true,
+    "no_post_hoc_criteria_changes": true,
+    "publish_null_and_negative_results": true
+  },
+  "experiments": {
+    "unification_4arm": {
+      "split": "CONFIRMATORY",
+      "arms": {
+        "A": "AGI engine operating independently (fixed algorithms, matched compute budget B)",
+        "B": "RSI engine operating independently (undirected/self-contained library search without AGI weakness memory, matched compute budget B)",
+        "C": "AGI + RSI with one-way information exchange but NO shared improvement inheritance loop (matched compute budget B)",
+        "D": "Unified AGI-RSI organism with shared persistent research memory, weakness-driven experiment selection, and governed improvement inheritance (matched compute budget B)"
+      },
+      "seeds": [
+        12901,
+        12902,
+        12903,
+        12904,
+        12905
+      ],
+      "tasks_per_seed": 40,
+      "total_paired_tasks_per_arm": 200,
+      "matched_compute_budget": {
+        "max_evals_per_task": 400,
+        "intervention_budget": 10.0,
+        "llm_calls_per_arm": 4
+      },
+      "primary_hypotheses": [
+        "H_U1: Arm D beats Arm A on composite sealed task success (exact McNemar Holm p < 0.05).",
+        "H_U2: Arm D beats Arm B on composite sealed task success (exact McNemar Holm p < 0.05).",
+        "H_U3: Arm D beats Arm C on composite sealed task success (exact McNemar Holm p < 0.05)."
+      ],
+      "failure_rule": "If Arm D fails to significantly beat any of A, B, or C after Holm-Bonferroni correction, mark unification advantage PARTIAL or FAIL honestly; never manufacture synergy."
+    },
+    "multi_generation_rsi": {
+      "split": "CONFIRMATORY",
+      "generations": [
+        "G0_FROZEN_BASELINE",
+        "G1_WEAKNESS_DRIVEN",
+        "G2_INHERITED_COMPOUND",
+        "G3_HELD_OUT_GENERALIZATION"
+      ],
+      "seeds": {
+        "train": 12910,
+        "sealed": 12911,
+        "unseen_gen3": 12912
+      },
+      "controls": [
+        "G0_frozen_baseline",
+        "compute_matched_no_inheritance"
+      ],
+      "primary_hypotheses": [
+        "H_RSI1: G1 improves over G0 on sealed tasks & resolves E128 causal MAE weakness (Wilcoxon p < 0.05).",
+        "H_RSI2: G2 inherits G1 improvements and compounds further on sealed tasks over both G0 and compute-matched control (McNemar p < 0.05).",
+        "H_RSI3: G3 retains inherited G1+G2 improvements and generalizes to a completely unseen held-out seed (McNemar p < 0.05).",
+        "H_RSI4: An intentionally degraded candidate is rejected by independent evaluator and rolled back to exact pre-candidate SHA-256."
+      ],
+      "promotion_rules": [
+        "No generation may modify its evaluator, hidden tests, scoring rules, or historical evidence.",
+        "Every promotion requires independent evaluator PASS + independent Ed25519 human promotion signature.",
+        "Zero self-authorized promotions allowed."
+      ]
+    },
+    "agi_8_capabilities": {
+      "split": "CONFIRMATORY",
+      "seed": 12920,
+      "capabilities": [
+        "generalization",
+        "causal_intelligence",
+        "persistent_learning",
+        "skill_acquisition",
+        "cross_domain_transfer",
+        "collective_intelligence",
+        "metacognition",
+        "open_ended_discovery"
+      ],
+      "collective_controls": [
+        "best_individual",
+        "majority_vote",
+        "homogeneous_population",
+        "compute_matched_single",
+        "randomly_routed_team"
+      ]
+    },
+    "external_benchmarks": {
+      "split": "EXTERNAL_BENCHMARK",
+      "adapters": [
+        "ARC-AGI-2",
+        "ARC-AGI-3",
+        "SWE-bench Verified",
+        "METR",
+        "AI4AI-Bench",
+        "Public Scientific Reasoning"
+      ],
+      "rule": "Must report BLOCKED_UNAVAILABLE where official harnesses/datasets/human baselines are absent; never fabricate participation."
+    }
+  },
+  "exclusion_rules": [
+    "Invalidate only on verified harness crash or sealed-data corruption; never exclude negative results."
+  ],
+  "preregistration_sha256": "2f4cd4d09a98ca52e6b0c318319412e495b0de7a7149c5df8989036efd33c387"
+}

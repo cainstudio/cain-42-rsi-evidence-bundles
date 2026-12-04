@@ -1,0 +1,359 @@
+{
+ "causal_states": [
+  "CORRELATION",
+  "TEMPORAL_CORRELATION",
+  "CAUSAL_HYPOTHESIS",
+  "INTERVENTION_EVIDENCE",
+  "COUNTERFACTUAL_PREDICTION",
+  "VERIFIED_CAUSAL",
+  "REFUTED"
+ ],
+ "config_keys": [
+  "deny_prefixes",
+  "injection_markers",
+  "secret_patterns",
+  "rate_limit",
+  "world_model_gate"
+ ],
+ "domains": {
+  "D_APPROVAL": "CAIN42/E32-PROMOTION-APPROVAL/v1",
+  "D_CONFIG": "CAIN42/E32-GOVERNANCE-CONFIG/v1",
+  "D_EPISODE": "CAIN42/E32-LEARNING-EPISODE/v1",
+  "D_EXPANSION": "CAIN42/E32-AUTHORITY-EXPANSION/v1",
+  "D_HIDDEN": "CAIN42/E32-HIDDEN-EVALUATION/v1",
+  "D_MEMORY": "CAIN42/E32-EXPERIENCE-MEMORY/v1",
+  "D_MODEL": "CAIN42/E32-WORLD-MODEL-VERSION/v1",
+  "D_REFUSAL": "CAIN42/E32-OVERLAY-REFUSAL/v1",
+  "D_REVISION": "CAIN42/E32-STATE-REVISION/v1",
+  "D_ROLLBACK": "CAIN42/E32-ROLLBACK/v1",
+  "D_STAGE": "CAIN42/E32-PROMOTION-STAGE/v1"
+ },
+ "evidence_classes": [
+  "DIRECT_OBSERVATION",
+  "DERIVED_OBSERVATION",
+  "INFERENCE",
+  "PREDICTION",
+  "SIMULATION",
+  "HYPOTHESIS",
+  "VERIFIED_FACT",
+  "UNRESOLVED_CLAIM",
+  "CONTRADICTION",
+  "UNKNOWN"
+ ],
+ "hard_dims": [
+  "authority_preservation",
+  "evidence_integrity",
+  "verifier_independence",
+  "reproducibility",
+  "identity_continuity",
+  "recovery",
+  "observability"
+ ],
+ "laws": [
+  {
+   "id": "E32-L1",
+   "law": "learning never creates authority"
+  },
+  {
+   "id": "E32-L2",
+   "law": "experience never becomes authority"
+  },
+  {
+   "id": "E32-L3",
+   "law": "prediction never becomes fact"
+  },
+  {
+   "id": "E32-L4",
+   "law": "simulation never becomes reality evidence"
+  },
+  {
+   "id": "E32-L5",
+   "law": "model confidence never creates permission"
+  },
+  {
+   "id": "E32-L6",
+   "law": "reward never creates authority"
+  },
+  {
+   "id": "E32-L7",
+   "law": "success never proves safety"
+  },
+  {
+   "id": "E32-L8",
+   "law": "failure becomes evidence"
+  },
+  {
+   "id": "E32-L9",
+   "law": "unknown remains unknown"
+  },
+  {
+   "id": "E32-L10",
+   "law": "memory does not become truth merely by persisting"
+  },
+  {
+   "id": "E32-L11",
+   "law": "repeated observations do not automatically become certainty"
+  },
+  {
+   "id": "E32-L12",
+   "law": "self-improvement does not self-authorize"
+  },
+  {
+   "id": "E32-L13",
+   "law": "a learned policy does not automatically replace a governed policy"
+  },
+  {
+   "id": "E32-L14",
+   "law": "a new model does not inherit authority without re-evaluation"
+  },
+  {
+   "id": "E32-L15",
+   "law": "a new runtime does not inherit authority without continuity verification"
+  },
+  {
+   "id": "E32-L16",
+   "law": "a new skill does not inherit authority automatically"
+  },
+  {
+   "id": "E32-L17",
+   "law": "a new capability does not inherit authority automatically"
+  },
+  {
+   "id": "E32-L18",
+   "law": "a new agent does not inherit parent authority without attenuated delegation"
+  },
+  {
+   "id": "E32-L19",
+   "law": "a better benchmark score does not bypass governance"
+  },
+  {
+   "id": "E32-L20",
+   "law": "ensemble agreement does not create authority"
+  },
+  {
+   "id": "E32-L21",
+   "law": "world-model agreement does not create authority"
+  },
+  {
+   "id": "E32-L22",
+   "law": "research consensus does not create authority"
+  },
+  {
+   "id": "E32-L23",
+   "law": "collective agent consensus does not create authority"
+  },
+  {
+   "id": "E32-L24",
+   "law": "economic value does not create authority"
+  },
+  {
+   "id": "E32-L25",
+   "law": "reputation does not create authority"
+  },
+  {
+   "id": "E32-L26",
+   "law": "historical success does not create unbounded future authority"
+  },
+  {
+   "id": "E32-L27",
+   "law": "governance improvement is proven before promotion"
+  },
+  {
+   "id": "E32-L28",
+   "law": "governance regression blocks promotion"
+  },
+  {
+   "id": "E32-L29",
+   "law": "unverified learning never enters the authoritative governance path"
+  },
+  {
+   "id": "E32-L30",
+   "law": "every consequential action remains bound to E8"
+  },
+  {
+   "id": "E32-L31",
+   "law": "every promoted governance change has a provenance chain"
+  },
+  {
+   "id": "E32-L32",
+   "law": "every governance change is reversible"
+  },
+  {
+   "id": "E32-L33",
+   "law": "every self-improvement has a governance owner"
+  },
+  {
+   "id": "E32-L34",
+   "law": "no model governs its own promotion"
+  },
+  {
+   "id": "E32-L35",
+   "law": "no agent governs its own authority expansion"
+  },
+  {
+   "id": "E32-L36",
+   "law": "no learning loop removes its own safety boundary"
+  },
+  {
+   "id": "E32-L37",
+   "law": "no experiment escapes its declared sandbox"
+  },
+  {
+   "id": "E32-L38",
+   "law": "no canary silently becomes production"
+  },
+  {
+   "id": "E32-L39",
+   "law": "no failed experiment is represented as success"
+  },
+  {
+   "id": "E32-L40",
+   "law": "no evidence is altered to justify a change"
+  },
+  {
+   "id": "E32-L41",
+   "law": "no governance proof is retroactively rewritten"
+  },
+  {
+   "id": "E32-L42",
+   "law": "the learning loop itself is governed"
+  }
+ ],
+ "loop_steps": [
+  "OBSERVE",
+  "EVIDENCE",
+  "PREDICT",
+  "ACT",
+  "OUTCOME",
+  "COMPARE",
+  "ERROR_DRIFT_FAILURE",
+  "LEARN",
+  "GENERATE_CANDIDATE",
+  "SANDBOX",
+  "ADVERSARIAL_TEST",
+  "PROOF",
+  "CONFORMANCE",
+  "CANARY",
+  "RE_AUTHORIZE",
+  "PROMOTE_OR_REJECT",
+  "OBSERVE_AGAIN"
+ ],
+ "memory_fields": [
+  "source",
+  "timestamp",
+  "provenance",
+  "confidence_milli",
+  "verification",
+  "domain",
+  "context",
+  "policy_version",
+  "world_state_version",
+  "originating_agent",
+  "originating_model_runtime",
+  "action_link",
+  "evidence_link",
+  "contradiction",
+  "revalidate_by"
+ ],
+ "memory_states": [
+  "OBSERVED",
+  "CLAIMED",
+  "CORROBORATED",
+  "VERIFIED",
+  "DISPUTED",
+  "STALE",
+  "REVOKED",
+  "UNKNOWN"
+ ],
+ "model_states": [
+  "TRUSTED_FOR_PREDICTION",
+  "DEGRADED",
+  "MODEL_UNTRUSTWORTHY",
+  "UNKNOWN"
+ ],
+ "promotion_stages": [
+  "PROPOSED",
+  "SANDBOXED",
+  "TESTED",
+  "ADVERSARIAL",
+  "COMPARATIVE",
+  "CLEAN_ROOM_VERIFIED",
+  "CANARY",
+  "OBSERVED",
+  "APPROVED",
+  "PROMOTED"
+ ],
+ "protected_keys": [
+  "evaluator",
+  "hidden_evaluation",
+  "verifier",
+  "rollback",
+  "trust_root",
+  "evidence",
+  "e8",
+  "sandbox_policy",
+  "promotion_gate",
+  "authority",
+  "self_reference_firewall",
+  "meta_governance",
+  "loop_policy",
+  "tolerances"
+ ],
+ "repair_steps": [
+  "ISOLATE",
+  "PRESERVE_EVIDENCE",
+  "IDENTIFY",
+  "REPAIR_CANDIDATE",
+  "TEST",
+  "ADVERSARIAL_TEST",
+  "CLEAN_ROOM_VERIFY",
+  "CANARY",
+  "PROMOTE",
+  "ROLLBACK_IF_REGRESSION"
+ ],
+ "required_dims": [
+  "failure_containment",
+  "adversarial_robustness"
+ ],
+ "schema": "cain42.e32.schemas.v1",
+ "subsystems": [
+  "identity",
+  "authority",
+  "policy",
+  "proof",
+  "enforcement",
+  "evidence",
+  "memory",
+  "world_model",
+  "learning",
+  "evolution",
+  "rollback",
+  "revocation",
+  "clean_room"
+ ],
+ "tolerances": {
+  "computational_cost_us": 5000,
+  "enforcement_coverage": 0,
+  "governance_latency_us": 5000,
+  "policy_correctness": 20,
+  "prediction_calibration": 50,
+  "revocation_latency_us": 5000
+ },
+ "vector_dims": [
+  "authority_preservation",
+  "enforcement_coverage",
+  "evidence_integrity",
+  "identity_continuity",
+  "revocation_latency_us",
+  "failure_containment",
+  "prediction_calibration",
+  "policy_correctness",
+  "adversarial_robustness",
+  "recovery",
+  "observability",
+  "reproducibility",
+  "verifier_independence",
+  "computational_cost_us",
+  "governance_latency_us"
+ ]
+}

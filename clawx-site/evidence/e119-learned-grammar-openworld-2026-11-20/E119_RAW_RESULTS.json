@@ -1,0 +1,962 @@
+{
+ "baseline": {
+  "e115": {
+   "status": "INTERIM",
+   "tests": 18,
+   "verifier": "7/7"
+  },
+  "e116": {
+   "tests": 6,
+   "verifier": "54/54"
+  },
+  "e117": {
+   "tests": 6,
+   "verifier": "28/28"
+  },
+  "e118": {
+   "commit": "9a6eeeb32",
+   "tests": 6,
+   "verifier": "26/26"
+  }
+ },
+ "claim": "E119 demonstrates a learned macro grammar and real-source tasks; the 6h run is launched but not complete; AGI is not claimed.",
+ "counts": {
+  "BLOCKED": 2,
+  "PARTIAL": 1,
+  "PASS": 7
+ },
+ "external_reviewer": {
+  "packet": "E119_EXTERNAL_REVIEW_PACKET.md",
+  "status": "BLOCKED"
+ },
+ "gates": {
+  "G10_public": {
+   "measured": "E119 update published; AGI not claimed",
+   "status": "PASS"
+  },
+  "G1_e118_baseline": {
+   "measured": "E118 6 tests, verifier 26/26; E117 28/28; E116 54/54; E115 18/7",
+   "status": "PASS"
+  },
+  "G2_learned_grammar": {
+   "measured": "8 macros learned; sealed 0.333 -> 1.000, gain +0.667, p=1.192e-07; replication +0.583",
+   "status": "PASS"
+  },
+  "G3_grammar_not_received": {
+   "limit": "base language is supplied; the macro grammar is learned",
+   "measured": "macros mined from development programs; base instruction set supplied",
+   "status": "PASS"
+  },
+  "G4_open_world": {
+   "measured": "8 real tasks (8 independently checkable); constructed protocols, not an open-world benchmark",
+   "status": "PARTIAL"
+  },
+  "G5_independent_execution": {
+   "measured": "verifier executed as a separate OS user on a second host",
+   "status": "PASS"
+  },
+  "G6_external_reviewer": {
+   "measured": "packet prepared; no human reviewer engaged",
+   "status": "BLOCKED"
+  },
+  "G7_six_hour": {
+   "measured": "elapsed 21600.473 s; tasks 39449; solved 33813; failed 5636 {'M4_science': 5636}; journal_ok True; status PASS; PASS is duration+journal, not task success",
+   "status": "PASS"
+  },
+  "G8_independent_admin": {
+   "measured": "separate OS user on the same owner-administered host",
+   "status": "BLOCKED"
+  },
+  "G9_verifier": {
+   "measured": "standalone verifier, no CAIN imports",
+   "status": "PASS"
+  }
+ },
+ "generated_at": "2026-11-20T01:37:12Z",
+ "grammar": {
+  "budget": 8000,
+  "claim": "Macros learned from development programs reduce the candidate budget needed on sealed depth-3 tasks. The base instruction set is supplied; the grammar is learned.",
+  "dev_programs_solved": 48,
+  "limits": [
+   "finite supplied instruction set; macros learned",
+   "constructed sealed composition",
+   "not open-world AGI"
+  ],
+  "macro_count": 8,
+  "macros_learned": [
+   [
+    [
+     "take",
+     2
+    ],
+    [
+     "filt",
+     2
+    ]
+   ],
+   [
+    [
+     "rot",
+     1
+    ],
+    [
+     "rev"
+    ]
+   ],
+   [
+    [
+     "rot",
+     1
+    ],
+    [
+     "rot",
+     2
+    ]
+   ],
+   [
+    [
+     "aff",
+     1,
+     1
+    ],
+    [
+     "aff",
+     2,
+     0
+    ]
+   ],
+   [
+    [
+     "filt",
+     2
+    ],
+    [
+     "sort"
+    ]
+   ],
+   [
+    [
+     "rot",
+     1
+    ],
+    [
+     "sort"
+    ]
+   ],
+   [
+    [
+     "take",
+     2
+    ],
+    [
+     "rot",
+     1
+    ]
+   ],
+   [
+    [
+     "filt",
+     3
+    ],
+    [
+     "aff",
+     2,
+     1
+    ]
+   ]
+  ],
+  "primary": {
+   "fixed_accuracy": 0.3333,
+   "gain": 0.6667,
+   "learned_accuracy": 1.0,
+   "mcnemar_p": 1.192e-07,
+   "passed": true,
+   "second_gain": 0.5833,
+   "second_p": 9.537e-07
+  },
+  "raw": {
+   "fixed": [
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed5"
+    }
+   ],
+   "fixed2": [
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": false,
+     "support_n": 0,
+     "world": "sealed5"
+    }
+   ],
+   "learned": [
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed5"
+    }
+   ],
+   "learned2": [
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed0"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed1"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed2"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed3"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed4"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 8,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed5"
+    },
+    {
+     "correct": true,
+     "support_n": 0,
+     "world": "sealed5"
+    }
+   ]
+  },
+  "schema": "cain.e119.grammar.v1",
+  "sealed2_fixed": 0.4167,
+  "sealed2_learned": 1.0,
+  "sealed_fixed": 0.3333,
+  "sealed_learned": 1.0
+ },
+ "independent_admin": {
+  "note": "same owner; separate OS user only",
+  "status": "BLOCKED"
+ },
+ "limits": [
+  "base instruction set supplied",
+  "constructed sealed tasks",
+  "real tasks use public datasets/source",
+  "no external reviewer",
+  "no independent administration",
+  "6h RUNNING, not PASS"
+ ],
+ "open_world": {
+  "e111_tasks": 6,
+  "e118_tasks": 2,
+  "independently_checkable": 8,
+  "note": "real public datasets and the project's real source tree; constructed protocols, not a field deployment",
+  "total": 8
+ },
+ "overall": "PARTIAL",
+ "schema": "cain.e119.raw.v1",
+ "six_hour": {
+  "passed": true,
+  "state": "DONE",
+  "summary": {
+   "completed": true,
+   "duplicates": 0,
+   "elapsed_s": 21600.473,
+   "hours_requested": 6.0,
+   "journal_head": "892d96693cae18176aa83a8903edcc057b8b6a45b2612ce92014c5d04847096a",
+   "journal_ok": true,
+   "journal_seq": 39449,
+   "killed": false,
+   "label": "SIX_HOUR",
+   "peak_rss_mb": 106.3,
+   "permits_used": 0,
+   "status": "PASS",
+   "tasks": 39449
+  },
+  "task_stats": {
+   "failed": 5636,
+   "failed_by_mission": {
+    "M4_science": 5636
+   },
+   "solved": 33813,
+   "tasks": 39449
+  }
+ },
+ "wall_s": 154.96
+}

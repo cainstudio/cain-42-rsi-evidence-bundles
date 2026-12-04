@@ -1,0 +1,153 @@
+{
+  "seed920": {
+    "D": {
+      "accepted": 70,
+      "n": 120,
+      "rate": 0.583333,
+      "ci95": [
+        0.49388,
+        0.667616
+      ]
+    },
+    "G": {
+      "accepted": 70,
+      "n": 120,
+      "rate": 0.583333,
+      "ci95": [
+        0.49388,
+        0.667616
+      ]
+    },
+    "F": {
+      "accepted": 70,
+      "n": 120,
+      "rate": 0.583333,
+      "ci95": [
+        0.49388,
+        0.667616
+      ]
+    },
+    "G2": {
+      "accepted": 120,
+      "n": 120,
+      "rate": 1.0,
+      "ci95": [
+        0.968981,
+        1
+      ]
+    }
+  },
+  "seed791": {
+    "D": {
+      "accepted": 55,
+      "n": 120,
+      "rate": 0.458333,
+      "ci95": [
+        0.371861,
+        0.54739
+      ]
+    },
+    "G": {
+      "accepted": 55,
+      "n": 120,
+      "rate": 0.458333,
+      "ci95": [
+        0.371861,
+        0.54739
+      ]
+    },
+    "F": {
+      "accepted": 55,
+      "n": 120,
+      "rate": 0.458333,
+      "ci95": [
+        0.371861,
+        0.54739
+      ]
+    },
+    "G2": {
+      "accepted": 119,
+      "n": 120,
+      "rate": 0.991667,
+      "ci95": [
+        0.954304,
+        0.998527
+      ]
+    }
+  },
+  "published_seed920": {
+    "D": {
+      "accepted": 70,
+      "ci95": [
+        0.49388,
+        0.667616
+      ],
+      "n": 120,
+      "rate": 0.583333
+    },
+    "F": {
+      "accepted": 70,
+      "ci95": [
+        0.49388,
+        0.667616
+      ],
+      "n": 120,
+      "rate": 0.583333
+    },
+    "G": {
+      "accepted": 70,
+      "ci95": [
+        0.49388,
+        0.667616
+      ],
+      "n": 120,
+      "rate": 0.583333
+    },
+    "G2": {
+      "accepted": 120,
+      "ci95": [
+        0.968981,
+        1
+      ],
+      "n": 120,
+      "rate": 1.0
+    }
+  },
+  "match_published": true,
+  "D_G_F_programs_identical": true,
+  "candidates_per_family": {
+    "reconcile": [
+      "reconcile-read-majority"
+    ],
+    "noisy_select": [
+      "noisy_select-probe-argmax-1",
+      "noisy_select-probe-argmax-2",
+      "noisy_select-probe-argmax-3"
+    ],
+    "staged_repair": [
+      "staged_repair-branch-0-0",
+      "staged_repair-branch-0-1",
+      "staged_repair-branch-1-0",
+      "staged_repair-branch-1-1",
+      "staged_repair-retry-0-0",
+      "staged_repair-retry-0-1",
+      "staged_repair-retry-1-0",
+      "staged_repair-retry-1-1"
+    ]
+  },
+  "template_selection_arm_heldout": [
+    120,
+    120
+  ],
+  "prompts": {
+    "reconcile": "Return the majority value across the three sources.",
+    "noisy_select": "Identify the correct candidate. probe(i, n) returns n noisy positives.",
+    "staged_repair": "Repair the system: check the state, apply the right action, verify."
+  },
+  "promoted": {
+    "reconcile": "reconcile-read-majority",
+    "noisy_select": "noisy_select-probe-argmax-2",
+    "staged_repair": "staged_repair-branch-1-0"
+  },
+  "elapsed_s": 0.93
+}

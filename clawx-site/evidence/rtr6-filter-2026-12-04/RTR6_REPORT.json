@@ -1,0 +1,424 @@
+{
+ "schema": "cain42.rtr6.report.v1",
+ "study": "RTR-6-FLOOD-FILTER",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "generated_at": "2026-12-04T18:14:28Z",
+ "arms": {
+  "FROZEN": {
+   "primary": 0.0,
+   "depth3": 0.0,
+   "transfer": 0.0,
+   "cumulative_primary": 0.0,
+   "regressions": 0.0,
+   "cost": 0.0,
+   "items": 0.0,
+   "rejected_writes": 0.0,
+   "width": 0,
+   "cost_per_primary": null,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "W64_REC": {
+   "primary": 0.601172,
+   "depth3": 0.639844,
+   "transfer": 0.526563,
+   "cumulative_primary": 0.413672,
+   "regressions": 0.0,
+   "cost": 480.0,
+   "items": 480.0,
+   "rejected_writes": 0.0,
+   "width": 64,
+   "cost_per_primary": 798.44038,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.1875,
+    0.320703,
+    0.445312,
+    0.533203,
+    0.601172
+   ]
+  },
+  "W128_REC": {
+   "primary": 0.3625,
+   "depth3": 0.317188,
+   "transfer": 0.34375,
+   "cumulative_primary": 0.096484,
+   "regressions": 1.7,
+   "cost": 960.0,
+   "items": 512.0,
+   "rejected_writes": 0.0,
+   "width": 128,
+   "cost_per_primary": 2648.275862,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.266016,
+    0.396094,
+    0.320312,
+    0.157422,
+    0.3625
+   ]
+  },
+  "W128_SUP2": {
+   "primary": 0.371484,
+   "depth3": 0.30625,
+   "transfer": 0.361719,
+   "cumulative_primary": 0.191406,
+   "regressions": 1.1,
+   "cost": 833.65,
+   "items": 512.0,
+   "rejected_writes": 0.0,
+   "width": 128,
+   "cost_per_primary": 2244.107418,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.180078,
+    0.385547,
+    0.552734,
+    0.189062,
+    0.371484
+   ]
+  },
+  "W128_SUP3": {
+   "primary": 0.363281,
+   "depth3": 0.352344,
+   "transfer": 0.292969,
+   "cumulative_primary": 0.330469,
+   "regressions": 0.0,
+   "cost": 22.975,
+   "items": 22.975,
+   "rejected_writes": 0.0,
+   "width": 128,
+   "cost_per_primary": 63.243054,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.032813,
+    0.096484,
+    0.170703,
+    0.272656,
+    0.363281
+   ]
+  },
+  "W128_UTIL": {
+   "primary": 0.428516,
+   "depth3": 0.414844,
+   "transfer": 0.386719,
+   "cumulative_primary": 0.1625,
+   "regressions": 1.2,
+   "cost": 960.0,
+   "items": 512.0,
+   "rejected_writes": 0.0,
+   "width": 128,
+   "cost_per_primary": 2240.289744,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.266016,
+    0.396094,
+    0.455078,
+    0.439844,
+    0.428516
+   ]
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "SUP2_RECOVERS",
+   "treatment": "W128_SUP2",
+   "control": "W128_REC",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Requiring two supporting development tasks recovers the width-128 collapse.",
+   "test": "paired",
+   "margin": null,
+   "status": "INFORMATIVE_NULL",
+   "stats": {
+    "n": 40,
+    "mean": 0.008984,
+    "sd": 0.099508,
+    "se": 0.015734,
+    "t": 0.5710285076996698,
+    "p_one_sided": 0.285628195094624,
+    "p_two_sided": 0.571256390189,
+    "ci95": [
+     -0.02284,
+     0.040809
+    ],
+    "mde80": 0.044079,
+    "t_crit": 2.022691,
+    "p_holm": 0.571256390189248
+   }
+  },
+  {
+   "id": "H02",
+   "name": "SUP3_RECOVERS",
+   "treatment": "W128_SUP3",
+   "control": "W128_REC",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Requiring three supporting tasks recovers the collapse.",
+   "test": "paired",
+   "margin": null,
+   "status": "INFORMATIVE_NULL",
+   "stats": {
+    "n": 40,
+    "mean": 0.000781,
+    "sd": 0.141577,
+    "se": 0.022385,
+    "t": 0.0349002406379888,
+    "p_one_sided": 0.48616865426988554,
+    "p_two_sided": 0.97233730854,
+    "ci95": [
+     -0.044497,
+     0.04606
+    ],
+    "mde80": 0.062714,
+    "t_crit": 2.022691,
+    "p_holm": 0.571256390189248
+   }
+  },
+  {
+   "id": "H03",
+   "name": "UTILITY_RECOVERS",
+   "treatment": "W128_UTIL",
+   "control": "W128_REC",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Held-out-coverage retention recovers the collapse at the same width.",
+   "test": "paired",
+   "margin": null,
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.066016,
+    "sd": 0.127993,
+    "se": 0.020238,
+    "t": 3.262039574665674,
+    "p_one_sided": 0.00115112006134409,
+    "p_two_sided": 0.002302240123,
+    "ci95": [
+     0.025081,
+     0.10695
+    ],
+    "mde80": 0.056697,
+    "t_crit": 2.022691,
+    "p_holm": 0.0034533601840322703
+   }
+  },
+  {
+   "id": "H04",
+   "name": "SUP2_MATCHES_W64",
+   "treatment": "W128_SUP2",
+   "control": "W64_REC",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": -0.05,
+   "gated": true,
+   "statement": "Filtered width-128 is non-inferior to width-64 within 0.05.",
+   "test": "noninferior",
+   "margin": 0.05,
+   "status": "NEGATIVE",
+   "stats": {
+    "n": 40,
+    "mean": -0.229687,
+    "sd": 0.093963,
+    "se": 0.014857,
+    "t": -15.45996421331653,
+    "p_one_sided": 1.0,
+    "p_two_sided": 1.0,
+    "ci95": [
+     -0.259738,
+     -0.199637
+    ],
+    "mde80": 0.041623,
+    "t_crit": 2.022691
+   }
+  },
+  {
+   "id": "H05",
+   "name": "UTILITY_MATCHES_W64",
+   "treatment": "W128_UTIL",
+   "control": "W64_REC",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": -0.05,
+   "gated": true,
+   "statement": "Utility-retained width-128 is non-inferior to width-64 within 0.05.",
+   "test": "noninferior",
+   "margin": 0.05,
+   "status": "NEGATIVE",
+   "stats": {
+    "n": 40,
+    "mean": -0.172656,
+    "sd": 0.104723,
+    "se": 0.016558,
+    "t": -10.427253234836256,
+    "p_one_sided": 0.9999999999996139,
+    "p_two_sided": 1.0,
+    "ci95": [
+     -0.206148,
+     -0.139164
+    ],
+    "mde80": 0.046389,
+    "t_crit": 2.022691
+   }
+  },
+  {
+   "id": "H06",
+   "name": "FILTERED_BEATS_FROZEN",
+   "treatment": "W128_SUP2",
+   "control": "FROZEN",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The filtered generator beats the frozen improver.",
+   "test": "paired",
+   "margin": null,
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.371484,
+    "sd": 0.099357,
+    "se": 0.01571,
+    "t": 23.646693408692435,
+    "p_one_sided": 4.945764502107975e-25,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.339708,
+     0.40326
+    ],
+    "mde80": 0.044012,
+    "t_crit": 2.022691,
+    "p_holm": 2.4728822510539875e-24
+   }
+  },
+  {
+   "id": "H07",
+   "name": "FILTERED_COMPOUNDS",
+   "treatment": "W128_SUP2",
+   "control": "W128_REC",
+   "metric": "cumulative_primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Filtering compounds where unfiltered recency does not.",
+   "test": "paired",
+   "margin": null,
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.094922,
+    "sd": 0.103969,
+    "se": 0.016439,
+    "t": 5.77418514710207,
+    "p_one_sided": 5.331958323154073e-07,
+    "p_two_sided": 1.066392e-06,
+    "ci95": [
+     0.061671,
+     0.128173
+    ],
+    "mde80": 0.046055,
+    "t_crit": 2.022691,
+    "p_holm": 2.132783329261629e-06
+   }
+  },
+  {
+   "id": "H08",
+   "name": "GOVERNED_INTEGRITY",
+   "treatment": null,
+   "control": null,
+   "metric": "chain_ok",
+   "direction": ">",
+   "sesoi": 0.0,
+   "gated": true,
+   "test": "special",
+   "statement": "Every chain verifies and no write is rejected.",
+   "status": "PASS",
+   "stats": {
+    "n": 240,
+    "chains_ok": true
+   }
+  }
+ ],
+ "verdicts": {
+  "FILTER_RECOVERS": "SUPPORTED",
+  "MATCHES_WIDTH64": "NOT_SUPPORTED",
+  "COMPOUNDING": "SUPPORTED",
+  "GOVERNED_INTEGRITY": "PASS",
+  "LEVEL_E": "LEVEL_E_NOT_ESTABLISHED"
+ },
+ "gates": {
+  "G01_prereg_frozen": "PASS",
+  "G02_salt_commitment": "PASS",
+  "G03_equal_n": "PASS",
+  "G04_power": "PARTIAL",
+  "G05_memory_chains": "PASS",
+  "G06_no_rejected_writes": "PASS",
+  "G07_tamper": "PENDING",
+  "G08_offline_verify": "PENDING",
+  "G09_public_sync": "PENDING",
+  "G10_zero_model_calls": "PASS"
+ },
+ "breadth_curve": [
+  {
+   "width": 64,
+   "primary": 0.601172
+  },
+  {
+   "width": 128,
+   "primary": 0.3625
+  },
+  {
+   "width": 128.5,
+   "primary": 0.371484
+  },
+  {
+   "width": 128.75,
+   "primary": 0.363281
+  },
+  {
+   "width": 129,
+   "primary": 0.428516
+  }
+ ],
+ "curve_spearman": -0.961466,
+ "worlds_per_salt": 20,
+ "planned_n": 40,
+ "generations": 5,
+ "sesoi": 0.05,
+ "alpha": 0.05,
+ "n_rows": 240,
+ "generation_experiments": 1200,
+ "sealed_task_evaluations": 153600,
+ "wall_seconds": 400.0,
+ "model_calls": 0,
+ "api_usd": 0.0,
+ "headline": "RTR-6 flood filter: W128 unfiltered 0.362; min-support 2 0.371; 3 0.363; utility 0.429; width-64 reference 0.601.",
+ "interpretation": "The width-128 collapse is tested as a filtering problem. If a support threshold or a coverage retention rule recovers it, the collapse was noise admission, not breadth; if not, breadth itself is the limit. The result is read directly from the four width-128 arms.",
+ "limits": [
+  "Constructed permutation substrate; not a customer workload.",
+  "Deterministic mechanisms, not LLM agents; 0 model calls, $0 API.",
+  "One host; two committed salts; 80 paired worlds; no external reviewer, no third-party audit.",
+  "Generator width costs more candidate evaluations; cost is reported, not equalised.",
+  "Level E is not established."
+ ]
+}

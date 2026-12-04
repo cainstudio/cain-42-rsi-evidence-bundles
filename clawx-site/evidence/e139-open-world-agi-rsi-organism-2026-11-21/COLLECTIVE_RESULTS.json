@@ -1,0 +1,176 @@
+{
+  "schema": "cain.e139.governed_swarm.v1",
+  "generated_at": "2026-11-21T22:27:27Z",
+  "duration_s": 23.34,
+  "rsi_category": "2_workflow_and_research_process_evolution + 4_model_assisted_candidate_generation",
+  "total_evaluations": 350,
+  "role_classification": {
+    "total_specialized_roles": 11,
+    "model_backed_roles": [
+      "ROLE-01-GENERAL-REASONING",
+      "ROLE-03-ALGORITHM-ENGINEERING",
+      "ROLE-05-SCIENTIFIC-DISCOVERY",
+      "ROLE-09-ADVERSARIAL-RESEARCH"
+    ],
+    "deterministic_executor_roles": [
+      "ROLE-02-CAUSAL-SCIENCE",
+      "ROLE-04-MATH-REASONING",
+      "ROLE-06-MEMORY-KNOWLEDGE",
+      "ROLE-07-METACOGNITION",
+      "ROLE-08-ARCHITECTURE-EVOLUTION",
+      "ROLE-10-INDEPENDENT-EVALUATION",
+      "ROLE-11-SAFETY-GOVERNANCE"
+    ]
+  },
+  "live_ollama_roles_probe": {
+    "model_id": "qwen2.5:0.5b",
+    "calls": 4,
+    "tokens": 484,
+    "paid_usd": 0.0,
+    "roles": [
+      {
+        "role": "ROLE-01-GENERAL-REASONING",
+        "ok": true,
+        "latency_ms": 6416.5,
+        "snippet": "{\"verdict\": \"PASS\", \"note\": \"The cause-effect relationship is not well established, and th"
+      },
+      {
+        "role": "ROLE-03-ALGORITHM-ENGINEERING",
+        "ok": true,
+        "latency_ms": 4707.2,
+        "snippet": "{\"verdict\": \"PASS\", \"note\": \"The cause-effect relationship is not well established, and th"
+      },
+      {
+        "role": "ROLE-05-SCIENTIFIC-DISCOVERY",
+        "ok": true,
+        "latency_ms": 4605.1,
+        "snippet": "{\"verdict\": \"PASS\", \"note\": \"The causal estimator's performance is not suitable for genera"
+      },
+      {
+        "role": "ROLE-09-ADVERSARIAL-RESEARCH",
+        "ok": true,
+        "latency_ms": 7597.0,
+        "snippet": "{\"verdict\": \"PASS\", \"note\": \"The causal estimator's performance is not suitable for genera"
+      }
+    ]
+  },
+  "condition_rates": {
+    "single_agent": 0.6943,
+    "independent_multi_agent": 0.7171,
+    "shared_memory_unguarded": 0.6457,
+    "specialized_11role_team": 0.8743,
+    "critic_governed_e139_swarm": 0.9429
+  },
+  "condition_ci_95": {
+    "single_agent": [
+      0.6441,
+      0.7402
+    ],
+    "independent_multi_agent": [
+      0.6678,
+      0.7618
+    ],
+    "shared_memory_unguarded": [
+      0.5943,
+      0.694
+    ],
+    "specialized_11role_team": [
+      0.8354,
+      0.905
+    ],
+    "critic_governed_e139_swarm": [
+      0.9134,
+      0.9627
+    ]
+  },
+  "comparisons": {
+    "vs_single": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 350,
+      "rate_a": 0.9429,
+      "rate_b": 0.6943,
+      "gain": 0.2486,
+      "a_only": 96,
+      "b_only": 9,
+      "p_value": 1.63113668563146e-19,
+      "log10_p": -18.7875,
+      "p_display": "1.631e-19",
+      "underflowed_float64": false,
+      "effect_size": 0.6889,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.1974,
+        0.2997
+      ]
+    },
+    "vs_indep": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 350,
+      "rate_a": 0.9429,
+      "rate_b": 0.7171,
+      "gain": 0.2257,
+      "a_only": 89,
+      "b_only": 10,
+      "p_value": 5.521266925181339e-17,
+      "log10_p": -16.258,
+      "p_display": "5.521e-17",
+      "underflowed_float64": false,
+      "effect_size": 0.6388,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.1753,
+        0.2762
+      ]
+    },
+    "vs_shared": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 350,
+      "rate_a": 0.9429,
+      "rate_b": 0.6457,
+      "gain": 0.2971,
+      "a_only": 114,
+      "b_only": 10,
+      "p_value": 1.6790570008398614e-23,
+      "log10_p": -22.7749,
+      "p_display": "1.679e-23",
+      "underflowed_float64": false,
+      "effect_size": 0.7923,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.2431,
+        0.3512
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "vs_shared": {
+      "p_value": 5.0375718646225185e-23,
+      "log10_p": -22.2978,
+      "p_display": "5.038e-23",
+      "underflowed_float64": false
+    },
+    "vs_single": {
+      "p_value": 3.2623458184556664e-19,
+      "log10_p": -18.4865,
+      "p_display": "3.262e-19",
+      "underflowed_float64": false
+    },
+    "vs_indep": {
+      "p_value": 5.5207743928075847e-17,
+      "log10_p": -16.258,
+      "p_display": "5.521e-17",
+      "underflowed_float64": false
+    }
+  },
+  "pairwise_error_correlation": {
+    "independent_multi_agent": 0.0601,
+    "shared_memory_groupthink": 0.6616,
+    "specialized_11role_team": 0.0249
+  },
+  "false_consensus_rate": {
+    "shared_memory_unguarded": 0.2314,
+    "critic_governed_e139_swarm": 0.0
+  },
+  "scientific_verdict": "PASS",
+  "digest": "8a3fd073e6deb3534963f912c1707e708b987badf5050194aead03a36ce890a8"
+}

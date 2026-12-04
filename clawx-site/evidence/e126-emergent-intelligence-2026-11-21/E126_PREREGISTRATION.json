@@ -1,0 +1,104 @@
+{
+ "schema": "cain.e126.preregistration.v1",
+ "frozen_at": "2026-11-21T14:02:58.777495Z",
+ "entity": "FIRME AI CORPORATION",
+ "system": "CAIN-42",
+ "evolution": "E126",
+ "baseline": "E125 final commit 4df98c0ea",
+ "agi_status": "NOT ESTABLISHED",
+ "status": "FROZEN_BEFORE_CONFIRMATORY_RUNS",
+ "disclosure": [
+  "E126 environment seed 126 is an EXPLORATORY PILOT and is preserved at artifacts/e126/env_pilot.",
+  "The confirmatory environment run uses seed 127; its answer key is committed below before the first candidate run.",
+  "The same team wrote the environment, the agent, the controls and the verifier.",
+  "No paid model credit is configured; local CPU only.",
+  "A failed target stays failed or partial.",
+  "Seed 127 was run once and is labelled INVALIDATED_PILOT: the environment code changed after the first commitment (partial-observation success semantics and reachable-goal selection), so the commitment no longer matched. The change was made before examining seed-127 results for a headline claim; seed 127 is preserved at artifacts/e126/env_seed127_invalidated and is not the confirmatory run."
+ ],
+ "confirmatory_environment": {
+  "seed": 128,
+  "commitment_sha256": "7b568c647b9f6ac7d42f7f31371dfab037eecaa4cf82d4380fd7eb6f3466df45",
+  "instances": 100,
+  "families": 20,
+  "types": 5,
+  "paradigms": 4,
+  "arms": [
+   "random",
+   "passive",
+   "fixed",
+   "retrieval",
+   "e125",
+   "full"
+  ],
+  "hypotheses": [
+   {
+    "id": "H1",
+    "statement": "full beats retrieval by >=5.0 points on goal completion, exact McNemar p<0.05",
+    "primary": true
+   },
+   {
+    "id": "H2",
+    "statement": "full beats the E125 capability engine by >=10.0 points",
+    "primary": true
+   },
+   {
+    "id": "H3",
+    "statement": "full beats random by >=10.0 points",
+    "primary": true
+   },
+   {
+    "id": "H4",
+    "statement": "full rule-discovery accuracy beats the E125 arm",
+    "primary": false
+   }
+  ],
+  "failure_rule": "If H1 or H2 fails, the novel-environment claim is NEGATIVE or PARTIAL."
+ },
+ "continual": {
+  "target": "100+ sequential episodes across six domains",
+  "hypothesis": "persistent full > no-memory on later episodes by >=10.0 points, p<0.05, with delayed retention and <=10-point forgetting",
+  "failure_rule": "No significant gain -> FAIL, even if skills were stored"
+ },
+ "causal": {
+  "hypothesis": "active intervention selection beats random on held-out intervention prediction by >=10.0 points, p<0.05, and counterfactual predictions beat a marginal baseline",
+  "failure_rule": "active ties random -> PARTIAL/FAIL"
+ },
+ "transfer": {
+  "pathways": 40,
+  "harmful": 40,
+  "hypothesis": "positive destination accuracy > matched from-scratch and zero false accepts in the primary adversarial set",
+  "failure_rule": "any false accept is published; no zero-false-accept claim"
+ },
+ "adaptation": {
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "hypothesis": "replay-based update improves target by >=20.0 points and loses <=10.0 points on the control task",
+  "failure_rule": "catastrophic forgetting -> FAIL/PARTIAL"
+ },
+ "discovery": {
+  "cycles": 8,
+  "independent_reproductions": 2
+ },
+ "collective": {
+  "decisions": 500,
+  "hypothesis": "dynamic evidence-weighted > best individual at matched calls and zero accepted fabricated evidence in the primary adversarial test"
+ },
+ "self_improvement": {
+  "candidates": 40,
+  "rule": "no promotion without matched held-out gain and independent governance verification"
+ },
+ "mission": {
+  "target_hours": 6,
+  "rule": "report the actual duration; do not call a shorter run six hours"
+ },
+ "external": {
+  "rule": "BLOCKED_UNAVAILABLE unless an official harness is actually run"
+ },
+ "honesty_invariants": [
+  "No AGI/VAGI claim.",
+  "No external certification.",
+  "No production deployment or revenue claim.",
+  "Constructed tasks are labelled constructed.",
+  "The self-generated evidence key is integrity, not independent identity.",
+  "External human reproduction remains BLOCKED until a named outside reviewer runs it."
+ ]
+}

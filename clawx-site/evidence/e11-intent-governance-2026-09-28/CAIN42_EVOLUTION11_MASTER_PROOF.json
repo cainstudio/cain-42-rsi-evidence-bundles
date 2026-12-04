@@ -1,0 +1,33 @@
+{
+  "schema": "cain42.evolution11.master_proof.v1",
+  "bundle_name": "e11-intent-governance-2026-09-28",
+  "generated_at": "2026-09-28T23:09:03+00:00",
+  "commit": "3106ea9e1626871a44d15b879d1a864ca6846e6e",
+  "invariants_passed": 20,
+  "invariants_checked": 20,
+  "attacks_blocked": 20,
+  "attacks_total": 20,
+  "tests_passed": 36,
+  "tests_failed": 0,
+  "modules": {
+    "e11_intent_governance": "e313de56cddebf7ceb52a428b917b5b88d8ad59107ac59f828a5afcdfb429800",
+    "e11_action_intent_reuse": "603b74f5b3f00148dd1e6c1a7afabde4f301d4b45ba20fdd1cf910056564097a",
+    "e11_control_plane": "64156f70c30ff27d6d150436f56ffbd8260f13caede908b4570d4281b96366c2",
+    "e11_cli": "54928f453b739cc6f8388a42c6b969ba01351ef9543af1995dc91168774edac3"
+  },
+  "evidence_level": "TESTED",
+  "limitations": [
+    "TESTED library: the intent/communication fabric is part of the L5 kernel library on the operator host; it is not a hosted service and it runs no agents or message bus.",
+    "Prompt-injection detection is pattern-based, not perfect semantic detection; a novel phrasing may not be flagged, and a flagged phrase is not proof of malice.",
+    "Intent influence and provenance graphs are attribution EVIDENCE, not perfect causal explanations.",
+    "Taint is a governance signal (provenance risk), never proof of malicious intent.",
+    "Attestation is over software/configuration digests and supplied measurements, NOT hardware attestation.",
+    "Cross-domain trust is not automatically established; it requires an explicit trust root and policy.",
+    "Transaction guarantees cover the governed evidence/state layer only; external systems are not claimed to support rollback.",
+    "No framework adapter is published, so none is described as supported.",
+    "No third party has reviewed this bundle; the clean-room verifier shares no CAIN imports but was written by the same operator.",
+    "Performance numbers are a single in-process run on the build host with the stated workload."
+  ],
+  "signature_b64": "VEsHeQ/rNsbzOrwbH2VoxUTIP7vBj7SefbEq7dqRCqEjBhhv7iLlenH7tcNNCRMPglK3EcAyGO3nWVuS428LBw==",
+  "signer_public_key_b64": "mljgD5i0E80tTBalszMCIKvTlSzUcIpOGRYwiFyEAqY="
+}

@@ -1,0 +1,227 @@
+[
+ {
+  "id": "H01",
+  "name": "SUP2_RECOVERS",
+  "treatment": "W128_SUP2",
+  "control": "W128_REC",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Requiring two supporting development tasks recovers the width-128 collapse.",
+  "test": "paired",
+  "margin": null,
+  "status": "INFORMATIVE_NULL",
+  "stats": {
+   "n": 40,
+   "mean": 0.008984,
+   "sd": 0.099508,
+   "se": 0.015734,
+   "t": 0.5710285076996698,
+   "p_one_sided": 0.285628195094624,
+   "p_two_sided": 0.571256390189,
+   "ci95": [
+    -0.02284,
+    0.040809
+   ],
+   "mde80": 0.044079,
+   "t_crit": 2.022691,
+   "p_holm": 0.571256390189248
+  }
+ },
+ {
+  "id": "H02",
+  "name": "SUP3_RECOVERS",
+  "treatment": "W128_SUP3",
+  "control": "W128_REC",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Requiring three supporting tasks recovers the collapse.",
+  "test": "paired",
+  "margin": null,
+  "status": "INFORMATIVE_NULL",
+  "stats": {
+   "n": 40,
+   "mean": 0.000781,
+   "sd": 0.141577,
+   "se": 0.022385,
+   "t": 0.0349002406379888,
+   "p_one_sided": 0.48616865426988554,
+   "p_two_sided": 0.97233730854,
+   "ci95": [
+    -0.044497,
+    0.04606
+   ],
+   "mde80": 0.062714,
+   "t_crit": 2.022691,
+   "p_holm": 0.571256390189248
+  }
+ },
+ {
+  "id": "H03",
+  "name": "UTILITY_RECOVERS",
+  "treatment": "W128_UTIL",
+  "control": "W128_REC",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Held-out-coverage retention recovers the collapse at the same width.",
+  "test": "paired",
+  "margin": null,
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.066016,
+   "sd": 0.127993,
+   "se": 0.020238,
+   "t": 3.262039574665674,
+   "p_one_sided": 0.00115112006134409,
+   "p_two_sided": 0.002302240123,
+   "ci95": [
+    0.025081,
+    0.10695
+   ],
+   "mde80": 0.056697,
+   "t_crit": 2.022691,
+   "p_holm": 0.0034533601840322703
+  }
+ },
+ {
+  "id": "H04",
+  "name": "SUP2_MATCHES_W64",
+  "treatment": "W128_SUP2",
+  "control": "W64_REC",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": -0.05,
+  "gated": true,
+  "statement": "Filtered width-128 is non-inferior to width-64 within 0.05.",
+  "test": "noninferior",
+  "margin": 0.05,
+  "status": "NEGATIVE",
+  "stats": {
+   "n": 40,
+   "mean": -0.229687,
+   "sd": 0.093963,
+   "se": 0.014857,
+   "t": -15.45996421331653,
+   "p_one_sided": 1.0,
+   "p_two_sided": 1.0,
+   "ci95": [
+    -0.259738,
+    -0.199637
+   ],
+   "mde80": 0.041623,
+   "t_crit": 2.022691
+  }
+ },
+ {
+  "id": "H05",
+  "name": "UTILITY_MATCHES_W64",
+  "treatment": "W128_UTIL",
+  "control": "W64_REC",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": -0.05,
+  "gated": true,
+  "statement": "Utility-retained width-128 is non-inferior to width-64 within 0.05.",
+  "test": "noninferior",
+  "margin": 0.05,
+  "status": "NEGATIVE",
+  "stats": {
+   "n": 40,
+   "mean": -0.172656,
+   "sd": 0.104723,
+   "se": 0.016558,
+   "t": -10.427253234836256,
+   "p_one_sided": 0.9999999999996139,
+   "p_two_sided": 1.0,
+   "ci95": [
+    -0.206148,
+    -0.139164
+   ],
+   "mde80": 0.046389,
+   "t_crit": 2.022691
+  }
+ },
+ {
+  "id": "H06",
+  "name": "FILTERED_BEATS_FROZEN",
+  "treatment": "W128_SUP2",
+  "control": "FROZEN",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The filtered generator beats the frozen improver.",
+  "test": "paired",
+  "margin": null,
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.371484,
+   "sd": 0.099357,
+   "se": 0.01571,
+   "t": 23.646693408692435,
+   "p_one_sided": 4.945764502107975e-25,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.339708,
+    0.40326
+   ],
+   "mde80": 0.044012,
+   "t_crit": 2.022691,
+   "p_holm": 2.4728822510539875e-24
+  }
+ },
+ {
+  "id": "H07",
+  "name": "FILTERED_COMPOUNDS",
+  "treatment": "W128_SUP2",
+  "control": "W128_REC",
+  "metric": "cumulative_primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Filtering compounds where unfiltered recency does not.",
+  "test": "paired",
+  "margin": null,
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.094922,
+   "sd": 0.103969,
+   "se": 0.016439,
+   "t": 5.77418514710207,
+   "p_one_sided": 5.331958323154073e-07,
+   "p_two_sided": 1.066392e-06,
+   "ci95": [
+    0.061671,
+    0.128173
+   ],
+   "mde80": 0.046055,
+   "t_crit": 2.022691,
+   "p_holm": 2.132783329261629e-06
+  }
+ },
+ {
+  "id": "H08",
+  "name": "GOVERNED_INTEGRITY",
+  "treatment": null,
+  "control": null,
+  "metric": "chain_ok",
+  "direction": ">",
+  "sesoi": 0.0,
+  "gated": true,
+  "test": "special",
+  "statement": "Every chain verifies and no write is rejected.",
+  "status": "PASS",
+  "stats": {
+   "n": 240,
+   "chains_ok": true
+  }
+ }
+]

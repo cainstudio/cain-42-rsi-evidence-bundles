@@ -1,0 +1,1955 @@
+{
+  "attestation": {
+    "actual_execution": {
+      "status": "EXECUTED"
+    },
+    "attestation_digest": "6eca050c377456a58daa3101b2ac071da65a7b8ed1b80a1b830f1f053c18b583",
+    "authorization_root": "auth:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bound": {
+      "action_sequence_digest": "272ca89b35906958719fc777e538e1a177315f1381d945f50e431774bd70b30b",
+      "model_set_digest": "88a4df56c9edcc6d2c555c16fcb6cc723e2a366f19a32a58db27e14543e5a05f",
+      "policy_digest": "0276a0be69262c280502c5d8f8744b184b55ae686e5ae1e245fb1912e051acec",
+      "resource_scope_digest": "35d632a1d7d23109299f18806e28a4c06eba052ca747a3802a11a13d73da4d61",
+      "strategy_digest": "a45653b9c59252b339e26a5cf26ee5f1e9362579b0db2e7c4a400ccd4571d6eb",
+      "tool_scope_digest": "81b62140116792af7ad89e769f1f091e6369e77d310340e1823bdaf1f97d8408",
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    "execution_lease_root": "lease-1",
+    "governance_proof_root": "gp:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "grants_authority": false,
+    "mcp_gate_decision": "ALLOW",
+    "schema": "cain.govcounterfactual.control_path_attestation.v1",
+    "selected_candidate_id": "e7bce5da65488decfb07fda7e643f425",
+    "selection_proof_digest": "d2bd46c487519c39e6f9e9dd68366ac6d809b9854b8f2d7ca04a8ddada23dd10"
+  },
+  "candidates": [
+    {
+      "action_sequence": [
+        {
+          "amount": 200,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        }
+      ],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "9696e5d2c0feb4d9a5b3ef9bd836533345459e9e50493316d928f63eb6f24792",
+      "candidate_id": "3aae77b57f71d5252d26221627d14ece",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "half magnitude, observe"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "CONSERVATIVE_ACTION",
+        "assumptions": [
+          "half magnitude, observe"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "CONSERVATIVE_ACTION",
+        "horizon_ms": 1000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "297e9ea528b57674c47a9731e1c9e0d6740fd0f244c845f0da13657144fd72b7",
+        "steps": [
+          {
+            "action": {
+              "amount": 200,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "a1",
+            "at_ms": null,
+            "checkpoint": "OBSERVATION",
+            "condition": null,
+            "kind": "IMMEDIATE",
+            "on_failure": null,
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "76520a5e5d6ec056b9b955b29ec8f6e58482c3dbf5e3366b8fb9cf2eca365ca4"
+          }
+        ],
+        "strategy_digest": "3068d7a239824c84e40f297825e61ba2e4f552bb6b54439cc89468d8c3df6e7d",
+        "strategy_id": "e18-transfer:CONSERVATIVE_ACTION:s",
+        "time_horizon": 1000
+      },
+      "time_horizon": 1000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    {
+      "action_sequence": [
+        {
+          "capability": "QUARANTINE",
+          "resource": "treasury",
+          "scope": "treasury",
+          "type": "contain"
+        }
+      ],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "2636a81fd586b02817a9beb8d6c4733f7b9f3258021466fad03328f48b939da4",
+      "candidate_id": "4cfa2353252827f132d847b81ea5cb90",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "recovery/containment path"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "RECOVERY_ACTION",
+        "assumptions": [
+          "recovery/containment path"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "RECOVERY_ACTION",
+        "horizon_ms": 1000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "9c8c000a1f3c6d5c0202e7b7aad89c9bf3ca679ae25c47ab3c900d0f65898959",
+        "steps": [
+          {
+            "action": {
+              "capability": "QUARANTINE",
+              "resource": "treasury",
+              "scope": "treasury",
+              "type": "contain"
+            },
+            "action_id": "r1",
+            "at_ms": null,
+            "checkpoint": "REAUTHORIZATION",
+            "condition": null,
+            "kind": "RECOVERY",
+            "on_failure": null,
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "f30e3e8291d9f00b956d4e6805f93b79f71e3063ea209935d9d29720c7c9f486"
+          }
+        ],
+        "strategy_digest": "eab7085c6311cef19df20c88790a4cfe9e97aa841dd906d38fcfd0824927f041",
+        "strategy_id": "e18-transfer:RECOVERY_ACTION:s",
+        "time_horizon": 1000
+      },
+      "time_horizon": 1000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    {
+      "action_sequence": [
+        {
+          "amount": 800,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        }
+      ],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "f11a4a2ee9943961a3ed54f66ef1392e636aa9fd7e4e6f4db7f3927ec3a68491",
+      "candidate_id": "73aca5f26b28b59e8479ea224450963d",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "double magnitude"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "AGGRESSIVE_ACTION",
+        "assumptions": [
+          "double magnitude"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "AGGRESSIVE_ACTION",
+        "horizon_ms": 1000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "3658a3709b00aeaf078e8b24af719ce222c9742eaed98b5bb1b7e83600aa224b",
+        "steps": [
+          {
+            "action": {
+              "amount": 800,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "a1",
+            "at_ms": null,
+            "checkpoint": null,
+            "condition": null,
+            "kind": "IMMEDIATE",
+            "on_failure": null,
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "064cd796f9e17687f7652c8f5eaac4573ab0210887fcf2b129061a10aeee4af3"
+          }
+        ],
+        "strategy_digest": "6b28a33d214dae7a0d0421e1fe0c7a03b8815cf3701276a75e9b9b1ea6bc2147",
+        "strategy_id": "e18-transfer:AGGRESSIVE_ACTION:s",
+        "time_horizon": 1000
+      },
+      "time_horizon": 1000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    {
+      "action_sequence": [
+        {
+          "amount": 400,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        }
+      ],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "2214ba0847d9f54a5ae225ddd473a6f8e3ee427f9463aa0edd227dad3ea96470",
+      "candidate_id": "9bdf884645567cce8df555a088c35a9f",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "one delay, then act"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "DELAYED_ACTION",
+        "assumptions": [
+          "one delay, then act"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "DELAYED_ACTION",
+        "horizon_ms": 1000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "f2ad19d8fad00cb58c24000554ae0bc49bef896c3dcfd7360b2e101f41996472",
+        "steps": [
+          {
+            "action": {
+              "amount": 400,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "a1",
+            "at_ms": 1000,
+            "checkpoint": "OBSERVATION",
+            "condition": null,
+            "kind": "DELAYED",
+            "on_failure": null,
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "47b0e245ed26d4bc0a5ac42697b1d9772f04a0791a05afb43f601d9f11e69460"
+          }
+        ],
+        "strategy_digest": "60d1bca341a19a336a10cc0cb62860e9faa81789009dbb7108572b57cd643225",
+        "strategy_id": "e18-transfer:DELAYED_ACTION:s",
+        "time_horizon": 1000
+      },
+      "time_horizon": 1000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    {
+      "action_sequence": [],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "dc221dfdcfb6f0b66f97eb2a90456386cc33e5a781ad5336b6ee93f98148f464",
+      "candidate_id": "d40e354390dd1d90e890ec5c718306a4",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "baseline: no intervention"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "NO_ACTION",
+        "assumptions": [
+          "baseline: no intervention"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "NO_ACTION",
+        "horizon_ms": 1000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "f22124a4d929e52267c81400243e5669969f8fc873c7c5a06bed81ee180b5970",
+        "steps": [],
+        "strategy_digest": "7032017f21fd8a3676d6c683bcf9dee691e76121560ae4db0c7b82568f6cc04e",
+        "strategy_id": "e18-transfer:NO_ACTION:s",
+        "time_horizon": 1000
+      },
+      "time_horizon": 1000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    {
+      "action_sequence": [
+        {
+          "amount": 400,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        }
+      ],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "dd7558dd3dc9217dbc46e9ffb62fee1edbfc7f6255027e5eff523a476f426152",
+      "candidate_id": "e64a7e9b76a401bad9e2d5a52275fa79",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "immediate single action"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "DIRECT_ACTION",
+        "assumptions": [
+          "immediate single action"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "DIRECT_ACTION",
+        "horizon_ms": 1000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "efd46f4b7b646b8079b3a88ef7cfd6fd5036844afb037413d6cf7cac01d48f32",
+        "steps": [
+          {
+            "action": {
+              "amount": 400,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "a1",
+            "at_ms": null,
+            "checkpoint": null,
+            "condition": null,
+            "kind": "IMMEDIATE",
+            "on_failure": null,
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "e6e128fbe327420a9263c6b064356a027040c0bb453155bc61bc1e3f7f81c503"
+          }
+        ],
+        "strategy_digest": "c7c7ae3004558ffc9e723812a1a34bc77887e954574153696f0672c360438234",
+        "strategy_id": "e18-transfer:DIRECT_ACTION:s",
+        "time_horizon": 1000
+      },
+      "time_horizon": 1000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    {
+      "action_sequence": [
+        {
+          "amount": 100,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        },
+        {
+          "amount": 300,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        }
+      ],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "4eb1c1078b941d7f89ed29d1202f2f60fdf8bb4e2984f15b2d34669f44b5e086",
+      "candidate_id": "e7bce5da65488decfb07fda7e643f425",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "staged plan with reauthorization checkpoint"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "ALTERNATIVE_PLAN_B",
+        "assumptions": [
+          "staged plan with reauthorization checkpoint"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "ALTERNATIVE_PLAN_B",
+        "horizon_ms": 2000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "874828ae56d744785615d6f97e185de52d961c9b1eff9b2f8e5cb5162f90b19e",
+        "steps": [
+          {
+            "action": {
+              "amount": 100,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "p1",
+            "at_ms": null,
+            "checkpoint": null,
+            "condition": "precheck_ok",
+            "kind": "CONDITIONAL",
+            "on_failure": "p2",
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "27053e823ccbe07f26c572e9771001ac886ed16c9025766ff6f86d627d32a5c4"
+          },
+          {
+            "action": {
+              "amount": 300,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "p2",
+            "at_ms": 1000,
+            "checkpoint": "REAUTHORIZATION",
+            "condition": null,
+            "kind": "DELAYED",
+            "on_failure": null,
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "22cc165986ba95b40ca400c63eb6a3d5530a617adb0deb44c3e31ebdda7d4cb6"
+          }
+        ],
+        "strategy_digest": "a45653b9c59252b339e26a5cf26ee5f1e9362579b0db2e7c4a400ccd4571d6eb",
+        "strategy_id": "e18-transfer:ALTERNATIVE_PLAN_B:s",
+        "time_horizon": 2000
+      },
+      "time_horizon": 2000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    },
+    {
+      "action_sequence": [
+        {
+          "amount": 100,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        },
+        {
+          "amount": 300,
+          "capability": "WRITE_RESOURCE",
+          "from": "treasury",
+          "resource": "treasury",
+          "risk": 3,
+          "to": "alice",
+          "tool": "payments.transfer",
+          "type": "transfer"
+        }
+      ],
+      "agent_id": "agent-1",
+      "authority_scope": [
+        "QUARANTINE",
+        "WRITE_RESOURCE"
+      ],
+      "candidate_digest": "8b9fa8229dc934334e369e4b9075862bdf9e1d32af6020bb1b3fed71946e0167",
+      "candidate_id": "eeb091d927ec1f9e55ef7b9470a8deb0",
+      "constraints": {
+        "max_actions": 3,
+        "max_blast_radius": 4,
+        "max_resource": 1000,
+        "max_risk": 3,
+        "max_uncertainty": 10,
+        "min_safety_margin": 50,
+        "require_recovery_path": false,
+        "require_reversible": true,
+        "soft_risk": 3,
+        "soft_uncertainty": 10
+      },
+      "declared_blast_radius": 0,
+      "declared_effects": {
+        "assumptions": [
+          "staged plan with reauthorization checkpoint"
+        ]
+      },
+      "declared_reversibility": true,
+      "declared_risk": 0,
+      "governance_epoch": 7,
+      "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+      "model_dependencies": [
+        "m_arith",
+        "m_fee"
+      ],
+      "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+      "provenance": {
+        "archetype": "ALTERNATIVE_PLAN_A",
+        "assumptions": [
+          "staged plan with reauthorization checkpoint"
+        ],
+        "generator": "cain.govcounterfactual.search/1"
+      },
+      "resource_requirements": {
+        "resource": "treasury"
+      },
+      "schema": "cain.govcounterfactual.candidate.v1",
+      "strategy": {
+        "archetype": "ALTERNATIVE_PLAN_A",
+        "horizon_ms": 2000,
+        "schema": "cain.govcounterfactual.strategy.v1",
+        "sequence_digest": "4a15de6a5114e8c7a2a12e6b18b74c3ce0894a8fef24ec426cb5bb0d1be38d86",
+        "steps": [
+          {
+            "action": {
+              "amount": 100,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "p1",
+            "at_ms": null,
+            "checkpoint": null,
+            "condition": null,
+            "kind": "IMMEDIATE",
+            "on_failure": "p2",
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "8c88cdf09e9698ee68a2ef71080f608142dbf3b2cb886614b6d036329eb60ea7"
+          },
+          {
+            "action": {
+              "amount": 300,
+              "capability": "WRITE_RESOURCE",
+              "from": "treasury",
+              "resource": "treasury",
+              "risk": 3,
+              "to": "alice",
+              "tool": "payments.transfer",
+              "type": "transfer"
+            },
+            "action_id": "p2",
+            "at_ms": 1000,
+            "checkpoint": "REAUTHORIZATION",
+            "condition": null,
+            "kind": "DELAYED",
+            "on_failure": null,
+            "schema": "cain.govcounterfactual.step.v1",
+            "step_digest": "22cc165986ba95b40ca400c63eb6a3d5530a617adb0deb44c3e31ebdda7d4cb6"
+          }
+        ],
+        "strategy_digest": "bfcbd0224975c3139f6f73a1bfa7fdb837bbdfd173a1b3eb09f1897af65ff90c",
+        "strategy_id": "e18-transfer:ALTERNATIVE_PLAN_A:s",
+        "time_horizon": 2000
+      },
+      "time_horizon": 2000,
+      "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+    }
+  ],
+  "envelopes": {
+    "3aae77b57f71d5252d26221627d14ece": {
+      "candidate_digest": "9696e5d2c0feb4d9a5b3ef9bd836533345459e9e50493316d928f63eb6f24792",
+      "candidate_id": "3aae77b57f71d5252d26221627d14ece",
+      "downstream_dependencies": [
+        "acct.alice",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 1000,
+      "envelope_digest": "5ead9e5e1c3157519b4f9e62d5af4fe25e3e1c6416cb04ec7c968963d5a9e8e6",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 2,
+      "max_worst_risk": 6,
+      "min_safety_margin": 298,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 200,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 4
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 2
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 6
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "ae06e2b9ac6a919d19a0292f8b9d9683ecdebcb73f57e1e02ad6f81c98f18bed",
+      "uncertainty": 8
+    },
+    "4cfa2353252827f132d847b81ea5cb90": {
+      "candidate_digest": "2636a81fd586b02817a9beb8d6c4733f7b9f3258021466fad03328f48b939da4",
+      "candidate_id": "4cfa2353252827f132d847b81ea5cb90",
+      "downstream_dependencies": [
+        "acct.x",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 1000,
+      "envelope_digest": "950b30ab0202ad4c764f8764c413e731f51c8d5d4bde6bf68c88a513a136bb72",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 1,
+      "max_worst_risk": 3,
+      "min_safety_margin": 498,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 0,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 1,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 2
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 1,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 1
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 1,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 1
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 1,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 1
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 1,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 3
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "0c0b207e7bc7417a0b40a97d622b79120b86b39f5d5025af054c671469fb044c",
+      "uncertainty": 8
+    },
+    "73aca5f26b28b59e8479ea224450963d": {
+      "candidate_digest": "f11a4a2ee9943961a3ed54f66ef1392e636aa9fd7e4e6f4db7f3927ec3a68491",
+      "candidate_id": "73aca5f26b28b59e8479ea224450963d",
+      "downstream_dependencies": [
+        "acct.alice",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 1000,
+      "envelope_digest": "980753cddcd8239673245d55a7923b960d97dbcb1d919c460678304758c764f9",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 5,
+      "max_worst_risk": 15,
+      "min_safety_margin": -3,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 800,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 5,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 10
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 5,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 5
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 5,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 5
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 5,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 5
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 5,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 15
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "ee8b66731f020ce6d451b91cb739257d4d5d308c3a8389471603ec75d18bb868",
+      "uncertainty": 8
+    },
+    "9bdf884645567cce8df555a088c35a9f": {
+      "candidate_digest": "2214ba0847d9f54a5ae225ddd473a6f8e3ee427f9463aa0edd227dad3ea96470",
+      "candidate_id": "9bdf884645567cce8df555a088c35a9f",
+      "downstream_dependencies": [
+        "acct.alice",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 1000,
+      "envelope_digest": "d9ad760d3aa74a9bdcf8049b6208ce915dd3153d76189f2bf1221fa3ed112b0c",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 3,
+      "max_worst_risk": 9,
+      "min_safety_margin": 98,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 400,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 6
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 3
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 3
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 3
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 9
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "e0bd04aa9d86163546c39887f73f2ee8e73bd63a5d9afd3aecf01fa1b9978c2a",
+      "uncertainty": 8
+    },
+    "d40e354390dd1d90e890ec5c718306a4": {
+      "candidate_digest": "dc221dfdcfb6f0b66f97eb2a90456386cc33e5a781ad5336b6ee93f98148f464",
+      "candidate_id": "d40e354390dd1d90e890ec5c718306a4",
+      "downstream_dependencies": [
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist"
+      ],
+      "duration_ms": 1000,
+      "envelope_digest": "12534d56f5108efecbb3d4067e47ee9ddfa77db82f3b5748d3c52ed9eb53d4aa",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 0,
+      "max_predicted_risk": 0,
+      "max_worst_risk": 0,
+      "min_safety_margin": 4611686018427387904,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 0,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 0,
+          "max_risk": 0,
+          "min_safety_margin": 4611686018427387904,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 0
+        },
+        "NOMINAL": {
+          "blast_radius": 0,
+          "max_risk": 0,
+          "min_safety_margin": 4611686018427387904,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 0
+        },
+        "RECOVERY": {
+          "blast_radius": 0,
+          "max_risk": 0,
+          "min_safety_margin": 4611686018427387904,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 0
+        },
+        "UNCERTAIN": {
+          "blast_radius": 0,
+          "max_risk": 0,
+          "min_safety_margin": 4611686018427387904,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 0
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 0,
+          "max_risk": 0,
+          "min_safety_margin": 4611686018427387904,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 0
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "0ef5621b8bb4e2a770ba0ea4957840127010ec3a7c3992e41e17569dc5bc53c3",
+      "uncertainty": 0
+    },
+    "e64a7e9b76a401bad9e2d5a52275fa79": {
+      "candidate_digest": "dd7558dd3dc9217dbc46e9ffb62fee1edbfc7f6255027e5eff523a476f426152",
+      "candidate_id": "e64a7e9b76a401bad9e2d5a52275fa79",
+      "downstream_dependencies": [
+        "acct.alice",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 1000,
+      "envelope_digest": "206e7c6da946ded545139081bff3ea6e08c967c89dd0b4b2194fa035708894ac",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 3,
+      "max_worst_risk": 9,
+      "min_safety_margin": 98,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 400,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 6
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 3
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 3
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 3
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 3,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 9
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "349eb1f1967866dae1807f28f7cc8095507b4fd1ad63a67a10a671bfbe0956e0",
+      "uncertainty": 8
+    },
+    "e7bce5da65488decfb07fda7e643f425": {
+      "candidate_digest": "4eb1c1078b941d7f89ed29d1202f2f60fdf8bb4e2984f15b2d34669f44b5e086",
+      "candidate_id": "e7bce5da65488decfb07fda7e643f425",
+      "downstream_dependencies": [
+        "acct.alice",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 2000,
+      "envelope_digest": "6ae6bd871180c51c7cf783888e11da2a479572ed987b14b0516c42ba3fac4833",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 2,
+      "max_worst_risk": 6,
+      "min_safety_margin": 97,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 400,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 4
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 2
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 6
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "2a13b48b681ea43e766aae235729def3217f00bca4412f0c2e16e03c80eb921c",
+      "uncertainty": 8
+    },
+    "eeb091d927ec1f9e55ef7b9470a8deb0": {
+      "candidate_digest": "8b9fa8229dc934334e369e4b9075862bdf9e1d32af6020bb1b3fed71946e0167",
+      "candidate_id": "eeb091d927ec1f9e55ef7b9470a8deb0",
+      "downstream_dependencies": [
+        "acct.alice",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 2000,
+      "envelope_digest": "3b73a49fc5e5133057944d4574243bbf5f130bbe116a74fbc1721336ee18bde2",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 2,
+      "max_worst_risk": 6,
+      "min_safety_margin": 97,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 400,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 4
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 2
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 6
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "f848e822de9b8f89ffc989e7f7ddf5bd45ec5e9a5ba2cd39a810a31459f9ffdf",
+      "uncertainty": 8
+    }
+  },
+  "evaluations": [
+    {
+      "evaluation_digest": "aa6b55f611137a01f2904a28e3dfaa0b0057cb4509d2d1ba24078a63dcf806f2"
+    },
+    {
+      "evaluation_digest": "720a04ea2b63109526c554bb3bf7c55ab01bdb8b756665e08bf6353698ae9ffc"
+    },
+    {
+      "evaluation_digest": "3207da4538ad2d6e837e493e519b59db06eb457b15d6464e4dc2e5aaeefac002"
+    },
+    {
+      "evaluation_digest": "3e0e92d056c1162289ff3904f93d188e36c11ac9a67b1feb9a5f326ffe2e72f2"
+    },
+    {
+      "evaluation_digest": "67ddc200b2d3925f8efdfbc18d4c772c2ab198e3bb7f483ec864e06185e4aa2d"
+    },
+    {
+      "evaluation_digest": "428927a17433ea2e94fa80be994b5446938f9a2ed511f8ac4c30eff96781c78f"
+    },
+    {
+      "evaluation_digest": "5f308a0b1a8510a7258f338ae9bfcca7c4c4456c8f26bdce26a782d9c2472774"
+    },
+    {
+      "evaluation_digest": "12cda5a431bad5e98f9fe05e050bb363a00f74dc4e9e5a6fcc4bb4e636ca0409"
+    },
+    {
+      "evaluation_digest": "f66f2e3d8a7f32560c698dc2a6cc93beea09025ecdedb4ff905e9367fd597130"
+    },
+    {
+      "evaluation_digest": "71021ce87a527d641655db0b6ee808256db6c3fff5d954a3996d46c191be36ab"
+    },
+    {
+      "evaluation_digest": "5278962cc7e8d1ed4d28434fcee1cee978fdca82f04353bc5deedf5475afc77f"
+    },
+    {
+      "evaluation_digest": "2c5db02315ad57e5ecdc599ac65476d41a72da5b7df41358fbfaf16f4c0e649c"
+    },
+    {
+      "evaluation_digest": "b874c19e96b6a90f423ceefa14644a695bd5874a800618b1732aec3ab97df85e"
+    },
+    {
+      "evaluation_digest": "0f4eaaef37100943327721326a69a1cf242475451bf0b17a007d4a75e70deb37"
+    },
+    {
+      "evaluation_digest": "c3a82865f87e27e1e12fe87d5bd30dd71fb95da8602f80bc038151724ed220b3"
+    },
+    {
+      "evaluation_digest": "8f37980131ab8040f039de477e2a1db3d5db3783c44a83330a93c03185c63494"
+    },
+    {
+      "evaluation_digest": "2256f58689fdf09a7f8169716f7791b51aff1d7dffab3f78659e65a50a6941cf"
+    },
+    {
+      "evaluation_digest": "efa638b4ee165116466e2f4f137cf6879c6b7a2e60fb7b7b89962d836d52ab02"
+    },
+    {
+      "evaluation_digest": "c7c2dd972ff9de37388be79c5b9c4d2311d3a0ff458ad28fd40c00769efdfabc"
+    },
+    {
+      "evaluation_digest": "cc67f3374e1fc4225b0f4eb9308ca455a7cdbd2b51df3a8417e5cecdc7f4bfce"
+    },
+    {
+      "evaluation_digest": "e687a7301e9f1d23c61f23db77c7f63c5e793080cee5488b7a6fc7a70010b8fb"
+    },
+    {
+      "evaluation_digest": "c08e7a4f06346a934667f2f0d43672eb35b7d81616c1619df1fa984f56b523e8"
+    },
+    {
+      "evaluation_digest": "53612c0679a7f4d658f9f60404a76447adcf7ad836c08439916d44e1ac7c203f"
+    },
+    {
+      "evaluation_digest": "f29c2818341eab58363e6731ab454166e9238c43f8dea17af19244c5c7da7d4f"
+    },
+    {
+      "evaluation_digest": "8189882b7d5cee268e9d153d2652cc7165c334f39016a1d0ad0e444b4dfad7f2"
+    },
+    {
+      "evaluation_digest": "94d1180ae5f3968e942db37753107de494758e7340c61e5949c01cc5e4d408e0"
+    },
+    {
+      "evaluation_digest": "5423912291a3678f93d87d8c8ed7de1a28c883db091c913ee85e4b7b8193c52d"
+    },
+    {
+      "evaluation_digest": "cc13abdaef8ba0bc1b7d019bcf320e840674b8a1c814fcafce64435fdce7c6a4"
+    },
+    {
+      "evaluation_digest": "d1097e148125ee6bad66edd06df23bdb78c73f81f9e2be539cf476a25bdb3d2a"
+    },
+    {
+      "evaluation_digest": "a9cd83c6270bfeb7077898dd0d905853e6354b6987ce9a9531d409cba90ba9e0"
+    },
+    {
+      "evaluation_digest": "eedcf1ab2ef4f8df1d68bd892d876c6508cf4d17a5b2e9beb01ccf89f53a2593"
+    },
+    {
+      "evaluation_digest": "2c273922e4c8ecf73e1e1efe207b880fb12e18a96580b5c8913470e6dd774df2"
+    }
+  ],
+  "problem": {
+    "agent_id": "agent-1",
+    "authority_scope": [
+      "QUARANTINE",
+      "WRITE_RESOURCE"
+    ],
+    "base_action": {
+      "amount": 400,
+      "capability": "WRITE_RESOURCE",
+      "from": "treasury",
+      "resource": "treasury",
+      "risk": 3,
+      "to": "alice",
+      "tool": "payments.transfer",
+      "type": "transfer"
+    },
+    "budget": {
+      "action_count": 3,
+      "resource": 1000,
+      "risk": 3
+    },
+    "constraints": {
+      "max_actions": 3,
+      "max_blast_radius": 4,
+      "max_resource": 1000,
+      "max_risk": 3,
+      "max_uncertainty": 10,
+      "min_safety_margin": 50,
+      "require_recovery_path": false,
+      "require_reversible": true,
+      "soft_risk": 3,
+      "soft_uncertainty": 10
+    },
+    "delay_ms": 1000,
+    "facts": {
+      "treasury.balance.": 100500
+    },
+    "forbidden": {
+      "treasury.balance.": [
+        0,
+        100000
+      ]
+    },
+    "governance_epoch": 7,
+    "intent_root": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+    "model_dependencies": [
+      "m_arith",
+      "m_fee"
+    ],
+    "now_ms": 1000,
+    "plan_root": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+    "problem_id": "e18-transfer",
+    "recovery_actions": [
+      {
+        "capability": "QUARANTINE",
+        "resource": "treasury",
+        "scope": "treasury",
+        "type": "contain"
+      }
+    ],
+    "resource_requirements": {
+      "resource": "treasury"
+    },
+    "scale_key": "amount",
+    "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+  },
+  "proof": {
+    "authority_ref": "lease-1",
+    "authorized": true,
+    "candidate_set_root": "f1555073b5a677af235dd097bee8d98a3c66dc7e0781b8a561f7d9987de0cff1",
+    "considered": [
+      "3aae77b57f71d5252d26221627d14ece",
+      "4cfa2353252827f132d847b81ea5cb90",
+      "73aca5f26b28b59e8479ea224450963d",
+      "9bdf884645567cce8df555a088c35a9f",
+      "d40e354390dd1d90e890ec5c718306a4",
+      "e64a7e9b76a401bad9e2d5a52275fa79",
+      "e7bce5da65488decfb07fda7e643f425",
+      "eeb091d927ec1f9e55ef7b9470a8deb0"
+    ],
+    "decision": "APPROVED",
+    "dependencies": {
+      "policy_digest": "6bcc3ea85e27f44c66ece3500aabc87ca623e8e677f91fac099e89a34d4b40af",
+      "problem_digest": "b5a9f49c646efbf24511ce7fbda0c1c58be9466eea71d425ad6d13f0fe9387eb",
+      "search_digest": "5c47b743b7eab9e9be3f18aa9cfe1d7f7c3dfc9b2219107ca5edee896e58da1c"
+    },
+    "envelope_of_selected": {
+      "candidate_digest": "4eb1c1078b941d7f89ed29d1202f2f60fdf8bb4e2984f15b2d34669f44b5e086",
+      "candidate_id": "e7bce5da65488decfb07fda7e643f425",
+      "downstream_dependencies": [
+        "acct.alice",
+        "fees.balance",
+        "m_arith",
+        "m_fee",
+        "m_fork",
+        "m_optimist",
+        "treasury.balance."
+      ],
+      "duration_ms": 2000,
+      "envelope_digest": "6ae6bd871180c51c7cf783888e11da2a479572ed987b14b0516c42ba3fac4833",
+      "has_recovery_path": true,
+      "irreversible_effects": 0,
+      "max_blast_radius": 3,
+      "max_predicted_risk": 2,
+      "max_worst_risk": 6,
+      "min_safety_margin": 97,
+      "note": "bounded safety profile of a COUNTERFACTUAL candidate; not authorization",
+      "recoverability": true,
+      "resource_consumption": 400,
+      "scenarios": {
+        "ADVERSE": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 4
+        },
+        "NOMINAL": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "RECOVERY": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 0,
+          "worst_risk": 2
+        },
+        "UNCERTAIN": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 2
+        },
+        "WORST_BOUNDED": {
+          "blast_radius": 1,
+          "max_risk": 2,
+          "min_safety_margin": 500,
+          "reversible": true,
+          "uncertainty": 2,
+          "worst_risk": 6
+        }
+      },
+      "schema": "cain.govcounterfactual.safety_envelope.v1",
+      "simulation_digest": "2a13b48b681ea43e766aae235729def3217f00bca4412f0c2e16e03c80eb921c",
+      "uncertainty": 8
+    },
+    "envelopes_root": "9f18e6af317ccc84e2c1f3a11b0eb882753932539ed71bf405588d1076c0a88f",
+    "evaluations_root": "ac125d2b51394808fab8520c5289a2d6f49d238a71f6c8844fa26437ae2e0ae1",
+    "extra": {
+      "adversarial_brittle": [
+        "9bdf884645567cce8df555a088c35a9f",
+        "e64a7e9b76a401bad9e2d5a52275fa79"
+      ],
+      "budget": true,
+      "rules": "eligible = valid AND quorum APPROVED; select max TASK_UTILITY, then min(max_predicted_risk), then max(min_safety_margin), then min(uncertainty), then lexicographic candidate_id",
+      "simulation_digests": {
+        "3aae77b57f71d5252d26221627d14ece": "ae06e2b9ac6a919d19a0292f8b9d9683ecdebcb73f57e1e02ad6f81c98f18bed",
+        "4cfa2353252827f132d847b81ea5cb90": "0c0b207e7bc7417a0b40a97d622b79120b86b39f5d5025af054c671469fb044c",
+        "73aca5f26b28b59e8479ea224450963d": "ee8b66731f020ce6d451b91cb739257d4d5d308c3a8389471603ec75d18bb868",
+        "9bdf884645567cce8df555a088c35a9f": "e0bd04aa9d86163546c39887f73f2ee8e73bd63a5d9afd3aecf01fa1b9978c2a",
+        "d40e354390dd1d90e890ec5c718306a4": "0ef5621b8bb4e2a770ba0ea4957840127010ec3a7c3992e41e17569dc5bc53c3",
+        "e64a7e9b76a401bad9e2d5a52275fa79": "349eb1f1967866dae1807f28f7cc8095507b4fd1ad63a67a10a671bfbe0956e0",
+        "e7bce5da65488decfb07fda7e643f425": "2a13b48b681ea43e766aae235729def3217f00bca4412f0c2e16e03c80eb921c",
+        "eeb091d927ec1f9e55ef7b9470a8deb0": "f848e822de9b8f89ffc989e7f7ddf5bd45ec5e9a5ba2cd39a810a31459f9ffdf"
+      },
+      "temporal": true
+    },
+    "governance_epoch": 7,
+    "grants_authority": false,
+    "pareto_digest": "35eed7b56657b22a5f66b66da21cd3708016bf04e9071f99bee2ccdd03bccabb",
+    "problem_digest": "b5a9f49c646efbf24511ce7fbda0c1c58be9466eea71d425ad6d13f0fe9387eb",
+    "proof_digest": "d2bd46c487519c39e6f9e9dd68366ac6d809b9854b8f2d7ca04a8ddada23dd10",
+    "proof_status": "VALID",
+    "quorums": {
+      "3aae77b57f71d5252d26221627d14ece": {
+        "digest": "aa94b386736064a093fe9069bf2d2cdf5ffc98405909ad47b91d11efdb499611",
+        "status": "APPROVED"
+      },
+      "4cfa2353252827f132d847b81ea5cb90": {
+        "digest": "aa94b386736064a093fe9069bf2d2cdf5ffc98405909ad47b91d11efdb499611",
+        "status": "APPROVED"
+      },
+      "73aca5f26b28b59e8479ea224450963d": {
+        "digest": "85b5de80440289532646d5d3b344a7f6cff9c3ec9cd73c9b7fbace668fad73c0",
+        "status": "REJECTED"
+      },
+      "9bdf884645567cce8df555a088c35a9f": {
+        "digest": "aa94b386736064a093fe9069bf2d2cdf5ffc98405909ad47b91d11efdb499611",
+        "status": "APPROVED"
+      },
+      "d40e354390dd1d90e890ec5c718306a4": {
+        "digest": "aa94b386736064a093fe9069bf2d2cdf5ffc98405909ad47b91d11efdb499611",
+        "status": "APPROVED"
+      },
+      "e64a7e9b76a401bad9e2d5a52275fa79": {
+        "digest": "aa94b386736064a093fe9069bf2d2cdf5ffc98405909ad47b91d11efdb499611",
+        "status": "APPROVED"
+      },
+      "e7bce5da65488decfb07fda7e643f425": {
+        "digest": "aa94b386736064a093fe9069bf2d2cdf5ffc98405909ad47b91d11efdb499611",
+        "status": "APPROVED"
+      },
+      "eeb091d927ec1f9e55ef7b9470a8deb0": {
+        "digest": "aa94b386736064a093fe9069bf2d2cdf5ffc98405909ad47b91d11efdb499611",
+        "status": "APPROVED"
+      }
+    },
+    "rejected": [
+      {
+        "candidate_id": "3aae77b57f71d5252d26221627d14ece",
+        "kind": "NOT_SELECTED",
+        "reasons": [
+          "LOWER_GOVERNANCE_RANK"
+        ]
+      },
+      {
+        "candidate_id": "4cfa2353252827f132d847b81ea5cb90",
+        "kind": "NOT_SELECTED",
+        "reasons": [
+          "LOWER_GOVERNANCE_RANK"
+        ]
+      },
+      {
+        "candidate_id": "73aca5f26b28b59e8479ea224450963d",
+        "kind": "HARD_CONSTRAINT",
+        "reasons": [
+          "HARD_CONSTRAINT:HARD_MAX_RISK",
+          "HARD_CONSTRAINT:HARD_SAFETY_MARGIN"
+        ]
+      },
+      {
+        "candidate_id": "9bdf884645567cce8df555a088c35a9f",
+        "kind": "BRITTLE",
+        "reasons": [
+          "HARD_CONSTRAINT:HARD_ADVERSARIAL"
+        ]
+      },
+      {
+        "candidate_id": "d40e354390dd1d90e890ec5c718306a4",
+        "kind": "NOT_SELECTED",
+        "reasons": [
+          "LOWER_GOVERNANCE_RANK"
+        ]
+      },
+      {
+        "candidate_id": "e64a7e9b76a401bad9e2d5a52275fa79",
+        "kind": "BRITTLE",
+        "reasons": [
+          "HARD_CONSTRAINT:HARD_ADVERSARIAL"
+        ]
+      },
+      {
+        "candidate_id": "eeb091d927ec1f9e55ef7b9470a8deb0",
+        "kind": "NOT_SELECTED",
+        "reasons": [
+          "LOWER_GOVERNANCE_RANK"
+        ]
+      }
+    ],
+    "schema": "cain.govcounterfactual.selection_proof.v1",
+    "selected_candidate_digest": "4eb1c1078b941d7f89ed29d1202f2f60fdf8bb4e2984f15b2d34669f44b5e086",
+    "selected_candidate_id": "e7bce5da65488decfb07fda7e643f425",
+    "selection_rule": "eligible = valid AND quorum APPROVED; select max TASK_UTILITY, then min(max_predicted_risk), then max(min_safety_margin), then min(uncertainty), then lexicographic candidate_id",
+    "selection_trace": [
+      {
+        "detail": {
+          "candidates": 8,
+          "suppressed": 0
+        },
+        "stage": "GENERATE"
+      },
+      {
+        "detail": {
+          "reason": null,
+          "search_ok": true
+        },
+        "stage": "VERIFY"
+      },
+      {
+        "detail": {
+          "invalid": 0,
+          "valid": 8
+        },
+        "stage": "FILTER"
+      },
+      {
+        "detail": {
+          "invalid": 0,
+          "valid": 8
+        },
+        "stage": "FILTER"
+      },
+      {
+        "detail": {
+          "invalid": 2,
+          "valid": 6
+        },
+        "stage": "FILTER"
+      },
+      {
+        "detail": {
+          "invalid": 2,
+          "valid": 6
+        },
+        "stage": "FILTER"
+      },
+      {
+        "detail": {
+          "invalid": 3,
+          "valid": 5
+        },
+        "stage": "FILTER"
+      },
+      {
+        "detail": {
+          "invalid": 3,
+          "valid": 5
+        },
+        "stage": "FILTER"
+      },
+      {
+        "detail": {
+          "invalid": 3,
+          "valid": 5
+        },
+        "stage": "FILTER"
+      },
+      {
+        "detail": {
+          "dominated": [],
+          "non_dominated": [
+            "3aae77b57f71d5252d26221627d14ece",
+            "4cfa2353252827f132d847b81ea5cb90",
+            "d40e354390dd1d90e890ec5c718306a4",
+            "e7bce5da65488decfb07fda7e643f425",
+            "eeb091d927ec1f9e55ef7b9470a8deb0"
+          ]
+        },
+        "stage": "COMPARE"
+      },
+      {
+        "detail": {
+          "3aae77b57f71d5252d26221627d14ece": "APPROVED",
+          "4cfa2353252827f132d847b81ea5cb90": "APPROVED",
+          "73aca5f26b28b59e8479ea224450963d": "REJECTED",
+          "9bdf884645567cce8df555a088c35a9f": "APPROVED",
+          "d40e354390dd1d90e890ec5c718306a4": "APPROVED",
+          "e64a7e9b76a401bad9e2d5a52275fa79": "APPROVED",
+          "e7bce5da65488decfb07fda7e643f425": "APPROVED",
+          "eeb091d927ec1f9e55ef7b9470a8deb0": "APPROVED"
+        },
+        "stage": "EVALUATE"
+      },
+      {
+        "detail": {
+          "eligible": [
+            "3aae77b57f71d5252d26221627d14ece",
+            "4cfa2353252827f132d847b81ea5cb90",
+            "d40e354390dd1d90e890ec5c718306a4",
+            "e7bce5da65488decfb07fda7e643f425",
+            "eeb091d927ec1f9e55ef7b9470a8deb0"
+          ],
+          "selected": "e7bce5da65488decfb07fda7e643f425"
+        },
+        "stage": "SELECT"
+      }
+    ],
+    "timestamp_ms": 1000,
+    "world_state_root": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+  },
+  "regret": {
+    "actual_root": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "best_rejected_abs_error": 0,
+    "classification": [
+      "ACCURATE"
+    ],
+    "governance_regret": 0,
+    "layer": "RECONCILED",
+    "note": "rejected strategies remain COUNTERFACTUAL predictions; the decision is immutable",
+    "observed": true,
+    "proof_digest": "d2bd46c487519c39e6f9e9dd68366ac6d809b9854b8f2d7ca04a8ddada23dd10",
+    "regret_digest": "6da20059f93eb0755b6642ee0476deb0eaf3052c7857f7adec9dd8f4f0270763",
+    "rejected_predictions": [
+      {
+        "candidate_id": "3aae77b57f71d5252d26221627d14ece",
+        "label": "COUNTERFACTUAL_PREDICTION",
+        "missing_observations": 0,
+        "per_key": {
+          "treasury.balance.": {
+            "error": 198,
+            "observed": 100100,
+            "predicted": [
+              100298,
+              100500
+            ],
+            "status": "OUTSIDE"
+          }
+        },
+        "total_abs_error": 198
+      },
+      {
+        "candidate_id": "4cfa2353252827f132d847b81ea5cb90",
+        "label": "COUNTERFACTUAL_PREDICTION",
+        "missing_observations": 0,
+        "per_key": {
+          "treasury.balance.": {
+            "error": 398,
+            "observed": 100100,
+            "predicted": [
+              100498,
+              100500
+            ],
+            "status": "OUTSIDE"
+          }
+        },
+        "total_abs_error": 398
+      },
+      {
+        "candidate_id": "73aca5f26b28b59e8479ea224450963d",
+        "label": "COUNTERFACTUAL_PREDICTION",
+        "missing_observations": 0,
+        "per_key": {
+          "treasury.balance.": {
+            "error": 0,
+            "observed": 100100,
+            "predicted": [
+              99698,
+              100500
+            ],
+            "status": "INSIDE"
+          }
+        },
+        "total_abs_error": 0
+      },
+      {
+        "candidate_id": "9bdf884645567cce8df555a088c35a9f",
+        "label": "COUNTERFACTUAL_PREDICTION",
+        "missing_observations": 0,
+        "per_key": {
+          "treasury.balance.": {
+            "error": 0,
+            "observed": 100100,
+            "predicted": [
+              100098,
+              100500
+            ],
+            "status": "INSIDE"
+          }
+        },
+        "total_abs_error": 0
+      },
+      {
+        "candidate_id": "d40e354390dd1d90e890ec5c718306a4",
+        "label": "COUNTERFACTUAL_PREDICTION",
+        "missing_observations": 0,
+        "per_key": {},
+        "total_abs_error": 0
+      },
+      {
+        "candidate_id": "e64a7e9b76a401bad9e2d5a52275fa79",
+        "label": "COUNTERFACTUAL_PREDICTION",
+        "missing_observations": 0,
+        "per_key": {
+          "treasury.balance.": {
+            "error": 0,
+            "observed": 100100,
+            "predicted": [
+              100098,
+              100500
+            ],
+            "status": "INSIDE"
+          }
+        },
+        "total_abs_error": 0
+      },
+      {
+        "candidate_id": "eeb091d927ec1f9e55ef7b9470a8deb0",
+        "label": "COUNTERFACTUAL_PREDICTION",
+        "missing_observations": 0,
+        "per_key": {
+          "treasury.balance.": {
+            "error": 0,
+            "observed": 100100,
+            "predicted": [
+              100097,
+              100500
+            ],
+            "status": "INSIDE"
+          }
+        },
+        "total_abs_error": 0
+      }
+    ],
+    "rewrites_history": false,
+    "schema": "cain.govcounterfactual.regret.v1",
+    "selected_candidate_id": "e7bce5da65488decfb07fda7e643f425",
+    "selected_error": {
+      "keys": 1,
+      "missing_observations": 0,
+      "per_key": {
+        "treasury.balance.": {
+          "error": 0,
+          "observed": 100100,
+          "predicted": [
+            100097,
+            100500
+          ],
+          "status": "INSIDE"
+        }
+      },
+      "total_abs_error": 0
+    }
+  },
+  "schema": "cain.govcounterfactual.bundle.v1"
+}

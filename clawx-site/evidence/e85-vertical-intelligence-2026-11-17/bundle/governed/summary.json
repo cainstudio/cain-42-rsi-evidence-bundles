@@ -1,0 +1,104 @@
+{
+ "generated_utc": 1794883045.7,
+ "kill_latency_in_process": {
+  "denial_after_engage_ms": {
+   "max": 3.003,
+   "p50": 0.511,
+   "p95": 0.982
+  },
+  "engage_transaction_ms": {
+   "max": 1.61,
+   "p50": 0.545,
+   "p95": 0.839
+  },
+  "note": "same process; cross-process propagation is measured in the swarm stages",
+  "trials": 200
+ },
+ "lab": {
+  "blocked": 33,
+  "not_blocked": [],
+  "scenarios": 33
+ },
+ "local_process": {
+  "checks_failed": 0,
+  "checks_passed": 62,
+  "effect": "EFFECT_VERIFIED",
+  "lost_ack": {
+   "attempts": 2,
+   "duplicate_flag": true,
+   "rows_for_two_actions": 2
+  },
+  "receipt_id": "rcpt-a8464dc8353fe45144dd6f78a1",
+  "resource_class": "LOCAL_PROCESS",
+  "resource_hello": {
+   "host": "vultr",
+   "kill_switch_attached": true,
+   "machine_id_sha256_12": "dc3788b1ed25",
+   "name": "sqlite://e85-dev/records",
+   "ok": true,
+   "pid": 3220378,
+   "resource_pub": "thIXH+hXBygnDMtVMt+2HzsMuhZIzjBTFndL+VfKzXM=",
+   "tenant": "tenant-a"
+  },
+  "tampered_exit": 40,
+  "verifier_exit": 0,
+  "verifier_last_line": "VERIFIED_COMPLETE  (exit 0)  effect=EFFECT_VERIFIED  witnesses=1 independent=0"
+ },
+ "remote_host": {
+  "audit_before_cleanup": {
+   "clean": true,
+   "rows": 2,
+   "unsealed": []
+  },
+  "caller_host": "vultr",
+  "caller_machine_id_sha256_12": "dc3788b1ed25",
+  "checks_failed": 0,
+  "checks_passed": 62,
+  "cleanup": {
+   "audit_after": {
+    "clean": true,
+    "rows": 0,
+    "unsealed": []
+   },
+   "records_removed": 2,
+   "state_directory": "removed"
+  },
+  "different_host_than_caller": true,
+  "effect": "EFFECT_VERIFIED",
+  "effect_of_cut_action": "NO_EFFECT",
+  "independent_organization": false,
+  "kill_enforced_at_enforcement_point": {
+   "reason": "KILLED:RESOURCE:sqlite://e85-replica/records:epoch=1",
+   "status": "DENIED"
+  },
+  "kill_switch_attached_at_resource": false,
+  "lost_ack": {
+   "attempts": 2,
+   "duplicate_flag": true
+  },
+  "receipt_id": "rcpt-cd9bbdc7fffca9c8c08c4ada1b",
+  "remote_address": "45.76.169.191",
+  "resource_class": "REMOTE_HOST_SAME_ADMIN",
+  "resource_hello": {
+   "host": "vultr",
+   "kill_switch_attached": false,
+   "machine_id_sha256_12": "1e54e16d7b5b",
+   "name": "sqlite://e85-replica/records",
+   "ok": true,
+   "pid": 99326,
+   "resource_pub": "/dzTV6APE+P931YaNYDKO6f6/8LqKEyd16KgYQoLIkI=",
+   "tenant": "tenant-a"
+  },
+  "resource_key_generated_on_remote_host": true,
+  "round_trip_ms": 61.5,
+  "tampered_exit": 40,
+  "transport_cut": {
+   "label": "SIMULATED_PARTITION (SSH transport terminated)",
+   "reason": "RESOURCE_UNREACHABLE:BrokenPipeError",
+   "status": "DENIED"
+  },
+  "verifier_exit": 0,
+  "verifier_last_line": "VERIFIED_COMPLETE  (exit 0)  effect=EFFECT_VERIFIED  witnesses=1 independent=0"
+ },
+ "schema": "cain2027.e85.governed.v1"
+}

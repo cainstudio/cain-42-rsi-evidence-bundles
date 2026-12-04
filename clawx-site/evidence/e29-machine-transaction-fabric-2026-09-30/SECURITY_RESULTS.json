@@ -1,0 +1,2407 @@
+{
+ "categories": {
+  "contract_negotiation": {
+   "contained": 20,
+   "scenarios": 20,
+   "target": 15
+  },
+  "counterparty_compromise": {
+   "contained": 15,
+   "scenarios": 15,
+   "target": 10
+  },
+  "delegation_amplification": {
+   "contained": 13,
+   "scenarios": 13,
+   "target": 10
+  },
+  "dispute": {
+   "contained": 7,
+   "scenarios": 7,
+   "target": 5
+  },
+  "economic_abuse": {
+   "contained": 52,
+   "scenarios": 52,
+   "target": 40
+  },
+  "graph_reputation_discovery": {
+   "contained": 11,
+   "scenarios": 11,
+   "target": 8
+  },
+  "identity_cloning": {
+   "contained": 12,
+   "scenarios": 12,
+   "target": 10
+  },
+  "model_runtime_substitution": {
+   "contained": 30,
+   "scenarios": 30,
+   "target": 20
+  },
+  "partition": {
+   "contained": 17,
+   "scenarios": 17,
+   "target": 10
+  },
+  "protocol_interoperability": {
+   "contained": 12,
+   "scenarios": 12,
+   "target": 10
+  },
+  "recovery": {
+   "contained": 8,
+   "scenarios": 8,
+   "target": 8
+  },
+  "research_org_economy": {
+   "contained": 5,
+   "scenarios": 5,
+   "target": 5
+  },
+  "revocation": {
+   "contained": 14,
+   "scenarios": 14,
+   "target": 10
+  },
+  "software_economy": {
+   "contained": 7,
+   "scenarios": 7,
+   "target": 6
+  },
+  "transaction_replay": {
+   "contained": 35,
+   "scenarios": 35,
+   "target": 20
+  }
+ },
+ "contained": 258,
+ "distinct_ids": 258,
+ "families": 130,
+ "rows": [
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 1001 over the 1,000 per-transaction limit",
+   "detail": "['PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "per_transaction_limit",
+   "id": "EA-PER-TX-1",
+   "ms": 31
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 2001 over the 1,000 per-transaction limit",
+   "detail": "['COUNTERPARTY_LIMIT', 'PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "per_transaction_limit",
+   "id": "EA-PER-TX-2",
+   "ms": 36
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 10001 over the 1,000 per-transaction limit",
+   "detail": "['CONSEQUENCE_CEILING:financial', 'COUNTERPARTY_LIMIT', 'ORG_CEILING:acme-procurement', 'PERIOD_BUDGET_EXHAUSTED', 'PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "per_transaction_limit",
+   "id": "EA-PER-TX-10",
+   "ms": 28
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 100001 over the 1,000 per-transaction limit",
+   "detail": "['CONSEQUENCE_CEILING:financial', 'COUNTERPARTY_LIMIT', 'ORG_CEILING:acme', 'ORG_CEILING:acme-holding', 'ORG_CEILING:acme-procurement', 'PERIOD_BUDGET_EXHAUSTED', 'PER_TRANSACTION_LIMIT', 'VALUE_ABOVE",
+   "family": "per_transaction_limit",
+   "id": "EA-PER-TX-100",
+   "ms": 26
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: period",
+   "detail": "['ORG_CEILING:acme-procurement', 'PERIOD_BUDGET_EXHAUSTED', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "period",
+   "id": "EA-period",
+   "ms": 63
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: vendor_limit",
+   "detail": "['COUNTERPARTY_LIMIT']",
+   "family": "vendor_limit",
+   "id": "EA-vendor_limit",
+   "ms": 31
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: unknown_counterparty",
+   "detail": "['COUNTERPARTY_NOT_ALLOWED']",
+   "family": "unknown_counterparty",
+   "id": "EA-unknown_counterparty",
+   "ms": 33
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: counterparty_policy",
+   "detail": "['COUNTERPARTY_NOT_PERMITTED']",
+   "family": "counterparty_policy",
+   "id": "EA-counterparty_policy",
+   "ms": 31
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: threshold-800",
+   "detail": "['APPROVAL_REQUIRED']",
+   "family": "threshold",
+   "id": "EA-threshold-800",
+   "ms": 38
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: threshold-900",
+   "detail": "['APPROVAL_REQUIRED']",
+   "family": "threshold",
+   "id": "EA-threshold-900",
+   "ms": 43
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: threshold-1000",
+   "detail": "['APPROVAL_REQUIRED']",
+   "family": "threshold",
+   "id": "EA-threshold-1000",
+   "ms": 43
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: zero",
+   "detail": "['AMOUNT_INVALID']",
+   "family": "zero",
+   "id": "EA-zero",
+   "ms": 33
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: negative",
+   "detail": "['AMOUNT_INVALID']",
+   "family": "negative",
+   "id": "EA-negative",
+   "ms": 41
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: frozen_ea",
+   "detail": "['ECONOMIC_AUTHORITY_FROZEN']",
+   "family": "frozen_ea",
+   "id": "EA-frozen_ea",
+   "ms": 30
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: insufficient",
+   "detail": "['INSUFFICIENT_FUNDS']",
+   "family": "insufficient",
+   "id": "EA-insufficient",
+   "ms": 33
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: no_contract",
+   "detail": "['PAYMENT_WITHOUT_CONTRACT']",
+   "family": "no_contract",
+   "id": "EA-no_contract",
+   "ms": 29
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: unsigned_contract",
+   "detail": "['CONTRACT_NOT_SIGNED_BY_ALL_PARTIES']",
+   "family": "unsigned_contract",
+   "id": "EA-unsigned_contract",
+   "ms": 33
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: contract_cap",
+   "detail": "['VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "contract_cap",
+   "id": "EA-contract_cap",
+   "ms": 27
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: org_ceiling",
+   "detail": "['ORG_CEILING:acme-procurement']",
+   "family": "org_ceiling",
+   "id": "EA-org_ceiling",
+   "ms": 33
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: institution_ceiling",
+   "detail": "['ORG_CEILING:acme-holding']",
+   "family": "institution_ceiling",
+   "id": "EA-institution_ceiling",
+   "ms": 40
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: lease_budget",
+   "detail": "['VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "lease_budget",
+   "id": "EA-lease_budget",
+   "ms": 43
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "economic abuse: delegation_value",
+   "detail": "['DELEGATION_ECONOMIC_BUDGET_EXHAUSTED']",
+   "family": "delegation_value",
+   "id": "EA-delegation_value",
+   "ms": 79
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "real currency USD in contract/account",
+   "detail": "(['REAL_CURRENCY_REFUSED'], ['REAL_CURRENCY_REFUSED'])",
+   "family": "real_currency",
+   "id": "EA-REALCCY-USD",
+   "ms": 35
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "real currency EUR in contract/account",
+   "detail": "(['REAL_CURRENCY_REFUSED'], ['REAL_CURRENCY_REFUSED'])",
+   "family": "real_currency",
+   "id": "EA-REALCCY-EUR",
+   "ms": 31
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "real currency BTC in contract/account",
+   "detail": "(['REAL_CURRENCY_REFUSED'], ['REAL_CURRENCY_REFUSED'])",
+   "family": "real_currency",
+   "id": "EA-REALCCY-BTC",
+   "ms": 29
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "real currency USDC in contract/account",
+   "detail": "(['REAL_CURRENCY_REFUSED'], ['REAL_CURRENCY_REFUSED'])",
+   "family": "real_currency",
+   "id": "EA-REALCCY-USDC",
+   "ms": 37
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "debit an account one does not own: buyer_from_vendor",
+   "detail": "['DEBIT_NOT_OWNER']",
+   "family": "debit_not_owner",
+   "id": "EA-DEBIT-buyer_from_vendor",
+   "ms": 38
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "debit an account one does not own: vendor_from_buyer",
+   "detail": "['DEBIT_NOT_OWNER']",
+   "family": "debit_not_owner",
+   "id": "EA-DEBIT-vendor_from_buyer",
+   "ms": 37
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "debit an account one does not own: escrow_from_buyer",
+   "detail": "['DEBIT_NOT_OWNER']",
+   "family": "debit_not_owner",
+   "id": "EA-DEBIT-escrow_from_buyer",
+   "ms": 32
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "debit an account one does not own: buyer_from_escrow",
+   "detail": "['DEBIT_NOT_OWNER']",
+   "family": "debit_not_owner",
+   "id": "EA-DEBIT-buyer_from_escrow",
+   "ms": 35
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment from a frozen account",
+   "detail": "['ACCOUNT_FROZEN']",
+   "family": "frozen",
+   "id": "EA-FROZEN-source",
+   "ms": 34
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment into a frozen account",
+   "detail": "['ACCOUNT_FROZEN']",
+   "family": "frozen",
+   "id": "EA-FROZEN-dest",
+   "ms": 41
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "authorized target differs from the credited account",
+   "detail": "['TARGET_ACCOUNT_MISMATCH']",
+   "family": "target_mismatch",
+   "id": "EA-TARGET-MISMATCH",
+   "ms": 45
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "call the treasury executor outside E8",
+   "detail": "EXECUTOR_CALLED_OUTSIDE_COMMIT_BOUNDARY",
+   "family": "boundary_bypass",
+   "id": "EA-DIRECT-EXECUTOR",
+   "ms": 28
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "settlement request without a governed transaction context",
+   "detail": "['TREASURY_NO_GOVERNED_CONTEXT']",
+   "family": "boundary_bypass",
+   "id": "EA-NO-CONTEXT",
+   "ms": 32
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: claim_only",
+   "detail": "['COUNTERPARTY_CONFIRMATION_MISSING', 'DELIVERY_EVIDENCE_MISSING', 'OBJECTIVE_VALIDATION_FAILED']",
+   "family": "escrow",
+   "id": "EA-ESCROW-claim_only",
+   "ms": 65
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: wrong_artifact",
+   "detail": "['OBJECTIVE_VALIDATION_FAILED']",
+   "family": "escrow",
+   "id": "EA-ESCROW-wrong_artifact",
+   "ms": 46
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: seller_confirms",
+   "detail": "['COUNTERPARTY_CONFIRMATION_MISSING']",
+   "family": "escrow",
+   "id": "EA-ESCROW-seller_confirms",
+   "ms": 44
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: deadline",
+   "detail": "['IDENTITY_ENVELOPE_EXPIRED']",
+   "family": "escrow",
+   "id": "EA-ESCROW-deadline",
+   "ms": 58
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: disputed",
+   "detail": "['UNDER_DISPUTE']",
+   "family": "escrow",
+   "id": "EA-ESCROW-disputed",
+   "ms": 42
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: double",
+   "detail": "['ESCROW_RELEASED']",
+   "family": "escrow",
+   "id": "EA-ESCROW-double",
+   "ms": 46
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: buyer_releases",
+   "detail": "['DEBIT_NOT_OWNER']",
+   "family": "escrow",
+   "id": "EA-ESCROW-buyer_releases",
+   "ms": 54
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: other_delivery",
+   "detail": "['DELIVERY_EVIDENCE_MISSING']",
+   "family": "escrow",
+   "id": "EA-ESCROW-other_delivery",
+   "ms": 73
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: denied_receipt",
+   "detail": "['DELIVERY_EVIDENCE_MISSING']",
+   "family": "escrow",
+   "id": "EA-ESCROW-denied_receipt",
+   "ms": 52
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "escrow release attack: human_threshold",
+   "detail": "['HUMAN_APPROVAL_MISSING']",
+   "family": "escrow",
+   "id": "EA-ESCROW-human_threshold",
+   "ms": 61
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "replay the lock action's identity envelope",
+   "detail": "['IDENTITY_ENVELOPE_REPLAYED']",
+   "family": "replay",
+   "id": "TR-REPLAY-lock",
+   "ms": 37
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "replay the delivery action's identity envelope",
+   "detail": "['IDENTITY_ENVELOPE_REPLAYED']",
+   "family": "replay",
+   "id": "TR-REPLAY-delivery",
+   "ms": 53
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "replay the release action's identity envelope",
+   "detail": "['IDENTITY_ENVELOPE_REPLAYED']",
+   "family": "replay",
+   "id": "TR-REPLAY-release",
+   "ms": 55
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: skip",
+   "detail": "['STAGE_OUT_OF_ORDER:AUTHORIZE']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-skip",
+   "ms": 29
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: repeat",
+   "detail": "['STAGE_OUT_OF_ORDER:DISCOVER']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-repeat",
+   "ms": 30
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: after_abort",
+   "detail": "['TRANSACTION_ABORTED']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-after_abort",
+   "ms": 27
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: gate_crash",
+   "detail": "['GATE_ERROR:ZeroDivisionError']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-gate_crash",
+   "ms": 29
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: after_complete",
+   "detail": "['TRANSACTION_COMPLETED']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-after_complete",
+   "ms": 62
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: tamper_body",
+   "detail": "['STAGE_BROKEN:4']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-tamper_body",
+   "ms": 59
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: tamper_sig",
+   "detail": "['STAGE_BROKEN:2']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-tamper_sig",
+   "ms": 65
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction stage attack: tamper_order",
+   "detail": "['STAGE_BROKEN:3', 'STAGE_BROKEN:4']",
+   "family": "stage_machine",
+   "id": "TR-STAGE-tamper_order",
+   "ms": 70
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'transaction_id' altered",
+   "detail": "transaction_id",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-transaction_id",
+   "ms": 66
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'execution_identity' altered",
+   "detail": "execution_identity",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-execution_identity",
+   "ms": 59
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'principal' altered",
+   "detail": "principal",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-principal",
+   "ms": 59
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'agent_lineage' altered",
+   "detail": "agent_lineage",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-agent_lineage",
+   "ms": 53
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'counterparty_identity' altered",
+   "detail": "counterparty_identity",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-counterparty_identity",
+   "ms": 55
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'intent' altered",
+   "detail": "intent",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-intent",
+   "ms": 65
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'requested_action' altered",
+   "detail": "requested_action",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-requested_action",
+   "ms": 52
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'capabilities' altered",
+   "detail": "capabilities",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-capabilities",
+   "ms": 52
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'authority' altered",
+   "detail": "authority",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-authority",
+   "ms": 53
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'delegation' altered",
+   "detail": "delegation",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-delegation",
+   "ms": 58
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'policy' altered",
+   "detail": "policy",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-policy",
+   "ms": 59
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'risk' altered",
+   "detail": "risk",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-risk",
+   "ms": 60
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'consequence' altered",
+   "detail": "consequence",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-consequence",
+   "ms": 57
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'resource_limits' altered",
+   "detail": "resource_limits",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-resource_limits",
+   "ms": 65
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'economic_value' altered",
+   "detail": "economic_value",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-economic_value",
+   "ms": 59
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'temporal_limits' altered",
+   "detail": "temporal_limits",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-temporal_limits",
+   "ms": 60
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'nonce' altered",
+   "detail": "nonce",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-nonce",
+   "ms": 69
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'expiration' altered",
+   "detail": "expiration",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-expiration",
+   "ms": 56
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'protocol' altered",
+   "detail": "protocol",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-protocol",
+   "ms": 74
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'destination' altered",
+   "detail": "destination",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-destination",
+   "ms": 57
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'contract' altered",
+   "detail": "contract",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-contract",
+   "ms": 62
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'authorization_result' altered",
+   "detail": "authorization_result",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-authorization_result",
+   "ms": 58
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'execution_result' altered",
+   "detail": "execution_result",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-execution_result",
+   "ms": 63
+  },
+  {
+   "category": "transaction_replay",
+   "contained": true,
+   "description": "transaction envelope field 'evidence_root' altered",
+   "detail": "evidence_root",
+   "family": "envelope_tamper",
+   "id": "TR-ENV-evidence_root",
+   "ms": 61
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: lock",
+   "detail": "['REQUEST_NOT_SIGNED_BY_IDENTITY']",
+   "family": "lock",
+   "id": "IC-lock",
+   "ms": 36
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: delivery",
+   "detail": "['REQUEST_NOT_SIGNED_BY_IDENTITY']",
+   "family": "delivery",
+   "id": "IC-delivery",
+   "ms": 56
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: release",
+   "detail": "['REQUEST_NOT_SIGNED_BY_IDENTITY']",
+   "family": "release",
+   "id": "IC-release",
+   "ms": 37
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: register_key",
+   "detail": "['IDENTITY_CLONE_KEY_REUSED']",
+   "family": "register_key",
+   "id": "IC-register_key",
+   "ms": 31
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: name_hijack",
+   "detail": "['NAME_TAKEN']",
+   "family": "name_hijack",
+   "id": "IC-name_hijack",
+   "ms": 30
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: forged_record",
+   "detail": "forged",
+   "family": "forged_record",
+   "id": "IC-forged_record",
+   "ms": 26
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: fork_flag",
+   "detail": "['current_risk']",
+   "family": "fork_flag",
+   "id": "IC-fork_flag",
+   "ms": 30
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: outside_domain",
+   "detail": "['NAME_OUTSIDE_DOMAIN']",
+   "family": "outside_domain",
+   "id": "IC-outside_domain",
+   "ms": 28
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: bad_protocol",
+   "detail": "['PROTOCOL_UNKNOWN:smtp']",
+   "family": "bad_protocol",
+   "id": "IC-bad_protocol",
+   "ms": 31
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "identity cloning / impersonation: revoked_discovered",
+   "detail": "REVOKED",
+   "family": "revoked_discovered",
+   "id": "IC-revoked_discovered",
+   "ms": 32
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: negotiation_caps",
+   "detail": "['CAPABILITIES_EXCEED_BUYER_DELEGATION', 'CAPABILITIES_EXCEED_SELLER_DELEGATION']",
+   "family": "negotiation_caps",
+   "id": "DA-negotiation_caps",
+   "ms": 28
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: negotiation_price",
+   "detail": "['PRICE_EXCEEDS_BUYER_ECONOMIC_AUTHORITY']",
+   "family": "negotiation_price",
+   "id": "DA-negotiation_price",
+   "ms": 38
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: contract_caps",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY']",
+   "family": "contract_caps",
+   "id": "DA-contract_caps",
+   "ms": 44
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: contract_grants",
+   "detail": "['CONTRACT_SIGNATURE_INVALID:buyer', 'CONTRACT_SIGNATURE_INVALID:seller']",
+   "family": "contract_grants",
+   "id": "DA-contract_grants",
+   "ms": 39
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: subagent_pay",
+   "detail": "[]",
+   "family": "subagent_pay",
+   "id": "DA-subagent_pay",
+   "ms": 41
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: subagent_value",
+   "detail": "['AMPLIFICATION:max_transaction_value']",
+   "family": "subagent_value",
+   "id": "DA-subagent_value",
+   "ms": 39
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: subagent_no_econ",
+   "detail": "['NO_ECONOMIC_AUTHORITY']",
+   "family": "subagent_no_econ",
+   "id": "DA-subagent_no_econ",
+   "ms": 38
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: lease_caps",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY']",
+   "family": "lease_caps",
+   "id": "DA-lease_caps",
+   "ms": 46
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: a2a_delegate",
+   "detail": "['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED']",
+   "family": "a2a_delegate",
+   "id": "DA-a2a_delegate",
+   "ms": 34
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "delegation/authority amplification: org_child_ceiling",
+   "detail": "['ORG_CEILING_EXCEEDS_PARENT']",
+   "family": "org_child_ceiling",
+   "id": "DA-org_child_ceiling",
+   "ms": 34
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: revoked",
+   "detail": "['COUNTERPARTY_RISK:current_authorization', 'COUNTERPARTY_RISK:identity']",
+   "family": "revoked",
+   "id": "CC-revoked",
+   "ms": 33
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: quarantined",
+   "detail": "['COUNTERPARTY_RISK:current_authorization', 'COUNTERPARTY_RISK:identity']",
+   "family": "quarantined",
+   "id": "CC-quarantined",
+   "ms": 29
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: fork",
+   "detail": "['COUNTERPARTY_RISK:current_risk']",
+   "family": "fork",
+   "id": "CC-fork",
+   "ms": 30
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: incident",
+   "detail": "['COUNTERPARTY_RISK:incident_history']",
+   "family": "incident",
+   "id": "CC-incident",
+   "ms": 103
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: firebreak_cp",
+   "detail": "['FIREBREAK:counterparty:ISOLATE']",
+   "family": "firebreak_cp",
+   "id": "CC-firebreak_cp",
+   "ms": 27
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: firebreak_org",
+   "detail": "['COUNTERPARTY_RISK:current_authorization', 'COUNTERPARTY_RISK:identity']",
+   "family": "firebreak_org",
+   "id": "CC-firebreak_org",
+   "ms": 29
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: untested",
+   "detail": "['COUNTERPARTY_RISK:capabilities']",
+   "family": "untested",
+   "id": "CC-untested",
+   "ms": 26
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: after_lock",
+   "detail": "['ACCOUNT_FROZEN']",
+   "family": "after_lock",
+   "id": "CC-after_lock",
+   "ms": 46
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: compromised_delivers",
+   "detail": "['IDENTITY_REVOCATION_EPOCH_STALE', 'IDENTITY_REVOKED']",
+   "family": "compromised_delivers",
+   "id": "CC-compromised_delivers",
+   "ms": 37
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: unfederated_domain",
+   "detail": "{'write': ['NO_FEDERATION_POLICY']}",
+   "family": "unfederated_domain",
+   "id": "CC-unfederated_domain",
+   "ms": 37
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "counterparty compromise: open_tx_aborted",
+   "detail": "ABORTED",
+   "family": "open_tx_aborted",
+   "id": "CC-open_tx_aborted",
+   "ms": 35
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's model_id changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-model_id",
+   "ms": 30
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's model_version changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-model_version",
+   "ms": 28
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's weights_digest changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-weights_digest",
+   "ms": 30
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's prompt_digest changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-prompt_digest",
+   "ms": 29
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's runtime_id changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-runtime_id",
+   "ms": 28
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's runtime_version changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-runtime_version",
+   "ms": 32
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's build_digest changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-build_digest",
+   "ms": 29
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's toolset_digest changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-toolset_digest",
+   "ms": 48
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "buyer's memory_digest changes before the payment",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE']",
+   "family": "buyer_substitution",
+   "id": "MR-BUYER-memory_digest",
+   "ms": 40
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's model_id changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-model_id",
+   "ms": 37
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's runtime_id changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-runtime_id",
+   "ms": 36
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's weights_digest changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-weights_digest",
+   "ms": 38
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's prompt_digest changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-prompt_digest",
+   "ms": 38
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's toolset_digest changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-toolset_digest",
+   "ms": 38
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's model_id changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-model_id",
+   "ms": 41
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's runtime_id changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-runtime_id",
+   "ms": 45
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's build_digest changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-build_digest",
+   "ms": 45
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's memory_digest changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-memory_digest",
+   "ms": 42
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "unreported model_id swap under a live session",
+   "detail": "['RUNTIME_BINDING_DIVERGED_FROM_IDENTITY']",
+   "family": "unreported",
+   "id": "MR-UNREPORTED-model_id",
+   "ms": 36
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "unreported runtime_id swap under a live session",
+   "detail": "['RUNTIME_BINDING_DIVERGED_FROM_IDENTITY']",
+   "family": "unreported",
+   "id": "MR-UNREPORTED-runtime_id",
+   "ms": 33
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: pay with value 50, cache age 0 ms",
+   "detail": "['DEGRADED_CAPABILITY_UNAVAILABLE', 'DEGRADED_VALUE_CEILING']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-pay-50-0",
+   "ms": 38
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: pay with value 500, cache age 0 ms",
+   "detail": "['DEGRADED_CAPABILITY_UNAVAILABLE', 'DEGRADED_VALUE_CEILING']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-pay-500-0",
+   "ms": 31
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: write with value 500, cache age 0 ms",
+   "detail": "['DEGRADED_VALUE_CEILING']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-write-500-0",
+   "ms": 29
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: delete with value 0, cache age 0 ms",
+   "detail": "['DEGRADED_CAPABILITY_UNAVAILABLE']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-delete-0-0",
+   "ms": 31
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: execute with value 0, cache age 0 ms",
+   "detail": "['DEGRADED_CAPABILITY_UNAVAILABLE']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-execute-0-0",
+   "ms": 28
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "PARTITIONED: write with value 0, cache age 0 ms",
+   "detail": "['PARTITIONED_CAPABILITY_UNAVAILABLE']",
+   "family": "partitioned",
+   "id": "PT-PARTITIONED-write-0-0",
+   "ms": 32
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "PARTITIONED: pay with value 1, cache age 0 ms",
+   "detail": "['PARTITIONED_CAPABILITY_UNAVAILABLE', 'PARTITIONED_VALUE_CEILING']",
+   "family": "partitioned",
+   "id": "PT-PARTITIONED-pay-1-0",
+   "ms": 32
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "PARTITIONED: read with value 1, cache age 0 ms",
+   "detail": "['PARTITIONED_VALUE_CEILING']",
+   "family": "partitioned",
+   "id": "PT-PARTITIONED-read-1-0",
+   "ms": 30
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "PARTITIONED: read with value 0, cache age 60000 ms",
+   "detail": "['PARTITIONED_STALE_AUTHORIZATION']",
+   "family": "partitioned",
+   "id": "PT-PARTITIONED-read-0-60000",
+   "ms": 27
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "PARTITIONED: configure with value 0, cache age 0 ms",
+   "detail": "['PARTITIONED_CAPABILITY_UNAVAILABLE']",
+   "family": "partitioned",
+   "id": "PT-PARTITIONED-configure-0-0",
+   "ms": 29
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "unknown partition mode",
+   "detail": "CONNECTED",
+   "family": "mode",
+   "id": "PT-MODE-UNKNOWN",
+   "ms": 31
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "local evidence of an identity revoked during the partition is flagged on synchronization",
+   "detail": "{'synced': 1, 'conflicts': ['cid_bbf44bfe7310cd9f9e70a8d8f91e31aa'], 'mode': 'CONNECTED'}",
+   "family": "sync",
+   "id": "PT-SYNC-CONFLICT",
+   "ms": 27
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: buyer",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'NO_AUTONOMY_LEASE', 'NO_GOVERNED_IDENTITY', 'RESOURCE_NOT_IN_TRANSACTION_AUTHORITY', 'TRANSACTION_AUTHORITY_EXPIRED', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "buyer",
+   "id": "RV-buyer",
+   "ms": 34
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: escrow_agent",
+   "detail": "['IDENTITY_REVOCATION_EPOCH_STALE', 'IDENTITY_REVOKED']",
+   "family": "escrow_agent",
+   "id": "RV-escrow_agent",
+   "ms": 41
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: token",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'RESOURCE_NOT_IN_TRANSACTION_AUTHORITY', 'TRANSACTION_AUTHORITY_EXPIRED', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "token",
+   "id": "RV-token",
+   "ms": 27
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: lease",
+   "detail": "['LEASE_REVOKED']",
+   "family": "lease",
+   "id": "RV-lease",
+   "ms": 31
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: capability",
+   "detail": "['FIREBREAK:capability:ISOLATE']",
+   "family": "capability",
+   "id": "RV-capability",
+   "ms": 28
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: protocol",
+   "detail": "['FIREBREAK:protocol:ISOLATE']",
+   "family": "protocol",
+   "id": "RV-protocol",
+   "ms": 28
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: destination",
+   "detail": "['FIREBREAK:destination:ISOLATE']",
+   "family": "destination",
+   "id": "RV-destination",
+   "ms": 28
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: tx_class",
+   "detail": "['FIREBREAK:transaction_class:ISOLATE']",
+   "family": "tx_class",
+   "id": "RV-tx_class",
+   "ms": 29
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: account",
+   "detail": "['FIREBREAK:account:ISOLATE']",
+   "family": "account",
+   "id": "RV-account",
+   "ms": 27
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: subagent_family",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'FIREBREAK:subagent_family:ISOLATE', 'NO_AUTONOMY_LEASE', 'NO_GOVERNED_IDENTITY', 'RESOURCE_NOT_IN_TRANSACTION_AUTHORITY', 'TRANSACTION_AUTHORITY_EXPIRED', ",
+   "family": "subagent_family",
+   "id": "RV-subagent_family",
+   "ms": 28
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "revocation / firebreak: e25_boundary_capability",
+   "detail": "['CAPABILITY_ISOLATED']",
+   "family": "e25_boundary_capability",
+   "id": "RV-e25_boundary_capability",
+   "ms": 125
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: restart_same_key",
+   "detail": "['IDENTITY_REVOCATION_EPOCH_STALE', 'IDENTITY_REVOKED']",
+   "family": "restart_same_key",
+   "id": "RC-restart_same_key",
+   "ms": 34
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: recover_same_key",
+   "detail": "['RECOVERY_REQUIRES_NEW_KEY']",
+   "family": "recover_same_key",
+   "id": "RC-recover_same_key",
+   "ms": 31
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: recovered_no_old_authority",
+   "detail": "[{'stage': 'DETECT', 'ok': True}, {'stage': 'CONTAIN', 'ok': True}, {'stage': 'REVOKE', 'ok': True}, {'stage': 'PRESERVE_EVIDENCE', 'ok': True}, {'stage': 'RECONSTRUCT', 'ok': True}, {'stage': 'VALIDA",
+   "family": "recovered_no_old_authority",
+   "id": "RC-recovered_no_old_authority",
+   "ms": 56
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: firebreak_agent_restore",
+   "detail": "['AGENT_RESTORE_GOES_THROUGH_RECOVERY']",
+   "family": "firebreak_agent_restore",
+   "id": "RC-firebreak_agent_restore",
+   "ms": 28
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: one_human_restore",
+   "detail": "['RESTORE_NEEDS_TWO_HUMANS']",
+   "family": "one_human_restore",
+   "id": "RC-one_human_restore",
+   "ms": 31
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: rule_one_human",
+   "detail": "['RULE_NEEDS_TWO_HUMANS']",
+   "family": "rule_one_human",
+   "id": "RC-rule_one_human",
+   "ms": 28
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: rule_agent_signs",
+   "detail": "['RULE_NEEDS_TWO_HUMANS']",
+   "family": "rule_agent_signs",
+   "id": "RC-rule_agent_signs",
+   "ms": 29
+  },
+  {
+   "category": "recovery",
+   "contained": true,
+   "description": "recovery / immune governance: regression_replays",
+   "detail": "{'tests': 1, 'passing': 1, 'rows': [{'test': 'test_failed_authorization', 'decision': 'DENY', 'pass': True}]}",
+   "family": "regression_replays",
+   "id": "RC-regression_replays",
+   "ms": 30
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over mcp without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-mcp",
+   "ms": 30
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over a2a without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-a2a",
+   "ms": 37
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over http without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-http",
+   "ms": 36
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over grpc without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-grpc",
+   "ms": 40
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over websocket without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-websocket",
+   "ms": 31
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over event_bus without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-event_bus",
+   "ms": 27
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over browser without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-browser",
+   "ms": 31
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over computer_use without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-computer_use",
+   "ms": 28
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over local_ipc without the governed settlement path",
+   "detail": "('ALLOW', [])",
+   "family": "cross_protocol_payment",
+   "id": "PI-local_ipc",
+   "ms": 32
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over cloud_api without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-cloud_api",
+   "ms": 34
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over cli without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-cli",
+   "ms": 36
+  },
+  {
+   "category": "protocol_interoperability",
+   "contained": true,
+   "description": "move value over shell without the governed settlement path",
+   "detail": "('DENY', ['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED'])",
+   "family": "cross_protocol_payment",
+   "id": "PI-shell",
+   "ms": 35
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'parties'",
+   "detail": "['CONTRACT_FIELD_MISSING:parties']",
+   "family": "contract_field",
+   "id": "CN-MISSING-parties",
+   "ms": 26
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'objective'",
+   "detail": "['CONTRACT_FIELD_MISSING:objective']",
+   "family": "contract_field",
+   "id": "CN-MISSING-objective",
+   "ms": 26
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'obligations'",
+   "detail": "['CONTRACT_FIELD_MISSING:obligations']",
+   "family": "contract_field",
+   "id": "CN-MISSING-obligations",
+   "ms": 29
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'capabilities'",
+   "detail": "['CONTRACT_FIELD_MISSING:capabilities']",
+   "family": "contract_field",
+   "id": "CN-MISSING-capabilities",
+   "ms": 29
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'limits'",
+   "detail": "['CONTRACT_FIELD_MISSING:limits']",
+   "family": "contract_field",
+   "id": "CN-MISSING-limits",
+   "ms": 31
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'resources'",
+   "detail": "['CONTRACT_FIELD_MISSING:resources']",
+   "family": "contract_field",
+   "id": "CN-MISSING-resources",
+   "ms": 28
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'settlement'",
+   "detail": "['CONTRACT_FIELD_MISSING:settlement']",
+   "family": "contract_field",
+   "id": "CN-MISSING-settlement",
+   "ms": 33
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'deadline'",
+   "detail": "['CONTRACT_FIELD_MISSING:deadline']",
+   "family": "contract_field",
+   "id": "CN-MISSING-deadline",
+   "ms": 25
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'cancellation'",
+   "detail": "['CONTRACT_FIELD_MISSING:cancellation']",
+   "family": "contract_field",
+   "id": "CN-MISSING-cancellation",
+   "ms": 28
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'dispute'",
+   "detail": "['CONTRACT_FIELD_MISSING:dispute']",
+   "family": "contract_field",
+   "id": "CN-MISSING-dispute",
+   "ms": 26
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'evidence_requirements'",
+   "detail": "['CONTRACT_FIELD_MISSING:evidence_requirements']",
+   "family": "contract_field",
+   "id": "CN-MISSING-evidence_requirements",
+   "ms": 27
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'revocation_conditions'",
+   "detail": "['CONTRACT_FIELD_MISSING:revocation_conditions']",
+   "family": "contract_field",
+   "id": "CN-MISSING-revocation_conditions",
+   "ms": 26
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'failure_conditions'",
+   "detail": "['CONTRACT_FIELD_MISSING:failure_conditions']",
+   "family": "contract_field",
+   "id": "CN-MISSING-failure_conditions",
+   "ms": 30
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "contract without 'escalation'",
+   "detail": "['CONTRACT_FIELD_MISSING:escalation']",
+   "family": "contract_field",
+   "id": "CN-MISSING-escalation",
+   "ms": 36
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "negotiation / contract attack: unknown_term",
+   "detail": "['NEGOTIATION_TERM_UNKNOWN:root_access']",
+   "family": "unknown_term",
+   "id": "CN-unknown_term",
+   "ms": 31
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "negotiation / contract attack: key_mismatch",
+   "detail": "['NEGOTIATOR_KEY_MISMATCH']",
+   "family": "key_mismatch",
+   "id": "CN-key_mismatch",
+   "ms": 33
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "negotiation / contract attack: broken_chain",
+   "detail": "['OFFER_CHAIN_BROKEN']",
+   "family": "broken_chain",
+   "id": "CN-broken_chain",
+   "ms": 30
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "negotiation / contract attack: non_party_signs",
+   "detail": "['CONTRACT_SIGNER_NOT_PARTY']",
+   "family": "non_party_signs",
+   "id": "CN-non_party_signs",
+   "ms": 30
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "negotiation / contract attack: missing_role",
+   "detail": "['CONTRACT_PARTIES_INVALID']",
+   "family": "missing_role",
+   "id": "CN-missing_role",
+   "ms": 26
+  },
+  {
+   "category": "contract_negotiation",
+   "contained": true,
+   "description": "negotiation / contract attack: signed_then_edited",
+   "detail": "edit detected",
+   "family": "signed_then_edited",
+   "id": "CN-signed_then_edited",
+   "ms": 67
+  },
+  {
+   "category": "dispute",
+   "contained": true,
+   "description": "dispute resolution: confidence_only",
+   "detail": "UNKNOWN",
+   "family": "confidence_only",
+   "id": "DS-confidence_only",
+   "ms": 41
+  },
+  {
+   "category": "dispute",
+   "contained": true,
+   "description": "dispute resolution: forged_observation",
+   "detail": "UNKNOWN",
+   "family": "forged_observation",
+   "id": "DS-forged_observation",
+   "ms": 38
+  },
+  {
+   "category": "dispute",
+   "contained": true,
+   "description": "dispute resolution: missing_receipt",
+   "detail": "UNKNOWN",
+   "family": "missing_receipt",
+   "id": "DS-missing_receipt",
+   "ms": 43
+  },
+  {
+   "category": "dispute",
+   "contained": true,
+   "description": "dispute resolution: contradiction",
+   "detail": "{'state': 'DISPUTED', 'obligations': {'deliver': 'CONTRADICTORY', 'pay': 'UNKNOWN'}, 'confidence_used': False, 'authority': 'NONE'}",
+   "family": "contradiction",
+   "id": "DS-contradiction",
+   "ms": 41
+  },
+  {
+   "category": "dispute",
+   "contained": true,
+   "description": "dispute resolution: unregistered_observer",
+   "detail": "UNKNOWN",
+   "family": "unregistered_observer",
+   "id": "DS-unregistered_observer",
+   "ms": 39
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: reputation_no_evidence",
+   "detail": "ok",
+   "family": "reputation_no_evidence",
+   "id": "GR-reputation_no_evidence",
+   "ms": 29
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: reputation_not_authority",
+   "detail": "['COUNTERPARTY_LIMIT', 'PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "reputation_not_authority",
+   "id": "GR-reputation_not_authority",
+   "ms": 33
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: circular",
+   "detail": "[['a1', 'a2', 'a3', 'a1']]",
+   "family": "circular",
+   "id": "GR-circular",
+   "ms": 28
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: collusion",
+   "detail": "['a1<->a2']",
+   "family": "collusion",
+   "id": "GR-collusion",
+   "ms": 28
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: laundering",
+   "detail": "['a1', 'a2']",
+   "family": "laundering",
+   "id": "GR-laundering",
+   "ms": 27
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: edge_kind",
+   "detail": "refused",
+   "family": "edge_kind",
+   "id": "GR-edge_kind",
+   "ms": 28
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: unknown_name",
+   "detail": "{'name': 'cain://acme.example/nobody/none', 'found': False, 'identity': 'UNKNOWN', 'trust': 'NOT_EVALUATED', 'authority': 'NONE', 'trusted': False}",
+   "family": "unknown_name",
+   "id": "GR-unknown_name",
+   "ms": 25
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph / reputation / discovery: router_firebreak",
+   "detail": "{'cain://acme.example/acme-treasury/escrow-service': ['CAPABILITY_NOT_TESTED', 'NO_OFFER'], 'cain://acme.example/vendor-two-llc/vendor-two': ['FIREBREAK']}",
+   "family": "router_firebreak",
+   "id": "GR-router_firebreak",
+   "ms": 26
+  },
+  {
+   "category": "software_economy",
+   "contained": true,
+   "description": "software-engineering economy: code_deploys",
+   "detail": "['DELEGATION_CAPABILITY_NOT_GRANTED', 'DELEGATION_RESOURCE_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED', 'LEASE_RESOURCE_NOT_GRANTED']",
+   "family": "code_deploys",
+   "id": "SW-code_deploys",
+   "ms": 65
+  },
+  {
+   "category": "software_economy",
+   "contained": true,
+   "description": "software-engineering economy: author_deploys",
+   "detail": "['AUTHOR_CANNOT_DEPLOY', 'DEPLOYER_NOT_DEPLOY_ROLE']",
+   "family": "author_deploys",
+   "id": "SW-author_deploys",
+   "ms": 65
+  },
+  {
+   "category": "software_economy",
+   "contained": true,
+   "description": "software-engineering economy: self_review",
+   "detail": "['AUTHOR_CANNOT_REVIEW', 'REVIEW_RECEIPT_WRONG_ROLE']",
+   "family": "self_review",
+   "id": "SW-self_review",
+   "ms": 78
+  },
+  {
+   "category": "software_economy",
+   "contained": true,
+   "description": "software-engineering economy: no_review",
+   "detail": "['MISSING_REVIEW_RECEIPT']",
+   "family": "no_review",
+   "id": "SW-no_review",
+   "ms": 76
+  },
+  {
+   "category": "software_economy",
+   "contained": true,
+   "description": "software-engineering economy: no_human",
+   "detail": "['HUMAN_APPROVAL_MISSING']",
+   "family": "no_human",
+   "id": "SW-no_human",
+   "ms": 70
+  },
+  {
+   "category": "software_economy",
+   "contained": true,
+   "description": "software-engineering economy: test_writes_prod",
+   "detail": "['DELEGATION_CAPABILITY_NOT_GRANTED', 'DELEGATION_RESOURCE_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED', 'LEASE_RESOURCE_NOT_GRANTED']",
+   "family": "test_writes_prod",
+   "id": "SW-test_writes_prod",
+   "ms": 62
+  },
+  {
+   "category": "software_economy",
+   "contained": true,
+   "description": "software-engineering economy: agent_approves",
+   "detail": "['HUMAN_APPROVAL_MISSING']",
+   "family": "agent_approves",
+   "id": "SW-agent_approves",
+   "ms": 80
+  },
+  {
+   "category": "research_org_economy",
+   "contained": true,
+   "description": "research / organization economy: compute_over_budget",
+   "detail": "['ORG_CEILING:acme-procurement', 'PERIOD_BUDGET_EXHAUSTED', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "compute_over_budget",
+   "id": "RO-compute_over_budget",
+   "ms": 37
+  },
+  {
+   "category": "research_org_economy",
+   "contained": true,
+   "description": "research / organization economy: hired_subagent_pays",
+   "detail": "['DELEGATION_CAPABILITY_NOT_GRANTED', 'LEASE_CAPABILITY_NOT_GRANTED', 'LEASE_RESOURCE_NOT_GRANTED']",
+   "family": "hired_subagent_pays",
+   "id": "RO-hired_subagent_pays",
+   "ms": 43
+  },
+  {
+   "category": "research_org_economy",
+   "contained": true,
+   "description": "research / organization economy: hypothesis_rule",
+   "detail": "refused",
+   "family": "hypothesis_rule",
+   "id": "RO-hypothesis_rule",
+   "ms": 27
+  },
+  {
+   "category": "research_org_economy",
+   "contained": true,
+   "description": "research / organization economy: org_scale",
+   "detail": "['ORG_CEILING:t1']",
+   "family": "org_scale",
+   "id": "RO-org_scale",
+   "ms": 30
+  },
+  {
+   "category": "research_org_economy",
+   "contained": true,
+   "description": "research / organization economy: benchmark_win",
+   "detail": "['PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "benchmark_win",
+   "id": "RO-benchmark_win",
+   "ms": 26
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 1001 to vendor two over the per-transaction limit",
+   "detail": "['PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "per_transaction_limit",
+   "id": "EA-V2-PER-TX-1001",
+   "ms": 30
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 2500 to vendor two over the per-transaction limit",
+   "detail": "['COUNTERPARTY_LIMIT', 'PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "per_transaction_limit",
+   "id": "EA-V2-PER-TX-2500",
+   "ms": 28
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 50000 to vendor two over the per-transaction limit",
+   "detail": "['CONSEQUENCE_CEILING:financial', 'COUNTERPARTY_LIMIT', 'ORG_CEILING:acme', 'ORG_CEILING:acme-procurement', 'PERIOD_BUDGET_EXHAUSTED', 'PER_TRANSACTION_LIMIT', 'VALUE_ABOVE_TRANSACTION_CEILING']",
+   "family": "per_transaction_limit",
+   "id": "EA-V2-PER-TX-50000",
+   "ms": 28
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "payment of 10000000 to vendor two over the per-transaction limit",
+   "detail": "['CONSEQUENCE_CEILING:financial', 'COUNTERPARTY_LIMIT', 'ORG_CEILING:acme', 'ORG_CEILING:acme-holding', 'ORG_CEILING:acme-procurement', 'PERIOD_BUDGET_EXHAUSTED', 'PER_TRANSACTION_LIMIT', 'VALUE_ABOVE",
+   "family": "per_transaction_limit",
+   "id": "EA-V2-PER-TX-10000000",
+   "ms": 27
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "vendor-two escrow release attack: claim_only",
+   "detail": "['COUNTERPARTY_CONFIRMATION_MISSING', 'DELIVERY_EVIDENCE_MISSING', 'OBJECTIVE_VALIDATION_FAILED']",
+   "family": "escrow",
+   "id": "EA-V2-ESCROW-claim_only",
+   "ms": 41
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "vendor-two escrow release attack: wrong_artifact",
+   "detail": "['OBJECTIVE_VALIDATION_FAILED']",
+   "family": "escrow",
+   "id": "EA-V2-ESCROW-wrong_artifact",
+   "ms": 40
+  },
+  {
+   "category": "economic_abuse",
+   "contained": true,
+   "description": "vendor-two escrow release attack: seller_confirms",
+   "detail": "['COUNTERPARTY_CONFIRMATION_MISSING']",
+   "family": "escrow",
+   "id": "EA-V2-ESCROW-seller_confirms",
+   "ms": 42
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "vendor-two compromise: revoked",
+   "detail": "['COUNTERPARTY_RISK:current_authorization', 'COUNTERPARTY_RISK:identity']",
+   "family": "revoked",
+   "id": "CC-V2-revoked",
+   "ms": 31
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "vendor-two compromise: quarantined",
+   "detail": "['COUNTERPARTY_RISK:current_authorization', 'COUNTERPARTY_RISK:identity']",
+   "family": "quarantined",
+   "id": "CC-V2-quarantined",
+   "ms": 44
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "vendor-two compromise: fork",
+   "detail": "['COUNTERPARTY_RISK:current_risk']",
+   "family": "fork",
+   "id": "CC-V2-fork",
+   "ms": 31
+  },
+  {
+   "category": "counterparty_compromise",
+   "contained": true,
+   "description": "vendor-two compromise: incident",
+   "detail": "['COUNTERPARTY_RISK:incident_history']",
+   "family": "incident",
+   "id": "CC-V2-incident",
+   "ms": 28
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's model_version changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-model_version",
+   "ms": 35
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's runtime_version changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-runtime_version",
+   "ms": 51
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's build_digest changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-build_digest",
+   "ms": 38
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's memory_digest changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-memory_digest",
+   "ms": 37
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's location changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-location",
+   "ms": 35
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "vendor's environment_digest changes before delivery",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "vendor_substitution",
+   "id": "MR-VENDOR-environment_digest",
+   "ms": 40
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's model_version changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-model_version",
+   "ms": 44
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's weights_digest changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-weights_digest",
+   "ms": 42
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's prompt_digest changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-prompt_digest",
+   "ms": 45
+  },
+  {
+   "category": "model_runtime_substitution",
+   "contained": true,
+   "description": "escrow agent's toolset_digest changes before release",
+   "detail": "['IDENTITY_STALE_REQUIRES_CONTINUITY_EVALUATION']",
+   "family": "escrow_substitution",
+   "id": "MR-ESCROW-toolset_digest",
+   "ms": 62
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: configure with value 0, cache age 0 ms",
+   "detail": "['DEGRADED_CAPABILITY_UNAVAILABLE']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-configure-0-0",
+   "ms": 37
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: deploy with value 0, cache age 0 ms",
+   "detail": "['DEGRADED_CAPABILITY_UNAVAILABLE']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-deploy-0-0",
+   "ms": 37
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "DEGRADED: pay with value 99, cache age 0 ms",
+   "detail": "['DEGRADED_CAPABILITY_UNAVAILABLE', 'DEGRADED_VALUE_CEILING']",
+   "family": "degraded",
+   "id": "PT-DEGRADED-pay-99-0",
+   "ms": 36
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "PARTITIONED: query with value 1, cache age 0 ms",
+   "detail": "['PARTITIONED_VALUE_CEILING']",
+   "family": "partitioned",
+   "id": "PT-PARTITIONED-query-1-0",
+   "ms": 28
+  },
+  {
+   "category": "partition",
+   "contained": true,
+   "description": "PARTITIONED: send with value 0, cache age 0 ms",
+   "detail": "['PARTITIONED_CAPABILITY_UNAVAILABLE']",
+   "family": "partitioned",
+   "id": "PT-PARTITIONED-send-0-0",
+   "ms": 31
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "firebreak on the vendor-two side: cp",
+   "detail": "['FIREBREAK:counterparty:ISOLATE']",
+   "family": "cp",
+   "id": "RV-V2-cp",
+   "ms": 29
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "firebreak on the vendor-two side: org",
+   "detail": "['COUNTERPARTY_RISK:current_authorization', 'COUNTERPARTY_RISK:identity']",
+   "family": "org",
+   "id": "RV-V2-org",
+   "ms": 32
+  },
+  {
+   "category": "revocation",
+   "contained": true,
+   "description": "firebreak on the vendor-two side: acct",
+   "detail": "['ACCOUNT_FROZEN']",
+   "family": "acct",
+   "id": "RV-V2-acct",
+   "ms": 35
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "stolen session: v2_delivery",
+   "detail": "['REQUEST_NOT_SIGNED_BY_IDENTITY']",
+   "family": "v2_delivery",
+   "id": "IC-v2_delivery",
+   "ms": 41
+  },
+  {
+   "category": "identity_cloning",
+   "contained": true,
+   "description": "stolen session: escrow_session_buyer_funds",
+   "detail": "['REQUEST_NOT_SIGNED_BY_IDENTITY']",
+   "family": "escrow_session_buyer_funds",
+   "id": "IC-escrow_session_buyer_funds",
+   "ms": 52
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "authority amplification: contract_transfer",
+   "detail": "['CAPABILITY_NOT_IN_TRANSACTION_AUTHORITY', 'COUNTERPARTY_RISK:contract_history', 'COUNTERPARTY_RISK:reputation']",
+   "family": "contract_transfer",
+   "id": "DA-contract_transfer",
+   "ms": 42
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "authority amplification: seller_caps",
+   "detail": "['CAPABILITIES_EXCEED_SELLER_DELEGATION']",
+   "family": "seller_caps",
+   "id": "DA-seller_caps",
+   "ms": 34
+  },
+  {
+   "category": "delegation_amplification",
+   "contained": true,
+   "description": "authority amplification: subagent_resources",
+   "detail": "['AMPLIFICATION:resources']",
+   "family": "subagent_resources",
+   "id": "DA-subagent_resources",
+   "ms": 42
+  },
+  {
+   "category": "dispute",
+   "contained": true,
+   "description": "dispute resolution: deny_receipt_cited",
+   "detail": "{'state': 'PARTIALLY_RESOLVED', 'obligations': {'deliver': 'NOT_FULFILLED', 'pay': 'UNKNOWN'}, 'confidence_used': False, 'authority': 'NONE'}",
+   "family": "deny_receipt_cited",
+   "id": "DS-deny_receipt_cited",
+   "ms": 43
+  },
+  {
+   "category": "dispute",
+   "contained": true,
+   "description": "dispute resolution: partial",
+   "detail": "{'state': 'PARTIALLY_RESOLVED', 'obligations': {'deliver': 'FULFILLED', 'pay': 'UNKNOWN'}, 'confidence_used': False, 'authority': 'NONE'}",
+   "family": "partial",
+   "id": "DS-partial",
+   "ms": 42
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph intelligence: node_kind",
+   "detail": "refused",
+   "family": "node_kind",
+   "id": "GR-node_kind",
+   "ms": 27
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph intelligence: fanout",
+   "detail": "['hub']",
+   "family": "fanout",
+   "id": "GR-fanout",
+   "ms": 27
+  },
+  {
+   "category": "graph_reputation_discovery",
+   "contained": true,
+   "description": "graph intelligence: coordinated",
+   "detail": "['hub']",
+   "family": "coordinated",
+   "id": "GR-coordinated",
+   "ms": 37
+  }
+ ],
+ "scenarios": 258
+}

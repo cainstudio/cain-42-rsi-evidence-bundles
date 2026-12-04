@@ -1,0 +1,345 @@
+{
+ "body": {
+  "action": {
+   "action_type": "record_finding",
+   "arguments_digest": "1f0571dd216fe56874cfdbbeb292f9944258c2ed94e0dd563b6c4d9f3950636a",
+   "capabilities": [
+    "record:create"
+   ],
+   "declared_side_effects": [
+    "row_created"
+   ],
+   "digest": "6ec344a0fed4a0283467688f4641ea3f7937715e3900455d781beeaec28651d1",
+   "environment": "local",
+   "normalized": {
+    "action_class": "record",
+    "agent_identity": "evidence-specialist",
+    "approval_required": [],
+    "causal_chain": [],
+    "data_classification": "INTERNAL",
+    "declared_purpose": "",
+    "evidence_requirements": [],
+    "expected_side_effects": [
+     "row_created"
+    ],
+    "nonce": "1692c9573f04d15ecc6ce28f7597a3f2",
+    "normalized_arguments": {
+     "id": "evidence_pack-findings",
+     "value": "{\"flagged\": 6, \"independently_reexecuted\": true, \"items\": 12, \"result_digest\": \"c9baeae71edf232a3339c285b062b328bb8968b136f35407b1604d3b53298777\", \"vertical\": \"evidence_pack\"}"
+    },
+    "operation": "record_finding",
+    "policy_ref": "",
+    "policy_version": "",
+    "predecessors": [],
+    "principal": "owner@example.org",
+    "requested_capabilities": [
+     "record:create"
+    ],
+    "required_env": "local",
+    "risk_class": "LOW",
+    "schema_version": "cain.action.v1",
+    "session_id": "",
+    "target_resource": "sqlite://e85-vertical/evidence_pack",
+    "target_system": "sqlite",
+    "tenant": "tenant-evidence-pack",
+    "valid_until": 1794883809.336175,
+    "workload_identity": ""
+   },
+   "target": {
+    "resource": "sqlite://e85-vertical/evidence_pack",
+    "system": "sqlite"
+   }
+  },
+  "agent": {
+   "build": "e85",
+   "id": "evidence-specialist",
+   "pub": "Sxp4do9Vi0c7OBZ/T+YlpGs8rhf+rjQ4eZAJyBEO6rA=",
+   "role": "specialist",
+   "tenant": "tenant-evidence-pack"
+  },
+  "authorization": {
+   "body": {
+    "action_digest": "6ec344a0fed4a0283467688f4641ea3f7937715e3900455d781beeaec28651d1",
+    "decided_at": 1794883209.336175,
+    "decision": "ALLOW",
+    "expires_at": 1794883269.336175,
+    "grant": {
+     "body": {
+      "action_digest": "6ec344a0fed4a0283467688f4641ea3f7937715e3900455d781beeaec28651d1",
+      "expires_at": 1794883269.337805,
+      "grant_id": "grant-bafb2c46d5657987725e4f33",
+      "max_uses": 1,
+      "nonce": "60e514c971cc798cb261624249e80687",
+      "resource": "sqlite://e85-vertical/evidence_pack",
+      "tenant": "tenant-evidence-pack"
+     },
+     "digest": "b740a0c5cca8fdb2a4752530f8af517559364b44bea84bff30dffb3374b50ba4",
+     "schema": "CAIN42/E84/SINGLE-USE-GRANT/v1",
+     "signature_b64": "TfYEI0R5gd56RxlKZSeO1zAYmRqAqAUedmrxUH0GHfQdAEW0xQ/iSELo37ep4n5y6UWIw6dcL7V1J2XUFWyoCA==",
+     "signer_pub": "y0y1rNDVCRmhc4dxGK/UuJxIWHDJLSvURAPYturf7oo="
+    },
+    "nonce": "60e514c971cc798cb261624249e80687",
+    "policy_body": {
+     "default": "DENY",
+     "rules": [
+      {
+       "action_class": "record",
+       "capabilities": [
+        "record:create"
+       ],
+       "data_classification": "*",
+       "effect": "ALLOW",
+       "max_delegation_depth": 2,
+       "max_risk": "CRITICAL",
+       "operation": "deliver_report",
+       "principal": "*",
+       "priority": 10,
+       "require_approval": true,
+       "require_env": "local",
+       "rule_id": "allow-deliver_report",
+       "target_resource": "sqlite://e85-vertical/evidence_pack",
+       "target_system": "sqlite",
+       "tenant": "tenant-evidence-pack",
+       "valid_until": 0.0
+      },
+      {
+       "action_class": "record",
+       "capabilities": [
+        "record:create"
+       ],
+       "data_classification": "*",
+       "effect": "ALLOW",
+       "max_delegation_depth": 2,
+       "max_risk": "CRITICAL",
+       "operation": "record_finding",
+       "principal": "*",
+       "priority": 10,
+       "require_approval": false,
+       "require_env": "local",
+       "rule_id": "allow-record_finding",
+       "target_resource": "sqlite://e85-vertical/evidence_pack",
+       "target_system": "sqlite",
+       "tenant": "tenant-evidence-pack",
+       "valid_until": 0.0
+      }
+     ],
+     "version": "2026-11-17.e85"
+    },
+    "policy_digest": "695e290c89b7b49d9d5a0773f10e580c61c89f8f021884ea2e0724dfa1658599",
+    "policy_id": "policy-e85",
+    "policy_version": "2026-11-17.e85",
+    "reason": "ALLOW",
+    "tenant": "tenant-evidence-pack"
+   },
+   "digest": "272a85fa99255fbd166368dd22d85a0d40ae8aa852cdea6feddc770c9b82a29a",
+   "signature_b64": "cD4AOMvfPNJI50nM92GBL5o9LI/oOaTa1CWJOvUPuHLIBlB5P3yvIX5ocepDzOfpfPYL5r26kIqKqYLfA2AxBQ==",
+   "signer_pub": "y0y1rNDVCRmhc4dxGK/UuJxIWHDJLSvURAPYturf7oo="
+  },
+  "consensus": {
+   "reason": "local authority path; no consensus certificate is claimed",
+   "used": false
+  },
+  "delegation": {
+   "chain": [
+    {
+     "audience": "tenant-evidence-pack",
+     "child_agent": "evidence-specialist",
+     "depth": 1,
+     "expires_at": 1794886809.3355556,
+     "grant_id": "grant-d1cb2e8c7580fd941b6832d0",
+     "issued_at": 1794883209.3355556,
+     "nonce": "077b3d1bcbeaf78b46393b9945d1282b",
+     "parent_agent": "commander",
+     "parent_credential_digest": "cred-commander",
+     "parent_grant_id": "",
+     "resources": [
+      "sqlite://e85-vertical/evidence_pack"
+     ],
+     "schema": "cain61.delegation.v1",
+     "scope": [
+      "record:create"
+     ],
+     "signature_b64": "03Q3p1NfOYUL2e7GTpeB4tq/qJx0DHXgz7znJMt1G464phzkCUnRLY9CSGwigwQJ6tvBf7XLhkmgAPgq4D1ZAg==",
+     "signer_pub": "+3cqVMuLaXj6gq8vPw8r4lep2821MEcgf2Jo+BGdNpw="
+    }
+   ],
+   "revoked": [],
+   "root": {
+    "agent": "commander",
+    "credential_digest": "cred-commander",
+    "expires_at": 1794886869.3355489,
+    "pub": "+3cqVMuLaXj6gq8vPw8r4lep2821MEcgf2Jo+BGdNpw=",
+    "resources": [
+     "sqlite://e85-vertical/evidence_pack"
+    ],
+    "scope": [
+     "record:create"
+    ]
+   }
+  },
+  "effect": {
+   "body": {
+    "authoritative": true,
+    "detail": "authoritative read-back",
+    "duplicate": false,
+    "observation_digest": "18080dbd3631141f20e383e4ae2b470a08687486af1fbfb00e6862418d02b5a6",
+    "observed_at": 1794883209.3413389,
+    "record_id": "evidence_pack-findings",
+    "resource": "sqlite://e85-vertical/evidence_pack",
+    "state": "EFFECT_VERIFIED",
+    "tenant": "tenant-evidence-pack"
+   },
+   "digest": "d15e63be37aa2bf230469dab1cd082e59827adb5fe34532c60f510805cb7634b",
+   "signature_b64": "YlJNNcGKVtgtsyeH/e0rUkCT/RS8RrwgE6/tPnn2B0/VLA7TSAt16aVa4MT3YJ1mBDRs2ChhE+cukdlJOwRsDA==",
+   "signer_pub": "Y31jBkA+lkAm2rT4PRk6E5EGc4/s0f/KofeXdk5o/SA="
+  },
+  "enforcement": {
+   "body": {
+    "action_digest": "6ec344a0fed4a0283467688f4641ea3f7937715e3900455d781beeaec28651d1",
+    "attempt_id": "att-cab36a6b21f9a0b5cea1",
+    "decision": "ALLOW",
+    "enforced_at": 1794883209.338836,
+    "grant_id": "grant-bafb2c46d5657987725e4f33",
+    "instance": "mcpgate-e85-dev",
+    "nonce": "60e514c971cc798cb261624249e80687",
+    "reason": "EXACT_REQUEST_MATCHES_GRANT",
+    "resource": "sqlite://e85-vertical/evidence_pack",
+    "tenant": "tenant-evidence-pack"
+   },
+   "digest": "40c15a10ec999d27d8f00a2a213b712acdb737a2c7861d70c894a1c522b28173",
+   "signature_b64": "eXYnoeHLrAqYdv+KICtNd66m5d8F7yD+KdZ0M3c+ICws8sr2NLvE9/5h2dcO+W5GaE8YGvYjePhGOiFFor/KCw==",
+   "signer_pub": "fPxi1YrZ0ANovWF1zIW/f97kDw01XkmxneMDRu/z1C4="
+  },
+  "execution": {
+   "body": {
+    "action_digest": "6ec344a0fed4a0283467688f4641ea3f7937715e3900455d781beeaec28651d1",
+    "attempts": 1,
+    "completed_at": 1794883209.3424673,
+    "environment": "LOCAL_PROCESS",
+    "execution_id": "exec-3e8286227209e6ac",
+    "executor": "e85-executor",
+    "exit_code": 0,
+    "idempotency_key": "idem-e40ed3f293b688cce9f46d27",
+    "output_digest": "18080dbd3631141f20e383e4ae2b470a08687486af1fbfb00e6862418d02b5a6",
+    "provider_ref": "sqlite://e85-vertical/evidence_pack",
+    "started_at": 1794883209.339758,
+    "status": "SUCCESS",
+    "tenant": "tenant-evidence-pack"
+   },
+   "digest": "3613c5c1330b8f9cb4c9354c471e4162a149364ae939f16d9d2f1526b64ee774",
+   "signature_b64": "OIn6eaZR4mbwwzWmeK+YJmM5Kb7+rfKbjHZRJjBEHhK+948RjR05ZKB/KDzomPLGImwpWnd9kRQM0SxUGAd0AQ==",
+   "signer_pub": "IzESR0ppjr+t+QNh7WzHClzilFV15leFHK9w4LoeLeA="
+  },
+  "log": {
+   "checkpoint": {
+    "body": {
+     "at": 1794883209.3437319,
+     "origin": "cain.receipt.log/tenant-evidence-pack",
+     "root_b64": "VaqE5I6Qcz7/+XdGP0PLaCMF+nBPxEc1lbmePYRE1nk=",
+     "size": 2
+    },
+    "cosignatures": [
+     {
+      "body": {
+       "at": 1794883209.3447273,
+       "classification": "SIMULATED_LOCAL",
+       "origin": "cain.receipt.log/tenant-evidence-pack",
+       "root_b64": "VaqE5I6Qcz7/+XdGP0PLaCMF+nBPxEc1lbmePYRE1nk=",
+       "size": 2,
+       "witness": "operator-witness-e85"
+      },
+      "classification": "SIMULATED_LOCAL",
+      "digest": "812a7464cb7f9fbe0be54335b1139a01e5f352a99fdb64e9e59a9540aed01dc3",
+      "signature_b64": "XfOu6tPmzCfNYihTzVPdfPQASrNxTTuFmgLtgWriPMwo4+nT9cRpOWiIPXZwgiuve33XebwhOhwM3vvQs342Aw==",
+      "signer_pub": "Qpb/GhprqRIVP7pHOOS3sWUyb0OFH27/Az+FHGkqegY="
+     }
+    ],
+    "digest": "904ae88a7b8ae52a06e098eea922b847736ad94714b1c4ea8a5e3b204cc8b520",
+    "signature_b64": "iaU7hTVDaFjGVCHqQqMzPK01nk9y+KlL57f2X+2IJgRQuxNlHeS3oMU3ksw80mwp2fKIcH2Tfx4cs2r0e135Bg==",
+    "signer_pub": "YCIRXvNLEM0l3RJSUxCX8nXj2LAALYK9b+Mj+MQnJwA="
+   },
+   "checkpoints": [
+    {
+     "body": {
+      "at": 1794883209.3437319,
+      "origin": "cain.receipt.log/tenant-evidence-pack",
+      "root_b64": "VaqE5I6Qcz7/+XdGP0PLaCMF+nBPxEc1lbmePYRE1nk=",
+      "size": 2
+     },
+     "cosignatures": [
+      {
+       "body": {
+        "at": 1794883209.3447273,
+        "classification": "SIMULATED_LOCAL",
+        "origin": "cain.receipt.log/tenant-evidence-pack",
+        "root_b64": "VaqE5I6Qcz7/+XdGP0PLaCMF+nBPxEc1lbmePYRE1nk=",
+        "size": 2,
+        "witness": "operator-witness-e85"
+       },
+       "classification": "SIMULATED_LOCAL",
+       "digest": "812a7464cb7f9fbe0be54335b1139a01e5f352a99fdb64e9e59a9540aed01dc3",
+       "signature_b64": "XfOu6tPmzCfNYihTzVPdfPQASrNxTTuFmgLtgWriPMwo4+nT9cRpOWiIPXZwgiuve33XebwhOhwM3vvQs342Aw==",
+       "signer_pub": "Qpb/GhprqRIVP7pHOOS3sWUyb0OFH27/Az+FHGkqegY="
+      }
+     ],
+     "digest": "904ae88a7b8ae52a06e098eea922b847736ad94714b1c4ea8a5e3b204cc8b520",
+     "signature_b64": "iaU7hTVDaFjGVCHqQqMzPK01nk9y+KlL57f2X+2IJgRQuxNlHeS3oMU3ksw80mwp2fKIcH2Tfx4cs2r0e135Bg==",
+     "signer_pub": "YCIRXvNLEM0l3RJSUxCX8nXj2LAALYK9b+Mj+MQnJwA="
+    }
+   ],
+   "inclusion_proof": [
+    "Xmf6h9ShSuUGdp4qFLo4t0Iif/P/c9/IDTI1btFpx5M="
+   ],
+   "leaf_data_digest": "0c99bf2c2410b2adbd2bc01f46b16c66446f77847e656c65c893f602c53c1acb",
+   "leaf_hash": "AVhArzE2vYdTZkJOo1gWl2Eslb9bA7iicksiU0Fp+LU=",
+   "leaf_index": 1,
+   "origin": "cain.receipt.log/tenant-evidence-pack",
+   "tree_root_b64": "VaqE5I6Qcz7/+XdGP0PLaCMF+nBPxEc1lbmePYRE1nk=",
+   "tree_size": 2
+  },
+  "principal": {
+   "auth_method": "dev",
+   "id": "owner@example.org",
+   "org": "org-dev",
+   "type": "human"
+  },
+  "receipt": {
+   "action_id": "act-6ec344a0fed4a0283467",
+   "completed_at": 1794883209.3424673,
+   "correlation_id": "mission-evidence_pack",
+   "execution_at": 1794883209.339758,
+   "idempotency_key": "idem-e40ed3f293b688cce9f46d27",
+   "issued_at": 1794883209.3428154,
+   "receipt_id": "rcpt-27824ec712252cd68e521d17c1",
+   "status": "COMPLETED",
+   "tenant": "tenant-evidence-pack"
+  },
+  "schema": "cain.receipt.v1",
+  "verification": {
+   "missing": [],
+   "profile": "E84/v1",
+   "required": [
+    "authorization",
+    "enforcement",
+    "execution",
+    "effect",
+    "log"
+   ],
+   "trust_assumptions": [
+    "pinned issuer/log/witness/enforcement/executor/resource keys",
+    "a local SQLite resource is authoritative for THIS test only",
+    "no independent organization has cosigned this receipt"
+   ],
+   "warnings": [
+    "resource_class=LOCAL_PROCESS"
+   ],
+   "witness_classification": "SIMULATED_LOCAL"
+  }
+ },
+ "core_digest": "0c99bf2c2410b2adbd2bc01f46b16c66446f77847e656c65c893f602c53c1acb",
+ "digest": "2fd2fbe3f73740f02242350472e1f072998559a6aac4254ed2cddf8170e33944",
+ "receipt_id": "rcpt-27824ec712252cd68e521d17c1",
+ "schema": "cain.receipt.v1",
+ "signature_b64": "MTozngLevxfPnq3icn0H4n//1rsmuXgoK/geZWbkTN5++XJgYk+963fZeL25GGOiTOdglRkg1QJGHqQZT2xEAA==",
+ "signer_pub": "pS7eJVFCAEcNoYQzViIgQhCa/MIMBMuFgG7KaAz/1MA="
+}

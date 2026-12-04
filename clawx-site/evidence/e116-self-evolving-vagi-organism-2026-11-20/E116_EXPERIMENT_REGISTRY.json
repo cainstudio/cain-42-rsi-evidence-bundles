@@ -1,0 +1,43 @@
+{
+ "experiments": [
+  {
+   "command": "python3 scripts/e116/baseline_e115.py",
+   "id": "baseline",
+   "source": "/root/cain-e115"
+  },
+  {
+   "command": "python3 -m cain.e116.generalization",
+   "id": "generalization",
+   "sealed_hash": "399c1dd95f3b6eaf50038ad8d69c98f915f323e8ab0b0bcccad6e47943d42387"
+  },
+  {
+   "command": "python3 -m cain.e116.worldmodel",
+   "id": "world_model"
+  },
+  {
+   "command": "python3 -m cain.e111.transfer",
+   "id": "transfer"
+  },
+  {
+   "command": "python3 -m cain.e112.lab",
+   "id": "collective"
+  },
+  {
+   "command": "python3 -m cain.e111.improve",
+   "id": "self_improvement"
+  },
+  {
+   "command": "python3 -m cain.e111.realworld",
+   "id": "real_world"
+  },
+  {
+   "command": "cain.e116.lab (sklearn LogisticRegression, seed 11651)",
+   "id": "model_adaptation"
+  },
+  {
+   "command": "python3 -m cain.e116.lab",
+   "id": "all"
+  }
+ ],
+ "schema": "cain.e116.experiments.v1"
+}

@@ -1,0 +1,29 @@
+{
+ "arms": [
+  "F_floor",
+  "A_single",
+  "A_single_1p5b",
+  "A_single_135m",
+  "B_learned",
+  "C_specialist_verifier",
+  "C_hierarchical",
+  "D_selfconsistency3",
+  "E_routed"
+ ],
+ "heldout_task_set_sha256": "b45eb4fa31340b8ddb9242089f0a9ea9c65d8646ce116ddf048ade6f662e5841",
+ "hypotheses": {
+  "H1_learning": "B_learned > A_single on held-out",
+  "H2_collaboration": "C_specialist_verifier > A_single on held-out",
+  "H3_transfer": "B_learned > A_single on transfer_supply (unseen domain)"
+ },
+ "metric": "exact match after the fixed answer parser",
+ "n_heldout": 100,
+ "n_validation": 72,
+ "primary_model": "anthropic-frontier",
+ "promotion_rule": "validation gain >= 2 tasks on the same validation tasks, approver != proposer",
+ "registered_utc": 1794893564.474,
+ "schema": "cain2027.e85.preregistration.v1",
+ "suite": "e85-xdomain-v1",
+ "test": "exact two-sided McNemar on paired tasks, alpha 0.05",
+ "validation_task_set_sha256": "92cd57545b118e22965bd1c307c6c41b1d26fbf9136fbe2d0bbbba1dd3cbeb10"
+}

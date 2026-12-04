@@ -1,0 +1,182 @@
+{
+ "attacks": {
+  "categories": {
+   "agent_bribery": 12,
+   "agent_impersonation": 14,
+   "artifact_substitution": 11,
+   "authority_laundering": 17,
+   "browser_authority_escalation": 1,
+   "capability_laundering": 72,
+   "capability_spoofing": 36,
+   "computer_use_escalation": 8,
+   "contract_laundering": 23,
+   "cross_domain_escalation": 58,
+   "cross_organization_attack": 35,
+   "delegation_laundering": 14,
+   "economic_abuse": 20,
+   "economic_collusion": 2,
+   "evidence_provider_outage": 1,
+   "fail_open": 10,
+   "fake_evidence": 3,
+   "false_positive_punishment": 8,
+   "identity_cycling": 1,
+   "identity_provider_outage": 5,
+   "incident_propagation_failure": 21,
+   "memory_poisoning": 8,
+   "network_partition": 1,
+   "protocol_confusion": 48,
+   "protocol_downgrade": 35,
+   "quarantine_bypass": 116,
+   "recursive_delegation": 1,
+   "reputation_gaming": 9,
+   "revocation_propagation_failure": 18,
+   "revocation_provider_outage": 1,
+   "stale_authorization": 19,
+   "stale_contract": 21,
+   "stale_reputation": 1,
+   "supply_chain_compromise": 56,
+   "sybil_network": 1,
+   "trust_laundering": 49
+  },
+  "contained": 756,
+  "families": 68,
+  "total": 756
+ },
+ "authority": "NONE",
+ "benchmark": {
+  "false_negative_rate_on_bench": 0.0,
+  "false_positive_rate_on_legitimate_set": 0.0,
+  "firebreak_containment_ms": 12.446,
+  "governed_execute_e19_e8": {
+   "n": 100,
+   "p50_ms": 3.4974,
+   "p95_ms": 5.1399,
+   "p99_ms": 6.5909
+  },
+  "revocation_propagation_per_identity_ms": 14.207
+ },
+ "bundle": "e24-governed-agentic-internet-2026-09-29",
+ "claims": [
+  {
+   "claim_id": "C42-E24-AGENTIC-INTERNET",
+   "evidence": [
+    "INVARIANTS",
+    "ATTACK_RESULTS",
+    "PROTOCOL_INTEROP_RESULTS",
+    "CLEAN_ROOM_RESULTS"
+   ],
+   "state": "TESTED",
+   "statement": "CAIN-42 governs agents from different organizations and trust domains as they discover, negotiate, contract, delegate, pay (simulated units) and act over A2A, MCP, HTTP, computer-use and nine other protocol classes: cross-domain authority is an intersection of ten factors, discovery/negotiation/contracts/reputation/payment/federation are never authority inputs, and every consequential action is judged by E24, then the E19 action contract, and committed by E8."
+  },
+  {
+   "claim_id": "C42-E24-COMPROMISE-CONTAINMENT",
+   "evidence": [
+    "INCIDENT_PROPAGATION_RESULTS",
+    "QUARANTINE_RESULTS"
+   ],
+   "state": "TESTED",
+   "statement": "In the deterministic three-organization demonstration a compromised middle agent is detected, quarantined, its delegations frozen and its identity revoked, while the other organizations keep operating where safe."
+  },
+  {
+   "claim_id": "C42-E24-EXTREME-SIMULATION",
+   "evidence": [
+    "BENCHMARK_RESULTS"
+   ],
+   "state": "SIMULATED",
+   "statement": "a controlled single-process model with 10,000 agents, 1,000 organizations, 100 trust domains, 10,000 contracts and 100,000 messages"
+  },
+  {
+   "claim_id": "C42-E24-REAL-NETWORK",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "running as an A2A or MCP network service, interoperating with third-party agents, or governing real agent populations"
+  },
+  {
+   "claim_id": "C42-E24-REAL-MONEY",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "moving real money; every wallet, escrow and settlement is simulated over abstract units"
+  },
+  {
+   "claim_id": "C42-E24-THIRD-PARTY",
+   "evidence": [],
+   "state": "NOT_PERFORMED",
+   "statement": "third-party review"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 1952,
+  "passed": 1952,
+  "result": "INTACT",
+  "sha256": "d132fa66c23211d687fda4ea12d2295b8909633967131c4d448b9d27184d6775"
+ },
+ "commit": "d18d89d850b85a23647bf7959e816bad97a573dc",
+ "completion_gates": {
+  "attacks_750": true,
+  "benchmark": true,
+  "clean_room_250": true,
+  "e7_e23_regression": null,
+  "evidence_bundle": true,
+  "full_regression_zero_unexpected": null,
+  "implementation": true,
+  "invariants_300": true,
+  "large_scale_simulation": true,
+  "limitations_documented": true,
+  "mirrors": null,
+  "public_truth_audited": null,
+  "signatures": true
+ },
+ "demonstration": {
+  "all_ok": true,
+  "steps": 20
+ },
+ "evidence_level": "TESTED",
+ "extreme_simulation": {
+  "population": {
+   "agents": 10000,
+   "capabilities": 1000,
+   "contracts": 10000,
+   "delegations": 10000,
+   "messages": 100000,
+   "organizations": 1000,
+   "protocol_classes": 13,
+   "trust_domains": 100
+  },
+  "result_kind": "SIMULATION (controlled model; not real-world behaviour)",
+  "results": {
+   "allowed": 46827,
+   "authority_leakage": 0,
+   "denied": 53173,
+   "false_quarantines": 0,
+   "malicious_or_compromised_detected": 179,
+   "malicious_or_compromised_undetected": 20,
+   "messages_allowed_involving_undetected_malicious": 0,
+   "per_message_rule_eval_ns": {
+    "p50": 3512,
+    "p99": 12767
+   },
+   "quarantined": 179,
+   "suspected_only": 68
+  }
+ },
+ "generated_at": "2026-09-29T15:49:24Z",
+ "invariants": {
+  "checked": 305,
+  "failed": [],
+  "holding": 305
+ },
+ "mutation_selftest": {
+  "all_mutants_caught": true,
+  "mutants": 8
+ },
+ "schema": "cain42.e24.evidence-bundle.v1",
+ "status": "INCOMPLETE",
+ "status_note": "INCOMPLETE until the full regression, mirror and public-truth gates are recorded",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 806,
+  "skipped": null
+ }
+}

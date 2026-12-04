@@ -1,0 +1,175 @@
+{
+ "attacks": {
+  "contained": 1533,
+  "e26": 1192,
+  "e27": 341,
+  "families": 94,
+  "total": 1533
+ },
+ "authority": "NONE",
+ "benchmark": {
+  "aic_run": {
+   "p50_ms": 0.0054,
+   "p95_ms": 0.0092,
+   "p99_ms": 0.0585
+  },
+  "discover": {
+   "p50_ms": 0.0027,
+   "p95_ms": 0.0063,
+   "p99_ms": 0.0121
+  },
+  "packet_issue": {
+   "p50_ms": 0.1195,
+   "p95_ms": 0.2506,
+   "p99_ms": 0.4773
+  },
+  "packet_verify": {
+   "p50_ms": 0.0008,
+   "p95_ms": 0.0017,
+   "p99_ms": 0.0022
+  },
+  "policy_accept": {
+   "p50_ms": 0.1608,
+   "p95_ms": 0.3311,
+   "p99_ms": 1.36
+  },
+  "registry_register": {
+   "p50_ms": 0.0811,
+   "p95_ms": 0.1753,
+   "p99_ms": 0.427
+  },
+  "route": {
+   "p50_ms": 0.0056,
+   "p95_ms": 0.0115,
+   "p99_ms": 0.0291
+  }
+ },
+ "bundle": "e27-agentic-internet-control-plane-2026-09-30",
+ "chaos": {
+  "handled": 10,
+  "total": 10
+ },
+ "claims": [
+  {
+   "claim": "signed registry + discovery that never grants authority",
+   "code": "control_plane.CAINAgentRegistry",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "routing never changes authority",
+   "code": "control_plane.CAINAgentRouter",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "portable, transaction-bound governance packets",
+   "code": "control_plane.GovernancePacket",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "policy distribution with rollback/downgrade/split-brain protection",
+   "code": "control_plane.CAINPolicyDistributionNetwork",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "cross-domain decisions accepted only under explicit policy",
+   "code": "control_plane.CrossDomainAuthorizationBroker",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "compute, contracts, negotiation, consensus and simulation never create authority",
+   "code": "control_plane (multiple)",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "real eBPF/kernel enforcement",
+   "code": "n/a",
+   "status": "NOT IMPLEMENTED"
+  },
+  {
+   "claim": "third-party interoperability",
+   "code": "n/a",
+   "status": "NOT VERIFIED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 4001,
+  "passed": 4001,
+  "result": "INTACT"
+ },
+ "commit": "483afe70cf304c7a43d5d1f5389e824a0f186ef8",
+ "completion_gates": {
+  "attacks_1500": true,
+  "clean_room_500": true,
+  "e7_e26_regression": null,
+  "e8_boundary": true,
+  "identity_federation": "NOT IMPLEMENTED",
+  "implementation": true,
+  "invariants_750": true,
+  "kernel_enforcement": "NOT IMPLEMENTED",
+  "limitations_documented": true,
+  "mirrors": null,
+  "public_truth_audited": null,
+  "research_capabilities": "NOT IMPLEMENTED",
+  "signatures": true
+ },
+ "end_to_end": {
+  "all_ok": true,
+  "steps": 12
+ },
+ "evidence_level": "TESTED",
+ "extreme_simulation": {
+  "population": {
+   "agents": 100000,
+   "capabilities": 10000,
+   "compromised_pct": 5,
+   "delegations": 100000,
+   "messages": 10000000,
+   "organizations": 10000,
+   "transactions": 1000000,
+   "trust_domains": 1000
+  },
+  "result_kind": "CONTROLLED_SINGLE_PROCESS_MODEL",
+  "results": {
+   "authority_leakage": 0,
+   "authorized": 983349,
+   "denied": 16651,
+   "unauthorized_execution_rate": 0.0
+  }
+ },
+ "generated_at": "2026-09-30T12:39:54Z",
+ "invariants": {
+  "checked": 765,
+  "failed": 0,
+  "holding": 765
+ },
+ "mutation_selftest": {
+  "all_mutants_caught": true,
+  "mutants": 2
+ },
+ "regression": null,
+ "schema": "cain42.e27.evidence-bundle.v1",
+ "scorecard": {
+  "attestation": "PARTIAL",
+  "authorization": "VERIFIED",
+  "capability": "VERIFIED",
+  "delegation": "VERIFIED",
+  "economic_governance": "SIMULATED",
+  "evidence": "VERIFIED",
+  "identity": "VERIFIED",
+  "interoperability": "PARTIAL",
+  "recovery": "PARTIAL",
+  "revocation": "VERIFIED",
+  "runtime": "PARTIAL",
+  "security": "PARTIAL",
+  "supply_chain": "PARTIAL"
+ },
+ "status": "E27 CONTROL-PLANE LIBRARY VERIFIED; kernel enforcement, OTLP, real identity federation and research capabilities remain NOT IMPLEMENTED",
+ "status_note": "INCOMPLETE by construction: whole-repository regression, mirror and public-truth gates are post-build steps. Kernel enforcement, identity federation and research capabilities are explicitly NOT implemented.",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 28,
+  "skipped": null
+ }
+}

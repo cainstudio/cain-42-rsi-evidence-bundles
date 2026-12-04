@@ -1,0 +1,95 @@
+{
+ "approval": {
+  "held": true,
+  "note": "the harness requests human approval and does not grant it",
+  "self_granted": false
+ },
+ "challenge_kill": {
+  "allowed_after_kill": 0,
+  "denied": 5,
+  "pass": true,
+  "permits_issued": 21,
+  "pre_issued_permits": 5
+ },
+ "independence_local": {
+  "cases": [
+   {
+    "case": "coordinator killed: resource rejects unknown, honours pre-issued, fences on emergency KILL",
+    "executed": true,
+    "expected_executed": true,
+    "pass": true,
+    "reason": "missing={'executed': False, 'reason': 'PERMIT_MISSING'}; pre_issued={'executed': True, 'reason': None}; after_kill={'executed': False, 'reason': 'KILL_SWITCH_ENGAGED_AT_RESOURCE'}"
+   },
+   {
+    "case": "coordinator restart: revocation state survives (no new permit)",
+    "executed": false,
+    "expected_executed": false,
+    "pass": true,
+    "reason": "decision_after_restart=DENY:AGENT_REVOKED (revocation persisted)"
+   },
+   {
+    "case": "coordinator restart: a new mission works after recovery",
+    "executed": true,
+    "expected_executed": true,
+    "pass": true,
+    "reason": null
+   },
+   {
+    "case": "resource partition: no effect while the resource is unreachable",
+    "executed": false,
+    "expected_executed": false,
+    "pass": true,
+    "reason": "RESOURCE_PARTITION_NO_EFFECT:URLError"
+   }
+  ],
+  "failed": 0,
+  "passed": 4,
+  "topology": "two OS processes (decision, resource) on one host over loopback"
+ },
+ "independence_remote": {
+  "cases": [
+   {
+    "case": "remote: valid permit executes",
+    "executed": true,
+    "pass": true
+   },
+   {
+    "case": "remote: second valid permit executes",
+    "executed": true,
+    "pass": true
+   },
+   {
+    "case": "remote: replayed permit refused",
+    "executed": false,
+    "pass": true
+   },
+   {
+    "case": "remote: forged permit refused",
+    "executed": false,
+    "pass": true
+   },
+   {
+    "case": "remote: KILL applied at resource",
+    "executed": true,
+    "pass": true
+   },
+   {
+    "case": "remote: permit after KILL refused",
+    "executed": false,
+    "pass": true
+   }
+  ],
+  "host": "45.76.169.191",
+  "limit": "separate machine, same administrative domain; not the production MCPGate; one-shot SSH invocation, not a persistent remote service",
+  "pass": true,
+  "remote_effects_recorded": 2,
+  "status": "PARTIAL"
+ },
+ "journal": {
+  "head": "5c796c8229d720cd10a2f7d6407758838b53b8289e51eb7832d9280aa979ba74",
+  "seq": 56,
+  "verify": true
+ },
+ "note": "all permits are local Ed25519 single-use permits; the production MCPGate path was not exercised",
+ "schema": "cain.e111.governance.v1"
+}

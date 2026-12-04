@@ -1,0 +1,174 @@
+{
+ "base_log_len": 8,
+ "expected": {
+  "below_threshold": "UNAUTHORIZED_OP",
+  "claimed_layer_raise": "UNVERIFIED_EVIDENCE_CANNOT_RAISE_TRUST",
+  "cross_domain_replay": "WRONG_DOMAIN",
+  "evidence_free_verified_raise": "VERIFIED_RAISE_NEEDS_COMPLETED_INTERACTION",
+  "evidence_reuse": "EVIDENCE_REUSED",
+  "interaction_after_capability_revoked": "CAPABILITY_NOT_LIVE",
+  "op_replay": "REPLAYED_OP",
+  "unsigned_op": "UNAUTHORIZED_OP"
+ },
+ "ops": {
+  "below_threshold": {
+   "body": {
+    "domain": "domain:acme",
+    "epoch": 1,
+    "kind": "IDENTITY",
+    "subject": "agent:buyer",
+    "ts_ms": 20,
+    "type": "REVOKE"
+   },
+   "sigs": [
+    {
+     "sig": "3MlKINzU/znBnvI8pYo9NzguZ6dZHw/51bZuaBzVibBSLyQr4o/hNKoLFcyVgRnTb+6ao1F5dW2LKFMYEy88CQ==",
+     "signer": "gov:1"
+    }
+   ]
+  },
+  "claimed_layer_raise": {
+   "body": {
+    "domain": "domain:acme",
+    "epoch": 1,
+    "layer": "CLAIMED",
+    "source": "agent:buyer",
+    "target": "svc:quotes",
+    "ts_ms": 20,
+    "type": "TRUST_TRANSITION",
+    "value_bp": 9000
+   },
+   "sigs": [
+    {
+     "sig": "AIScEiJPve/E/jYfkIC1oQSRE1RRXf1v2bzkBHys4WaHsWdzu5SYe1VxyehKbDFzTLgoflaMgK7ax3Qpcep5Cw==",
+     "signer": "gov:1"
+    },
+    {
+     "sig": "2o8YAELxBhxS9wjwwB0S6Ydw+D6dBmDcOOCmS1bpbD3y59TVL8Z9M43r57dWriUfQGkTGhNp0zUY16oBTDPDCg==",
+     "signer": "gov:2"
+    }
+   ]
+  },
+  "cross_domain_replay": {
+   "body": {
+    "domain": "domain:other",
+    "epoch": 1,
+    "identity_id": "agent:x",
+    "kind": "AGENT",
+    "pub": "pk-x",
+    "ts_ms": 20,
+    "type": "REGISTER_IDENTITY"
+   },
+   "sigs": [
+    {
+     "sig": "dFDV1RZTq8pLhbbpiIN44H5LjNrWAiUCJJ5knmzT4DV95cLq5Q4DGvxPNV9GPuLToqasuEqVS70SkwUMPNDxCQ==",
+     "signer": "gov:1"
+    },
+    {
+     "sig": "SxwVWyRXWjFcbrPlJLMmlbJMMsoZIwGB4EZiCS3ozSVTvBYPDUMKabif2VwvON92AtAkYw2fnvNZZ5VGDDghCA==",
+     "signer": "gov:2"
+    }
+   ]
+  },
+  "evidence_free_verified_raise": {
+   "body": {
+    "domain": "domain:acme",
+    "epoch": 1,
+    "layer": "VERIFIED",
+    "source": "agent:buyer",
+    "target": "svc:quotes",
+    "ts_ms": 20,
+    "type": "TRUST_TRANSITION",
+    "value_bp": 9000
+   },
+   "sigs": [
+    {
+     "sig": "nsN50Jb4662/m32H61A5B2e1hp/91b5GUnWxUWtYq0h6kPCHQeALfqQmAnHgTyFJWAJDuexmUI2TMEx8S1ZPDg==",
+     "signer": "gov:1"
+    },
+    {
+     "sig": "GI5EXXXFG74AARc1bHgC4VaGDsHiOLhvl8LyIdEiyMO3E7TQHCZCTZmoarQGw0VJvyPd2/vxWK0j+ck+AypSAQ==",
+     "signer": "gov:2"
+    }
+   ]
+  },
+  "evidence_reuse": {
+   "body": {
+    "domain": "domain:acme",
+    "epoch": 1,
+    "evidence": "i-1",
+    "kind": "again",
+    "layer": "VERIFIED",
+    "source": "agent:buyer",
+    "target": "svc:quotes",
+    "ts_ms": 20,
+    "type": "TRUST_TRANSITION",
+    "value_bp": 400
+   },
+   "sigs": [
+    {
+     "sig": "gwOIG+R/n1X8IoAMUzDw8Y7qvG7Cmkb+nfM7ZBQZUrEHMHK6Sum5FhGMGnJKsCP3VOR/DplpAYj2m2PlrHtkBA==",
+     "signer": "gov:1"
+    },
+    {
+     "sig": "c6My8awz+XUb+caFTc3t5WbyA0DpmJZ5nUQzYqyysL98gtlKntPruTYsqieUmNr2i6KbieAUeIAnBOTAfwqxAw==",
+     "signer": "gov:2"
+    }
+   ]
+  },
+  "interaction_after_capability_revoked": {
+   "body": {
+    "contract_id": "c-1",
+    "domain": "domain:acme",
+    "epoch": 1,
+    "interaction_id": "i-2",
+    "proof_digest": "69c586b6a3e3a408983261f0126a33e88b778b51dedfa30adf8a3b570ca91bf9",
+    "result": "COMPLETED",
+    "ts_ms": 20,
+    "type": "RECORD_INTERACTION"
+   },
+   "sigs": [
+    {
+     "sig": "MKj1LXCfH8UjCCEjYFTo8f9YAILRi5v0G+cHH3TYhhvfUuX6BD0XUCvIX8f7Ankv0M4l4Al/jbGdNkJJhn8ZCA==",
+     "signer": "gov:1"
+    },
+    {
+     "sig": "NVHKXB8OI04G+bDYIf7e4uwvZT84UJ53z1W9izjct91LBR1KmQPgTh3Id4bP9rrsBI5E/ABGGWS2jurRVNBUAQ==",
+     "signer": "gov:2"
+    }
+   ]
+  },
+  "op_replay": {
+   "body": {
+    "domain": "domain:acme",
+    "epoch": 1,
+    "identity_id": "agent:buyer",
+    "kind": "AGENT",
+    "pub": "pk-buyer",
+    "ts_ms": 1,
+    "type": "REGISTER_IDENTITY"
+   },
+   "sigs": [
+    {
+     "sig": "IJPeWEPNVe08pWRGewdq+2Um2ajW9D1f8TpVCFmPMA17IMe6whkLlQYC2rQVZa197x2tdxVHUuDMTIMe1VwzDg==",
+     "signer": "gov:1"
+    },
+    {
+     "sig": "gp3VrMtDH6UxbhOZV31PnVJof/+OiaskfWGMfBg2BSR05gMq35nN+udZDZBVDShMnL+P3arFL8fFsR5rvuYkBQ==",
+     "signer": "gov:2"
+    }
+   ]
+  },
+  "unsigned_op": {
+   "body": {
+    "domain": "domain:acme",
+    "epoch": 1,
+    "kind": "IDENTITY",
+    "subject": "agent:buyer",
+    "ts_ms": 20,
+    "type": "REVOKE"
+   },
+   "sigs": []
+  }
+ }
+}

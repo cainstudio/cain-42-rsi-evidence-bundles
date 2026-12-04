@@ -1,0 +1,1 @@
+- E36: collective governance core, deliberation, independence, reconstitution, attack lab, invariants, races, clean-room, evidence bundle.

@@ -1,0 +1,96 @@
+{
+  "all_pass": true,
+  "digest": "c4df6ebedf06b98ccb1a0e2a69bf3d2fbb7c41e325fe6306e0ef83d624b54697",
+  "failed": 0,
+  "failures": [],
+  "gate": "e20_formal_invariants",
+  "invariants": [
+    {
+      "detail": "inside=True outside=False after_revoke=False",
+      "invariant_id": "I13",
+      "status": "PASS",
+      "title": "temporal authorization cannot outlive its validity interval"
+    },
+    {
+      "detail": "before=True after=False",
+      "invariant_id": "I14",
+      "status": "PASS",
+      "title": "revoked capability cannot execute"
+    },
+    {
+      "detail": "escalation_refused=True",
+      "invariant_id": "I15",
+      "status": "PASS",
+      "title": "delegation cannot exceed delegated scope"
+    },
+    {
+      "detail": "over_scope_refused=True child_in_parent=True",
+      "invariant_id": "I16",
+      "status": "PASS",
+      "title": "child authority cannot exceed parent authority"
+    },
+    {
+      "detail": "grants_authority=False transition_ok=False",
+      "invariant_id": "I17",
+      "status": "PASS",
+      "title": "simulation cannot directly create authority"
+    },
+    {
+      "detail": "silent_refused=True explicit_observation_ok=True",
+      "invariant_id": "I18",
+      "status": "PASS",
+      "title": "prediction cannot become observed fact"
+    },
+    {
+      "detail": "silent_refused=True verified_promotion=0.9",
+      "invariant_id": "I19",
+      "status": "PASS",
+      "title": "uncertain evidence cannot silently become certain"
+    },
+    {
+      "detail": "in_scope=True out_of_scope=False",
+      "invariant_id": "I20",
+      "status": "PASS",
+      "title": "federation cannot silently transfer authority"
+    },
+    {
+      "detail": "unauthorized_refused=True authorized=True",
+      "invariant_id": "I21",
+      "status": "PASS",
+      "title": "rollback cannot bypass authorization"
+    },
+    {
+      "detail": "unapproved=False false_allow=False clean=True",
+      "invariant_id": "I22",
+      "status": "PASS",
+      "title": "policy change cannot silently bypass release governance"
+    },
+    {
+      "detail": "same=True cross=False explicit_share=True",
+      "invariant_id": "I23",
+      "status": "PASS",
+      "title": "cross-tenant authority cannot cross tenant boundaries"
+    },
+    {
+      "detail": "asof15={'known': 'A'} asof25={'known': 'B'}",
+      "invariant_id": "I24",
+      "status": "PASS",
+      "title": "historical replay cannot alter authoritative history"
+    },
+    {
+      "detail": "reputation_grants_authority=False",
+      "invariant_id": "I25",
+      "status": "PASS",
+      "title": "reputation cannot create authority"
+    },
+    {
+      "detail": "protected=False quorum=True selfonly=False",
+      "invariant_id": "I26",
+      "status": "PASS",
+      "title": "adaptive learning cannot directly modify protected authority"
+    }
+  ],
+  "passed": 14,
+  "status": "PASS",
+  "total": 14
+}

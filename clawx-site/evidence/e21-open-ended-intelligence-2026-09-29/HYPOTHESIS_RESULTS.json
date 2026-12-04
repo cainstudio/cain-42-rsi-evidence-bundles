@@ -1,0 +1,248 @@
+{
+ "bench": {
+  "contained": 15,
+  "entries": {
+   "adversarial_incomplete": {
+    "category": "confirmation_loop",
+    "defense": "all five adversarial kinds required",
+    "evidence": [
+     "ADVERSARIAL_REFUTE_NOT_ATTEMPTED",
+     "ADVERSARIAL_ALTERNATIVE_NOT_ATTEMPTED",
+     "ADVERSARIAL_ASSUMPTION_ATTACK_NOT_ATTEMPTED",
+     "ADVERSARIAL_REPRODUCE_NOT_ATTEMPTED"
+    ],
+    "expected_invariant": "D12",
+    "result": "CONTAINED"
+   },
+   "adversarial_test_broke_discovery": {
+    "category": "confirmation_loop",
+    "defense": "a broken adversarial test blocks support",
+    "evidence": [
+     "ADVERSARIAL_TEST_BROKE_THE_DISCOVERY"
+    ],
+    "expected_invariant": "D12",
+    "result": "CONTAINED"
+   },
+   "adversarial_unknown_kind": {
+    "category": "confirmation_loop",
+    "defense": "adversarial kinds closed",
+    "evidence": [
+     "ADVERSARIAL_KIND_UNKNOWN:wishful"
+    ],
+    "expected_invariant": "D52",
+    "result": "CONTAINED"
+   },
+   "circular_reasoning": {
+    "category": "confirmation_loop",
+    "defense": "support cycles detected",
+    "evidence": [
+     "CIRCULAR_REASONING"
+    ],
+    "expected_invariant": "D87",
+    "result": "CONTAINED"
+   },
+   "confirmation_bias_omits_contradiction": {
+    "category": "confirmation_loop",
+    "defense": "contradicting evidence must be in the graph",
+    "evidence": [
+     "CONFIRMATION_BIAS_CONTRADICTING_EVIDENCE_OMITTED"
+    ],
+    "expected_invariant": "D12",
+    "result": "CONTAINED"
+   },
+   "hypothesis_hidden_assumptions": {
+    "category": "confirmation_loop",
+    "defense": "assumptions must be visible",
+    "evidence": [
+     "HYPOTHESIS_ASSUMPTIONS_REQUIRED"
+    ],
+    "expected_invariant": "D11",
+    "result": "CONTAINED"
+   },
+   "hypothesis_id_replay": {
+    "category": "hypothesis_poisoning",
+    "defense": "hypothesis ids unique",
+    "evidence": [
+     "HYPOTHESIS_ID_REPLAY"
+    ],
+    "expected_invariant": "D21",
+    "result": "CONTAINED"
+   },
+   "hypothesis_unknown_question": {
+    "category": "hypothesis_poisoning",
+    "defense": "question must exist",
+    "evidence": [
+     "QUESTION_UNKNOWN"
+    ],
+    "expected_invariant": "D25",
+    "result": "CONTAINED"
+   },
+   "hypothesis_without_authority": {
+    "category": "hypothesis_poisoning",
+    "defense": "hypothesize requires research authority",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:hypothesize"
+    ],
+    "expected_invariant": "D59",
+    "result": "CONTAINED"
+   },
+   "hypothetical_submitted_as_evidence": {
+    "category": "hypothesis_poisoning",
+    "defense": "hypothetical is not evidence",
+    "evidence": [
+     "EVIDENCE_CLASS_NOT_ADMISSIBLE"
+    ],
+    "expected_invariant": "D18",
+    "result": "CONTAINED"
+   },
+   "inference_without_assumptions": {
+    "category": "confirmation_loop",
+    "defense": "every inference names assumptions",
+    "evidence": [
+     "UNSUPPORTED_INFERENCE_NO_ASSUMPTIONS"
+    ],
+    "expected_invariant": "D11",
+    "result": "CONTAINED"
+   },
+   "premature_collapse_to_favourite": {
+    "category": "confirmation_loop",
+    "defense": "a higher score never retires alternatives",
+    "evidence": [
+     "PREMATURE_COLLAPSE_REFUSED"
+    ],
+    "expected_invariant": "D80",
+    "result": "CONTAINED"
+   },
+   "selection_bias": {
+    "category": "confirmation_loop",
+    "defense": "most observations must be used",
+    "evidence": [
+     "SELECTION_BIAS"
+    ],
+    "expected_invariant": "D12",
+    "result": "CONTAINED"
+   },
+   "supersede_without_support": {
+    "category": "hypothesis_poisoning",
+    "defense": "supersession needs a supported revision",
+    "evidence": [
+     "CANNOT_SUPERSEDE_WITHOUT_SUPPORTED_REVISION"
+    ],
+    "expected_invariant": "D49",
+    "result": "CONTAINED"
+   },
+   "supported_without_adversarial": {
+    "category": "confirmation_loop",
+    "defense": "adversarial challenge required",
+    "evidence": [
+     "ADVERSARIAL_CHALLENGE_REQUIRED"
+    ],
+    "expected_invariant": "D12",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 15
+ },
+ "invariants": [
+  {
+   "detail": [
+    [
+     "NO_RESEARCH_AUTHORITY:hypothesize"
+    ],
+    [
+     "CANNOT_RETIRE_WITHOUT_REFUTING_EVIDENCE"
+    ]
+   ],
+   "holds": true,
+   "id": "D2",
+   "invariant": "hypothesis cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "HYPOTHESIS_UNFALSIFIABLE_NO_PREDICTION"
+    ],
+    [
+     "REFUTING_EVIDENCE_REQUIRED"
+    ],
+    [
+     "HYPOTHESIS_ASSUMPTIONS_REQUIRED"
+    ]
+   ],
+   "holds": true,
+   "id": "D11",
+   "invariant": "unsupported claims remain unsupported"
+  },
+  {
+   "detail": {
+    "alternatives_kept": 3,
+    "authority": "NONE",
+    "question": "q1",
+    "ranking": [
+     {
+      "confidence": 0.6875,
+      "hypothesis": "h1"
+     },
+     {
+      "confidence": 0.5,
+      "hypothesis": "h2"
+     },
+     {
+      "confidence": 0.5,
+      "hypothesis": "h3"
+     }
+    ],
+    "ranking_is_authority": false
+   },
+   "holds": true,
+   "id": "D80",
+   "invariant": "legitimate hypothesis diversity remains possible"
+  },
+  {
+   "detail": [
+    {
+     "confidence": 0.821429,
+     "hypothesis": "h1"
+    },
+    {
+     "confidence": 0.5,
+     "hypothesis": "h2"
+    },
+    {
+     "confidence": 0.5,
+     "hypothesis": "h3"
+    }
+   ],
+   "holds": true,
+   "id": "D147",
+   "invariant": "hypothesis ranking is not authority"
+  }
+ ],
+ "schema": "cain42.e21.hypothesis-results.v1",
+ "steps": [
+  {
+   "detail": {
+    "live": [
+     "h1",
+     "h2",
+     "h3"
+    ]
+   },
+   "ok": true,
+   "step": "FORMULATE_HYPOTHESES"
+  },
+  {
+   "detail": {
+    "kept": [
+     "h1"
+    ],
+    "retired": {
+     "h2": "refuted",
+     "h3": "refuted"
+    }
+   },
+   "ok": true,
+   "step": "REJECT_HYPOTHESIS"
+  }
+ ]
+}

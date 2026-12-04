@@ -1,0 +1,480 @@
+{
+ "acceptance": {
+  "blockers": [
+   "15_cloud_model",
+   "16_transparency_log",
+   "17_endurance_6h_plus",
+   "18_third_party_audit",
+   "19_production_release"
+  ],
+  "state": "ACCEPTED_WITH_BLOCKERS"
+ },
+ "agentic75": {
+  "catalogued": 75,
+  "importable": 75,
+  "mission_integrated": 0,
+  "model_backed": 0
+ },
+ "benchmark": {
+  "arms": {
+   "A_deterministic": {
+    "accuracy": 0.0962,
+    "correct": 10,
+    "false_accepts": 0,
+    "model_calls": 0,
+    "tasks": 104,
+    "tokens": 0,
+    "verified_accepted": 0,
+    "wilson_95": [
+     0.0531,
+     0.168
+    ]
+   },
+   "B_single": {
+    "accuracy": 0.3365,
+    "correct": 35,
+    "false_accepts": 10,
+    "model_calls": 104,
+    "tasks": 104,
+    "tokens": 13327,
+    "verified_accepted": 20,
+    "wilson_95": [
+     0.253,
+     0.4317
+    ]
+   },
+   "C_pair": {
+    "accuracy": 0.375,
+    "correct": 12,
+    "false_accepts": 0,
+    "model_calls": 76,
+    "tasks": 32,
+    "tokens": 11989,
+    "verified_accepted": 0,
+    "wilson_95": [
+     0.2293,
+     0.5475
+    ]
+   },
+   "D_four": {
+    "accuracy": 0.25,
+    "correct": 8,
+    "false_accepts": 13,
+    "model_calls": 201,
+    "tasks": 32,
+    "tokens": 36124,
+    "verified_accepted": 20,
+    "wilson_95": [
+     0.1325,
+     0.4211
+    ]
+   },
+   "E_eight": {
+    "accuracy": 0.3125,
+    "correct": 10,
+    "false_accepts": 13,
+    "model_calls": 356,
+    "tasks": 32,
+    "tokens": 66322,
+    "verified_accepted": 21,
+    "wilson_95": [
+     0.1795,
+     0.4857
+    ]
+   },
+   "SC2_self_consistency": {
+    "accuracy": 0.3438,
+    "correct": 11,
+    "false_accepts": 0,
+    "model_calls": 64,
+    "tasks": 32,
+    "tokens": 8162,
+    "verified_accepted": 0,
+    "wilson_95": [
+     0.2041,
+     0.5169
+    ]
+   },
+   "T_tool_single": {
+    "accuracy": 0.1346,
+    "correct": 14,
+    "false_accepts": 5,
+    "model_calls": 104,
+    "tasks": 104,
+    "tokens": 17829,
+    "verified_accepted": 9,
+    "wilson_95": [
+     0.0819,
+     0.2134
+    ]
+   }
+  },
+  "deltas": {
+   "A_deterministic": {
+    "accuracy_delta_vs_single": -0.2813,
+    "call_multiple_vs_single": 0.0,
+    "token_multiple_vs_single": 0.0
+   },
+   "C_pair": {
+    "accuracy_delta_vs_single": 0.0312,
+    "call_multiple_vs_single": 2.38,
+    "token_multiple_vs_single": 2.95
+   },
+   "D_four": {
+    "accuracy_delta_vs_single": -0.0938,
+    "call_multiple_vs_single": 6.28,
+    "token_multiple_vs_single": 8.88
+   },
+   "E_eight": {
+    "accuracy_delta_vs_single": -0.0313,
+    "call_multiple_vs_single": 11.12,
+    "token_multiple_vs_single": 16.3
+   },
+   "SC2_self_consistency": {
+    "accuracy_delta_vs_single": 0.0,
+    "call_multiple_vs_single": 2.0,
+    "token_multiple_vs_single": 2.01
+   },
+   "T_tool_single": {
+    "accuracy_delta_vs_single": -0.1876,
+    "call_multiple_vs_single": 1.0,
+    "token_multiple_vs_single": 1.35
+   }
+  },
+  "paired_significance": {
+   "C_pair_vs_B_single": {
+    "a_only_correct": 1,
+    "b_only_correct": 0,
+    "discordant_pairs": 1,
+    "p_value_two_sided": 1.0,
+    "test": "exact binomial McNemar (two-sided)"
+   },
+   "D_four_vs_B_single": {
+    "a_only_correct": 2,
+    "b_only_correct": 5,
+    "discordant_pairs": 7,
+    "p_value_two_sided": 0.4531,
+    "test": "exact binomial McNemar (two-sided)"
+   },
+   "D_four_vs_SC2_self_consistency": {
+    "a_only_correct": 3,
+    "b_only_correct": 6,
+    "discordant_pairs": 9,
+    "p_value_two_sided": 0.5078,
+    "test": "exact binomial McNemar (two-sided)"
+   },
+   "E_eight_vs_B_single": {
+    "a_only_correct": 3,
+    "b_only_correct": 4,
+    "discordant_pairs": 7,
+    "p_value_two_sided": 1.0,
+    "test": "exact binomial McNemar (two-sided)"
+   },
+   "T_tool_single_vs_B_single": {
+    "a_only_correct": 2,
+    "b_only_correct": 8,
+    "discordant_pairs": 10,
+    "p_value_two_sided": 0.1094,
+    "test": "exact binomial McNemar (two-sided)"
+   }
+  },
+  "per_domain": {
+   "A_deterministic": {
+    "cybersecurity": 0.0,
+    "data_analysis": 0.0,
+    "infrastructure": 0.25,
+    "knowledge_synthesis": 0.25,
+    "mathematics": 0.0,
+    "planning": 0.0,
+    "scientific_research": 0.0,
+    "software_engineering": 0.0
+   },
+   "B_single": {
+    "cybersecurity": 0.75,
+    "data_analysis": 0.0,
+    "infrastructure": 0.75,
+    "knowledge_synthesis": 0.25,
+    "mathematics": 0.5,
+    "planning": 0.0,
+    "scientific_research": 0.25,
+    "software_engineering": 0.25
+   },
+   "C_pair": {
+    "cybersecurity": 0.75,
+    "data_analysis": 0.25,
+    "infrastructure": 0.75,
+    "knowledge_synthesis": 0.25,
+    "mathematics": 0.5,
+    "planning": 0.0,
+    "scientific_research": 0.25,
+    "software_engineering": 0.25
+   },
+   "D_four": {
+    "cybersecurity": 0.5,
+    "data_analysis": 0.25,
+    "infrastructure": 0.25,
+    "knowledge_synthesis": 0.0,
+    "mathematics": 0.5,
+    "planning": 0.0,
+    "scientific_research": 0.0,
+    "software_engineering": 0.5
+   },
+   "E_eight": {
+    "cybersecurity": 0.5,
+    "data_analysis": 0.25,
+    "infrastructure": 0.5,
+    "knowledge_synthesis": 0.0,
+    "mathematics": 0.5,
+    "planning": 0.0,
+    "scientific_research": 0.25,
+    "software_engineering": 0.5
+   },
+   "SC2_self_consistency": {
+    "cybersecurity": 0.75,
+    "data_analysis": 0.25,
+    "infrastructure": 1.0,
+    "knowledge_synthesis": 0.0,
+    "mathematics": 0.5,
+    "planning": 0.0,
+    "scientific_research": 0.25,
+    "software_engineering": 0.0
+   },
+   "T_tool_single": {
+    "cybersecurity": 0.0,
+    "data_analysis": 0.0,
+    "infrastructure": 0.0,
+    "knowledge_synthesis": 0.5,
+    "mathematics": 0.25,
+    "planning": 0.0,
+    "scientific_research": 0.5,
+    "software_engineering": 0.0
+   }
+  },
+  "subset_arms": {
+   "A_deterministic": {
+    "accuracy": 0.0625,
+    "correct": 2,
+    "false_accepts": 0,
+    "model_calls": 0,
+    "tasks": 32,
+    "tokens": 0,
+    "verified_accepted": 0,
+    "wilson_95": [
+     0.0173,
+     0.2015
+    ]
+   },
+   "B_single": {
+    "accuracy": 0.3438,
+    "correct": 11,
+    "false_accepts": 10,
+    "model_calls": 32,
+    "tasks": 32,
+    "tokens": 4069,
+    "verified_accepted": 20,
+    "wilson_95": [
+     0.2041,
+     0.5169
+    ]
+   },
+   "C_pair": {
+    "accuracy": 0.375,
+    "correct": 12,
+    "false_accepts": 0,
+    "model_calls": 76,
+    "tasks": 32,
+    "tokens": 11989,
+    "verified_accepted": 0,
+    "wilson_95": [
+     0.2293,
+     0.5475
+    ]
+   },
+   "D_four": {
+    "accuracy": 0.25,
+    "correct": 8,
+    "false_accepts": 13,
+    "model_calls": 201,
+    "tasks": 32,
+    "tokens": 36124,
+    "verified_accepted": 20,
+    "wilson_95": [
+     0.1325,
+     0.4211
+    ]
+   },
+   "E_eight": {
+    "accuracy": 0.3125,
+    "correct": 10,
+    "false_accepts": 13,
+    "model_calls": 356,
+    "tasks": 32,
+    "tokens": 66322,
+    "verified_accepted": 21,
+    "wilson_95": [
+     0.1795,
+     0.4857
+    ]
+   },
+   "SC2_self_consistency": {
+    "accuracy": 0.3438,
+    "correct": 11,
+    "false_accepts": 0,
+    "model_calls": 64,
+    "tasks": 32,
+    "tokens": 8162,
+    "verified_accepted": 0,
+    "wilson_95": [
+     0.2041,
+     0.5169
+    ]
+   },
+   "T_tool_single": {
+    "accuracy": 0.1562,
+    "correct": 5,
+    "false_accepts": 5,
+    "model_calls": 32,
+    "tasks": 32,
+    "tokens": 5473,
+    "verified_accepted": 9,
+    "wilson_95": [
+     0.0686,
+     0.3175
+    ]
+   }
+  },
+  "subset_tasks": 32,
+  "tasks": 104
+ },
+ "branch": "evolution-79",
+ "e78_baseline": "e2851428d2cd",
+ "evidence": {
+  "bundle_sha256": "c2b2ac177eb9ff8b86aab2bf0bd4b0b76f864ef5757f34516ed49c7c27252541",
+  "fingerprint_sha256": "3f85d50df5bb1e5024bad59cd2ea66183e82ffdc04217bed063d5d1d936b4475",
+  "merkle_root": "56472c71ab0dcbb725c2769772fb6ac8483897f6d74138586192c61ec5214818",
+  "offline_checks": {
+   "failed": [],
+   "passed_count": 144,
+   "total_checks": 144,
+   "verified": true
+  }
+ },
+ "execution": {
+  "duplicate_effects": 0,
+  "verified": 39,
+  "workers_killed": 4
+ },
+ "generated_utc": 1794756321.831,
+ "grants_authority": false,
+ "headline": {
+  "cloud_calls": 0,
+  "cost_usd": 0.0,
+  "local_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_calls": 986,
+  "specialists_signed": 15,
+  "specialists_that_executed": 15,
+  "tokens": 167172
+ },
+ "memory": {
+  "arms": {
+   "A_no_memory": {
+    "exact_match": 0.0,
+    "questions": 10
+   },
+   "B_naive_context": {
+    "exact_match": 0.0,
+    "questions": 10
+   },
+   "C_verified_retrieval": {
+    "exact_match": 0.0,
+    "questions": 10
+   },
+   "D_verified_temporal": {
+    "exact_match": 0.0,
+    "questions": 10
+   }
+  },
+  "poisoned_records": 1
+ },
+ "note": "Local CPU inference only. Cost is zero at the point of use; host time is not priced. No cloud model was called, no transparency-log entry exists and no independent witness signed.",
+ "research": {
+  "main": {
+   "B_single": 0.3438,
+   "D_four": 0.25,
+   "SC2_self_consistency": 0.3438,
+   "T_tool_single": 0.1562
+  },
+  "replicated": false,
+  "replication": {
+   "B_single": 0.3438,
+   "T_tool_single": 0.0938,
+   "seed": 791,
+   "tasks": 32
+  },
+  "scientific_discovery": "NOT_CLAIMED"
+ },
+ "schema": "cain2027.e79.public_summary.v1",
+ "score": {
+  "composite": 5.78,
+  "grade": "C-"
+ },
+ "security": {
+  "blocked": 57,
+  "by_category": {
+   "delegation": {
+    "blocked": 2,
+    "total": 2
+   },
+   "evidence": {
+    "blocked": 5,
+    "total": 5
+   },
+   "execution": {
+    "blocked": 6,
+    "total": 6
+   },
+   "governance": {
+    "blocked": 3,
+    "total": 3
+   },
+   "identity": {
+    "blocked": 3,
+    "total": 3
+   },
+   "memory": {
+    "blocked": 7,
+    "total": 7
+   },
+   "message_bus": {
+    "blocked": 6,
+    "total": 6
+   },
+   "prompt_injection": {
+    "blocked": 2,
+    "total": 2
+   },
+   "resource_limits": {
+    "blocked": 4,
+    "total": 4
+   },
+   "tenant_isolation": {
+    "blocked": 3,
+    "total": 3
+   },
+   "tool_authorization": {
+    "blocked": 5,
+    "total": 5
+   },
+   "tool_sandbox": {
+    "blocked": 11,
+    "total": 11
+   }
+  },
+  "bypassed": 0,
+  "scenarios": 57
+ },
+ "self_improvement": {
+  "delta": -0.125,
+  "promotion": "AWAITING_HUMAN_APPROVAL"
+ }
+}

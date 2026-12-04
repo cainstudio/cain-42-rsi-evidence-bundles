@@ -1,0 +1,76 @@
+{
+ "schema": "cain42.rsi_cap1.analysis.v1",
+ "study": "RSI-CAP-1",
+ "generated_at": "2026-12-04T14:01:56.882121Z",
+ "cells": {
+  "24|PAIR_HELDOUT": 8.0125,
+  "24|PAIR_DEV": 7.2375,
+  "24|ORACLE": 8.475,
+  "36|PAIR_HELDOUT": 21.875,
+  "36|PAIR_DEV": 21.925,
+  "36|ORACLE": 22.0875
+ },
+ "hypotheses": {
+  "H1_capacity_gain": {
+   "mean_diff": 13.8625,
+   "sd_diff": 3.0924,
+   "wins": 80,
+   "losses": 0,
+   "n": 80,
+   "sign_p_one_sided": 0.0,
+   "sign_p_opposite": 1.0,
+   "sesoi": 4.0,
+   "mde80": 0.8597,
+   "decision": "CONFIRMED"
+  },
+  "H2_near_oracle_at_36": {
+   "mean_diff": 0.2125,
+   "sd_diff": 0.7061,
+   "wins": 10,
+   "losses": 1,
+   "n": 80,
+   "sign_p_one_sided": 0.00585938,
+   "sign_p_opposite": 0.99951172,
+   "sesoi": -3.0,
+   "mde80": 0.1963,
+   "decision": "CONFIRMED"
+  },
+  "H4_selection_is_not_the_lever_at_capacity": {
+   "mean_diff": -0.05,
+   "sd_diff": 2.1282,
+   "wins": 30,
+   "losses": 31,
+   "n": 80,
+   "sign_p_one_sided": 0.60092369,
+   "sign_p_opposite": 0.5,
+   "sesoi": -1.0,
+   "mde80": 0.5916,
+   "decision": "INFORMATIVE_NULL"
+  },
+  "H3_fraction_of_oracle": {
+   "ratio": 0.9904,
+   "threshold": 0.8,
+   "decision": "CONFIRMED"
+  },
+  "H5_oracle_bound": {
+   "violations": [],
+   "decision": "CONFIRMED"
+  }
+ },
+ "verdicts": {
+  "H1_capacity_gain": "CONFIRMED",
+  "H2_near_oracle_at_36": "CONFIRMED",
+  "H4_selection_is_not_the_lever_at_capacity": "INFORMATIVE_NULL",
+  "H3_fraction_of_oracle": "CONFIRMED",
+  "H5_oracle_bound": "CONFIRMED"
+ },
+ "verdict": "CAPACITY_CEILING_PARTIAL",
+ "finding": "At cap 36 the pair representation reaches 99.0% of the declared oracle and gains 13.86 tasks over cap 24; increasing composable capacity, not macro depth, is what closes the REP-2 ceiling.",
+ "counts": {
+  "rows": 480,
+  "sealed_evaluations": 15360,
+  "hypotheses_supported": 3,
+  "hypotheses_total": 4
+ },
+ "limit": "Constructed permutation substrate; the ORACLE is an upper bound inside the declared pair grammar; one host; same team; 0 external attestations; reachability is not intelligence."
+}

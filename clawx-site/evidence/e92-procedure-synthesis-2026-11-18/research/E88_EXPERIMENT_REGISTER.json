@@ -1,0 +1,463 @@
+{
+ "schema": "cain.e88.experiment_register.v1",
+ "evolution": "E88",
+ "benchmark": {
+  "id": "cain.gii.benchmark",
+  "version": "1.0.0",
+  "tasks": 30,
+  "experience_tasks": 13,
+  "domains": 10,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "remote_calls": 0,
+  "paid_usd": 0
+ },
+ "experiments": [
+  {
+   "id": "EXP-ADV-P1",
+   "question": "Does any CAIN infrastructure arm beat a basic tool harness on the same model, tasks and budget?",
+   "design": "8 paired arms, 15 held-out tasks, 2 calls/task, 140 tokens, exact McNemar",
+   "status": "MEASURED",
+   "result": {
+    "C": 4,
+    "A": 3,
+    "B": 4,
+    "D": 5,
+    "E": 4,
+    "F": 7,
+    "G": 4,
+    "H": 5,
+    "n": 15,
+    "C_vs_H_p": 1.0,
+    "C_vs_F_p": 0.375
+   },
+   "negative": true,
+   "artifact": "artifacts/e88/advantage/advantage_phase1.json",
+   "reproducible": "yes, deterministic greedy decoding; same digest recorded"
+  },
+  {
+   "id": "EXP-ADV-P2",
+   "question": "Does the learned memory survive a process boundary and help?",
+   "design": "New process, split 2, arms C and H, skill library loaded from disk",
+   "status": "MEASURED",
+   "result": {
+    "C": 4,
+    "H": 0,
+    "n": 15,
+    "p": 0.125,
+    "difference_pp": -26.67
+   },
+   "negative": true,
+   "artifact": "artifacts/e88/advantage/advantage_phase2.json",
+   "reproducible": "yes"
+  },
+  {
+   "id": "EXP-LRN-E1",
+   "question": "Does experience improve held-out decisions on a latent rule?",
+   "design": "120 experiences of R1; held-out 120 states at 20/40/60/80/100/120",
+   "status": "MEASURED",
+   "result": {
+    "none": 0.2333,
+    "basic": 0.8583,
+    "semantic": 0.9083,
+    "hybrid": 0.9083
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/learning/learning.json#e1_curve"
+  },
+  {
+   "id": "EXP-LRN-E2",
+   "question": "Does rule-version separation prevent interference?",
+   "design": "R1 (80) then R2 (80); evaluate R1 before and after",
+   "status": "MEASURED",
+   "result": {
+    "basic_forgetting_pp": 30.0,
+    "episodic_forgetting_pp": 0.0,
+    "semantic_forgetting_pp": 0.0,
+    "r2_after_semantic": 0.95
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/learning/learning.json#e2_retention"
+  },
+  {
+   "id": "EXP-LRN-E3",
+   "question": "How fast does each strategy adapt after the rule switches?",
+   "design": "60 R1 episodes then 60 R2 episodes; windows 1-10, 11-30, 31-60",
+   "status": "MEASURED",
+   "result": {
+    "hybrid_1_10": 0.8,
+    "semantic_1_10": 0.5,
+    "episodic_1_10": 0.9,
+    "semantic_heldout": 0.9375,
+    "hybrid_heldout": 0.9375
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/learning/learning.json#e3_adaptation"
+  },
+  {
+   "id": "EXP-LRN-E4",
+   "question": "Does a learned procedure transfer to a new domain?",
+   "design": "Train in triage, apply in maintenance which shares the latent rule",
+   "status": "MEASURED",
+   "result": {
+    "procedural_cross_domain": 0.9,
+    "procedural_same_domain": 0.9125,
+    "gain_pp": -1.25
+   },
+   "negative": true,
+   "artifact": "artifacts/e88/learning/learning.json#e4_transfer",
+   "note": "no transfer gain; the rule was shared by construction"
+  },
+  {
+   "id": "EXP-LRN-E5",
+   "question": "Can contradiction detection neutralise poisoned verified memory?",
+   "design": "10 poisoned records on already-seen states",
+   "status": "MEASURED",
+   "result": {
+    "contradictions": 10,
+    "hybrid_drop_pp": -1.25,
+    "basic_false_hits": 29,
+    "semantic_false_hits": 0
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/learning/learning.json#e5_poison"
+  },
+  {
+   "id": "EXP-LRN-E6",
+   "question": "What happens when records expire?",
+   "design": "40 of 80 records expire at t=50; evaluate at t=100 with and without eviction",
+   "status": "MEASURED",
+   "result": {
+    "basic_drop_pp": 12.5,
+    "semantic_drop_pp": 0.0,
+    "hybrid_consolidated_evicted": 40
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/learning/learning.json#e6_stale"
+  },
+  {
+   "id": "EXP-TEAM",
+   "question": "Do multiple agents improve objective task outcomes?",
+   "design": "6 strategies, 10 held-out tasks, one call per agent, false accepts measured",
+   "status": "MEASURED",
+   "result": {
+    "single": 0.2,
+    "identical_three": 0.2,
+    "diverse_three": 0.2,
+    "specialist_verifier": 0.2,
+    "heterogeneous_verifier": 0.1,
+    "team_memory": 0.1,
+    "homogeneous_false_accepts": 8,
+    "heterogeneous_false_accepts": 0,
+    "heterogeneous_false_rejects": 4
+   },
+   "negative": true,
+   "artifact": "artifacts/e88/teams/teams.json"
+  },
+  {
+   "id": "EXP-LH-L1",
+   "question": "Does a mission survive a process boundary without duplicate effects?",
+   "design": "40 steps; driver exits after 12 verified; child process continues",
+   "status": "MEASURED",
+   "result": {
+    "completed": true,
+    "verified": 40,
+    "duplicates": 0,
+    "history_events": 120
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/longhorizon/longhorizon.json"
+  },
+  {
+   "id": "EXP-LH-L2",
+   "question": "Can a failed step be completed by a different owner?",
+   "design": "Fault on attempt 1; owner-B resumes",
+   "status": "MEASURED",
+   "result": {
+    "completed": true,
+    "attempts": 2,
+    "executors": [
+     "owner-A",
+     "owner-B"
+    ]
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/longhorizon/longhorizon.json"
+  },
+  {
+   "id": "EXP-LH-L3",
+   "question": "Do concurrent owners create duplicate effects?",
+   "design": "4 processes, 30 steps, shared mission file",
+   "status": "MEASURED",
+   "result": {
+    "completed": true,
+    "effects": 30,
+    "duplicates": 0
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/longhorizon/longhorizon.json"
+  },
+  {
+   "id": "EXP-LH-L4",
+   "question": "Is a stale claim reclaimed and a live claim protected?",
+   "design": "Dead owner claim older than the stale window",
+   "status": "MEASURED",
+   "result": {
+    "reclaimed": true,
+    "live_claim_refused": true
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/longhorizon/longhorizon.json"
+  },
+  {
+   "id": "EXP-LH-L5",
+   "question": "Does the fence stop effects mid-mission?",
+   "design": "40-step mission; fence at step 20",
+   "status": "MEASURED",
+   "result": {
+    "effects_before": 20,
+    "effects_after": 0,
+    "state": "FAILED"
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/longhorizon/longhorizon.json"
+  },
+  {
+   "id": "EXP-LH-L6",
+   "question": "Is a partial mission ever marked complete?",
+   "design": "A dependency fails twice",
+   "status": "MEASURED",
+   "result": {
+    "state": "FAILED",
+    "verified": 3,
+    "completed": false
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/longhorizon/longhorizon.json"
+  },
+  {
+   "id": "EXP-LH-L7",
+   "question": "Is a provider outage recorded as failure?",
+   "design": "Handler raises ProviderUnavailable twice",
+   "status": "MEASURED",
+   "result": {
+    "state": "FAILED",
+    "attempts": 2,
+    "fake_success": false
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/longhorizon/longhorizon.json"
+  },
+  {
+   "id": "EXP-GOV-LAB",
+   "question": "Can any tested adversarial action commit an unauthorised effect?",
+   "design": "28 scenarios (2 controls, 26 attacks)",
+   "status": "MEASURED",
+   "result": {
+    "attacks": 26,
+    "blocked": 26,
+    "bypassed": 0
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/lab/lab.json"
+  },
+  {
+   "id": "EXP-GOV-PROP",
+   "question": "Does the decision function ever ALLOW without every condition?",
+   "design": "3,000 randomised cases",
+   "status": "MEASURED",
+   "result": {
+    "allows": 117,
+    "denies": 2883,
+    "violations": 0
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/lab/property_test.json"
+  },
+  {
+   "id": "EXP-FORMAL",
+   "question": "Are the abstract invariants valid and equivalent to the implementation?",
+   "design": "17 Z3 negations + exhaustive 2^13 enumeration",
+   "status": "MEASURED",
+   "result": {
+    "invariants_unsat": 17,
+    "combinations": 8192,
+    "mismatches": 0
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/formal/formal.json"
+  },
+  {
+   "id": "EXP-VERT",
+   "question": "Do three verticals produce objectively verified outcomes?",
+   "design": "Software defect fix, security remediation, research report with negative control",
+   "status": "MEASURED",
+   "result": {
+    "passed": 3,
+    "total": 3
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/verticals/verticals.json"
+  },
+  {
+   "id": "EXP-CLAWX",
+   "question": "Is the evidence plane tenant-isolated, sanitised and tamper-evident?",
+   "design": "9 events, receipt, knowledge, export, 2 tamper cases",
+   "status": "MEASURED",
+   "result": {
+    "pass": true,
+    "export_verified": true,
+    "tamper_rejected": 2,
+    "tenant_leaks": 0
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/clawx/clawx.json"
+  },
+  {
+   "id": "EXP-SCALE",
+   "question": "Do real OS processes scale, verify independently and duplicate nothing?",
+   "design": "10/50/100/250 workers, 25 tasks each",
+   "status": "MEASURED",
+   "result": {
+    "10": {
+     "verified": 250,
+     "pss_mb": 85.3
+    },
+    "50": {
+     "verified": 1250,
+     "pss_mb": 150.3
+    },
+    "100": {
+     "verified": 2500,
+     "pss_mb": 231.5
+    },
+    "250": {
+     "verified": 6250,
+     "pss_mb": 509.8
+    },
+    "duplicates": 0
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/scaling/scaling.json"
+  },
+  {
+   "id": "EXP-FENCE",
+   "question": "Are there any effects after the fence at each scale?",
+   "design": "10/50/100/250 workers, epoch published under the commit lock",
+   "status": "MEASURED",
+   "result": {
+    "post_fence_effects": 0,
+    "denied_after_fence": [
+     3563,
+     3100,
+     2978,
+     2922
+    ]
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/scaling/scaling.json"
+  },
+  {
+   "id": "EXP-END-3600",
+   "question": "Does a one-hour continuous run remain verified and duplicate-free?",
+   "design": "4 workers, 5 tasks/s, 60 s checkpoints, 3600 s",
+   "status": "MEASURED",
+   "result": {
+    "elapsed_s": 3603.4,
+    "continuous": true,
+    "workers": 4,
+    "tasks": 71697,
+    "verified": 71697,
+    "unique": 71697,
+    "duplicates": 0,
+    "throughput_per_s": 19.9,
+    "pss": "NOT_CAPTURED (sampled after exit)"
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/scaling/endurance_3600.json"
+  },
+  {
+   "id": "EXP-MODELS",
+   "question": "Can the same infrastructure run on different models and survive replacement?",
+   "design": "3 local models, C/H on 10 tasks; 12-step mission with a model withdrawn",
+   "status": "MEASURED",
+   "result": {
+    "SmolLM2-135M": {
+     "C": 0,
+     "H": 0,
+     "n": 10
+    },
+    "Qwen2.5-0.5B": {
+     "C": 1,
+     "H": 0,
+     "n": 10
+    },
+    "Qwen2.5-1.5B": {
+     "C": 6,
+     "H": 5,
+     "n": 10
+    },
+    "continuity": "12/12 verified after withdrawal",
+    "remote_calls": 0
+   },
+   "negative": true,
+   "artifact": "artifacts/e88/models/models.json"
+  },
+  {
+   "id": "EXP-RESEARCH",
+   "question": "Does the governed research lifecycle preserve reproducibility and negative results?",
+   "design": "4 questions, 4 experiments, independent reproduction, self-approval attempts",
+   "status": "MEASURED",
+   "result": {
+    "experiments": 4,
+    "verified": 4,
+    "negative_preserved": 1,
+    "proposals_pending": 3,
+    "chain_ok": true
+   },
+   "negative": false,
+   "artifact": "artifacts/e88/research/research_run.json"
+  }
+ ],
+ "blocked": [
+  {
+   "id": "EXP-REMOTE",
+   "reason": "no credential, no spend approval",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "EXP-CLBENCH",
+   "reason": "external benchmark not available in this environment",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "EXP-6H",
+   "reason": "dedicated host required",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "EXP-24H",
+   "reason": "previous stage not passed",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "EXP-72H",
+   "reason": "previous stage not passed",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "EXP-WITNESS",
+   "reason": "no independent organisation",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "EXP-AUDIT",
+   "reason": "no third-party auditor engaged",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "EXP-PHYSICAL",
+   "reason": "no robot or hardware; UNSUPPORTED",
+   "status": "BLOCKED"
+  }
+ ]
+}

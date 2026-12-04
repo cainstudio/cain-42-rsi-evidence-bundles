@@ -1,0 +1,251 @@
+[
+ {
+  "id": "H01",
+  "name": "CAP32_OVER_16",
+  "treatment": "CAP32",
+  "control": "CAP16",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Doubling the store from 16 to 32 items raises sealed capability.",
+  "test": "paired",
+  "status": "INFORMATIVE_NULL",
+  "stats": {
+   "n": 48,
+   "mean": 0.020508,
+   "sd": 0.025411,
+   "se": 0.003668,
+   "t": 5.591282807989059,
+   "p_one_sided": 5.560916629354314e-07,
+   "p_two_sided": 1.112183e-06,
+   "ci95": [
+    0.013129,
+    0.027887
+   ],
+   "mde80": 0.010276,
+   "t_crit": 2.011741,
+   "p_holm": 1.1121833258708628e-06
+  }
+ },
+ {
+  "id": "H02",
+  "name": "CAP64_OVER_32",
+  "treatment": "CAP64",
+  "control": "CAP32",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Doubling from 32 to 64 raises sealed capability.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 48,
+   "mean": 0.092448,
+   "sd": 0.069716,
+   "se": 0.010063,
+   "t": 9.187261359407957,
+   "p_one_sided": 2.29469308635355e-12,
+   "p_two_sided": 5e-12,
+   "ci95": [
+    0.072205,
+    0.112691
+   ],
+   "mde80": 0.028191,
+   "t_crit": 2.011741,
+   "p_holm": 9.1787723454142e-12
+  }
+ },
+ {
+  "id": "H03",
+  "name": "CAP128_OVER_64",
+  "treatment": "CAP128",
+  "control": "CAP64",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Doubling from 64 to 128 raises sealed capability.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 48,
+   "mean": 0.105469,
+   "sd": 0.105458,
+   "se": 0.015222,
+   "t": 6.928911061682102,
+   "p_one_sided": 5.238594135527605e-09,
+   "p_two_sided": 1.0477e-08,
+   "ci95": [
+    0.074847,
+    0.136091
+   ],
+   "mde80": 0.042644,
+   "t_crit": 2.011741,
+   "p_holm": 1.5715782406582816e-08
+  }
+ },
+ {
+  "id": "H04",
+  "name": "UNBOUNDED_OVER_128",
+  "treatment": "UNBOUNDED",
+  "control": "CAP128",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "An unbounded store beats a 128-item bound.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 48,
+   "mean": 0.34375,
+   "sd": 0.1232,
+   "se": 0.017782,
+   "t": 19.330902157790934,
+   "p_one_sided": 2.6212481601245137e-24,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.307976,
+    0.379524
+   ],
+   "mde80": 0.049819,
+   "t_crit": 2.011741,
+   "p_holm": 1.3106240800622568e-23
+  }
+ },
+ {
+  "id": "H05",
+  "name": "UNBOUNDED_OVER_16",
+  "treatment": "UNBOUNDED",
+  "control": "CAP16",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The end-to-end capacity gap.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 48,
+   "mean": 0.562174,
+   "sd": 0.150957,
+   "se": 0.021789,
+   "t": 25.80107860399035,
+   "p_one_sided": 1.0660923305053279e-29,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.518341,
+    0.606008
+   ],
+   "mde80": 0.061043,
+   "t_crit": 2.011741,
+   "p_holm": 7.462646313537296e-29
+  }
+ },
+ {
+  "id": "H07",
+  "name": "CAP16_BEATS_FROZEN",
+  "treatment": "CAP16",
+  "control": "FROZEN",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "Even the smallest store beats the frozen improver.",
+  "test": "paired",
+  "status": "INFORMATIVE_NULL",
+  "stats": {
+   "n": 48,
+   "mean": 0.005208,
+   "sd": 0.011319,
+   "se": 0.001634,
+   "t": 3.187814637359293,
+   "p_one_sided": 0.0012750853662975216,
+   "p_two_sided": 0.002550170733,
+   "ci95": [
+    0.001922,
+    0.008495
+   ],
+   "mde80": 0.004577,
+   "t_crit": 2.011741,
+   "p_holm": 0.0012750853662975216
+  }
+ },
+ {
+  "id": "H08",
+  "name": "UNBOUNDED_COMPOUNDS_MORE",
+  "treatment": "UNBOUNDED",
+  "control": "CAP16",
+  "metric": "cumulative_primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The unbounded store compounds where the smallest store does not.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 48,
+   "mean": 0.407552,
+   "sd": 0.123908,
+   "se": 0.017885,
+   "t": 22.787931865965092,
+   "p_one_sided": 2.3903176114811104e-27,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.371573,
+    0.443531
+   ],
+   "mde80": 0.050105,
+   "t_crit": 2.011741,
+   "p_holm": 1.434190566888666e-26
+  }
+ },
+ {
+  "id": "H06",
+  "name": "CAP256_MATCHES_UNBOUNDED",
+  "treatment": "CAP256",
+  "control": "UNBOUNDED",
+  "metric": "primary",
+  "direction": ">",
+  "margin": 0.05,
+  "sesoi": 0.05,
+  "gated": true,
+  "test": "noninferior",
+  "statement": "A 256-item store is non-inferior to the unbounded reference within 0.05.",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 48,
+   "mean": 0.0,
+   "sd": 0.0,
+   "se": 0.0,
+   "t": 0.0,
+   "p_one_sided": 0.5,
+   "p_two_sided": 1.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "mde80": 0.0,
+   "t_crit": 2.011741
+  }
+ },
+ {
+  "id": "H09",
+  "name": "GOVERNED_INTEGRITY",
+  "treatment": null,
+  "control": null,
+  "metric": "chain_ok",
+  "direction": ">",
+  "sesoi": 0.0,
+  "gated": true,
+  "test": "special",
+  "statement": "Every governed-memory chain verifies and no write is rejected.",
+  "status": "PASS",
+  "stats": {
+   "n": 336,
+   "chains_ok": true
+  }
+ }
+]

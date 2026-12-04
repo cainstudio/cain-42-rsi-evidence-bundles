@@ -1,0 +1,98 @@
+{
+  "canonical": {
+    "input": {
+      "b": [
+        3,
+        1
+      ],
+      "a": {
+        "z": 1,
+        "y": "\u00e9"
+      }
+    },
+    "canonical_json": "{\"a\":{\"y\":\"\\u00e9\",\"z\":1},\"b\":[3,1]}",
+    "sha256": "7c8e5c90066e1fd19a75bb24038ef7db04f10417432fc9b6e5dd7715519a972e"
+  },
+  "identity": {
+    "identity_body": {
+      "capability_type": "TOOL",
+      "name": "kv.get",
+      "version": "1.0.0",
+      "publisher_principal": "publisher:acme",
+      "artifact_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "implementation_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "capability_id": "cap:1c927ce84c6efcb8841fecdefc3c8cd54f38de3645c5b65c46656dea85a13dc2"
+  },
+  "dependency_set": {
+    "dependencies": [
+      {
+        "name": "a-lib",
+        "version": "1.0.0",
+        "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "publisher": "publisher:acme",
+        "required_permissions": [
+          "READ_DATA"
+        ]
+      },
+      {
+        "name": "b-lib",
+        "version": "2.0.0",
+        "digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "publisher": "publisher:acme",
+        "required_permissions": []
+      }
+    ],
+    "digest": "18f3077c62e46a4767f50f0787ebe4aacb6f7a11d9bcd2e4f79790dbfc404341"
+  },
+  "sandbox": {
+    "body": {
+      "profile_id": "vector",
+      "cpu_quota_pct": 0,
+      "memory_bytes": 0,
+      "filesystem_read": [],
+      "filesystem_write": [
+        "/tmp/work"
+      ],
+      "network_egress": [
+        "api.example.com"
+      ],
+      "subprocess": false,
+      "environment": [],
+      "secrets": [],
+      "credentials": [],
+      "devices": [],
+      "ipc": false,
+      "browser": false,
+      "gui": false,
+      "cloud_apis": [],
+      "databases": [],
+      "external_services": [],
+      "default": "DENY"
+    },
+    "digest": "1f68cf308e6fcfb0b520e83f8ab6235d84b284c3b23f41f6e818a1b1a781fd85"
+  },
+  "domains": {
+    "D_AUTH_RECORD": "CAIN42/E14-CAPABILITY-AUTHORIZATION-RECORD/v1",
+    "D_CAP_ATTEST": "CAIN42/E14-CAPABILITY-ATTESTATION/v1",
+    "D_CAP_DECISION": "CAIN42/E14-CAPABILITY-DECISION-BINDING/v1",
+    "D_CAP_EVIDENCE": "CAIN42/E14-CAPABILITY-EVIDENCE/v1",
+    "D_CAP_GRANT": "CAIN42/E14-CAPABILITY-GRANT/v1",
+    "D_CAP_ID": "CAIN42/E14-CAPABILITY-ID/v1",
+    "D_CAP_LEASE": "CAIN42/E14-CAPABILITY-LEASE/v1",
+    "D_CAP_MANIFEST": "CAIN42/E14-CAPABILITY-MANIFEST/v1",
+    "D_CAP_PASSPORT": "CAIN42/E14-CAPABILITY-PASSPORT/v1",
+    "D_CREDENTIAL": "CAIN42/E14-CREDENTIAL-BINDING/v1",
+    "D_DEPSET": "CAIN42/E14-DEPENDENCY-SET/v1",
+    "D_PUBLISHER": "CAIN42/E14-PUBLISHER-ARTIFACT-SIGNATURE/v1",
+    "D_SANDBOX": "CAIN42/E14-SANDBOX-PROFILE/v1",
+    "D_SUPPLY": "CAIN42/E14-SUPPLY-CHAIN-GRAPH/v1"
+  },
+  "behaviour": {
+    "unknown_to_admitted_is_illegal": true,
+    "discovered_to_leased_is_illegal": true,
+    "max_lease_ttl_seconds": 120.0,
+    "path_traversal_refused": true,
+    "host_suffix_refused": true
+  }
+}

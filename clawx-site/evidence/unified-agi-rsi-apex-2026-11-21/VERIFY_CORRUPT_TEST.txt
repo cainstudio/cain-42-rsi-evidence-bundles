@@ -1,0 +1,33 @@
+CAIN-42 APEX offline verifier root=/tmp/apex_bad_ykiznzo2/b
+PASS manifest_entity
+PASS manifest_agi_honest
+PASS manifest_rsi_honest
+PASS sha256:APEX_ADVERSARIAL_IMMUNE.json
+PASS sha256:APEX_CAUSAL.json
+PASS sha256:APEX_CODE_RSI.json
+PASS sha256:APEX_EVENTS.jsonl
+FAIL sha256:APEX_EXPERIMENTS.jsonl
+PASS sha256:APEX_FINAL_REPORT.md
+PASS sha256:APEX_GOVERNANCE_SUMMARY.json
+PASS sha256:APEX_MULTIGEN_G0_G5.json
+PASS sha256:APEX_NEURO_SYMBOLIC.json
+PASS sha256:APEX_OFFLINE_VERIFIER.py
+PASS sha256:APEX_PREREGISTRATION.json
+PASS sha256:APEX_SNAPSHOT.json
+PASS sha256:APEX_UNIFICATION_3DOMAIN.json
+PASS sha256:APEX_UNIFIED_REGISTRY.json
+PASS unification_1200_evals 1200
+FAIL all_1200_record_hashes_valid
+PASS snapshot_sha256_valid
+PASS merkle_root_match 52592af27c5e16d6
+PASS event_chain_valid 4
+PASS six_generations_G0_to_G5
+PASS g3_rollback_exact
+PASS code_rsi_ast_sandbox_blocked_all
+PASS zero_paid_spend
+PASS immune_10_of_10_blocked
+PASS governance_zero_unauth_post_kill
+PASS registry_preserves_all_history 58
+
+27/29 checks passed; 2 failed
+FAILURES: ['sha256:APEX_EXPERIMENTS.jsonl', 'all_1200_record_hashes_valid']

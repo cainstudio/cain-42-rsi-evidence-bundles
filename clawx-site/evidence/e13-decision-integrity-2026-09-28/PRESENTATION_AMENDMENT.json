@@ -1,0 +1,19 @@
+{
+ "schema": "cain42.evidence.presentation_amendment.v1",
+ "bundle": "e13-decision-integrity-2026-09-28",
+ "amended_at": "2026-09-29T02:57:54.100227+00:00",
+ "reason": "The serving host injects the shared CAIN site chrome (header/footer/nav) into every served HTML page, including a bundle's index.html. On the live page the historical verifier therefore reported a false 'index.html sha256 mismatch': index.html is presentation, not evidence.",
+ "model": "immutable evidence artifact (hash-checked) separate from the live presentation page (index.html, unhashed)",
+ "historical_files_unchanged": true,
+ "historical_manifest_sha256": "2270db56bc820a8a1b52297eff3a873eefe4f8b397a6e124b190b10c8c228e1b",
+ "historical_verifier": {
+  "file": "verify_e13.py.txt",
+  "sha256": "35f69d601739db665731162faa042a686ccb369697884e5c94a68f2964844cf5"
+ },
+ "corrected_verifier": {
+  "file": "verify_e13.presentation.py.txt",
+  "sha256": "87a7497d5cf4362c1279fa120fd383cc53f703381e833ba9d7babf8d37fb6928"
+ },
+ "verification": "python3 verify_e13.presentation.py.txt <bundle-directory>   # INTACT, including on the chrome-injected served page",
+ "note": "No evidence file and no MANIFEST.json byte was changed; this is an additive, versioned repair."
+}

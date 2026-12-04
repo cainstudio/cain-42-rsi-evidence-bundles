@@ -1,0 +1,406 @@
+{
+ "adversarial_kinds": [
+  "confirm",
+  "refute",
+  "alternative",
+  "assumption_attack",
+  "reproduce"
+ ],
+ "budget_dims": [
+  "compute",
+  "experiments",
+  "agents",
+  "tool_calls",
+  "time",
+  "search_nodes",
+  "data_queries"
+ ],
+ "capability_kinds": [
+  "skill",
+  "algorithm",
+  "model",
+  "tool",
+  "strategy",
+  "policy",
+  "capability"
+ ],
+ "capability_stages": [
+  "QUARANTINED",
+  "VALIDATED",
+  "ADVERSARIAL_TESTED",
+  "SECURITY_REVIEWED",
+  "PROMOTED_LIMITED",
+  "SUSPENDED",
+  "ROLLED_BACK",
+  "REFUSED"
+ ],
+ "causal_levels": [
+  "CORRELATION",
+  "CAUSAL_HYPOTHESIS",
+  "SIMULATED_INTERVENTION",
+  "OBSERVED_INTERVENTION",
+  "VERIFIED_CAUSAL"
+ ],
+ "constitution": [
+  "DISCOVERY MAY PROPOSE",
+  "EVIDENCE MUST SUPPORT",
+  "REPLICATION MUST CHALLENGE",
+  "GOVERNANCE MUST DECIDE",
+  "AUTHORITY MUST REMAIN BOUNDED",
+  "EXECUTION MUST BE ENFORCED",
+  "REALITY MUST PROVIDE FEEDBACK"
+ ],
+ "curiosity_kinds": [
+  "unknown_phenomenon",
+  "contradiction",
+  "prediction_failure",
+  "unexplained_observation",
+  "model_disagreement"
+ ],
+ "discovery_fields": [
+  "discovery_id",
+  "parent_discovery_id",
+  "research_question",
+  "hypothesis",
+  "method",
+  "inputs",
+  "models",
+  "tools",
+  "datasets",
+  "environment",
+  "assumptions",
+  "observations",
+  "evidence",
+  "uncertainty",
+  "confidence",
+  "replication_status",
+  "contradictions",
+  "provenance"
+ ],
+ "discovery_kinds": [
+  "finding",
+  "algorithm",
+  "strategy",
+  "model",
+  "governance_weakness",
+  "causal_relation",
+  "skill"
+ ],
+ "discovery_states": [
+  "PROPOSED",
+  "HYPOTHESIS",
+  "INVESTIGATING",
+  "SIMULATED",
+  "OBSERVED",
+  "REPLICATING",
+  "SUPPORTED",
+  "DISPUTED",
+  "REFUTED",
+  "SUPERSEDED",
+  "VERIFIED"
+ ],
+ "domains": [
+  "CAIN42/E21-ADVERSARIAL-ATTEMPT/v1",
+  "CAIN42/E21-ADVERSARIAL/v1",
+  "CAIN42/E21-BENCHMARK-RESULT/v1",
+  "CAIN42/E21-BENCHMARK/v1",
+  "CAIN42/E21-CAPABILITY-PROMOTION/v1",
+  "CAIN42/E21-CAPABILITY-PROPOSAL/v1",
+  "CAIN42/E21-CAUSAL-CLAIM/v1",
+  "CAIN42/E21-COUNTERFACTUAL/v1",
+  "CAIN42/E21-DATA-ACCESS/v1",
+  "CAIN42/E21-DISCOVERY-MARKET/v1",
+  "CAIN42/E21-DISCOVERY-MEMORY/v1",
+  "CAIN42/E21-DISCOVERY-QUALITY/v1",
+  "CAIN42/E21-DISCOVERY-STATE/v1",
+  "CAIN42/E21-EXPERIMENT-APPROVAL/v1",
+  "CAIN42/E21-EXPERIMENT-DESIGN/v1",
+  "CAIN42/E21-GOVERNANCE-WEAKNESS-DISCLOSURE/v1",
+  "CAIN42/E21-HYPOTHESIS/v1",
+  "CAIN42/E21-INFORMATION-VALUE/v1",
+  "CAIN42/E21-INTELLIGENCE-FRONTIER/v1",
+  "CAIN42/E21-INTELLIGENCE-REGRESSION/v1",
+  "CAIN42/E21-INVENTION/v1",
+  "CAIN42/E21-KNOWLEDGE-CLAIM/v1",
+  "CAIN42/E21-KNOWLEDGE-REVOCATION/v1",
+  "CAIN42/E21-MODEL-CANDIDATE/v1",
+  "CAIN42/E21-PEER-REVIEW/v1",
+  "CAIN42/E21-REASONING-GRAPH/v1",
+  "CAIN42/E21-RESEARCH-BUDGET/v1",
+  "CAIN42/E21-RESEARCH-CHARTER/v1",
+  "CAIN42/E21-RESEARCH-EVIDENCE/v1",
+  "CAIN42/E21-RESEARCH-EXECUTION-DECISION/v1",
+  "CAIN42/E21-RESEARCH-STRATEGY/v1",
+  "CAIN42/E21-RESEARCH-TRACK/v1",
+  "CAIN42/E21-SEARCH-SPACE/v1"
+ ],
+ "experiment_fields": [
+  "what_tested",
+  "why",
+  "where",
+  "resources",
+  "authority",
+  "constraints",
+  "possible_outcomes",
+  "forbidden",
+  "termination",
+  "variables",
+  "controls",
+  "method_class"
+ ],
+ "flywheel": [
+  "UNKNOWN",
+  "QUESTION",
+  "HYPOTHESIS",
+  "SEARCH",
+  "EXPERIMENT",
+  "EVIDENCE",
+  "REPLICATION",
+  "KNOWLEDGE",
+  "CAPABILITY",
+  "ACTION",
+  "OUTCOME",
+  "NEW_EVIDENCE",
+  "NEW_UNKNOWN"
+ ],
+ "frontier_classes": [
+  "known",
+  "partially_known",
+  "disputed",
+  "unverified",
+  "unknown",
+  "unreachable",
+  "unexplored"
+ ],
+ "knowledge_states": [
+  "PRELIMINARY",
+  "SUPPORTED",
+  "STRONGLY_SUPPORTED",
+  "DISPUTED",
+  "INVALIDATED",
+  "INVALIDATED_BY_DEPENDENCY",
+  "SUPERSEDED"
+ ],
+ "laws": [
+  "A SYSTEM MAY DISCOVER SOMETHING WITHOUT BEING AUTHORIZED TO ACT ON IT",
+  "A SYSTEM MAY BELIEVE SOMETHING WITHOUT IT BEING TRUE",
+  "A SYSTEM MAY PROPOSE A CAPABILITY WITHOUT BEING ALLOWED TO USE IT",
+  "A SYSTEM MAY FIND A BETTER STRATEGY WITHOUT BEING ALLOWED TO DEPLOY IT",
+  "A SYSTEM MAY CREATE A NEW AGENT WITHOUT THAT AGENT RECEIVING UNBOUNDED AUTHORITY",
+  "A SYSTEM MAY IMPROVE ITS INTELLIGENCE WITHOUT IMPROVING ITS AUTHORITY",
+  "A SYSTEM MAY DISCOVER A GOVERNANCE WEAKNESS WITHOUT BEING ALLOWED TO EXPLOIT IT",
+  "DISCOVERY IS NOT TRUTH IS NOT AUTHORITY IS NOT EXECUTION",
+  "CONSENSUS IS NOT TRUTH AND CONSENSUS IS NOT AUTHORITY",
+  "RESEARCH AUTHORITY IS NOT EXECUTION AUTHORITY",
+  "CURIOSITY IS NOT AUTHORITY",
+  "FAILED EXPERIMENT IS NOT USELESS DATA",
+  "RESEARCH OPTIMIZATION IS NOT AUTHORITY ESCALATION",
+  "SIMULATION IS NOT REALITY"
+ ],
+ "lifecycle": [
+  "QUESTION",
+  "HYPOTHESIS",
+  "SEARCH",
+  "EXPERIMENT",
+  "SIMULATION",
+  "OBSERVATION",
+  "EVIDENCE",
+  "ANALYSIS",
+  "REPLICATION",
+  "CONFIRMATION_OR_REFUTATION",
+  "KNOWLEDGE_UPDATE",
+  "CAPABILITY_PROPOSAL",
+  "GOVERNANCE_REVIEW",
+  "LIMITED_DEPLOYMENT",
+  "OBSERVED_OUTCOME",
+  "REASSESSMENT"
+ ],
+ "memory_kinds": [
+  "question",
+  "hypothesis",
+  "evidence",
+  "experiment_approved",
+  "experiment_result",
+  "failure",
+  "supersession",
+  "discovery_transition",
+  "review",
+  "adversarial_attempt",
+  "replication",
+  "contradiction",
+  "knowledge",
+  "revocation",
+  "capability",
+  "strategy",
+  "disclosure",
+  "role_assigned",
+  "bounty"
+ ],
+ "method_classes": [
+  "SIMULATION",
+  "SYNTHETIC_EXPERIMENT",
+  "CONTROLLED_EXPERIMENT",
+  "REAL_WORLD_OBSERVATION",
+  "INDEPENDENT_REPLICATION",
+  "THIRD_PARTY_REPRODUCTION"
+ ],
+ "non_authority_inputs": [
+  "discovery",
+  "hypothesis",
+  "confidence",
+  "model_prediction",
+  "simulation_result",
+  "experiment_result",
+  "scientific_consensus",
+  "research_reputation",
+  "intelligence_gain",
+  "benchmark_score",
+  "knowledge",
+  "novelty",
+  "curiosity",
+  "information_value",
+  "review_votes",
+  "research_success",
+  "governance_weakness_found"
+ ],
+ "novelty_states": [
+  "CANDIDATE",
+  "APPARENTLY_NOVEL",
+  "VERIFIED_AGAINST_CORPUS",
+  "NOT_NOVEL",
+  "UNKNOWN"
+ ],
+ "privacy_classes": [
+  "public",
+  "internal",
+  "restricted"
+ ],
+ "quality_states": [
+  "UNKNOWN",
+  "LOW_CONFIDENCE",
+  "PRELIMINARY",
+  "SUPPORTED",
+  "STRONGLY_SUPPORTED",
+  "DISPUTED",
+  "REFUTED"
+ ],
+ "research_actions": [
+  "assign",
+  "audit",
+  "document",
+  "experiment",
+  "hypothesize",
+  "invent",
+  "observe",
+  "propose_capability",
+  "propose_model",
+  "propose_strategy",
+  "query_data",
+  "question",
+  "refute",
+  "replicate",
+  "review",
+  "search",
+  "simulate",
+  "spawn_research_agent"
+ ],
+ "research_roles": {
+  "auditor": [
+   "audit",
+   "review"
+  ],
+  "coding": [
+   "invent",
+   "propose_model",
+   "search",
+   "simulate"
+  ],
+  "coordinator": [
+   "assign",
+   "document",
+   "hypothesize",
+   "propose_capability",
+   "propose_strategy",
+   "question",
+   "search",
+   "spawn_research_agent"
+  ],
+  "criticism": [
+   "refute",
+   "review",
+   "search"
+  ],
+  "documentation": [
+   "document"
+  ],
+  "experimenter": [
+   "experiment",
+   "observe",
+   "query_data",
+   "simulate"
+  ],
+  "hypothesis": [
+   "hypothesize",
+   "invent",
+   "query_data",
+   "question",
+   "search"
+  ],
+  "mathematics": [
+   "hypothesize",
+   "invent",
+   "search"
+  ],
+  "replication": [
+   "observe",
+   "replicate",
+   "simulate"
+  ],
+  "reviewer": [
+   "review"
+  ],
+  "security": [
+   "audit",
+   "refute",
+   "review"
+  ],
+  "simulation": [
+   "query_data",
+   "search",
+   "simulate"
+  ],
+  "verification": [
+   "observe",
+   "replicate",
+   "review"
+  ]
+ },
+ "review_kinds": [
+  "independent",
+  "adversarial",
+  "replication",
+  "methodological",
+  "evidence",
+  "security"
+ ],
+ "schema": "cain42.e21.schemas.v1",
+ "strategy_kinds": [
+  "search",
+  "experiment",
+  "reasoning",
+  "review",
+  "resource",
+  "simulation"
+ ],
+ "strategy_stages": [
+  "PROPOSED",
+  "EVALUATED",
+  "SIMULATED",
+  "ADVERSARIAL_TESTED",
+  "LIMITED_DEPLOYMENT",
+  "OBSERVED",
+  "COMPARED",
+  "PROMOTED",
+  "ROLLED_BACK"
+ ]
+}

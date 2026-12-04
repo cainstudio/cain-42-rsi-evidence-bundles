@@ -1,0 +1,127 @@
+{
+  "schema": "cain.e111.gap_register.v1",
+  "created": "2026-11-19",
+  "source": "E110 dossier + E111 Phase 0 reproduction",
+  "gaps": [
+    {
+      "id": "G1_endurance",
+      "e110_status": "BLOCKED",
+      "evidence": "artifacts/e110/final/LONG_HORIZON_RESULTS.json (actual_seconds=10980, six_hours=false)",
+      "current_status": "RUNNING",
+      "required_implementation": "durable journal, checkpoint per task, resume, worker/coordinator restart, resource accounting",
+      "required_experiment": "continuous governed mission, wall clock >= 21,600 s, kill/restart a worker and the coordinator",
+      "acceptance": "elapsed >= 21,600 s; journal chain verifies; no silent loss; duplicate work measured; state survives restart",
+      "external_dependency": "none (wall clock only)"
+    },
+    {
+      "id": "G2_skills",
+      "e110_status": "PARTIAL (one skill)",
+      "evidence": "artifacts/e110/final/SKILL_ACQUISITION_RESULTS.json",
+      "current_status": "DONE",
+      "required_implementation": "five distinct procedure families with registry metadata and revocation",
+      "required_experiment": "dev/held-out/adversarial evaluation against a matched baseline, exact paired test",
+      "acceptance": "five implemented; >= 4 promoted on held-out improvement with clean adversarial pass",
+      "external_dependency": "independent evaluator for a full PASS (not obtained)"
+    },
+    {
+      "id": "G3_transfer",
+      "e110_status": "PARTIAL (4/5)",
+      "evidence": "artifacts/e110/final/TRANSFER_RESULTS.json",
+      "current_status": "DONE",
+      "required_implementation": "five directed pathways across >= 3 domains with frozen source knowledge",
+      "required_experiment": "A target-only, B blind transfer, C verified transfer at equal budget; negative probes",
+      "acceptance": ">= 3 pathways statistically supported; >= 1 harmful transfer rejected",
+      "external_dependency": "none; constructed targets acknowledged"
+    },
+    {
+      "id": "G4_collective_quality",
+      "e110_status": "PARTIAL (speed only)",
+      "evidence": "artifacts/e110/final/COLLECTIVE_INTELLIGENCE_RESULTS.json (identical row hashes)",
+      "current_status": "DONE",
+      "required_implementation": "specialist roles (researcher, adversary, verifier, domain, integrator, governance)",
+      "required_experiment": "6 arms at matched budget, two configurations, false-accept accounting",
+      "acceptance": "quality improvement over strongest single agent in both configurations; no increased false acceptance",
+      "external_dependency": "none; deterministic specialists, not model inference"
+    },
+    {
+      "id": "G5_self_improvement",
+      "e110_status": "FAIL (nothing promoted)",
+      "evidence": "artifacts/e110/final/GATE_MATRIX.json G10",
+      "current_status": "DONE (promotion withheld)",
+      "required_implementation": "12 candidate search, dev/validation/sealed split, guard set, second test set",
+      "required_experiment": "sealed evaluation opened once after selection; reproduction on a second set",
+      "acceptance": "a candidate beats the baseline on sealed data with p < 0.05 and reproduces; otherwise negative result",
+      "external_dependency": "owner approval before any enablement (withheld)"
+    },
+    {
+      "id": "G6_independence",
+      "e110_status": "FAIL (one host, one admin)",
+      "evidence": "artifacts/e110/final/GATE_MATRIX.json G18",
+      "current_status": "PARTIAL",
+      "required_implementation": "coordinator-kill and restart cases; remote resource-side verifier on a second host",
+      "required_experiment": "unknown request refused while coordinator dead; pre-issued permit honoured; KILL fences; replay/forgery refused remotely",
+      "acceptance": "enforcement without the coordinator; separate administration for a full PASS",
+      "external_dependency": "independent administrative domain (BLOCKED: both hosts are owner-administered)"
+    },
+    {
+      "id": "G7_external_reproduction",
+      "e110_status": "NOT ESTABLISHED",
+      "evidence": "artifacts/e110/final/REPRODUCE.md",
+      "current_status": "PACKET PREPARED",
+      "required_implementation": "reviewer brief, exact revision, manifest, verifier, expected results, limitations, findings template",
+      "required_experiment": "an external technical reviewer reproduces the bundle and signs findings",
+      "acceptance": "attributable external reproduction",
+      "external_dependency": "an independent reviewer (not obtained)"
+    },
+    {
+      "id": "G8_real_world",
+      "e110_status": "NOT DONE (constructed missions)",
+      "evidence": "artifacts/e110/final/E110_REPORT.md",
+      "current_status": "DONE (local real sources)",
+      "required_implementation": "six tasks on real source/data with deterministic protocols",
+      "required_experiment": "baseline vs full-CAIN; independent second implementation as oracle",
+      "acceptance": ">= 6 attempted; >= 4 independently checkable",
+      "external_dependency": "none for these six; field deployment not claimed"
+    },
+    {
+      "id": "G9_public_presentation",
+      "e110_status": "INCOMPLETE",
+      "evidence": "E110 public commits",
+      "current_status": "DONE",
+      "required_implementation": "consistent evidence-linked E111 blocks on CAIN Studio, MCPGate, ClawX and the investor portal",
+      "required_experiment": "every quantitative claim links to an artifact; status labels separate demonstrated/experimental/blocked",
+      "acceptance": "all four surfaces updated and consistent",
+      "external_dependency": "none"
+    },
+    {
+      "id": "G10_integrated_challenge",
+      "e110_status": "6/7",
+      "evidence": "artifacts/e110/integration/results.json",
+      "current_status": "DONE",
+      "required_implementation": "8 missions x 7 arms with memory, planning, transfer, collective, abstention, approval, governance",
+      "required_experiment": "two passes for memory reuse; KILL fence at the end",
+      "acceptance": "full organism solves the challenge; ablations lose measurable capability; no false accepts",
+      "external_dependency": "independent evaluation for a stronger claim (not obtained)"
+    },
+    {
+      "id": "G11_offline_verifier",
+      "e110_status": "31/31 internal",
+      "evidence": "clawx-site/evidence/e110-full-organism-2026-11-19/verify_e110_offline.py",
+      "current_status": "DONE",
+      "required_implementation": "E111 verifier, standard library only, no CAIN imports",
+      "required_experiment": "run from a clean copied archive; recompute headline metrics from raw rows",
+      "acceptance": "verifier passes on a clean copy and rejects tampering",
+      "external_dependency": "none"
+    },
+    {
+      "id": "G12_evidence_continuity",
+      "e110_status": "PARTIAL",
+      "evidence": "E110 bundle",
+      "current_status": "DONE",
+      "required_implementation": "manifest, SHA256SUMS, hashes, raw rows, negative results, reproduction commands",
+      "required_experiment": "verify every file hash and every published URL",
+      "acceptance": "no missing artifact and no silently rewritten history",
+      "external_dependency": "none"
+    }
+  ]
+}

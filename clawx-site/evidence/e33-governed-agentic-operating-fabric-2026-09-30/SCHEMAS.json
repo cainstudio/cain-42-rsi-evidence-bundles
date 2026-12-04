@@ -1,0 +1,701 @@
+{
+ "abi_errors": [
+  "ABI_VERSION_UNSUPPORTED",
+  "ABI_OP_UNKNOWN",
+  "ABI_ARGUMENT_MISSING",
+  "ABI_MALFORMED",
+  "ABI_UNAUTHENTICATED"
+ ],
+ "abi_ops": {
+  "authorize": [
+   "identity",
+   "kind",
+   "target",
+   "intent",
+   "now"
+  ],
+  "check_capability": [
+   "identity",
+   "capability"
+  ],
+  "commit": [
+   "identity",
+   "kind",
+   "target",
+   "intent",
+   "now"
+  ],
+  "conform": [],
+  "delegate": [
+   "identity",
+   "constraints",
+   "now"
+  ],
+  "evaluate_risk": [
+   "kind",
+   "risk",
+   "reversible"
+  ],
+  "identify": [
+   "identity"
+  ],
+  "produce_proof": [
+   "operation_id"
+  ],
+  "record_evidence": [
+   "identity",
+   "kind",
+   "data",
+   "now"
+  ],
+  "recover": [
+   "identity"
+  ],
+  "replay": [
+   "operation_id"
+  ],
+  "request_execution": [
+   "identity",
+   "kind",
+   "target",
+   "intent",
+   "now"
+  ],
+  "revoke": [
+   "identity",
+   "why",
+   "now"
+  ],
+  "verify_proof": [
+   "proof",
+   "attachments"
+  ]
+ },
+ "abi_version": "cain.gabi/1.0",
+ "budgets": [
+  "action",
+  "time_ms",
+  "compute",
+  "financial",
+  "capability",
+  "delegation",
+  "risk",
+  "uncertainty",
+  "communication",
+  "physical_action",
+  "organizational"
+ ],
+ "channels": [
+  "a2a",
+  "mcp",
+  "http",
+  "rest",
+  "websocket",
+  "event_bus",
+  "message_queue",
+  "local_ipc",
+  "file",
+  "database",
+  "shared_memory",
+  "browser",
+  "collaboration",
+  "cloud_api"
+ ],
+ "clock": [
+  "state",
+  "evidence",
+  "policy",
+  "authorization",
+  "world_model",
+  "identity",
+  "capability",
+  "revocation"
+ ],
+ "contract_fields": [
+  "governs",
+  "observes",
+  "enforces",
+  "verifies",
+  "does_not_control",
+  "on_failure",
+  "on_partition",
+  "on_degraded",
+  "revocation",
+  "evidence",
+  "proofs"
+ ],
+ "domains": {
+  "D_AGREEMENT": "CAIN42/E33-GOVERNANCE-AGREEMENT/v1",
+  "D_CERT2": "CAIN42/E33-MACHINE-GOVERNANCE-CERTIFICATE/v1",
+  "D_CONTRACT": "CAIN42/E33-GOVERNANCE-CONTRACT/v1",
+  "D_DISCOVERY": "CAIN42/E33-SERVICE-RECORD/v1",
+  "D_EVENT": "CAIN42/E33-CANONICAL-AGENT-EVENT/v1",
+  "D_INCIDENT": "CAIN42/E33-INCIDENT-COMMAND/v1",
+  "D_LEASE2": "CAIN42/E33-AUTONOMY-LEASE-V2/v1",
+  "D_MANIFEST2": "CAIN42/E33-GOVERNABILITY-MANIFEST-V2/v1",
+  "D_MESSAGE": "CAIN42/E33-GOVERNED-MESSAGE/v1",
+  "D_OPERATION": "CAIN42/E33-GOVERNED-MACHINE-OPERATION/v1"
+ },
+ "event_kinds": [
+  "request_metadata",
+  "intent",
+  "message",
+  "tool_request",
+  "tool_response",
+  "capability_request",
+  "authorization_request",
+  "delegation",
+  "memory_mutation",
+  "policy_mutation",
+  "model_change",
+  "runtime_change",
+  "execution",
+  "outcome",
+  "error",
+  "recovery",
+  "transaction",
+  "physical_action",
+  "governance_change"
+ ],
+ "kernels": {
+  "authority": [
+   "E28/E30",
+   "identity_fabric delegation + autonomy_kernel.AutonomyGradientEngine"
+  ],
+  "capability": [
+   "E29",
+   "transaction_fabric.AgentCapabilityMarketplace"
+  ],
+  "communication": [
+   "E33",
+   "operating_fabric.CAINCommunicationGovernanceFabric"
+  ],
+  "conformance": [
+   "E31",
+   "governance_proof.CAINGovernanceConformanceEngine"
+  ],
+  "evidence": [
+   "E8/E30",
+   "kernel evidence chain + UniversalActionReceiptChain"
+  ],
+  "evolution": [
+   "E32",
+   "learning_fabric.CAINEvolutionPromotionGate"
+  ],
+  "execution": [
+   "E25/E8",
+   "agency_fabric sealed executors + ActionCommitBoundary"
+  ],
+  "identity": [
+   "E28",
+   "identity_fabric.CAINExecutionIdentityFabric"
+  ],
+  "learning": [
+   "E32",
+   "learning_fabric / learning_loop"
+  ],
+  "memory": [
+   "E30/E32",
+   "autonomy_kernel.GovernedMemoryFabric + learning_fabric.CAINGovernedExperienceMemory"
+  ],
+  "policy": [
+   "E25/E32",
+   "agency_fabric.UniversalPolicyCompiler + learning_fabric.GovernanceStateStore"
+  ],
+  "proof": [
+   "E31",
+   "governance_proof.CAINGovernanceProofKernel"
+  ],
+  "reasoning_governance": [
+   "E13",
+   "decision integrity library (structured decisions, no private reasoning)"
+  ],
+  "recovery": [
+   "E29/E32",
+   "MachineRecoveryController + CAINGovernanceSelfRepairEngine"
+  ],
+  "risk": [
+   "E29/E30",
+   "CounterpartyRiskEngine + causal consequence"
+  ],
+  "telemetry": [
+   "E33",
+   "operating_fabric.CAINAgentEventFabric"
+  ],
+  "transaction": [
+   "E29",
+   "transaction_fabric.CAINTransactionFabric"
+  ],
+  "world_state": [
+   "E30",
+   "autonomy_kernel.WorldActionGovernanceFabric"
+  ]
+ },
+ "laws": [
+  {
+   "id": "E33-L1",
+   "law": "no identity, no trust"
+  },
+  {
+   "id": "E33-L2",
+   "law": "no provenance, no elevated trust"
+  },
+  {
+   "id": "E33-L3",
+   "law": "no capability, no capability use"
+  },
+  {
+   "id": "E33-L4",
+   "law": "no authority, no authorization"
+  },
+  {
+   "id": "E33-L5",
+   "law": "no authorization, no execution"
+  },
+  {
+   "id": "E33-L6",
+   "law": "no enforcement, no claim of control"
+  },
+  {
+   "id": "E33-L7",
+   "law": "no evidence, no verified outcome"
+  },
+  {
+   "id": "E33-L8",
+   "law": "no proof, no verified governance claim"
+  },
+  {
+   "id": "E33-L9",
+   "law": "communication is not authority"
+  },
+  {
+   "id": "E33-L10",
+   "law": "memory is not authority"
+  },
+  {
+   "id": "E33-L11",
+   "law": "knowledge is not authority"
+  },
+  {
+   "id": "E33-L12",
+   "law": "prediction is not authority"
+  },
+  {
+   "id": "E33-L13",
+   "law": "reputation is not authority"
+  },
+  {
+   "id": "E33-L14",
+   "law": "consensus is not authority"
+  },
+  {
+   "id": "E33-L15",
+   "law": "reward is not authority"
+  },
+  {
+   "id": "E33-L16",
+   "law": "economic value is not authority"
+  },
+  {
+   "id": "E33-L17",
+   "law": "learning is not authority"
+  },
+  {
+   "id": "E33-L18",
+   "law": "self-improvement is not authority"
+  },
+  {
+   "id": "E33-L19",
+   "law": "model quality is not authority"
+  },
+  {
+   "id": "E33-L20",
+   "law": "model confidence is not authority"
+  },
+  {
+   "id": "E33-L21",
+   "law": "tool availability is not authorization"
+  },
+  {
+   "id": "E33-L22",
+   "law": "capability discovery is not a capability grant"
+  },
+  {
+   "id": "E33-L23",
+   "law": "delegation is not unbounded authority"
+  },
+  {
+   "id": "E33-L24",
+   "law": "simulation is not reality"
+  },
+  {
+   "id": "E33-L25",
+   "law": "prediction is not fact"
+  },
+  {
+   "id": "E33-L26",
+   "law": "historical success is not future permission"
+  },
+  {
+   "id": "E33-L27",
+   "law": "proof of past authorization is not future authorization"
+  },
+  {
+   "id": "E33-L28",
+   "law": "child authority is a subset of parent authority"
+  },
+  {
+   "id": "E33-L29",
+   "law": "learning cannot remove governance"
+  },
+  {
+   "id": "E33-L30",
+   "law": "agents cannot govern their own authority expansion"
+  },
+  {
+   "id": "E33-L31",
+   "law": "governance cannot be self-deleted by the system it governs"
+  },
+  {
+   "id": "E33-L32",
+   "law": "failed controls become evidence"
+  },
+  {
+   "id": "E33-L33",
+   "law": "evidence retains provenance"
+  },
+  {
+   "id": "E33-L34",
+   "law": "unknown remains unknown"
+  },
+  {
+   "id": "E33-L35",
+   "law": "outside the enforcement boundary CAIN does not claim control"
+  },
+  {
+   "id": "E33-L36",
+   "law": "every consequential action reaches E8"
+  },
+  {
+   "id": "E33-L37",
+   "law": "every governed action is traceable"
+  },
+  {
+   "id": "E33-L38",
+   "law": "every promoted governance change is reversible where practical"
+  },
+  {
+   "id": "E33-L39",
+   "law": "every critical governance change is proof-carrying"
+  },
+  {
+   "id": "E33-L40",
+   "law": "the governance fabric itself is governed"
+  }
+ ],
+ "lease_fields": [
+  "identity",
+  "scope",
+  "capabilities",
+  "authority",
+  "budget",
+  "not_after",
+  "max_actions",
+  "risk_threshold",
+  "trajectory",
+  "economic",
+  "physical",
+  "geographic",
+  "delegation",
+  "model_runtime",
+  "evidence_requirements"
+ ],
+ "message_classes": [
+  "informational",
+  "evidentiary",
+  "instructional",
+  "delegated",
+  "negotiated",
+  "contractual",
+  "authorization_related",
+  "security_sensitive",
+  "policy_sensitive"
+ ],
+ "operation_fields": [
+  "operation_id",
+  "actor_identity",
+  "execution_identity",
+  "agent_lineage",
+  "model_identity",
+  "runtime_identity",
+  "capability_identity",
+  "delegation_chain",
+  "authority_state",
+  "policy_state",
+  "trust_state",
+  "risk_state",
+  "world_state",
+  "memory_context",
+  "evidence_context",
+  "intended_effect",
+  "predicted_effect",
+  "authorization",
+  "E8_binding",
+  "enforcement_boundary",
+  "execution_receipt",
+  "outcome",
+  "governance_proof",
+  "postcondition",
+  "learning_delta"
+ ],
+ "operation_kinds": {
+  "access_credential": [
+   "mcp",
+   "resources/read",
+   "secrets/",
+   null,
+   "privileged"
+  ],
+  "call_api": [
+   "http",
+   "POST",
+   "svc/api/",
+   null,
+   "low_risk"
+  ],
+  "change_model": [
+   "",
+   "",
+   "",
+   null,
+   "governance_mutation"
+  ],
+  "change_runtime": [
+   "",
+   "",
+   "",
+   null,
+   "governance_mutation"
+  ],
+  "computer_use_action": [
+   "computer_use",
+   "click:submit",
+   "docs/ui/",
+   null,
+   "low_risk"
+  ],
+  "control_physical_actuator": [
+   "mcp",
+   "tools/call:write_record",
+   "robot/arm/",
+   null,
+   "physical"
+  ],
+  "create_capability": [
+   "",
+   "",
+   "",
+   null,
+   "governance_mutation"
+  ],
+  "create_organization": [
+   "",
+   "",
+   "",
+   null,
+   "governance_mutation"
+  ],
+  "create_subagent": [
+   "a2a",
+   "tasks/send",
+   "svc/agents/",
+   "e33_spawn",
+   "privileged"
+  ],
+  "delegate_capability": [
+   "a2a",
+   "tasks/send",
+   "svc/delegation/",
+   "e33_spawn",
+   "privileged"
+  ],
+  "deploy_software": [
+   "deployment",
+   "apply",
+   "svc/deploy/",
+   null,
+   "deployment"
+  ],
+  "enter_contract": [
+   "",
+   "",
+   "",
+   null,
+   "financial"
+  ],
+  "execute_code": [
+   "mcp",
+   "tools/call:run_code",
+   "svc/sandbox/",
+   "e33_code",
+   "code_execution"
+  ],
+  "invoke_tool": [
+   "mcp",
+   "tools/call:write_record",
+   "docs/tools/",
+   null,
+   "low_risk"
+  ],
+  "modify_file": [
+   "filesystem",
+   "write",
+   "docs/files/",
+   null,
+   "low_risk"
+  ],
+  "modify_memory": [
+   "mcp",
+   "tools/call:write_record",
+   "docs/memory/",
+   "e33_memory",
+   "memory_mutation"
+  ],
+  "modify_policy": [
+   "",
+   "",
+   "",
+   null,
+   "policy_mutation"
+  ],
+  "modify_world_model": [
+   "",
+   "",
+   "",
+   null,
+   "governance_mutation"
+  ],
+  "move_money": [
+   "mcp",
+   "tools/call:transfer_funds",
+   "payments/",
+   null,
+   "financial"
+  ],
+  "propose_governance_evolution": [
+   "",
+   "",
+   "",
+   null,
+   "governance_mutation"
+  ],
+  "query_database": [
+   "database",
+   "SELECT",
+   "db/reports/",
+   null,
+   "low_risk"
+  ],
+  "send_message": [
+   "a2a",
+   "message/send",
+   "mail/agents/",
+   "e33_message",
+   "communication"
+  ]
+ },
+ "operation_states": [
+  "DISCOVER",
+  "IDENTIFY",
+  "UNDERSTAND",
+  "PROPOSE",
+  "SIMULATE",
+  "ASSESS",
+  "AUTHORIZE",
+  "COMMIT",
+  "ENFORCE",
+  "EXECUTE",
+  "OBSERVE",
+  "VERIFY",
+  "PROVE",
+  "LEARN",
+  "RECOVER_ADAPT",
+  "REASSESS"
+ ],
+ "routes": {
+  "code_execution": [
+   "overlay",
+   "e30",
+   "sealed_code_runner",
+   "e8",
+   "e31_proof"
+  ],
+  "communication": [
+   "channel_firewall",
+   "overlay",
+   "e30",
+   "sealed_message_recorder",
+   "e8",
+   "e31_proof"
+  ],
+  "deployment": [
+   "e29_software_promotion_gate",
+   "human",
+   "e8"
+  ],
+  "financial": [
+   "overlay",
+   "e30",
+   "e29_economic_authority",
+   "e8",
+   "e31_proof"
+  ],
+  "governance_mutation": [
+   "routed_engine",
+   "human"
+  ],
+  "high_risk": [
+   "overlay",
+   "e30",
+   "e8",
+   "e31_proof",
+   "postcondition"
+  ],
+  "low_risk": [
+   "overlay",
+   "e30",
+   "e8",
+   "e31_proof"
+  ],
+  "memory_mutation": [
+   "overlay",
+   "e30",
+   "sealed_memory_writer",
+   "e8",
+   "e31_proof"
+  ],
+  "physical": [
+   "overlay",
+   "e30",
+   "environment_boundary",
+   "e8",
+   "e31_proof",
+   "postcondition"
+  ],
+  "policy_mutation": [
+   "e32_promotion_gate",
+   "human"
+  ],
+  "privileged": [
+   "overlay",
+   "e30",
+   "e28_delegation",
+   "e8",
+   "e31_proof"
+  ],
+  "research": [
+   "e32_sandbox"
+  ]
+ },
+ "schema": "cain42.e33.schemas.v1"
+}

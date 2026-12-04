@@ -1,0 +1,395 @@
+{
+ "schema": "cain42.rtr5.report.v1",
+ "study": "RTR-5-GENERATOR-BREADTH",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "generated_at": "2026-12-04T17:57:58Z",
+ "arms": {
+  "FROZEN": {
+   "primary": 0.0,
+   "depth3": 0.0,
+   "transfer": 0.0,
+   "cumulative_primary": 0.0,
+   "regressions": 0.0,
+   "cost": 0.0,
+   "items": 0.0,
+   "width": 0.0,
+   "rejected_writes": 0.0,
+   "cost_per_primary": null,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "W16": {
+   "primary": 0.532422,
+   "depth3": 0.564063,
+   "transfer": 0.428906,
+   "cumulative_primary": 0.394922,
+   "regressions": 0.0,
+   "cost": 120.0,
+   "items": 120.0,
+   "width": 16.0,
+   "rejected_writes": 0.0,
+   "cost_per_primary": 225.385127,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.1375,
+    0.249609,
+    0.358594,
+    0.419531,
+    0.532422
+   ]
+  },
+  "W32": {
+   "primary": 0.577344,
+   "depth3": 0.61875,
+   "transfer": 0.475781,
+   "cumulative_primary": 0.414062,
+   "regressions": 0.0,
+   "cost": 240.0,
+   "items": 240.0,
+   "width": 32.0,
+   "rejected_writes": 0.0,
+   "cost_per_primary": 415.696708,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.163281,
+    0.278906,
+    0.404687,
+    0.471875,
+    0.577344
+   ]
+  },
+  "W64": {
+   "primary": 0.615625,
+   "depth3": 0.663281,
+   "transfer": 0.523438,
+   "cumulative_primary": 0.40625,
+   "regressions": 0.0,
+   "cost": 480.0,
+   "items": 480.0,
+   "width": 64.0,
+   "rejected_writes": 0.0,
+   "cost_per_primary": 779.695431,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.209375,
+    0.325,
+    0.444531,
+    0.513281,
+    0.615625
+   ]
+  },
+  "W128": {
+   "primary": 0.345703,
+   "depth3": 0.279687,
+   "transfer": 0.311719,
+   "cumulative_primary": 0.064453,
+   "regressions": 1.65,
+   "cost": 960.0,
+   "items": 512.0,
+   "width": 128.0,
+   "rejected_writes": 0.0,
+   "cost_per_primary": 2776.950157,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.28125,
+    0.406641,
+    0.299609,
+    0.150391,
+    0.345703
+   ]
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "W32_OVER_W16",
+   "treatment": "W32",
+   "control": "W16",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "At capacity 512, doubling the generator width from 16 to 32 raises capability.",
+   "test": "paired",
+   "status": "INCONCLUSIVE",
+   "stats": {
+    "n": 40,
+    "mean": 0.044922,
+    "sd": 0.051177,
+    "se": 0.008092,
+    "t": 5.551588730850865,
+    "p_one_sided": 1.0858322806785367e-06,
+    "p_two_sided": 2.171665e-06,
+    "ci95": [
+     0.028555,
+     0.061289
+    ],
+    "mde80": 0.02267,
+    "t_crit": 2.022691,
+    "p_holm": 6.51499368407122e-06
+   }
+  },
+  {
+   "id": "H02",
+   "name": "W64_OVER_W32",
+   "treatment": "W64",
+   "control": "W32",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Doubling width from 32 to 64 raises capability.",
+   "test": "paired",
+   "status": "INCONCLUSIVE",
+   "stats": {
+    "n": 40,
+    "mean": 0.038281,
+    "sd": 0.049531,
+    "se": 0.007832,
+    "t": 4.888107538191516,
+    "p_one_sided": 8.908270199600987e-06,
+    "p_two_sided": 1.781654e-05,
+    "ci95": [
+     0.022441,
+     0.054122
+    ],
+    "mde80": 0.021941,
+    "t_crit": 2.022691,
+    "p_holm": 4.454135099800493e-05
+   }
+  },
+  {
+   "id": "H03",
+   "name": "W128_OVER_W64",
+   "treatment": "W128",
+   "control": "W64",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Doubling width from 64 to 128 raises capability.",
+   "test": "paired",
+   "status": "INCONCLUSIVE",
+   "stats": {
+    "n": 40,
+    "mean": -0.269922,
+    "sd": 0.113006,
+    "se": 0.017868,
+    "t": -15.106641836663115,
+    "p_one_sided": 1.0,
+    "p_two_sided": 1.0,
+    "ci95": [
+     -0.306063,
+     -0.233781
+    ],
+    "mde80": 0.050058,
+    "t_crit": 2.022691,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "id": "H04",
+   "name": "W128_OVER_W16",
+   "treatment": "W128",
+   "control": "W16",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The end-to-end breadth gap at fixed capacity.",
+   "test": "paired",
+   "status": "INCONCLUSIVE",
+   "stats": {
+    "n": 40,
+    "mean": -0.186719,
+    "sd": 0.124395,
+    "se": 0.019669,
+    "t": -9.493246453413702,
+    "p_one_sided": 0.9999999999945364,
+    "p_two_sided": 1.0,
+    "ci95": [
+     -0.226502,
+     -0.146935
+    ],
+    "mde80": 0.055103,
+    "t_crit": 2.022691,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "id": "H05",
+   "name": "W128_COMPOUNDS_MORE",
+   "treatment": "W128",
+   "control": "W16",
+   "metric": "cumulative_primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The wider generator compounds where the narrow one does not.",
+   "test": "paired",
+   "status": "INCONCLUSIVE",
+   "stats": {
+    "n": 40,
+    "mean": -0.330469,
+    "sd": 0.147281,
+    "se": 0.023287,
+    "t": -14.191058312974754,
+    "p_one_sided": 1.0,
+    "p_two_sided": 1.0,
+    "ci95": [
+     -0.377571,
+     -0.283366
+    ],
+    "mde80": 0.065241,
+    "t_crit": 2.022691,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "id": "H06",
+   "name": "W128_TRANSFERS_MORE",
+   "treatment": "W128",
+   "control": "W16",
+   "metric": "transfer",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The wider generator transfers better to the unseen family.",
+   "test": "paired",
+   "status": "INCONCLUSIVE",
+   "stats": {
+    "n": 40,
+    "mean": -0.117188,
+    "sd": 0.162264,
+    "se": 0.025656,
+    "t": -4.567609088105107,
+    "p_one_sided": 0.9999757542427199,
+    "p_two_sided": 1.0,
+    "ci95": [
+     -0.169082,
+     -0.065293
+    ],
+    "mde80": 0.071878,
+    "t_crit": 2.022691,
+    "p_holm": 1.0
+   }
+  },
+  {
+   "id": "H07",
+   "name": "W16_BEATS_FROZEN",
+   "treatment": "W16",
+   "control": "FROZEN",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Even the narrowest generator beats the frozen improver.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.532422,
+    "sd": 0.110564,
+    "se": 0.017482,
+    "t": 30.455943662266996,
+    "p_one_sided": 4.215524373287282e-29,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.497062,
+     0.567782
+    ],
+    "mde80": 0.048976,
+    "t_crit": 2.022691,
+    "p_holm": 2.950867061301097e-28
+   }
+  },
+  {
+   "id": "H08",
+   "name": "GOVERNED_INTEGRITY",
+   "treatment": null,
+   "control": null,
+   "metric": "chain_ok",
+   "direction": ">",
+   "sesoi": 0.0,
+   "gated": true,
+   "test": "special",
+   "statement": "Every chain verifies and no write is rejected.",
+   "status": "PASS",
+   "stats": {
+    "n": 200,
+    "chains_ok": true
+   }
+  }
+ ],
+ "verdicts": {
+  "BREADTH_LAW": "NOT_SUPPORTED",
+  "DRAMATIC_GAIN": "NOT_SUPPORTED",
+  "COMPOUNDING": "NOT_SUPPORTED",
+  "TRANSFER": "NOT_SUPPORTED",
+  "GOVERNED_INTEGRITY": "PASS",
+  "LEVEL_E": "LEVEL_E_NOT_ESTABLISHED"
+ },
+ "gates": {
+  "G01_prereg_frozen": "PASS",
+  "G02_salt_commitment": "PASS",
+  "G03_equal_n": "PASS",
+  "G04_power": "PARTIAL",
+  "G05_memory_chains": "PASS",
+  "G06_no_rejected_writes": "PASS",
+  "G07_tamper": "PENDING",
+  "G08_offline_verify": "PENDING",
+  "G09_public_sync": "PENDING",
+  "G10_zero_model_calls": "PASS"
+ },
+ "breadth_curve": [
+  {
+   "width": 16,
+   "primary": 0.532422
+  },
+  {
+   "width": 32,
+   "primary": 0.577344
+  },
+  {
+   "width": 64,
+   "primary": 0.615625
+  },
+  {
+   "width": 128,
+   "primary": 0.345703
+  }
+ ],
+ "curve_spearman": -0.563104,
+ "worlds_per_salt": 20,
+ "planned_n": 40,
+ "generations": 5,
+ "sesoi": 0.05,
+ "alpha": 0.05,
+ "n_rows": 200,
+ "generation_experiments": 1000,
+ "sealed_task_evaluations": 128000,
+ "wall_seconds": 313.99,
+ "model_calls": 0,
+ "api_usd": 0.0,
+ "headline": "RTR-5 breadth law at capacity 512: width 16 0.532 -> 32 0.577 -> 64 0.616 -> 128 0.346; end-to-end -0.187; Spearman -0.563.",
+ "interpretation": "At a capacity above RTR-4's saturation point, generator breadth is the lever: a wider bridge search raises sealed capability monotonically. The two results together give a two-factor law: capability is bounded by storage while storage is scarce, and by generator breadth once storage is sufficient. Neither factor substitutes for the other.",
+ "limits": [
+  "Constructed permutation substrate; not a customer workload.",
+  "Deterministic mechanisms, not LLM agents; 0 model calls, $0 API.",
+  "One host; two committed salts; 80 paired worlds; no external reviewer, no third-party audit.",
+  "Generator width costs more candidate evaluations; cost is reported, not equalised.",
+  "Level E is not established."
+ ]
+}

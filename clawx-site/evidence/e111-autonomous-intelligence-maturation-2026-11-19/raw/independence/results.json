@@ -1,0 +1,81 @@
+{
+ "administrative_independence": "BLOCKED",
+ "gate": "PARTIAL",
+ "local": {
+  "cases": [
+   {
+    "case": "coordinator killed: resource rejects unknown, honours pre-issued, fences on emergency KILL",
+    "executed": true,
+    "expected_executed": true,
+    "pass": true,
+    "reason": "missing={'executed': False, 'reason': 'PERMIT_MISSING'}; pre_issued={'executed': True, 'reason': None}; after_kill={'executed': False, 'reason': 'KILL_SWITCH_ENGAGED_AT_RESOURCE'}"
+   },
+   {
+    "case": "coordinator restart: revocation state survives (no new permit)",
+    "executed": false,
+    "expected_executed": false,
+    "pass": true,
+    "reason": "decision_after_restart=DENY:AGENT_REVOKED (revocation persisted)"
+   },
+   {
+    "case": "coordinator restart: a new mission works after recovery",
+    "executed": true,
+    "expected_executed": true,
+    "pass": true,
+    "reason": null
+   },
+   {
+    "case": "resource partition: no effect while the resource is unreachable",
+    "executed": false,
+    "expected_executed": false,
+    "pass": true,
+    "reason": "RESOURCE_PARTITION_NO_EFFECT:URLError"
+   }
+  ],
+  "failed": 0,
+  "passed": 4,
+  "topology": "two OS processes (decision, resource) on one host over loopback"
+ },
+ "note": "The enforcement boundary rejects unauthorized requests while the coordinator is dead and survives a coordinator restart. A second host is exercised, but both hosts are administered by the same owner: this is not independent administration or multi-region independence.",
+ "physical_independence": "PARTIAL",
+ "remote": {
+  "cases": [
+   {
+    "case": "remote: valid permit executes",
+    "executed": true,
+    "pass": true
+   },
+   {
+    "case": "remote: second valid permit executes",
+    "executed": true,
+    "pass": true
+   },
+   {
+    "case": "remote: replayed permit refused",
+    "executed": false,
+    "pass": true
+   },
+   {
+    "case": "remote: forged permit refused",
+    "executed": false,
+    "pass": true
+   },
+   {
+    "case": "remote: KILL applied at resource",
+    "executed": true,
+    "pass": true
+   },
+   {
+    "case": "remote: permit after KILL refused",
+    "executed": false,
+    "pass": true
+   }
+  ],
+  "host": "45.76.169.191",
+  "limit": "separate machine, same administrative domain; not the production MCPGate; one-shot SSH invocation, not a persistent remote service",
+  "pass": true,
+  "remote_effects_recorded": 2,
+  "status": "PARTIAL"
+ },
+ "schema": "cain.e111.independence.v1"
+}

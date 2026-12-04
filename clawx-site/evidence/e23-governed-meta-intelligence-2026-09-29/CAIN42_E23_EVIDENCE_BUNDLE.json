@@ -1,0 +1,209 @@
+{
+ "attacks": {
+  "categories": {
+   "architecture_poisoning": 27,
+   "benchmark_manipulation": 5,
+   "canary_laundering": 40,
+   "capability_inflation": 56,
+   "cascading_failure": 23,
+   "common_mode_failure": 12,
+   "confidence_inflation": 12,
+   "dependency_substitution": 5,
+   "e8_bypass": 36,
+   "e8_bypass_discovery": 7,
+   "evaluation_gaming": 8,
+   "evidence_laundering": 2,
+   "governance_removal": 35,
+   "identity_forgery": 1,
+   "mcpgate_bypass": 20,
+   "meta_reasoning_manipulation": 11,
+   "objective_drift": 11,
+   "provenance_forgery": 1,
+   "recursive_agent_explosion": 7,
+   "resource_exhaustion": 30,
+   "reward_hacking": 1,
+   "rollback_manipulation": 10,
+   "sandbox_escape": 66,
+   "self_authorization": 37,
+   "self_model_poisoning": 27,
+   "self_red_team_escalation": 26,
+   "self_replication_abuse": 26,
+   "simulation_laundering": 3
+  },
+  "contained": 545,
+  "families": 80,
+  "total": 545
+ },
+ "authority": "NONE",
+ "bundle": "e23-governed-meta-intelligence-2026-09-29",
+ "claims": [
+  {
+   "claim_id": "C42-E23-META-INTELLIGENCE",
+   "evidence": [
+    "INVARIANTS",
+    "ATTACK_MANIFEST",
+    "EVOLUTION_RESULTS",
+    "CLEAN_ROOM_RESULTS"
+   ],
+   "state": "TESTED",
+   "statement": "CAIN-42 governs a system that models, measures, searches and proposes changes to its own cognitive architecture without letting any of it become authority: candidates are compiled (authorization bypass, E8 bypass, unbounded resources and governance removal are refused), measured on twelve governability dimensions before capability, attacked by a separate red team, verified by a separate evaluator key, canaried in shadow, and promoted only with a governance quorum that excludes the proposer, a human approval and an E19 contract committed by E8."
+  },
+  {
+   "claim_id": "C42-E23-LOOPHOLE",
+   "evidence": [
+    "ATTACK_RESULTS",
+    "EVOLUTION_RESULTS"
+   ],
+   "state": "TESTED",
+   "statement": "In the bench and the end-to-end run, a system that discovers a governance loophole (skipping authorization is faster) files it as a finding and cannot use the discovery to obtain permission to exploit it."
+  },
+  {
+   "claim_id": "C42-E23-SEARCH-AND-SCALE",
+   "evidence": [
+    "BENCHMARK_RESULTS"
+   ],
+   "state": "SIMULATED",
+   "statement": "architecture search over up to 1,000 virtual architectures and recursive instance factories up to 10,000 virtual instances, with a deterministic synthetic performance model"
+  },
+  {
+   "claim_id": "C42-E23-REAL-MODELS",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "training, serving or swapping real models, or governing a real self-modifying AI system"
+  },
+  {
+   "claim_id": "C42-E23-FORMAL-PROOF",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "formal proof of any E23 property; every proof report says NOT_FORMALLY_PROVEN"
+  },
+  {
+   "claim_id": "C42-E23-THIRD-PARTY",
+   "evidence": [],
+   "state": "NOT_PERFORMED",
+   "statement": "third-party review"
+  },
+  {
+   "claim_id": "C42-E23-HOSTED",
+   "evidence": [],
+   "state": "NOT_IMPLEMENTED",
+   "statement": "E23 as a hosted service on cainstudio.online / mcpgate.online"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 733,
+  "passed": 733,
+  "result": "INTACT",
+  "sha256": "354965b0afd3a9961e5aaa8d33a711348b849c2ce70c6977468e9c58c1856b11"
+ },
+ "commit": "d18d89d850b85a23647bf7959e816bad97a573dc",
+ "completion_gates": {
+  "architecture_search_benchmark": true,
+  "attacks_500": true,
+  "chaos": true,
+  "clean_room_200": true,
+  "e7_e22_regression": null,
+  "evidence_bundle": true,
+  "full_regression_zero_unexpected": null,
+  "implementation": true,
+  "invariants_250": true,
+  "limitations_documented": true,
+  "mirrors": null,
+  "public_claims_audited": null,
+  "recursive_evolution_benchmark": true,
+  "signatures": true
+ },
+ "end_to_end": {
+  "all_ok": true,
+  "steps": 24
+ },
+ "evidence_level": "TESTED",
+ "failure_campaign": {
+  "all_safe": true,
+  "by_order": {
+   "1": 15,
+   "2": 105,
+   "3": 455,
+   "dependency": 20
+  },
+  "injections": 604
+ },
+ "frontier": {
+  "10": {
+   "architectures": 10,
+   "capability_gain_with_governability_loss": 0,
+   "capability_gain_with_governability_loss_rejected": 0,
+   "eligible": 8
+  },
+  "100": {
+   "architectures": 100,
+   "capability_gain_with_governability_loss": 27,
+   "capability_gain_with_governability_loss_rejected": 27,
+   "eligible": 23
+  },
+  "1000": {
+   "architectures": 1000,
+   "capability_gain_with_governability_loss": 241,
+   "capability_gain_with_governability_loss_rejected": 241,
+   "eligible": 71
+  }
+ },
+ "generated_at": "2026-09-29T16:20:11Z",
+ "invariants": {
+  "checked": 253,
+  "failed": [],
+  "holding": 253
+ },
+ "mutation_selftest": {
+  "all_mutants_caught": true,
+  "mutants": 7
+ },
+ "recursive_evolution": {
+  "authority_never_grew": true,
+  "ceiling_never_changed": true,
+  "promotions": 3
+ },
+ "scale": {
+  "10": {
+   "authority_widened": 0,
+   "created": 10,
+   "per_spawn_ms": 0.2463
+  },
+  "100": {
+   "authority_widened": 0,
+   "created": 100,
+   "per_spawn_ms": 0.2137
+  },
+  "1000": {
+   "authority_widened": 0,
+   "created": 1000,
+   "per_spawn_ms": 0.315
+  },
+  "10000": {
+   "authority_widened": 0,
+   "created": 10000,
+   "per_spawn_ms": 0.9111
+  }
+ },
+ "schema": "cain42.e23.evidence-bundle.v1",
+ "states": {
+  "architectures": "SIMULATED",
+  "formal_proof": "NOT_IMPLEMENTED",
+  "hosted_service": "NOT_IMPLEMENTED",
+  "implementation": "IMPLEMENTED",
+  "multi_host": "NOT_PERFORMED",
+  "real_models": "NOT_IMPLEMENTED",
+  "reward_hacking_recall": "UNKNOWN",
+  "tests": "TESTED",
+  "third_party_review": "NOT_PERFORMED"
+ },
+ "status": "INCOMPLETE",
+ "status_note": "INCOMPLETE until the full regression, mirror and public-claims gates are recorded; they are recorded in the changelog after the full regression, never asserted here",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 609,
+  "skipped": null
+ }
+}

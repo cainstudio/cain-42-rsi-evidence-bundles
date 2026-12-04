@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "authority": {
+      "required": [
+        "capabilities",
+        "risk_ceiling"
+      ],
+      "type": "object"
+    },
+    "label": {
+      "description": "cosmetic; excluded from the OIR",
+      "type": "string"
+    },
+    "resource_boundaries": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "risk_ceiling": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "time_horizon_ms": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "purpose",
+    "objective",
+    "constraints",
+    "prohibited_outcomes",
+    "scope",
+    "allowed_outcomes",
+    "success_criteria",
+    "termination_conditions",
+    "authority",
+    "time_horizon_ms",
+    "resource_boundaries"
+  ],
+  "title": "E38 objective spec",
+  "type": "object"
+}

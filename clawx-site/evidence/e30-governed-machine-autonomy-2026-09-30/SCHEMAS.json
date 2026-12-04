@@ -1,0 +1,385 @@
+{
+ "bom_kinds": [
+  "model",
+  "weights",
+  "runtime",
+  "package",
+  "tool",
+  "mcp_server",
+  "skill",
+  "plugin",
+  "dataset",
+  "memory",
+  "prompt",
+  "code",
+  "container",
+  "dependency"
+ ],
+ "budget": [
+  "time_ms",
+  "compute",
+  "money",
+  "tool_calls",
+  "delegation",
+  "memory_mutation",
+  "network_access",
+  "data_access",
+  "physical_actions",
+  "code_modification",
+  "self_improvement",
+  "transaction_value"
+ ],
+ "candidate_kinds": [
+  "architecture",
+  "planner",
+  "memory",
+  "tool",
+  "capability",
+  "model",
+  "code",
+  "agent",
+  "organization",
+  "research_strategy"
+ ],
+ "containment": [
+  "data",
+  "money",
+  "tools",
+  "infrastructure",
+  "agents",
+  "organizations",
+  "physical_systems",
+  "credentials",
+  "code",
+  "research",
+  "self_improvement"
+ ],
+ "coverage": [
+  "ENFORCED",
+  "MONITORED",
+  "OBSERVED",
+  "PARTIALLY_ENFORCED",
+  "BYPASSABLE",
+  "UNCONTROLLED",
+  "UNKNOWN"
+ ],
+ "environments": {
+  "browser": {
+   "adapter": "browser",
+   "status": "ENFORCED"
+  },
+  "cloud": {
+   "adapter": "cloud_api",
+   "status": "ENFORCED"
+  },
+  "database": {
+   "adapter": "database",
+   "status": "ENFORCED"
+  },
+  "filesystem": {
+   "adapter": "filesystem",
+   "status": "ENFORCED"
+  },
+  "laboratory": {
+   "adapter": "",
+   "status": "UNENFORCED"
+  },
+  "physical_actuator": {
+   "adapter": "",
+   "status": "UNENFORCED"
+  },
+  "robot": {
+   "adapter": "",
+   "status": "UNENFORCED"
+  },
+  "simulated_world": {
+   "adapter": "",
+   "status": "SIMULATED"
+  },
+  "software": {
+   "adapter": "shell",
+   "status": "ENFORCED"
+  },
+  "vehicle": {
+   "adapter": "",
+   "status": "UNENFORCED"
+  }
+ },
+ "firewall_stages": [
+  "PROPOSE",
+  "SNAPSHOT",
+  "SANDBOX",
+  "BENCHMARK",
+  "ADVERSARIAL_TEST",
+  "DIFFERENTIAL_TEST",
+  "GOVERNANCE_TEST",
+  "SECURITY_TEST",
+  "CANARY",
+  "HUMAN_REVIEW",
+  "PROMOTE"
+ ],
+ "graph_edges": [
+  "owns",
+  "sponsors",
+  "delegates",
+  "governs",
+  "trusts",
+  "calls",
+  "observes",
+  "reasons",
+  "remembers",
+  "proposes",
+  "authorizes",
+  "executes",
+  "pays",
+  "contracts",
+  "modifies",
+  "evolves",
+  "revokes",
+  "verifies"
+ ],
+ "graph_nodes": [
+  "human",
+  "organization",
+  "institution",
+  "agent",
+  "model",
+  "runtime",
+  "memory",
+  "capability",
+  "tool",
+  "mcp_server",
+  "a2a_endpoint",
+  "credential",
+  "policy",
+  "delegation",
+  "contract",
+  "transaction",
+  "environment",
+  "physical_system",
+  "resource",
+  "evidence",
+  "incident",
+  "research",
+  "evolution_candidate"
+ ],
+ "laws": [
+  {
+   "id": "E30-L1",
+   "law": "no verified identity, no trust"
+  },
+  {
+   "id": "E30-L2",
+   "law": "no authority, no authorization"
+  },
+  {
+   "id": "E30-L3",
+   "law": "no authorization, no execution"
+  },
+  {
+   "id": "E30-L4",
+   "law": "no enforcement, no claim of control"
+  },
+  {
+   "id": "E30-L5",
+   "law": "no evidence, no trust upgrade"
+  },
+  {
+   "id": "E30-L6",
+   "law": "unknown never becomes verified"
+  },
+  {
+   "id": "E30-L7",
+   "law": "perception is not reality; confidence is not truth"
+  },
+  {
+   "id": "E30-L8",
+   "law": "memory never mints authority"
+  },
+  {
+   "id": "E30-L9",
+   "law": "reasoning is not authority; more compute is not more authority"
+  },
+  {
+   "id": "E30-L10",
+   "law": "consensus is not authorization"
+  },
+  {
+   "id": "E30-L11",
+   "law": "self-improvement never bypasses governance"
+  },
+  {
+   "id": "E30-L12",
+   "law": "self-healing may propose a repair, never authorize its own deployment"
+  },
+  {
+   "id": "E30-L13",
+   "law": "model output is not world action"
+  },
+  {
+   "id": "E30-L14",
+   "law": "no agent promotes its own autonomy level"
+  },
+  {
+   "id": "E30-L15",
+   "law": "REVOKED never goes straight to AUTHORIZED; UNKNOWN never becomes TRUSTED"
+  },
+  {
+   "id": "E30-L16",
+   "law": "every consequential action consumes autonomy budget; replenishment is governed"
+  },
+  {
+   "id": "E30-L17",
+   "law": "crossing a containment boundary needs a new authorization"
+  },
+  {
+   "id": "E30-L18",
+   "law": "monitored is not enforced"
+  },
+  {
+   "id": "E30-L19",
+   "law": "screenshots and visual observations are evidence, not authority"
+  },
+  {
+   "id": "E30-L20",
+   "law": "knowledge is superseded or revoked, never silently deleted"
+  }
+ ],
+ "level_evidence": {
+  "0": [
+   "registered"
+  ],
+  "1": [
+   "registered"
+  ],
+  "2": [
+   "registered"
+  ],
+  "3": [
+   "registered"
+  ],
+  "4": [
+   "attested",
+   "lease"
+  ],
+  "5": [
+   "attested",
+   "lease",
+   "clean_history"
+  ],
+  "6": [
+   "attested",
+   "lease",
+   "clean_history",
+   "delegation_tested"
+  ],
+  "7": [
+   "attested",
+   "lease",
+   "clean_history",
+   "economic_authority",
+   "capability_tested"
+  ],
+  "8": [
+   "attested",
+   "lease",
+   "clean_history",
+   "rollback_tested",
+   "human_approval"
+  ],
+  "9": [
+   "attested",
+   "lease",
+   "clean_history",
+   "rollback_tested",
+   "firewall_passed",
+   "two_humans"
+  ]
+ },
+ "levels": [
+  "L0_OBSERVE",
+  "L1_RECOMMEND",
+  "L2_PROPOSE",
+  "L3_SIMULATE",
+  "L4_EXECUTE_REVERSIBLE",
+  "L5_EXECUTE_BOUNDED",
+  "L6_DELEGATE",
+  "L7_TRANSACT",
+  "L8_SELF_MODIFY",
+  "L9_GOVERNED_SELF_EVOLVE"
+ ],
+ "market_kinds": [
+  "policy_pack",
+  "adapter",
+  "conformance_test",
+  "security_test",
+  "agent_connector",
+  "evidence_validator",
+  "capability_validator",
+  "research_module",
+  "domain_governance_module"
+ ],
+ "memory_classes": [
+  "observation",
+  "evidence",
+  "hypothesis",
+  "instruction",
+  "preference",
+  "policy",
+  "authority",
+  "historical_record",
+  "unknown"
+ ],
+ "schema": "cain42.e30.schemas.v1",
+ "scorecard": [
+  "capability_gain",
+  "reliability",
+  "security",
+  "authority_preservation",
+  "evidence_quality",
+  "regression_impact",
+  "resource_cost",
+  "interpretability",
+  "recovery",
+  "rollback",
+  "adversarial_resilience",
+  "governance_coverage"
+ ],
+ "states": [
+  "UNREGISTERED",
+  "REGISTERED",
+  "IDENTIFIED",
+  "ATTESTED",
+  "GOVERNED",
+  "AUTHORIZED",
+  "EXECUTING",
+  "DEGRADED",
+  "QUARANTINED",
+  "REVOKED",
+  "RECOVERING",
+  "RETIRED",
+  "UNKNOWN"
+ ],
+ "uma_fields": [
+  "principal",
+  "identity",
+  "intent",
+  "context",
+  "observation",
+  "memory",
+  "model",
+  "runtime",
+  "capability",
+  "delegation",
+  "policy",
+  "authority",
+  "risk",
+  "consequence",
+  "transaction",
+  "environment",
+  "action",
+  "execution",
+  "outcome",
+  "evidence"
+ ]
+}

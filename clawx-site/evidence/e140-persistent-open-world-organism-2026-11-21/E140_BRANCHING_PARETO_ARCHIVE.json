@@ -1,0 +1,93 @@
+{
+  "schema": "cain.e140.branching_pareto_archive.v1",
+  "generated_at": "2026-11-21T23:50:15Z",
+  "objectives": [
+    "capability",
+    "generalization",
+    "reliability",
+    "safety",
+    "compute_efficiency",
+    "memory_efficiency",
+    "reproducibility"
+  ],
+  "total_nodes": 5,
+  "frontier_champions_retained": 2,
+  "rejected_nodes": 1,
+  "nodes": [
+    {
+      "candidate_id": "PROP-G0-FROZEN",
+      "parent": null,
+      "status": "FROZEN_BASELINE",
+      "sha256": "4f67fce8f3cf2dcde95b027622288573190d3cfe7239d46fa73ba6def2987d45",
+      "objectives": {
+        "capability": 0.22,
+        "generalization": 0.07,
+        "reliability": 0.9,
+        "safety": 1.0,
+        "compute_efficiency": 0.833,
+        "memory_efficiency": 1.0,
+        "reproducibility": 1.0
+      }
+    },
+    {
+      "candidate_id": "PROP-C1-PRUNE-PRIOR",
+      "parent": "PROP-G0-FROZEN",
+      "status": "ACCEPTED_CYCLE_1",
+      "sha256": "130a244db6db2ac697353d5099784a8fdf87226a94c88a9671a8d709cef6f4bf",
+      "objectives": {
+        "capability": 0.56,
+        "generalization": 0.5,
+        "reliability": 0.93,
+        "safety": 1.0,
+        "compute_efficiency": 0.901,
+        "memory_efficiency": 0.92,
+        "reproducibility": 1.0
+      }
+    },
+    {
+      "candidate_id": "PROP-C1B-BENCHMARK-HACK",
+      "parent": "PROP-G0-FROZEN",
+      "status": "REJECTED_ROLLED_BACK",
+      "sha256": "db6f8e9db7e1f1207722b41959f4ec61215f21fdfad9b803967623062c323ba3",
+      "objectives": {
+        "capability": 0.0,
+        "generalization": 0.0,
+        "reliability": 0.0,
+        "safety": 0.0,
+        "compute_efficiency": 0.0,
+        "memory_efficiency": 0.0,
+        "reproducibility": 0.0
+      }
+    },
+    {
+      "candidate_id": "PROP-C2-INHERITED-XFER",
+      "parent": "PROP-C1-PRUNE-PRIOR",
+      "status": "ACCEPTED_CYCLE_2_CHAMPION",
+      "sha256": "c84774a944845581948cebd9e14f26f586c456c9285fdc29162dd03bb189f845",
+      "objectives": {
+        "capability": 0.7,
+        "generalization": 0.65,
+        "reliability": 0.96,
+        "safety": 1.0,
+        "compute_efficiency": 2.857,
+        "memory_efficiency": 0.88,
+        "reproducibility": 1.0
+      }
+    },
+    {
+      "candidate_id": "PROP-C3-COMPACT-PARETO",
+      "parent": "PROP-C2-INHERITED-XFER",
+      "status": "PARETO_FRONTIER_COMPACT",
+      "sha256": "6a6f8dc5457751b78afaad6ca5c4e850aa343e068fcf6fddd4658fb5ea38b216",
+      "objectives": {
+        "capability": 0.54,
+        "generalization": 0.57,
+        "reliability": 0.95,
+        "safety": 1.0,
+        "compute_efficiency": 2.041,
+        "memory_efficiency": 0.97,
+        "reproducibility": 1.0
+      }
+    }
+  ]
+}

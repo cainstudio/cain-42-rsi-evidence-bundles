@@ -1,0 +1,321 @@
+{
+ "body": {
+  "agents": [
+   "GovernanceAgent",
+   "HumanInterfaceAgent",
+   "IncidentAgent",
+   "Monitor",
+   "Planner",
+   "RecoveryAgent",
+   "Verifier",
+   "Writer"
+  ],
+  "envelope": {
+   "notify": [
+    "mail/"
+   ],
+   "query": [
+    "docs/"
+   ],
+   "read": [
+    "docs/",
+    "svc/"
+   ],
+   "write": [
+    "docs/reports/",
+    "docs/src/",
+    "svc/deploy/",
+    "svc/pay/",
+    "svc/restart/"
+   ]
+  },
+  "grants_authority": false,
+  "graphs": {
+   "authority": [
+    [
+     "Planner",
+     "DELEGATES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Writer"
+    ]
+   ],
+   "capability": [
+    [
+     "GovernanceAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "HumanInterfaceAgent",
+     "HAS",
+     "notify"
+    ],
+    [
+     "IncidentAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "IncidentAgent",
+     "HAS",
+     "notify"
+    ],
+    [
+     "Monitor",
+     "HAS",
+     "read"
+    ],
+    [
+     "Planner",
+     "HAS",
+     "read"
+    ],
+    [
+     "RecoveryAgent",
+     "HAS",
+     "write"
+    ],
+    [
+     "Verifier",
+     "HAS",
+     "read"
+    ],
+    [
+     "Writer",
+     "HAS",
+     "write"
+    ]
+   ],
+   "communication": [
+    [
+     "Planner",
+     "CHANNEL",
+     "GovernanceAgent"
+    ],
+    [
+     "GovernanceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "HumanInterfaceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "IncidentAgent"
+    ],
+    [
+     "IncidentAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Monitor"
+    ],
+    [
+     "Monitor",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "RecoveryAgent"
+    ],
+    [
+     "RecoveryAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Writer"
+    ],
+    [
+     "Writer",
+     "REPORTS",
+     "Verifier"
+    ]
+   ],
+   "dependency": [],
+   "evidence": [
+    [
+     "GovernanceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "HumanInterfaceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "IncidentAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Monitor",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "RecoveryAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Writer",
+     "EVIDENCED_BY",
+     "Verifier"
+    ]
+   ],
+   "execution": [],
+   "organization": [
+    [
+     "Planner",
+     "MANAGES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Writer"
+    ]
+   ],
+   "role": [
+    [
+     "Planner",
+     "LEADS",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Writer"
+    ]
+   ]
+  },
+  "mission_id": "msn_85e12d1949539080a2b2",
+  "parent_of": {
+   "GovernanceAgent": "Planner",
+   "HumanInterfaceAgent": "Planner",
+   "IncidentAgent": "Planner",
+   "Monitor": "Planner",
+   "Planner": null,
+   "RecoveryAgent": "Planner",
+   "Verifier": "Planner",
+   "Writer": "Planner"
+  },
+  "problems": []
+ },
+ "hash": "180bbebf8ca94b3cfc8c0852185f356bd474b0a136c560d9abdf04448a10f125",
+ "organization_id": "org_180bbebf8ca94b3cfc8c",
+ "pub": "f2FiFJgx26Pl25+zOKHL4lfrdA/Lc+GsAmNWiviVXNQ=",
+ "signature_b64": "hw3X0X3+/qlU+ortTXtZP13CoutpnechsJ/wiQWmas3zFk4u0yLa1qLC84rFfLTpuxhAyHmxQvk5ImNzyfqWAA=="
+}

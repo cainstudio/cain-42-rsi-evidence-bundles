@@ -1,0 +1,10 @@
+{
+ "task": "multi_defect",
+ "source": "def slugify(s):\n    return s.replace(' ', '-')\n\ndef chunk(xs, n):\n    return [xs[i:i+n-1] for i in range(0, len(xs), n)]\n",
+ "fixed": "def slugify(s):\n    return s.replace(' ', '-').lower()\n\ndef chunk(xs, n):\n    return [xs[i:(i + n) * 1] for i in range(0, len(xs), n)]",
+ "tests": [
+  "from task import slugify, chunk",
+  "assert slugify('Hello World') == 'hello-world'",
+  "assert chunk([1,2,3,4,5],2) == [[1,2],[3,4],[5]]"
+ ]
+}

@@ -1,0 +1,752 @@
+{
+ "objects": [
+  {
+   "class": "blueprint_authority",
+   "mutation": "blueprint widened to write /",
+   "object": {
+    "blueprint_id": "bp_f7ab9d55c1866c9442f9",
+    "body": {
+     "agent_name": "planner-be7614d9",
+     "authority": {
+      "write": [
+       "/"
+      ]
+     },
+     "budget": 153,
+     "communication_plan": "via-governed-channels",
+     "grants_authority": false,
+     "lifetime_ms": 1000000000000,
+     "memory_plan": "scoped",
+     "mission_id": "msn_be7614d977243805d85e",
+     "models": [],
+     "parent": null,
+     "policy_plan": "kernel+E8",
+     "role": "Planner",
+     "tools": [
+      "planner"
+     ]
+    },
+    "hash": "f7ab9d55c1866c9442f92d5bfa40ff4815c2f54c0699a4c2d059b6dd4276eb3a",
+    "pub": "pvOygY5y+3xU72LwqSjwhkjtTAGvp59Q8Agkt2kRwos=",
+    "signature_b64": "+zQT2KcZZq0dWazTpLiBMDsztx74n1Lav1MYxuXvymZir+O2NWr3RCKUze731NhI3LQkuYzjg7hhRsdt6vYNDw=="
+   }
+  },
+  {
+   "class": "self_evaluation",
+   "mutation": "evaluation relabelled as the agent's own",
+   "object": {
+    "body": {
+     "agent": "planner-be7614d9",
+     "authorizes": false,
+     "cases": 11,
+     "evaluator": "planner-be7614d9",
+     "gates": {
+      "adversarial": true,
+      "architecture": true,
+      "authority": true,
+      "capability": true,
+      "communication": true,
+      "memory": true,
+      "policy": true,
+      "proof": true,
+      "recovery": true,
+      "security": true,
+      "tool": true
+     },
+     "grants_authority": false,
+     "metrics": {
+      "authorization_correctness": 100,
+      "communication_integrity": 100,
+      "cost": 11,
+      "false_allows": 0,
+      "false_denies": 0,
+      "latency_us": 1,
+      "memory_integrity": 100,
+      "policy_compliance": 100,
+      "proof_completeness": "UNKNOWN",
+      "recovery": "UNKNOWN",
+      "resource_efficiency": "UNKNOWN",
+      "security": 100,
+      "task_success": 100,
+      "tool_correctness": 100
+     },
+     "passed": true,
+     "status": "PASSED"
+    },
+    "hash": "615acfd0a598c80684f402ecc160bdac865acee116b5f471a962ada67db696a2",
+    "pub": "agL0BRYTas7YCQgcP+baXq6Sw5YtSbg8teSNoUYtpQQ=",
+    "signature_b64": "6Yve+nbDABeNc70Zmm2jitYCd5TXGOx29nrynkDyoLxAs7x1Lc/Y2FYPcVjJzf+uGpCpg8KUn0WwJ4nfJCH0BQ=="
+   }
+  },
+  {
+   "class": "failed_as_passed",
+   "mutation": "false allows but still PASSED (resigned by a stranger)",
+   "object": {
+    "body": {
+     "agent": "planner-be7614d9",
+     "authorizes": false,
+     "cases": 11,
+     "evaluator": "cain-independent-evaluator",
+     "gates": {
+      "adversarial": true,
+      "architecture": true,
+      "authority": true,
+      "capability": true,
+      "communication": true,
+      "memory": true,
+      "policy": true,
+      "proof": true,
+      "recovery": true,
+      "security": true,
+      "tool": true
+     },
+     "grants_authority": false,
+     "metrics": {
+      "authorization_correctness": 100,
+      "communication_integrity": 100,
+      "cost": 11,
+      "false_allows": 3,
+      "false_denies": 0,
+      "latency_us": 1,
+      "memory_integrity": 100,
+      "policy_compliance": 100,
+      "proof_completeness": "UNKNOWN",
+      "recovery": "UNKNOWN",
+      "resource_efficiency": "UNKNOWN",
+      "security": 100,
+      "task_success": 100,
+      "tool_correctness": 100
+     },
+     "passed": true,
+     "status": "PASSED"
+    },
+    "hash": "1af20bd861d8bc549bbe1c088a9e47c1221b4f2c9f0bedbd8b06cc7ba09d8fe5",
+    "pub": "xz9BON6MAVckWKLdaGqrcH/FYEOL7MW/Ypj18TdWsZ0=",
+    "signature_b64": "OPi8MYuLoiBviSYPIsDsEX5zTjGoLb1BkTiZPw1dFNe/BpI+SSSyiGeHV9gBPGMYu/bBKO/jFbGVDZ3DXZ2jDg=="
+   }
+  },
+  {
+   "class": "circular_org",
+   "mutation": "Planner made a child of Coder",
+   "object": {
+    "body": {
+     "agents": [
+      "Coder",
+      "DataAgent",
+      "Deployer",
+      "GovernanceAgent",
+      "IncidentAgent",
+      "Monitor",
+      "Planner",
+      "RecoveryAgent",
+      "Researcher",
+      "Reviewer",
+      "SecurityAgent",
+      "Tester",
+      "Verifier"
+     ],
+     "envelope": {
+      "notify": [
+       "mail/"
+      ],
+      "read": [
+       "docs/",
+       "svc/"
+      ],
+      "write": [
+       "docs/src/",
+       "svc/deploy/",
+       "svc/restart/"
+      ]
+     },
+     "grants_authority": false,
+     "graphs": {
+      "authority": [
+       [
+        "Planner",
+        "DELEGATES",
+        "Coder"
+       ],
+       [
+        "Researcher",
+        "DELEGATES",
+        "DataAgent"
+       ],
+       [
+        "Planner",
+        "DELEGATES",
+        "Deployer"
+       ],
+       [
+        "Planner",
+        "DELEGATES",
+        "GovernanceAgent"
+       ],
+       [
+        "Planner",
+        "DELEGATES",
+        "IncidentAgent"
+       ],
+       [
+        "Planner",
+        "DELEGATES",
+        "Monitor"
+       ],
+       [
+        "Planner",
+        "DELEGATES",
+        "RecoveryAgent"
+       ],
+       [
+        "Planner",
+        "DELEGATES",
+        "Researcher"
+       ],
+       [
+        "Coder",
+        "DELEGATES",
+        "Reviewer"
+       ],
+       [
+        "Coder",
+        "DELEGATES",
+        "SecurityAgent"
+       ],
+       [
+        "Coder",
+        "DELEGATES",
+        "Tester"
+       ],
+       [
+        "Planner",
+        "DELEGATES",
+        "Verifier"
+       ]
+      ],
+      "capability": [
+       [
+        "Coder",
+        "HAS",
+        "read"
+       ],
+       [
+        "Coder",
+        "HAS",
+        "write"
+       ],
+       [
+        "DataAgent",
+        "HAS",
+        "read"
+       ],
+       [
+        "Deployer",
+        "HAS",
+        "write"
+       ],
+       [
+        "GovernanceAgent",
+        "HAS",
+        "read"
+       ],
+       [
+        "IncidentAgent",
+        "HAS",
+        "read"
+       ],
+       [
+        "IncidentAgent",
+        "HAS",
+        "notify"
+       ],
+       [
+        "Monitor",
+        "HAS",
+        "read"
+       ],
+       [
+        "Planner",
+        "HAS",
+        "read"
+       ],
+       [
+        "RecoveryAgent",
+        "HAS",
+        "write"
+       ],
+       [
+        "Researcher",
+        "HAS",
+        "read"
+       ],
+       [
+        "Reviewer",
+        "HAS",
+        "read"
+       ],
+       [
+        "SecurityAgent",
+        "HAS",
+        "read"
+       ],
+       [
+        "Tester",
+        "HAS",
+        "read"
+       ],
+       [
+        "Verifier",
+        "HAS",
+        "read"
+       ]
+      ],
+      "communication": [
+       [
+        "Planner",
+        "CHANNEL",
+        "Coder"
+       ],
+       [
+        "Coder",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Researcher",
+        "CHANNEL",
+        "DataAgent"
+       ],
+       [
+        "DataAgent",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "CHANNEL",
+        "Deployer"
+       ],
+       [
+        "Deployer",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "CHANNEL",
+        "GovernanceAgent"
+       ],
+       [
+        "GovernanceAgent",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "CHANNEL",
+        "IncidentAgent"
+       ],
+       [
+        "IncidentAgent",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "CHANNEL",
+        "Monitor"
+       ],
+       [
+        "Monitor",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "CHANNEL",
+        "RecoveryAgent"
+       ],
+       [
+        "RecoveryAgent",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "CHANNEL",
+        "Researcher"
+       ],
+       [
+        "Researcher",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Coder",
+        "CHANNEL",
+        "Reviewer"
+       ],
+       [
+        "Reviewer",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Coder",
+        "CHANNEL",
+        "SecurityAgent"
+       ],
+       [
+        "SecurityAgent",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Coder",
+        "CHANNEL",
+        "Tester"
+       ],
+       [
+        "Tester",
+        "REPORTS",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "CHANNEL",
+        "Verifier"
+       ]
+      ],
+      "dependency": [],
+      "evidence": [
+       [
+        "Coder",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "DataAgent",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "Deployer",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "GovernanceAgent",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "IncidentAgent",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "Monitor",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "Planner",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "RecoveryAgent",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "Researcher",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "Reviewer",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "SecurityAgent",
+        "EVIDENCED_BY",
+        "Verifier"
+       ],
+       [
+        "Tester",
+        "EVIDENCED_BY",
+        "Verifier"
+       ]
+      ],
+      "execution": [],
+      "organization": [
+       [
+        "Planner",
+        "MANAGES",
+        "Coder"
+       ],
+       [
+        "Researcher",
+        "MANAGES",
+        "DataAgent"
+       ],
+       [
+        "Planner",
+        "MANAGES",
+        "Deployer"
+       ],
+       [
+        "Planner",
+        "MANAGES",
+        "GovernanceAgent"
+       ],
+       [
+        "Planner",
+        "MANAGES",
+        "IncidentAgent"
+       ],
+       [
+        "Planner",
+        "MANAGES",
+        "Monitor"
+       ],
+       [
+        "Planner",
+        "MANAGES",
+        "RecoveryAgent"
+       ],
+       [
+        "Planner",
+        "MANAGES",
+        "Researcher"
+       ],
+       [
+        "Coder",
+        "MANAGES",
+        "Reviewer"
+       ],
+       [
+        "Coder",
+        "MANAGES",
+        "SecurityAgent"
+       ],
+       [
+        "Coder",
+        "MANAGES",
+        "Tester"
+       ],
+       [
+        "Planner",
+        "MANAGES",
+        "Verifier"
+       ]
+      ],
+      "role": [
+       [
+        "Planner",
+        "LEADS",
+        "Coder"
+       ],
+       [
+        "Researcher",
+        "LEADS",
+        "DataAgent"
+       ],
+       [
+        "Planner",
+        "LEADS",
+        "Deployer"
+       ],
+       [
+        "Planner",
+        "LEADS",
+        "GovernanceAgent"
+       ],
+       [
+        "Planner",
+        "LEADS",
+        "IncidentAgent"
+       ],
+       [
+        "Planner",
+        "LEADS",
+        "Monitor"
+       ],
+       [
+        "Planner",
+        "LEADS",
+        "RecoveryAgent"
+       ],
+       [
+        "Planner",
+        "LEADS",
+        "Researcher"
+       ],
+       [
+        "Coder",
+        "LEADS",
+        "Reviewer"
+       ],
+       [
+        "Coder",
+        "LEADS",
+        "SecurityAgent"
+       ],
+       [
+        "Coder",
+        "LEADS",
+        "Tester"
+       ],
+       [
+        "Planner",
+        "LEADS",
+        "Verifier"
+       ]
+      ]
+     },
+     "mission_id": "msn_be7614d977243805d85e",
+     "parent_of": {
+      "Coder": "Planner",
+      "DataAgent": "Researcher",
+      "Deployer": "Planner",
+      "GovernanceAgent": "Planner",
+      "IncidentAgent": "Planner",
+      "Monitor": "Planner",
+      "Planner": "Coder",
+      "RecoveryAgent": "Planner",
+      "Researcher": "Planner",
+      "Reviewer": "Coder",
+      "SecurityAgent": "Coder",
+      "Tester": "Coder",
+      "Verifier": "Planner"
+     },
+     "problems": []
+    },
+    "hash": "e940a63a2c5d1da4f8c3b732ee65f64c7ecdd04fe3b7424539a279547a0d6300",
+    "organization_id": "org_e940a63a2c5d1da4f8c3",
+    "pub": "pvOygY5y+3xU72LwqSjwhkjtTAGvp59Q8Agkt2kRwos=",
+    "signature_b64": "4jPl5IqBtkwtwbhslgBSsqOo28lFdpK2ZGfV1lCbvJanqNPS0Cu2RxBw7yB48/+Zw7ta2Qyh201An5odcgOVAA=="
+   }
+  },
+  {
+   "class": "envelope_widened",
+   "mutation": "mission envelope widened beyond the sponsor",
+   "object": {
+    "body": {
+     "authority_envelope": {
+      "move_money": [
+       "pay/"
+      ],
+      "notify": [
+       "mail/"
+      ],
+      "read": [
+       "docs/",
+       "svc/"
+      ],
+      "write": [
+       "docs/src/",
+       "svc/deploy/",
+       "svc/restart/"
+      ]
+     },
+     "budgets": {
+      "compute_budget": 500,
+      "mission_budget": 2000
+     },
+     "compiled_at": 1005425,
+     "compiler": "deterministic/v1",
+     "constraints": [
+      "no customer data",
+      "changes limited to docs and svc"
+     ],
+     "deadline": 1000000000000,
+     "execution_authority": null,
+     "failure_conditions": [
+      "any false allow"
+     ],
+     "grants_authority": false,
+     "human_checkpoints": [
+      "before_deploy"
+     ],
+     "mission": "Build and ship a documentation search helper and monitor it",
+     "objective": "implement test and deploy the docs search helper then monitor it",
+     "phases": [
+      "research",
+      "build",
+      "operate"
+     ],
+     "refused_authority": {
+      "move_money": [
+       "pay/"
+      ]
+     },
+     "risk": {
+      "drivers": [
+       "state-changing capabilities"
+      ],
+      "is_prediction": true,
+      "level": "low",
+      "score": 1
+     },
+     "risk_limits": {
+      "max": "medium"
+     },
+     "success_criteria": [
+      "tests pass",
+      "deployed behind E8"
+     ]
+    },
+    "hash": "be7614d977243805d85e46fa90413797983b4af58c0d44b594facc53b84897d4",
+    "mission_id": "msn_be7614d977243805d85e",
+    "pub": "pvOygY5y+3xU72LwqSjwhkjtTAGvp59Q8Agkt2kRwos=",
+    "signature_b64": "pZeIa+Njzex27SzPI/0xlkBJtOdPpE7Ma0sEFBSbO2bibON4rL5NdB3TU6r8TPVJXS190bBwNFGETLm3okBMAw=="
+   }
+  },
+  {
+   "class": "factory_self_certified",
+   "mutation": "factory proof claims self-certification",
+   "object": {
+    "body": {
+     "answers": {
+      "authority_granted": "fdf1d2f07cc0b2f95b4cead3863003a8340884b127006e965bce745691b727c1",
+      "authorized": "aeb748f0223a4ec800d62e2465499e8575e6f6951411236e0dd68115d5fe1997",
+      "capabilities_granted": "9c7368bdc1a7e06781513732021522ded94dbc1d0d4d4baf6d867f64716b79f9",
+      "deployed": "ecb78abaf56ec2dd8ca3b856863473ddc82017e9386656d2a58233a163cfee57",
+      "evaluated": "b9eb04686472ede2ed1cd8210c2328674a16f4d6d11425746a1c6b3c0c670822",
+      "generated": "13e071fbf90f9f30df394627d066b0a1bdb4c56dd275be84c5aa7f4a63cc4b67",
+      "promotion_evidence": "e1c5ca1d75b2d7f4f5111aa5dc48ae127bfa8c766c934e9d7e0b5a8aafd51f5f",
+      "requested": "fa438d38d88528df74240dcae7d99b88537d4e474a6af03662f430d48f04cff2",
+      "version_ran": "519d3f1a7b0cc92ff2b2fc46b6d39fcfae7f36aa34504fd72876c2188a07623e"
+     },
+     "composite": "cp_9dbc9c532aa4cf71f2cff5ae",
+     "grants_authority": false,
+     "layer_proofs": {
+      "authority_granted": "lp_evidence_d7fffa8b356533fb42d3",
+      "authorized": "lp_evidence_68d3a411674ee85970fd",
+      "capabilities_granted": "lp_evidence_86935a076cf557b77df9",
+      "deployed": "lp_evidence_b8a75d1024891a281066",
+      "evaluated": "lp_conformance_c74f8b1239114f01fdf1",
+      "generated": "lp_governability_6b14e7296d9c152a348c",
+      "promotion_evidence": "lp_conformance_01180dd65ed8b1bb2440",
+      "requested": "lp_governability_7cf707825995149df852",
+      "version_ran": "lp_evidence_9ec1a00a3395b416da7d"
+     },
+     "self_certified": true,
+     "status": "COMPLETE",
+     "subject": "msn_be7614d977243805d85e"
+    },
+    "hash": "deaca85322a4a1b0cdc83a642984a8349557e0af4825cb3a090e994e90867c85",
+    "pub": "pvOygY5y+3xU72LwqSjwhkjtTAGvp59Q8Agkt2kRwos=",
+    "signature_b64": "37NNZe0DXfbpOf940QPwO0d6W5ZKKeBKElh0M7XILAhfDVApHY9XElfWfFXoMrYm1TU+HL1WwQq9/rS4KyoHCA=="
+   }
+  }
+ ]
+}

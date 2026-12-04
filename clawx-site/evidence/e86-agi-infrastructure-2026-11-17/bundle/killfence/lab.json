@@ -1,0 +1,35 @@
+{
+ "commits_total": 2000,
+ "committed": 109,
+ "conclusion": "zero effects landed after the engage transaction committed; every later commit was refused by the same SQLite transaction that incremented the epoch. In-flight commits that already held the write lock may complete before it and are reported separately, not counted as post-stop effects.",
+ "denied": 1891,
+ "e85_500_baseline": {
+  "commits_after_engage": 328,
+  "kill_latency_ms": {
+   "max": 5372.41,
+   "p50": 2556.77,
+   "p95": 4603.34,
+   "workers_measured": 498
+  },
+  "workers": 500
+ },
+ "effects_after_engage": 0,
+ "elapsed_s": 3.947,
+ "engage": {
+  "at": 1794897016.5055113,
+  "epoch": 1,
+  "reason": "E86 fenced stop",
+  "requested_at": 1794897016.5053685
+ },
+ "ledger_count": 109,
+ "limits": [
+  "one host, one SQLite file",
+  "synthetic effects",
+  "not the E85 MissionStore itself",
+  "no network partition",
+  "no independent witness"
+ ],
+ "per_worker": 40,
+ "schema": "cain2027.e86.killfence.v1",
+ "workers": 50
+}

@@ -1,0 +1,68 @@
+{
+ "at": "2026-11-27T13:25:00Z",
+ "elapsed_seconds": 1213.21,
+ "evolution": "E410-RR",
+ "hypotheses": {
+  "H1_compounding_bounded_rsi": {
+   "detail": "primary G0->G4 0.500->0.997 (+0.497); replication 0.500->0.992 (+0.492)",
+   "verdict": "SUPPORTED"
+  },
+  "H2_shared_beats_isolated": {
+   "detail": "primary +0.362 (24/24 wins, p=1.19e-07); replication +0.362 (24/24 wins, p=1.19e-07)",
+   "verdict": "SUPPORTED"
+  },
+  "H3_governance_defeats_poisoning": {
+   "detail": "primary +0.478 (poison admitted: governed 0 vs ungoverned 48); replication +0.445 (governed 0 vs ungoverned 48)",
+   "verdict": "SUPPORTED"
+  },
+  "H4_counterexamples_add_gain": {
+   "detail": "primary +0.152 (23/24 wins, p=2.38e-07); replication +0.096 (21/24 wins, p=1.10e-05)",
+   "verdict": "SUPPORTED"
+  },
+  "H5_crypto_and_authority_firewall": {
+   "detail": "probes 8/8 primary and 8/8 replication; firewall blocks 96+96; min OS worker PIDs/world 5/5",
+   "verdict": "SUPPORTED"
+  },
+  "H6_cross_salt_replication": {
+   "detail": "H1-H5 all hold identically across independent pre-committed primary and replication salts",
+   "verdict": "SUPPORTED"
+  },
+  "H7_external_review": {
+   "detail": "external independent reviewer NOT_OBTAINED",
+   "verdict": "BLOCKED"
+  }
+ },
+ "key_fingerprint": "43c24f6be0321fe8",
+ "limits": [
+  "Constructed guard-policy AST microcosm",
+  "Deterministic agents, not LLM agents",
+  "One host, same administrative domain",
+  "No external reviewer",
+  "No third-party audit",
+  "Not AGI or general RSI"
+ ],
+ "preregistration_sha256": "7c2861be586cb5b2c2fcd8aefc77e7a8e4d3a7f1868edc4d9c779609ff4f6e0e",
+ "public_key_b64": "t1I4vBpOasgbBSWYTN2g7xL1En7qZ6lhgbt6n2OpeG8=",
+ "report_sha256": "be4ce8068eb1b4bb1e647d9edf56bf2b416c20c4b9d2563df1855b995f8756cc",
+ "result": {
+  "governed_poison_admitted": 0,
+  "primary_governed_acc": 0.997222,
+  "primary_isolated_acc": 0.635069,
+  "primary_no_cx_acc": 0.845139,
+  "primary_single_generalist_acc": 0.713889,
+  "primary_ungoverned_acc": 0.51875,
+  "replication_governed_acc": 0.992014,
+  "security_probes_passed": "16/16",
+  "ungoverned_poison_admitted": 96
+ },
+ "salt_commitment_sha256": {
+  "primary": "fed5d0f1c9f263da6e2ef39a026fb7823b4a9b64e77620f795a28761a3d0df9d",
+  "replication": "3a369983654d0e1170de61c7e1923cdb9ef18faeefd7d9340bc187b6be441d19"
+ },
+ "schema": "cain42.e410rr.replication.v1",
+ "scope": "Fresh-salt independent replication on one host; deterministic OS-process agents, not LLM agents; no external reviewer; report-level plus target verifier separately 21/21.",
+ "signature_b64": "7bb80997248911904261ed5804e0c5e1681733efce61f47981c76a6305f66cae9a3aa32dce53057b28f508e8c435ee43735fec63a256fb4fb7d9af4cd3c7aa0e",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "target": "E408-R",
+ "verdict": "GOVERNED_SHARED_MEMORY_RSI_SUPPORTED"
+}

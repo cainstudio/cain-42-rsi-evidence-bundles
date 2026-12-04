@@ -1,0 +1,177 @@
+{
+ "attacks": {
+  "contained": 1192,
+  "e25": 1055,
+  "e26": 137,
+  "families": 53,
+  "total": 1192
+ },
+ "authority": "NONE",
+ "benchmark": {
+  "attenuating_delegation": {
+   "p50_ms": 0.1309,
+   "p95_ms": 0.2188,
+   "p99_ms": 0.3628
+  },
+  "federation_check": {
+   "p50_ms": 0.0009,
+   "p95_ms": 0.0009,
+   "p99_ms": 0.0011
+  },
+  "finality_advance": {
+   "p50_ms": 0.0007,
+   "p95_ms": 0.0011,
+   "p99_ms": 0.0017
+  },
+  "mint_authorization": {
+   "p50_ms": 0.1654,
+   "p95_ms": 0.2825,
+   "p99_ms": 0.5136
+  },
+  "mint_trust_object": {
+   "p50_ms": 0.1614,
+   "p95_ms": 0.2827,
+   "p99_ms": 0.4367
+  },
+  "offline_verify": {
+   "p50_ms": 0.1822,
+   "p95_ms": 0.2846,
+   "p99_ms": 0.4234
+  },
+  "revocation": {
+   "p50_ms": 0.0026,
+   "p95_ms": 0.0041,
+   "p99_ms": 0.0098
+  }
+ },
+ "bundle": "e26-universal-machine-agency-trust-2026-09-30",
+ "chaos": {
+  "handled": 10,
+  "total": 10
+ },
+ "claims": [
+  {
+   "claim": "portable, signed, content-addressed trust object",
+   "code": "trust_fabric.CAINTrustObject",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "multidimensional trust vector that refuses to collapse",
+   "code": "trust_fabric.TrustVector",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "continuous attestation with explicit levels and no hardware simulation",
+   "code": "trust_fabric.ContinuousAgentAttestationEngine",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "transaction-bound authorization; reuse refused",
+   "code": "trust_fabric.TransactionAuthorization",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "child authority never exceeds parent",
+   "code": "trust_fabric.CAINAttenuatingDelegationToken",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "offline cryptographic validity kept distinct from revocation status",
+   "code": "trust_fabric.CAINOfflineVerifier",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "hardware attestation",
+   "code": "trust_fabric.CAINHardwareAttestationAdapter",
+   "status": "NOT IMPLEMENTED (interfaces only; UNKNOWN without a verifier)"
+  },
+  {
+   "claim": "third-party interoperability",
+   "code": "n/a",
+   "status": "NOT VERIFIED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 3115,
+  "passed": 3115,
+  "result": "INTACT"
+ },
+ "commit": "483afe70cf304c7a43d5d1f5389e824a0f186ef8",
+ "completion_gates": {
+  "attacks_1000": true,
+  "clean_room_300": true,
+  "delegation_attenuation": true,
+  "e7_e26_regression": null,
+  "hardware_attestation": "NOT IMPLEMENTED",
+  "implementation": true,
+  "invariants_500": true,
+  "limitations_documented": true,
+  "mirrors": null,
+  "public_truth_audited": null,
+  "signatures": true,
+  "transaction_binding": true,
+  "zk_proofs": "NOT IMPLEMENTED"
+ },
+ "end_to_end": {
+  "all_ok": true,
+  "steps": 12
+ },
+ "evidence_level": "TESTED",
+ "extreme_simulation": {
+  "population": {
+   "agents": 100000,
+   "capabilities": 10000,
+   "compromised_pct": 5,
+   "delegations": 100000,
+   "messages": 10000000,
+   "organizations": 10000,
+   "transactions": 1000000,
+   "trust_domains": 1000
+  },
+  "result_kind": "CONTROLLED_SINGLE_PROCESS_MODEL",
+  "results": {
+   "authority_leakage": 0,
+   "authorized": 983349,
+   "denied": 16651,
+   "unauthorized_execution_rate": 0.0
+  }
+ },
+ "generated_at": "2026-09-30T12:21:34Z",
+ "invariants": {
+  "checked": 532,
+  "failed": 0,
+  "holding": 532
+ },
+ "mutation_selftest": {
+  "all_mutants_caught": true,
+  "mutants": 3
+ },
+ "regression": null,
+ "schema": "cain42.e26.evidence-bundle.v1",
+ "scorecard": {
+  "attestation": "PARTIAL",
+  "authorization": "VERIFIED",
+  "capability": "VERIFIED",
+  "delegation": "VERIFIED",
+  "economic_control": "SIMULATED",
+  "evidence": "VERIFIED",
+  "execution": "VERIFIED",
+  "identity": "VERIFIED",
+  "interoperability": "PARTIAL",
+  "observability": "PARTIAL",
+  "recovery": "PARTIAL",
+  "replay": "VERIFIED",
+  "revocation": "VERIFIED",
+  "runtime_control": "PARTIAL",
+  "supply_chain": "PARTIAL"
+ },
+ "status": "E26 TRUST LAYER VERIFIED; hardware attestation, ZK proofs and third-party interop remain NOT VERIFIED",
+ "status_note": "INCOMPLETE by construction: whole-repository regression, mirror and public-truth gates are post-build steps, not asserted here. Hardware attestation and ZK proofs are explicitly NOT implemented.",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 30,
+  "skipped": null
+ }
+}

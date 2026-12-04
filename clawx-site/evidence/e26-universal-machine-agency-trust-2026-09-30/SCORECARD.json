@@ -1,0 +1,68 @@
+{
+ "aggregate_score": null,
+ "authority": "NONE",
+ "dimensions": {
+  "attestation": {
+   "evidence": "levels 0-5 implemented; hardware UNKNOWN",
+   "status": "PARTIAL"
+  },
+  "authorization": {
+   "evidence": "TransactionAuthorization binding + E25 engine",
+   "status": "VERIFIED"
+  },
+  "capability": {
+   "evidence": "UniversalCapabilityPassport",
+   "status": "VERIFIED"
+  },
+  "delegation": {
+   "evidence": "CAINAttenuatingDelegationToken attenuation",
+   "status": "VERIFIED"
+  },
+  "economic_control": {
+   "evidence": "EconomicAuthorityEngine (no real money)",
+   "status": "SIMULATED"
+  },
+  "evidence": {
+   "evidence": "receipts + trust objects + bundle",
+   "status": "VERIFIED"
+  },
+  "execution": {
+   "evidence": "E8 commit boundary via the E25 fabric",
+   "status": "VERIFIED"
+  },
+  "identity": {
+   "evidence": "CAINTrustObject + IdentityEvidence",
+   "status": "VERIFIED"
+  },
+  "interoperability": {
+   "evidence": "reference adapters only",
+   "status": "PARTIAL"
+  },
+  "observability": {
+   "evidence": "structured events; no OTLP exporter",
+   "status": "PARTIAL"
+  },
+  "recovery": {
+   "evidence": "revocation + reattestation; no automated recovery",
+   "status": "PARTIAL"
+  },
+  "replay": {
+   "evidence": "GovernanceTimeMachine + transaction single-use",
+   "status": "VERIFIED"
+  },
+  "revocation": {
+   "evidence": "CAINRevocationNetwork epochs/cascade",
+   "status": "VERIFIED"
+  },
+  "runtime_control": {
+   "boundary": "controls CAIN does not hold are UNENFORCED",
+   "evidence": "RuntimeIntegrityBinding; no OS sandbox",
+   "status": "PARTIAL"
+  },
+  "supply_chain": {
+   "evidence": "E25 BOM",
+   "status": "PARTIAL"
+  }
+ },
+ "schema": "cain42.e26.scorecard.v1"
+}

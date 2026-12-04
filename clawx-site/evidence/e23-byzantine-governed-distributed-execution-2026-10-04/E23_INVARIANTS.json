@@ -1,0 +1,155 @@
+{
+  "all_pass": true,
+  "failed": 0,
+  "failures": [],
+  "gate": "invariants",
+  "invariants": [
+    {
+      "detail": "binding required",
+      "invariant_id": "I73",
+      "status": "PASS",
+      "title": "protected execution requires E22 authorization binding"
+    },
+    {
+      "detail": "stale state denied",
+      "invariant_id": "I74",
+      "status": "PASS",
+      "title": "protected execution cannot occur from stale state"
+    },
+    {
+      "detail": "permit replay refused",
+      "invariant_id": "I75",
+      "status": "PASS",
+      "title": "protected execution cannot occur with a reused permit"
+    },
+    {
+      "detail": "permit within scope",
+      "invariant_id": "I76",
+      "status": "PASS",
+      "title": "protected execution cannot exceed authorization scope"
+    },
+    {
+      "detail": "state change invalidates",
+      "invariant_id": "I77",
+      "status": "PASS",
+      "title": "prepare/commit state changes invalidate incompatible execution"
+    },
+    {
+      "detail": "conserved=True",
+      "invariant_id": "I78",
+      "status": "PASS",
+      "title": "downstream products cannot expand upstream authority"
+    },
+    {
+      "detail": "quarantined cannot authorize",
+      "invariant_id": "I79",
+      "status": "PASS",
+      "title": "a quarantined replica cannot authorize execution"
+    },
+    {
+      "detail": "byzantine replica no quorum",
+      "invariant_id": "I80",
+      "status": "PASS",
+      "title": "a Byzantine replica cannot mutate canonical governed state"
+    },
+    {
+      "detail": "drop node detected",
+      "invariant_id": "I81",
+      "status": "PASS",
+      "title": "distributed state divergence is detectable"
+    },
+    {
+      "detail": "recovery attacks caught",
+      "invariant_id": "I82",
+      "status": "PASS",
+      "title": "recovery cannot resurrect revoked authority"
+    },
+    {
+      "detail": "cross-tenant flagged",
+      "invariant_id": "I83",
+      "status": "PASS",
+      "title": "cross-tenant composition cannot transfer authority"
+    },
+    {
+      "detail": "certificate produced",
+      "invariant_id": "I84",
+      "status": "PASS",
+      "title": "every protected execution has a valid execution certificate"
+    },
+    {
+      "detail": "cert binds auth",
+      "invariant_id": "I85",
+      "status": "PASS",
+      "title": "every execution certificate references the correct authorization"
+    },
+    {
+      "detail": "cert binds state",
+      "invariant_id": "I86",
+      "status": "PASS",
+      "title": "every certificate references the correct state"
+    },
+    {
+      "detail": "evidence references execution",
+      "invariant_id": "I87",
+      "status": "PASS",
+      "title": "every evidence record references the correct execution"
+    },
+    {
+      "detail": "evidence != authority",
+      "invariant_id": "I88",
+      "status": "PASS",
+      "title": "evidence cannot become authority"
+    },
+    {
+      "detail": "emergency is explicit",
+      "invariant_id": "I89",
+      "status": "PASS",
+      "title": "emergency disablement cannot silently become unrestricted"
+    },
+    {
+      "detail": "shadow never blocks",
+      "invariant_id": "I90",
+      "status": "PASS",
+      "title": "shadow mode cannot modify authorization outcomes"
+    },
+    {
+      "detail": "enforcing blocks invalid state",
+      "invariant_id": "I91",
+      "status": "PASS",
+      "title": "enforcement mode cannot silently fall back"
+    },
+    {
+      "detail": "replay creates no authority",
+      "invariant_id": "I92",
+      "status": "PASS",
+      "title": "replay cannot create new authority"
+    },
+    {
+      "detail": "result=VIGIL_REFUSED",
+      "invariant_id": "I93",
+      "status": "PASS",
+      "title": "a failed composition cannot be represented as successful"
+    },
+    {
+      "detail": "rejoining cannot authorize",
+      "invariant_id": "I94",
+      "status": "PASS",
+      "title": "a recovered replica cannot influence authority until revalidated"
+    },
+    {
+      "detail": "conservation across chain",
+      "invariant_id": "I95",
+      "status": "PASS",
+      "title": "authority conservation holds across the complete product chain"
+    },
+    {
+      "detail": "lineage=True",
+      "invariant_id": "I96",
+      "status": "PASS",
+      "title": "no protected execution exists without a complete governance lineage"
+    }
+  ],
+  "passed": 24,
+  "status": "PASS",
+  "total": 24
+}

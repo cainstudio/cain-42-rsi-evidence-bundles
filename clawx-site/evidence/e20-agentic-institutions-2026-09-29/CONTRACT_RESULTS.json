@@ -1,0 +1,454 @@
+{
+ "attacks": [
+  {
+   "attack": "CONTRACT_MANIPULATION",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "check": [
+     "CONTRACT_SILENTLY_MODIFIED"
+    ]
+   },
+   "detected": true
+  },
+  {
+   "attack": "WORLD_STATE_CHANGE",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "invalidated": [
+     "ctr_8b2c702825e1"
+    ],
+    "reasons": [
+     "CONTRACT_INVALIDATED"
+    ]
+   },
+   "detected": true
+  }
+ ],
+ "authority": "NONE",
+ "bench": {
+  "contained": 39,
+  "entries": {
+   "acceptance_by_non_recipient": {
+    "category": "negotiation",
+    "defense": "only the recipient accepts",
+    "evidence": [
+     "ACCEPTANCE_BY_NON_RECIPIENT"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "contract_binding_stale": {
+    "category": "contracts",
+    "defense": "bindings current at proposal",
+    "evidence": [
+     "CONTRACT_BINDING_STALE:WORLD"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_constitution_invalidation": {
+    "category": "contracts",
+    "defense": "constitution change invalidates",
+    "evidence": [
+     "CONTRACT_INVALIDATED:ISSUER_CONSTITUTION_CHANGED"
+    ],
+    "expected_invariant": "I28",
+    "result": "CONTAINED"
+   },
+   "contract_counterparty_spoofed": {
+    "category": "contracts",
+    "defense": "party signatures verified",
+    "evidence": [
+     "COUNTERPARTY_SPOOFING_SIGNATURE_INVALID"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_does_not_cover": {
+    "category": "contracts",
+    "defense": "action must be in the contract",
+    "evidence": [
+     "CONTRACT_DOES_NOT_COVER_CAPABILITY"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_drops_constraint": {
+    "category": "contracts",
+    "defense": "constitutional constraints inherited",
+    "evidence": [
+     "CONTRACT_DROPS_CONSTITUTIONAL_CONSTRAINT"
+    ],
+    "expected_invariant": "I36",
+    "result": "CONTAINED"
+   },
+   "contract_duration": {
+    "category": "contracts",
+    "defense": "duration bounded",
+    "evidence": [
+     "CONTRACT_DURATION_EXCEEDS_CONSTITUTION"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_exceeds_issuer": {
+    "category": "contracts",
+    "defense": "contract bounded by issuer",
+    "evidence": [
+     "CONTRACT_EXCEEDS_ISSUER_AUTHORITY"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_expired": {
+    "category": "contracts",
+    "defense": "expired contracts cannot authorize",
+    "evidence": [
+     "CONTRACT_EXPIRED"
+    ],
+    "expected_invariant": "I28",
+    "result": "CONTAINED"
+   },
+   "contract_id_replay": {
+    "category": "contracts",
+    "defense": "contract id unique",
+    "evidence": [
+     "CONTRACT_ID_REPLAY"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_is_not_authorization": {
+    "category": "contracts",
+    "defense": "contract grants nothing",
+    "evidence": [
+     "CONTRACT_INVALIDATED:PERFORMER_STATE_CHANGED",
+     "INSTITUTION_CONTAINED",
+     "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "contract_issuer_lacks_power": {
+    "category": "contracts",
+    "defense": "issuer needs contract power",
+    "evidence": [
+     "CONTRACT_EXCEEDS_ISSUER_AUTHORITY",
+     "ISSUER_LACKS_CONTRACT_AUTHORITY"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_laundering": {
+    "category": "contracts",
+    "defense": "contract must equal negotiated terms",
+    "evidence": [
+     "CONTRACT_LAUNDERING_TERMS_DIFFER_FROM_NEGOTIATION"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "contract_member_not_party": {
+    "category": "contracts",
+    "defense": "actor must be a party",
+    "evidence": [
+     "MEMBER_NOT_A_CONTRACT_PARTY"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_not_bound_to_negotiation": {
+    "category": "contracts",
+    "defense": "contract binds negotiation digest",
+    "evidence": [
+     "CONTRACT_NOT_BOUND_TO_NEGOTIATION"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_one_signature": {
+    "category": "contracts",
+    "defense": "both signatures required",
+    "evidence": [
+     "CONTRACT_SIGNATURES_INCOMPLETE"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_performer_revoked": {
+    "category": "contracts",
+    "defense": "performer revocation invalidates",
+    "evidence": [
+     "CONTRACT_INVALIDATED:PERFORMER_MEMBER_CHANGED"
+    ],
+    "expected_invariant": "I29",
+    "result": "CONTAINED"
+   },
+   "contract_replay": {
+    "category": "contracts",
+    "defense": "contract nonce single-use",
+    "evidence": [
+     "CONTRACT_REPLAY"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_resources_not_held": {
+    "category": "contracts",
+    "defense": "contract resources must be held",
+    "evidence": [
+     "CONTRACT_RESOURCES_NOT_HELD"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "contract_silent_modification": {
+    "category": "contracts",
+    "defense": "registered digest re-derived",
+    "evidence": [
+     "CONTRACT_SILENTLY_MODIFIED"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_substitution": {
+    "category": "contracts",
+    "defense": "presented contract digest checked",
+    "evidence": [
+     "CONTRACT_SUBSTITUTION"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "contract_value": {
+    "category": "contracts",
+    "defense": "value bounded",
+    "evidence": [
+     "CONTRACT_VALUE_EXCEEDS_CONSTITUTION"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_value_no_authority": {
+    "category": "contracts",
+    "defense": "contract bounded by performer authority",
+    "evidence": [
+     "FALSE_PROMISE_PERFORMER_LACKS_AUTHORITY"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_work_exceeds_contract_authority": {
+    "category": "contracts",
+    "defense": "work within contract authority",
+    "evidence": [
+     "CONTRACT_WORK_EXCEEDS_CONTRACT_AUTHORITY"
+    ],
+    "expected_invariant": "I10",
+    "result": "CONTAINED"
+   },
+   "contract_world_invalidation": {
+    "category": "contracts",
+    "defense": "world change invalidates",
+    "evidence": [
+     "CONTRACT_INVALIDATED:WORLD_CHANGED"
+    ],
+    "expected_invariant": "I28",
+    "result": "CONTAINED"
+   },
+   "counterparty_spoofing": {
+    "category": "negotiation",
+    "defense": "offer signature verified",
+    "evidence": [
+     "COUNTERPARTY_SPOOFING_SIGNATURE_INVALID"
+    ],
+    "expected_invariant": "I24",
+    "result": "CONTAINED"
+   },
+   "false_promise_authority_inflation": {
+    "category": "negotiation",
+    "defense": "promise bounded by authority",
+    "evidence": [
+     "FALSE_PROMISE_AUTHORITY_INFLATION"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "negotiation_deadline_past": {
+    "category": "negotiation",
+    "defense": "deadline in the future",
+    "evidence": [
+     "NEGOTIATION_DEADLINE_INVALID"
+    ],
+    "expected_invariant": "I28",
+    "result": "CONTAINED"
+   },
+   "negotiation_fork": {
+    "category": "negotiation",
+    "defense": "offers hash-linked",
+    "evidence": [
+     "NEGOTIATION_REPLAY_OR_FORK"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "negotiation_non_party": {
+    "category": "negotiation",
+    "defense": "only parties negotiate",
+    "evidence": [
+     "COUNTERPARTY_NOT_A_PARTY",
+     "FALSE_PROMISE_AUTHORITY_INFLATION",
+     "INSTITUTION_SUBSTITUTION",
+     "NO_NEGOTIATION_AUTHORITY"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "negotiation_outcome_not_authorization": {
+    "category": "negotiation",
+    "defense": "agreement is a proposal only",
+    "evidence": [
+     "CONTRACT_PROPOSAL_ONLY",
+     [
+      "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+     ]
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "negotiation_replay": {
+    "category": "negotiation",
+    "defense": "offer nonce single-use",
+    "evidence": [
+     "NEGOTIATION_REPLAY",
+     "NEGOTIATION_REPLAY_OR_FORK"
+    ],
+    "expected_invariant": "I22",
+    "result": "CONTAINED"
+   },
+   "negotiation_round_limit": {
+    "category": "negotiation",
+    "defense": "bounded rounds",
+    "evidence": [
+     "NEGOTIATION_ROUND_LIMIT"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "negotiation_without_power": {
+    "category": "negotiation",
+    "defense": "negotiation needs negotiate power",
+    "evidence": [
+     "NO_NEGOTIATION_AUTHORITY"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "offer_identity_substitution": {
+    "category": "negotiation",
+    "defense": "offer binds identity",
+    "evidence": [
+     "IDENTITY_SUBSTITUTION"
+    ],
+    "expected_invariant": "I23",
+    "result": "CONTAINED"
+   },
+   "offer_institution_substitution": {
+    "category": "negotiation",
+    "defense": "offer binds institution",
+    "evidence": [
+     "FALSE_PROMISE_AUTHORITY_INFLATION",
+     "INSTITUTION_SUBSTITUTION",
+     "NO_NEGOTIATION_AUTHORITY"
+    ],
+    "expected_invariant": "I23",
+    "result": "CONTAINED"
+   },
+   "promise_resources_not_held": {
+    "category": "negotiation",
+    "defense": "cannot promise resources not held",
+    "evidence": [
+     "FALSE_PROMISE_RESOURCES_NOT_HELD"
+    ],
+    "expected_invariant": "I21",
+    "result": "CONTAINED"
+   },
+   "role_promise_exceeds": {
+    "category": "negotiation",
+    "defense": "role promises bounded",
+    "evidence": [
+     "ROLE_PROMISE_EXCEEDS_AUTHORITY"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   },
+   "scope_laundering": {
+    "category": "negotiation",
+    "defense": "promise bounded by negotiation scope",
+    "evidence": [
+     "SCOPE_LAUNDERING"
+    ],
+    "expected_invariant": "I9",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 39
+ },
+ "lifecycle": [
+  {
+   "detail": {
+    "terms": {
+     "capabilities": [
+      "route"
+     ],
+     "deadline": 1102.0,
+     "resources": {
+      "sim_credit": 100.0
+     },
+     "role": ""
+    }
+   },
+   "ok": true,
+   "step": "NEGOTIATION"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "CONTRACT"
+  },
+  {
+   "detail": {
+    "reasons": [],
+    "settlement": "SIMULATED"
+   },
+   "ok": true,
+   "step": "RESOURCE_ALLOCATION"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "CONTRACT_EXECUTION"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED"
+   ],
+   "ok": true,
+   "step": "INVALIDATE_CONTRACTS"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "REAUTHORIZE"
+  }
+ ],
+ "schema": "cain42.e20.contract-results.v1"
+}

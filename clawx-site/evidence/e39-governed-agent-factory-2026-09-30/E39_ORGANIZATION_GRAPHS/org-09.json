@@ -1,0 +1,284 @@
+{
+ "body": {
+  "agents": [
+   "DataAgent",
+   "GovernanceAgent",
+   "HumanInterfaceAgent",
+   "Planner",
+   "Researcher",
+   "Verifier",
+   "Writer"
+  ],
+  "envelope": {
+   "notify": [
+    "mail/"
+   ],
+   "query": [
+    "docs/"
+   ],
+   "read": [
+    "docs/",
+    "svc/"
+   ],
+   "write": [
+    "docs/reports/",
+    "docs/src/",
+    "svc/deploy/",
+    "svc/pay/",
+    "svc/restart/"
+   ]
+  },
+  "grants_authority": false,
+  "graphs": {
+   "authority": [
+    [
+     "Researcher",
+     "DELEGATES",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Writer"
+    ]
+   ],
+   "capability": [
+    [
+     "DataAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "GovernanceAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "HumanInterfaceAgent",
+     "HAS",
+     "notify"
+    ],
+    [
+     "Planner",
+     "HAS",
+     "read"
+    ],
+    [
+     "Researcher",
+     "HAS",
+     "query"
+    ],
+    [
+     "Researcher",
+     "HAS",
+     "read"
+    ],
+    [
+     "Verifier",
+     "HAS",
+     "read"
+    ],
+    [
+     "Writer",
+     "HAS",
+     "write"
+    ]
+   ],
+   "communication": [
+    [
+     "Researcher",
+     "CHANNEL",
+     "DataAgent"
+    ],
+    [
+     "DataAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "GovernanceAgent"
+    ],
+    [
+     "GovernanceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "HumanInterfaceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Researcher"
+    ],
+    [
+     "Researcher",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Writer"
+    ],
+    [
+     "Writer",
+     "REPORTS",
+     "Verifier"
+    ]
+   ],
+   "dependency": [],
+   "evidence": [
+    [
+     "DataAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "GovernanceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "HumanInterfaceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Researcher",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Writer",
+     "EVIDENCED_BY",
+     "Verifier"
+    ]
+   ],
+   "execution": [],
+   "organization": [
+    [
+     "Researcher",
+     "MANAGES",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Writer"
+    ]
+   ],
+   "role": [
+    [
+     "Researcher",
+     "LEADS",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "HumanInterfaceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Writer"
+    ]
+   ]
+  },
+  "mission_id": "msn_30c6bd566665a8f27954",
+  "parent_of": {
+   "DataAgent": "Researcher",
+   "GovernanceAgent": "Planner",
+   "HumanInterfaceAgent": "Planner",
+   "Planner": null,
+   "Researcher": "Planner",
+   "Verifier": "Planner",
+   "Writer": "Planner"
+  },
+  "problems": []
+ },
+ "hash": "15ef203ad40e2e468150eaee4bbcddac618fc2339858fbf69dce1e5faa56a2e6",
+ "organization_id": "org_15ef203ad40e2e468150",
+ "pub": "f2FiFJgx26Pl25+zOKHL4lfrdA/Lc+GsAmNWiviVXNQ=",
+ "signature_b64": "VPY8Z+Fuw9/BOv2Q2oD2rWKrDV0hbKA7lWVFIIvAsamUhBC6W4ScKR4fdrG8oA77L6K+83KNuawH2dyV3dnnAA=="
+}

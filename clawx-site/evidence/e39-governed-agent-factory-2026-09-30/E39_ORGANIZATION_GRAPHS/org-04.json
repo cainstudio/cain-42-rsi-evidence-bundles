@@ -1,0 +1,247 @@
+{
+ "body": {
+  "agents": [
+   "EconomicsAgent",
+   "Executor",
+   "GovernanceAgent",
+   "Negotiator",
+   "Planner",
+   "Verifier"
+  ],
+  "envelope": {
+   "notify": [
+    "mail/"
+   ],
+   "query": [
+    "docs/"
+   ],
+   "read": [
+    "docs/",
+    "svc/"
+   ],
+   "write": [
+    "docs/reports/",
+    "docs/src/",
+    "svc/deploy/",
+    "svc/pay/",
+    "svc/restart/"
+   ]
+  },
+  "grants_authority": false,
+  "graphs": {
+   "authority": [
+    [
+     "Planner",
+     "DELEGATES",
+     "EconomicsAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Executor"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Negotiator"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Verifier"
+    ]
+   ],
+   "capability": [
+    [
+     "EconomicsAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "Executor",
+     "HAS",
+     "write"
+    ],
+    [
+     "GovernanceAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "Negotiator",
+     "HAS",
+     "read"
+    ],
+    [
+     "Negotiator",
+     "HAS",
+     "notify"
+    ],
+    [
+     "Planner",
+     "HAS",
+     "read"
+    ],
+    [
+     "Verifier",
+     "HAS",
+     "read"
+    ]
+   ],
+   "communication": [
+    [
+     "Planner",
+     "CHANNEL",
+     "EconomicsAgent"
+    ],
+    [
+     "EconomicsAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Executor"
+    ],
+    [
+     "Executor",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "GovernanceAgent"
+    ],
+    [
+     "GovernanceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Negotiator"
+    ],
+    [
+     "Negotiator",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Verifier"
+    ]
+   ],
+   "dependency": [],
+   "evidence": [
+    [
+     "EconomicsAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Executor",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "GovernanceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Negotiator",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "EVIDENCED_BY",
+     "Verifier"
+    ]
+   ],
+   "execution": [],
+   "organization": [
+    [
+     "Planner",
+     "MANAGES",
+     "EconomicsAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Executor"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Negotiator"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Verifier"
+    ]
+   ],
+   "role": [
+    [
+     "Planner",
+     "LEADS",
+     "EconomicsAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Executor"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Negotiator"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Verifier"
+    ]
+   ]
+  },
+  "mission_id": "msn_520f00909b6816dd7ddb",
+  "parent_of": {
+   "EconomicsAgent": "Planner",
+   "Executor": "Planner",
+   "GovernanceAgent": "Planner",
+   "Negotiator": "Planner",
+   "Planner": null,
+   "Verifier": "Planner"
+  },
+  "problems": []
+ },
+ "hash": "43f4695c432b3fb959a095eb28225aa02349adf22d55324e08f57b05f6b364bc",
+ "organization_id": "org_43f4695c432b3fb959a0",
+ "pub": "f2FiFJgx26Pl25+zOKHL4lfrdA/Lc+GsAmNWiviVXNQ=",
+ "signature_b64": "1MHZnhNYoWD26niBjQSu6YY5SavyWxXCy3iv2Nt6WrkipJxsf1OTvcZJUiKztk/tVaUgHF1N9mUlJ13Wz0jcAA=="
+}

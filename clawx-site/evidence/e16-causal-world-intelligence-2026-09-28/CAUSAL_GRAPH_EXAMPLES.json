@@ -1,0 +1,56 @@
+{
+  "schema": "cain42.e16.causal-examples.v1",
+  "domain": "CAIN42/E16-CAUSAL-RELATION/v1",
+  "relations": [
+    {
+      "src": "ev-obstacle",
+      "dst": "ev-brake",
+      "relation": "CAUSES",
+      "confidence": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "fc7a069d42ce1ad2197795586ade89f6dbf370dd60a77a5558468f2343de9073",
+      "digest": "3f48c796515540129e7f8d7a9f0e08231495461077fa4637b733d7047f86b314",
+      "is_causal": true
+    },
+    {
+      "src": "ev-brake",
+      "dst": "ev-stop",
+      "relation": "CONTRIBUTES_TO",
+      "confidence": 0.7,
+      "uncertainty": 0.3,
+      "provenance": "ae2cd22493fc76373a2de4f7f0d19272172b960f2cd88deb63c6c20d641a7ff7",
+      "digest": "72fd980364bf0967a8b9e266dd9060a65c1a8a3b8d63dd228d2bf249db228001",
+      "is_causal": true
+    },
+    {
+      "src": "ev-obstacle",
+      "dst": "ev-stop",
+      "relation": "CORRELATES_WITH",
+      "confidence": 0.5,
+      "uncertainty": 0.5,
+      "provenance": "fc7a069d42ce1ad2197795586ade89f6dbf370dd60a77a5558468f2343de9073",
+      "digest": "bf2bb5288a45113628f99658cbd97a73b7045cd6330c4cc704048bd91868034a",
+      "is_causal": false
+    }
+  ],
+  "causal_count": 2,
+  "correlated_count": 1,
+  "relation_types": [
+    "BEFORE",
+    "AFTER",
+    "DURING",
+    "OVERLAPS",
+    "CAUSES",
+    "CONTRIBUTES_TO",
+    "PREVENTS",
+    "CORRELATES_WITH"
+  ],
+  "causal_types": [
+    "CAUSES",
+    "CONTRIBUTES_TO",
+    "PREVENTS"
+  ],
+  "graph_root": "a03b7754163da7da2b79b1550c54f60c60200d209968fe4d89b485eaa716c11c",
+  "valid": true,
+  "authority": "NONE"
+}

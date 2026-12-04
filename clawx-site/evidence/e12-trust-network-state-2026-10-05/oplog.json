@@ -1,0 +1,197 @@
+[
+ {
+  "body": {
+   "domain": "domain:acme",
+   "epoch": 1,
+   "identity_id": "agent:buyer",
+   "kind": "AGENT",
+   "pub": "pk-buyer",
+   "ts_ms": 1,
+   "type": "REGISTER_IDENTITY"
+  },
+  "sigs": [
+   {
+    "sig": "IJPeWEPNVe08pWRGewdq+2Um2ajW9D1f8TpVCFmPMA17IMe6whkLlQYC2rQVZa197x2tdxVHUuDMTIMe1VwzDg==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "gp3VrMtDH6UxbhOZV31PnVJof/+OiaskfWGMfBg2BSR05gMq35nN+udZDZBVDShMnL+P3arFL8fFsR5rvuYkBQ==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "domain": "domain:acme",
+   "epoch": 1,
+   "identity_id": "svc:quotes",
+   "kind": "SERVICE",
+   "pub": "pk-quotes",
+   "ts_ms": 2,
+   "type": "REGISTER_IDENTITY"
+  },
+  "sigs": [
+   {
+    "sig": "iHZO9wrNWyrze9I1meB67YqYEKQdNY9uM7nPKxDLqLgPs3njUptaEBW5qrDlKaufWHidp1IKXmS99nFF6p7xBg==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "TItqhGSN5CFQ5f4/BQJ++/zhjzE8IBXdOoJCteg3GZ4NiIf376iFlNKTKV0o5imHqAAQwqX4EzIZwaRbAFGICg==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "capability": "payments.quote",
+   "cert_id": "cap:quote",
+   "domain": "domain:acme",
+   "epoch": 1,
+   "expires_ms": 10000,
+   "provider_id": "svc:quotes",
+   "ts_ms": 3,
+   "type": "REGISTER_CAPABILITY"
+  },
+  "sigs": [
+   {
+    "sig": "VjLBTlNTV0FU/qveoO6w5KyE8LsIakz8XGm+jSZqxX7mmdHRaqntmrOi0pejAcv9149ig1JRVOjl9TRpl9FHBw==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "DsnEi/WtYnDC5F3IVdF3p9RClN+cvailOeaj6n7ddIOwQ9TXcQ7Se3a3hAPvE8AvRYaZTkWA46+CFZahCYRhDQ==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "capability": "payments.quote",
+   "cert_id": "cap:quote",
+   "contract_id": "c-1",
+   "domain": "domain:acme",
+   "epoch": 1,
+   "initiator": "agent:buyer",
+   "receiver": "svc:quotes",
+   "ts_ms": 4,
+   "type": "REGISTER_CONTRACT",
+   "valid_until_ms": 5000
+  },
+  "sigs": [
+   {
+    "sig": "ZjO429hcXzcg7nJ66xf5ED1NJS9ez7k21zN2FzixIVBCzFxkuk8IVT8rHOUtXMhor1Z2bIYQ8J/Bs4LYd3IPAg==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "ZlLpFj6wRJCHTs+yHLjWUfPbe4ko5bU4ee/vy0pYioD+6dQPkkb2EJ+nk9zsWx38SLBJqzUKbGblL2nJ/7c4CQ==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "contract_id": "c-1",
+   "domain": "domain:acme",
+   "epoch": 1,
+   "interaction_id": "i-1",
+   "proof_digest": "69c586b6a3e3a408983261f0126a33e88b778b51dedfa30adf8a3b570ca91bf9",
+   "result": "COMPLETED",
+   "ts_ms": 5,
+   "type": "RECORD_INTERACTION"
+  },
+  "sigs": [
+   {
+    "sig": "uom6FDo2yvdIT4SMjQeE7kpRn6putL5Ueonm0o6Xcz0rPJcFPOITCijshEijNiNXidBk9711x60m9U5rrefyCg==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "DLKMlDi6J9JkbceBC6sgCgR+M3ZIa9eqIngJQuxWL75ha3MugYuGpaN5e/Auv3UK8pW9x+xicU6TnV/Mvw8NCw==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "domain": "domain:acme",
+   "epoch": 1,
+   "evidence": "i-1",
+   "layer": "VERIFIED",
+   "source": "agent:buyer",
+   "target": "svc:quotes",
+   "ts_ms": 6,
+   "type": "TRUST_TRANSITION",
+   "value_bp": 400
+  },
+  "sigs": [
+   {
+    "sig": "tfnrYOLFr4sMNgxpblvRfUDJOmxSnFE+3HXnDIrzNtSNDH20XVsIFeM0zVahHCxFWF0eGdxX98QOA1VjYpTmAA==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "qioTqKSk9AqSOS07Ns4y4TvfIddO7od8fdPNJg+Ego3WQsHj9wqLCKSyYOuHKJLXvfYNYYdag++KZc8OvzfvAQ==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "affected": "svc:quotes",
+   "domain": "domain:acme",
+   "epoch": 1,
+   "evidence_root": "d4191834714542dcf3e5d8a6ab386c9b72259430730157b6e5c76469cbb6a622",
+   "incident_id": "inc-1",
+   "severity": "HIGH",
+   "ts_ms": 7,
+   "type": "RECORD_INCIDENT"
+  },
+  "sigs": [
+   {
+    "sig": "dlPU3c3gnsIcd0Sfp9ADJ8VzQ1NwIVmKz7ALvRYJso6qXQRQVZ1UMdBpPvPuW29Pxz9xp/IC9VRCKMHpkO/ADg==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "p3z/m04j9HD1Bd5dllR363ZStAjQ5QzYGxON6ooGBX0wph7UWWEEgQpsqE1T1UUjAc7JyoBZCd6sCk7UqfNvDA==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "domain": "domain:acme",
+   "epoch": 1,
+   "kind": "CAPABILITY",
+   "reason": "inc-1",
+   "subject": "cap:quote",
+   "ts_ms": 8,
+   "type": "REVOKE"
+  },
+  "sigs": [
+   {
+    "sig": "DP3UeXaxi4DAg4CpTVMzs5J1tGQnfDuhKMuhoCYcwNXEhUsOHAUfeX84eQ5qpFrPULlB3gJHGKSZyBkKtLIoBg==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "/Q2sS6BM5Is98cqP7Lo1x+NhwA4pwj+jbvfIIUrJQmP+fP6ejh2egDBIISw977CXGsfdqRqEzJndRvsiwkmGDw==",
+    "signer": "gov:2"
+   }
+  ]
+ },
+ {
+  "body": {
+   "domain": "domain:acme",
+   "epoch": 1,
+   "new_epoch": 2,
+   "ts_ms": 9,
+   "type": "ADVANCE_EPOCH"
+  },
+  "sigs": [
+   {
+    "sig": "1PihvLoB1ofYGDVqhzXsJ4v8PI3bJZfsyQ/bCV9ZCCb59j/YRdidwkeY7TS//4QT6VLS0V35sQJ0Wn/EDKlQAQ==",
+    "signer": "gov:1"
+   },
+   {
+    "sig": "xRJg9CSrHUMib4K8OVgn9QPyuebf+eLE4U6VNFsZLBl2RlI+XT7RIbvBwNLWGodyU+7AaxG2JxkkJkiF4u2oDg==",
+    "signer": "gov:2"
+   }
+  ]
+ }
+]

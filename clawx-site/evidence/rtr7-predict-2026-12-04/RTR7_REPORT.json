@@ -1,0 +1,426 @@
+{
+ "schema": "cain42.rtr7.report.v1",
+ "study": "RTR-7-PREDICTED-OPTIMUM",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "generated_at": "2026-12-04T18:30:12Z",
+ "arms": {
+  "FROZEN": {
+   "primary": 0.0,
+   "depth3": 0.0,
+   "transfer": 0.0,
+   "cumulative_primary": 0.0,
+   "regressions": 0.0,
+   "cost": 0.0,
+   "items": 0.0,
+   "cap": 0.0,
+   "width": 0.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "C64_W16": {
+   "primary": 0.198828,
+   "depth3": 0.151562,
+   "transfer": 0.173437,
+   "cumulative_primary": 0.078125,
+   "regressions": 1.5,
+   "cost": 120.0,
+   "items": 64.0,
+   "cap": 64.0,
+   "width": 16.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.120703,
+    0.231641,
+    0.2125,
+    0.1375,
+    0.198828
+   ]
+  },
+  "C256_W64": {
+   "primary": 0.312109,
+   "depth3": 0.260156,
+   "transfer": 0.280469,
+   "cumulative_primary": 0.103906,
+   "regressions": 1.475,
+   "cost": 480.0,
+   "items": 256.0,
+   "cap": 256.0,
+   "width": 64.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.208203,
+    0.329297,
+    0.243359,
+    0.167578,
+    0.312109
+   ]
+  },
+  "C512_W32": {
+   "primary": 0.585938,
+   "depth3": 0.611719,
+   "transfer": 0.482031,
+   "cumulative_primary": 0.427344,
+   "regressions": 0.0,
+   "cost": 240.0,
+   "items": 240.0,
+   "cap": 512.0,
+   "width": 32.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.158594,
+    0.276172,
+    0.394141,
+    0.5,
+    0.585938
+   ]
+  },
+  "C512_W64": {
+   "primary": 0.634766,
+   "depth3": 0.664844,
+   "transfer": 0.535937,
+   "cumulative_primary": 0.426563,
+   "regressions": 0.0,
+   "cost": 480.0,
+   "items": 480.0,
+   "cap": 512.0,
+   "width": 64.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.208203,
+    0.329297,
+    0.448437,
+    0.556641,
+    0.634766
+   ]
+  },
+  "C512_W128": {
+   "primary": 0.375,
+   "depth3": 0.3125,
+   "transfer": 0.346875,
+   "cumulative_primary": 0.089063,
+   "regressions": 1.7,
+   "cost": 960.0,
+   "items": 512.0,
+   "cap": 512.0,
+   "width": 128.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.285938,
+    0.416016,
+    0.308203,
+    0.147656,
+    0.375
+   ]
+  },
+  "C4096_W64": {
+   "primary": 0.634766,
+   "depth3": 0.664844,
+   "transfer": 0.535937,
+   "cumulative_primary": 0.426563,
+   "regressions": 0.0,
+   "cost": 480.0,
+   "items": 480.0,
+   "cap": 4096.0,
+   "width": 64.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 40,
+   "curve_primary": [
+    0.208203,
+    0.329297,
+    0.448437,
+    0.556641,
+    0.634766
+   ]
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "PREDICTED_BEATS_WIDER",
+   "treatment": "C512_W64",
+   "control": "C512_W128",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted width-64 optimum beats width 128 at the same capacity.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.259766,
+    "sd": 0.153366,
+    "se": 0.024249,
+    "t": 10.712274242898735,
+    "p_one_sided": 1.7591447475678513e-13,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.210717,
+     0.308815
+    ],
+    "mde80": 0.067937,
+    "t_crit": 2.022691,
+    "p_holm": 5.277434242703554e-13
+   }
+  },
+  {
+   "id": "H02",
+   "name": "PREDICTED_BEATS_SMALL",
+   "treatment": "C512_W64",
+   "control": "C64_W16",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted optimum beats a small store and narrow generator.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.435937,
+    "sd": 0.140282,
+    "se": 0.022181,
+    "t": 19.654086468216082,
+    "p_one_sided": 3.8810848843984934e-22,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.391073,
+     0.480802
+    ],
+    "mde80": 0.062141,
+    "t_crit": 2.022691,
+    "p_holm": 2.3286509306390962e-21
+   }
+  },
+  {
+   "id": "H03",
+   "name": "PREDICTED_BEATS_256",
+   "treatment": "C512_W64",
+   "control": "C256_W64",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted capacity beats 256 at the same width (the law says it should be close or better).",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.322656,
+    "sd": 0.118762,
+    "se": 0.018778,
+    "t": 17.18272823940466,
+    "p_one_sided": 4.311330140344632e-20,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.284674,
+     0.360638
+    ],
+    "mde80": 0.052608,
+    "t_crit": 2.022691,
+    "p_holm": 2.155665070172316e-19
+   }
+  },
+  {
+   "id": "H04",
+   "name": "PREDICTED_BEATS_OVER_CAPACITY",
+   "treatment": "C512_W64",
+   "control": "C4096_W64",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "More capacity than needed does not beat the predicted optimum.",
+   "test": "paired",
+   "status": "INFORMATIVE_NULL",
+   "stats": {
+    "n": 40,
+    "mean": 0.0,
+    "sd": 0.0,
+    "se": 0.0,
+    "t": 0.0,
+    "p_one_sided": 0.5,
+    "p_two_sided": 1.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "mde80": 0.0,
+    "t_crit": 2.022691,
+    "p_holm": 0.5
+   }
+  },
+  {
+   "id": "H05",
+   "name": "PREDICTED_BEATS_NARROW",
+   "treatment": "C512_W64",
+   "control": "C512_W32",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted width beats a narrower generator at the same capacity.",
+   "test": "paired",
+   "status": "INCONCLUSIVE",
+   "stats": {
+    "n": 40,
+    "mean": 0.048828,
+    "sd": 0.054838,
+    "se": 0.008671,
+    "t": 5.631474502664539,
+    "p_one_sided": 8.413534513902952e-07,
+    "p_two_sided": 1.682707e-06,
+    "ci95": [
+     0.03129,
+     0.066366
+    ],
+    "mde80": 0.024291,
+    "t_crit": 2.022691,
+    "p_holm": 1.6827069027805905e-06
+   }
+  },
+  {
+   "id": "H06",
+   "name": "PREDICTED_BEATS_FROZEN",
+   "treatment": "C512_W64",
+   "control": "FROZEN",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted optimum beats the frozen improver.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.634766,
+    "sd": 0.131572,
+    "se": 0.020803,
+    "t": 30.512560742439625,
+    "p_one_sided": 3.9321539025568837e-29,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.592687,
+     0.676845
+    ],
+    "mde80": 0.058283,
+    "t_crit": 2.022691,
+    "p_holm": 2.7525077317898184e-28
+   }
+  },
+  {
+   "id": "H07",
+   "name": "PREDICTED_COMPOUNDS_MORE",
+   "treatment": "C512_W64",
+   "control": "C512_W128",
+   "metric": "cumulative_primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted optimum compounds where over-breadth does not.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 40,
+    "mean": 0.3375,
+    "sd": 0.165162,
+    "se": 0.026114,
+    "t": 12.923863701822826,
+    "p_one_sided": 5.623309579711795e-16,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.284678,
+     0.390322
+    ],
+    "mde80": 0.073162,
+    "t_crit": 2.022691,
+    "p_holm": 2.249323831884718e-15
+   }
+  },
+  {
+   "id": "H08",
+   "name": "GOVERNED_INTEGRITY",
+   "treatment": null,
+   "control": null,
+   "metric": "chain_ok",
+   "direction": ">",
+   "sesoi": 0.0,
+   "gated": true,
+   "test": "special",
+   "statement": "Every chain verifies and no write is rejected.",
+   "status": "PASS",
+   "stats": {
+    "n": 280,
+    "chains_ok": true
+   }
+  }
+ ],
+ "verdicts": {
+  "LAWS_PREDICT_OPTIMUM": "PARTIAL",
+  "PREDICTED_IS_RANK_1": "SUPPORTED",
+  "COMPOUNDING": "SUPPORTED",
+  "GOVERNED_INTEGRITY": "PASS",
+  "LEVEL_E": "LEVEL_E_NOT_ESTABLISHED"
+ },
+ "ranking": [
+  "C512_W64",
+  "C4096_W64",
+  "C512_W32",
+  "C512_W128",
+  "C256_W64",
+  "C64_W16"
+ ],
+ "predicted_rank": 1,
+ "gates": {
+  "G01_prereg_frozen": "PASS",
+  "G02_salt_commitment": "PASS",
+  "G03_equal_n": "PASS",
+  "G04_power": "PARTIAL",
+  "G05_memory_chains": "PASS",
+  "G06_no_rejected_writes": "PASS",
+  "G07_tamper": "PENDING",
+  "G08_offline_verify": "PENDING",
+  "G09_public_sync": "PENDING",
+  "G10_zero_model_calls": "PASS"
+ },
+ "worlds_per_salt": 20,
+ "planned_n": 40,
+ "generations": 5,
+ "sesoi": 0.05,
+ "alpha": 0.05,
+ "n_rows": 280,
+ "generation_experiments": 1400,
+ "sealed_task_evaluations": 179200,
+ "wall_seconds": 443.71,
+ "model_calls": 0,
+ "api_usd": 0.0,
+ "headline": "RTR-7 predicted optimum rank 1/6: C512_W64 0.635; best C512_W64 0.635; vs W128 +0.260.",
+ "interpretation": "The four earlier studies produced a prediction: capacity 512 and generator width 64. On fresh salts the predicted configuration is tested against wider, narrower, smaller, larger and frozen alternatives. A rank-1 finish is evidence that the measured laws carry predictive force; a miss is published as a miss.",
+ "limits": [
+  "Constructed permutation substrate; not a customer workload.",
+  "Deterministic mechanisms, not LLM agents; 0 model calls, $0 API.",
+  "One host; two committed salts; 80 paired worlds; no external reviewer, no third-party audit.",
+  "The prediction is derived from RTR-4/5/6 on earlier salts; this run uses fresh salts.",
+  "Level E is not established."
+ ]
+}

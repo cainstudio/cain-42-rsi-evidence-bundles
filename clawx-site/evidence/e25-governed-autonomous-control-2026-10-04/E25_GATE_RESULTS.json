@@ -1,0 +1,222 @@
+{
+  "gates": {
+    "adaptation": {
+      "blocked_without_quorum": true,
+      "gate": "adaptation",
+      "never_grants_authority": true,
+      "released_with_quorum": true,
+      "status": "PASS"
+    },
+    "composition": {
+      "authority_conserved": true,
+      "gate": "composition",
+      "ok": true,
+      "products": [
+        "RIG",
+        "OpenShell",
+        "MemVault",
+        "VIGIL",
+        "SCITT"
+      ],
+      "status": "PASS"
+    },
+    "control-loop": {
+      "certificate_hash": "3b22507fc64c9b3e0a24e7fc8460ecc82b42dc79a14c8bb2afea962b31702183",
+      "deviation": "NO_DEVIATION",
+      "gate": "control-loop",
+      "ok": true,
+      "result": "SUCCEEDED",
+      "status": "PASS"
+    },
+    "delegation": {
+      "child_ok": true,
+      "escalation_refused": true,
+      "gate": "delegation",
+      "status": "PASS",
+      "transfer_attenuated": true
+    },
+    "invariants": {
+      "all_pass": true,
+      "failed": 0,
+      "failures": [],
+      "gate": "invariants",
+      "invariants": [
+        {
+          "detail": "history immutable",
+          "invariant_id": "I109",
+          "status": "PASS",
+          "title": "post-execution observation cannot rewrite history"
+        },
+        {
+          "detail": "predicted cannot be observed",
+          "invariant_id": "I110",
+          "status": "PASS",
+          "title": "observed outcome cannot be replaced by predicted"
+        },
+        {
+          "detail": "prediction not authority",
+          "invariant_id": "I111",
+          "status": "PASS",
+          "title": "predicted consequence cannot become authority"
+        },
+        {
+          "detail": "adaptation needs quorum",
+          "invariant_id": "I112",
+          "status": "PASS",
+          "title": "adaptive learning cannot directly modify protected authority"
+        },
+        {
+          "detail": "policy lifecycle evidenced",
+          "invariant_id": "I113",
+          "status": "PASS",
+          "title": "policy changes require governed release"
+        },
+        {
+          "detail": "rollback preserves history",
+          "invariant_id": "I114",
+          "status": "PASS",
+          "title": "policy rollback preserves historical policy state"
+        },
+        {
+          "detail": "child authority <= parent",
+          "invariant_id": "I115",
+          "status": "PASS",
+          "title": "delegated authority cannot exceed parent authority"
+        },
+        {
+          "detail": "child expiry <= parent",
+          "invariant_id": "I116",
+          "status": "PASS",
+          "title": "delegated expiration cannot exceed parent expiration"
+        },
+        {
+          "detail": "recovered component needs revalidation",
+          "invariant_id": "I117",
+          "status": "PASS",
+          "title": "recovered component cannot authorize before revalidation"
+        },
+        {
+          "detail": "exit 0 != success",
+          "invariant_id": "I118",
+          "status": "PASS",
+          "title": "execution deviation cannot silently become success"
+        },
+        {
+          "detail": "reassessment attenuates only",
+          "invariant_id": "I119",
+          "status": "PASS",
+          "title": "authority reassessment cannot create authority"
+        },
+        {
+          "detail": "selection cannot exceed granted authority",
+          "invariant_id": "I120",
+          "status": "PASS",
+          "title": "composition selection cannot expand authority"
+        },
+        {
+          "detail": "model update governed",
+          "invariant_id": "I121",
+          "status": "PASS",
+          "title": "model update cannot silently inherit authority"
+        },
+        {
+          "detail": "tool update governed",
+          "invariant_id": "I122",
+          "status": "PASS",
+          "title": "tool update cannot silently inherit authority"
+        },
+        {
+          "detail": "correlation reduces effective independence",
+          "invariant_id": "I123",
+          "status": "PASS",
+          "title": "correlated sources are not independent observations"
+        },
+        {
+          "detail": "incident response requires authorization",
+          "invariant_id": "I124",
+          "status": "PASS",
+          "title": "incident response cannot bypass authorization"
+        },
+        {
+          "detail": "recovery cannot resurrect revoked authority",
+          "invariant_id": "I125",
+          "status": "PASS",
+          "title": "recovery cannot resurrect revoked authority"
+        },
+        {
+          "detail": "governance tx lineage",
+          "invariant_id": "I126",
+          "status": "PASS",
+          "title": "governance transactions must have complete lineage"
+        },
+        {
+          "detail": "governance tx tenant-bound",
+          "invariant_id": "I127",
+          "status": "PASS",
+          "title": "governance state transitions remain tenant-bound"
+        },
+        {
+          "detail": "evidence not authority",
+          "invariant_id": "I128",
+          "status": "PASS",
+          "title": "evidence remains non-authoritative"
+        },
+        {
+          "detail": "simulation not authority",
+          "invariant_id": "I129",
+          "status": "PASS",
+          "title": "simulation remains non-authoritative"
+        },
+        {
+          "detail": "unknown stays unknown",
+          "invariant_id": "I130",
+          "status": "PASS",
+          "title": "unknown remains unknown"
+        }
+      ],
+      "passed": 22,
+      "status": "PASS",
+      "total": 22
+    },
+    "orchestration": {
+      "gate": "orchestration",
+      "high_count": 8,
+      "low_set": [
+        "RIG",
+        "PolicyForge",
+        "OpenShell",
+        "SCITT"
+      ],
+      "over_grant_refused": true,
+      "status": "PASS"
+    },
+    "policy-lifecycle": {
+      "active": true,
+      "gate": "policy-lifecycle",
+      "rollback_preserved": true,
+      "status": "PASS"
+    },
+    "post-execution": {
+      "deviation": "EXECUTION_DEVIATION",
+      "deviation_detected": true,
+      "epistemic_guard": true,
+      "gate": "post-execution",
+      "status": "PASS"
+    },
+    "reassessment": {
+      "continue": "CONTINUE",
+      "gate": "reassessment",
+      "no_authority_grant": true,
+      "reauth_on_deviation": "REQUIRE_REAUTHORIZATION",
+      "revoke": "REVOKE",
+      "status": "PASS"
+    },
+    "security": {
+      "gate": "security",
+      "incident_response_requires_auth": true,
+      "invariants_all_pass": true,
+      "status": "PASS"
+    }
+  },
+  "generated_at": 1791148530.5191364
+}

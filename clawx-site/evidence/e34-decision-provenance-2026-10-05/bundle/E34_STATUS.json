@@ -1,0 +1,32 @@
+{
+  "schema": "CAIN42-E34-STATUS",
+  "schema_version": "1.0.0",
+  "implementation_status": "PARTIAL",
+  "adpo_status": "IMPLEMENTED+TESTED",
+  "candidate_classification_status": "IMPLEMENTED+TESTED",
+  "selection_proof_status": "IMPLEMENTED+TESTED (E18 reuse + ADPO selection binding)",
+  "counterfactual_status": "IMPLEMENTED+TESTED (E18 reuse)",
+  "byzantine_decision_evaluation_status": "IMPLEMENTED+TESTED (E18/E27 independence quorum)",
+  "model_tool_runtime_substitution_status": "IMPLEMENTED+TESTED (E27 context binding)",
+  "decision_drift_status": "NOT_IMPLEMENTED (parts: E30 dependency invalidation)",
+  "outcome_reconciliation_status": "IMPLEMENTED+TESTED (classifier); full E16 decision-outcome object PARTIAL",
+  "decision_memory_status": "PARTIAL (E22 replay + E31 chain; no decision store)",
+  "decision_dispute_status": "PARTIAL (E32/E30 dispute)",
+  "negative_decision_proof_status": "IMPLEMENTED+TESTED (E31 non-authorization + E22 negative verification)",
+  "decision_replay_status": "IMPLEMENTED+TESTED (REPRODUCED/DIVERGED)",
+  "cleanroom_status": "PARTIAL (E22/CATCP/cross-domain Go verifiers exist; no ADPO clean-room)",
+  "physical_ai_decision_status": "DESIGN_ONLY",
+  "conformance_status": "NOT_TESTED for the ADPO",
+  "performance_status": "NOT_TESTED",
+  "scale_status": "NOT_TESTED",
+  "evidence_status": "E3_AUTOMATED_TESTED",
+  "ip_status": "UNASSESSED",
+  "legal_status": "NOT_A_LEGAL_OPINION",
+  "differentiation_verdict": "NOT_DIFFERENTIATED as a whole: decision provenance, counterfactual selection and Byzantine evaluation are known concepts (E18 already implemented counterfactual governance; E31 implemented proof chains and negative proofs). Incremental contribution: the ADPO single object + candidate-classification semantics (NOT_EVALUATED/UNKNOWN are never REJECTED). Professional prior-art review required before any IP claim; none made.",
+  "honest_limits": [
+    "no decision drift detector", "no decision memory store / full time machine",
+    "no ADPO clean-room verifier", "outcome reconciliation is a classifier, not a reconciliation loop",
+    "enforcement in-process (no customer tool boundary)", "no third-party verification"
+  ],
+  "next_highest_value_action": "connect enforcement to a real customer tool boundary; obtain a genuine third-party verifier of the cross-domain + ADPO protocol."
+}

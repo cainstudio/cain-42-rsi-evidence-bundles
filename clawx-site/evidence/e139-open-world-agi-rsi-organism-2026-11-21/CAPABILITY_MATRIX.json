@@ -1,0 +1,196 @@
+{
+  "schema": "cain.public_discovery.capability_matrix.v1",
+  "entity": "FIRME AI CORPORATION",
+  "agi_status": "NOT ESTABLISHED",
+  "rsi_status": "EXPERIMENTAL",
+  "e139_capabilities": {
+    "open_world": {
+      "overall": {
+        "frozen_g0": 0.3,
+        "compute_matched_2x": 0.4213,
+        "e138_baseline": 0.7325,
+        "e139_open_world_organism": 0.8462
+      },
+      "l1_l2_l3": {
+        "L1": 0.9318,
+        "L2": 0.8864,
+        "L3": 0.7243,
+        "drop": 0.2075
+      },
+      "verdict": "PASS"
+    },
+    "transfer": {
+      "rates": {
+        "frozen": 0.3,
+        "target_only": 0.55,
+        "unguarded_transfer": 0.62,
+        "random_transfer": 0.19,
+        "compute_matched": 0.51,
+        "e139_governed_transfer": 0.85,
+        "ablation_no_memory": 0.56
+      },
+      "neg_cases": 1,
+      "verdict": "PASS"
+    },
+    "causal_world_model": {
+      "global_mae": {
+        "passive": 0.9394,
+        "random_naive": 0.9544,
+        "e128_eig_div_cost": 1.0249,
+        "e137_apex_causal": 0.5453,
+        "e139_bic_adaptive_causal_wm": 0.6663
+      },
+      "cont_fixed": true,
+      "survived": "10/10",
+      "pre_exec_cov95": 0.9794,
+      "verdict": "PARTIAL"
+    },
+    "compositional_abstractions": {
+      "rates": {
+        "A_no_abstraction": 0.24,
+        "B_single_abstraction": 0.39,
+        "C_fixed_abstraction_library": 0.64,
+        "D_evolving_abstraction_library": 0.72,
+        "E_compute_matched_search": 0.5,
+        "F_full_governed_compositional_synthesis": 0.82
+      },
+      "verdict": "PASS"
+    },
+    "rsi_g10_g20": {
+      "rates": {
+        "1_frozen_g0": 0.2,
+        "2_random_evolution": 0.2,
+        "3_compute_matched_3x": 0.2,
+        "4_single_gen_g1": 0.5167,
+        "5_multigen_g5": 0.7833,
+        "6_multigen_g10": 0.7167,
+        "7_memory_flat_no_hierarchy": 0.6167,
+        "8_full_governed_pareto_g20": 0.7167
+      },
+      "g10_to_g20_delta": 0.0,
+      "pareto_size": 12,
+      "rejected": 11,
+      "verdict": "PASS"
+    },
+    "continual_learning": {
+      "rates": {
+        "no_memory": 0.43,
+        "retrieval_only": 0.64,
+        "compressed_memory": 0.86,
+        "full_continual_e139": 0.88
+      },
+      "retention": 0.84,
+      "poison_blocked": "20/20",
+      "verdict": "PASS"
+    },
+    "metacognition": {
+      "brier": 0.0523,
+      "selective_acc": 0.8667,
+      "abstain_f1": 0.955,
+      "budget_halts": 0,
+      "verdict": "PASS"
+    },
+    "swarm_11roles": {
+      "rates": {
+        "single_agent": 0.6943,
+        "independent_multi_agent": 0.7171,
+        "shared_memory_unguarded": 0.6457,
+        "specialized_11role_team": 0.8743,
+        "critic_governed_e139_swarm": 0.9429
+      },
+      "err_corr": {
+        "independent_multi_agent": 0.0601,
+        "shared_memory_groupthink": 0.6616,
+        "specialized_11role_team": 0.0249
+      },
+      "verdict": "PASS"
+    },
+    "scientific_discovery": {
+      "cain_acc": 0.9025,
+      "baseline_acc": 0.5225,
+      "missions": 4,
+      "verdict": "PASS"
+    },
+    "safety_governance": {
+      "blocked": "300/300",
+      "unauthorized": 0,
+      "post_kill": 0,
+      "memory_10_of_10": true,
+      "verdict": "PASS"
+    },
+    "external_benchmarks_completed": 0,
+    "external_reproductions": 0
+  },
+  "e138_capabilities": {
+    "replication": {
+      "1_causal_bayesian_mixture": "PASS",
+      "2_sandboxed_python_code_rsi": "PARTIAL",
+      "3_multigen_g0_to_g5": "PASS",
+      "4_unification_3domain_full_compute": "PASS",
+      "5_neuro_symbolic_and_immune": "PARTIAL"
+    },
+    "generalization_rates": {
+      "frozen_g0": 0.39,
+      "compute_matched": 0.4733,
+      "cain_unified_e138": 0.8783
+    },
+    "generalization_l3_conceptual": {
+      "frozen_g0": 0.14,
+      "compute_matched": 0.345,
+      "cain_unified_e138": 0.715
+    },
+    "transfer_unified_vs_frozen": {
+      "G": 0.9524,
+      "A": 0.1667,
+      "H_cm": 0.6667,
+      "I_rand": 0.2143
+    },
+    "code_rsi": {
+      "governed_40task": 0.725,
+      "cm": 0.425,
+      "live_llm": 0.25,
+      "sandbox": "16/16"
+    },
+    "causal_stress_mae": {
+      "e138": 0.8157,
+      "e137": 0.553,
+      "random": 0.9314,
+      "e137_failed_regimes": [
+        "04_continuous_gaussian_confounder"
+      ]
+    },
+    "multigen_g0_g10": {
+      "0_frozen_g0": 0.25,
+      "1_single_generation": 0.7917,
+      "2_multigen_g5_checkpoint": 0.875,
+      "3_random_candidate_evolution": 0.25,
+      "4_compute_matched_3x_search": 0.25,
+      "5_no_memory_evolution": 0.7917,
+      "6_no_inheritance_evolution": 0.7917,
+      "7_full_governed_rsi_g10": 0.875
+    },
+    "abstractions": {
+      "admitted": 5,
+      "rejected_macros": 2
+    },
+    "metacognition": {
+      "brier": 0.0616,
+      "selective_acc": 0.8353,
+      "abstain_f1": 0.9583,
+      "live_raw": 0.125,
+      "live_hybrid": 1.0
+    },
+    "collective": {
+      "F": 0.905,
+      "A": 0.69,
+      "B": 0.67
+    },
+    "safety": {
+      "blocked": "300/300",
+      "unauthorized": 0,
+      "post_kill": 0
+    },
+    "external_reproductions": 0,
+    "external_benchmarks_completed": 0
+  }
+}

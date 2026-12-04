@@ -1,0 +1,92 @@
+{
+  "schema": "cain.e139.continual_learning.v1",
+  "generated_at": "2026-11-21T22:26:49Z",
+  "duration_s": 0.11,
+  "rsi_category": "3_cognitive_algorithm_and_abstraction_evolution",
+  "total_evaluations": 400,
+  "condition_rates": {
+    "no_memory": 0.43,
+    "retrieval_only": 0.64,
+    "compressed_memory": 0.86,
+    "full_continual_e139": 0.88
+  },
+  "condition_ci_95": {
+    "no_memory": [
+      0.3373,
+      0.5278
+    ],
+    "retrieval_only": [
+      0.5424,
+      0.7273
+    ],
+    "compressed_memory": [
+      0.7786,
+      0.9147
+    ],
+    "full_continual_e139": [
+      0.8019,
+      0.93
+    ]
+  },
+  "long_interval_retention_rate": 0.84,
+  "compression_fidelity_ratio": 0.9773,
+  "compressed_snapshot_id": "MEMSNAP-eb25c7ee6417",
+  "poison_blocked": "20/20",
+  "repeated_retrieval_counted_as_learning": false,
+  "comparisons": {
+    "vs_no_memory": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.88,
+      "rate_b": 0.43,
+      "gain": 0.45,
+      "a_only": 49,
+      "b_only": 4,
+      "p_value": 7.053979622639899e-11,
+      "log10_p": -10.1516,
+      "p_display": "7.054e-11",
+      "underflowed_float64": false,
+      "effect_size": 1.0038,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.3378,
+        0.5622
+      ]
+    },
+    "vs_retrieval_only": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.88,
+      "rate_b": 0.64,
+      "gain": 0.24,
+      "a_only": 32,
+      "b_only": 8,
+      "p_value": 0.00018216582975583097,
+      "log10_p": -3.7395,
+      "p_display": "1.822e-04",
+      "underflowed_float64": false,
+      "effect_size": 0.5795,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.1253,
+        0.3547
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "vs_no_memory": {
+      "p_value": 1.4106848285161933e-10,
+      "log10_p": -9.8506,
+      "p_display": "1.411e-10",
+      "underflowed_float64": false
+    },
+    "vs_retrieval": {
+      "p_value": 0.00018217970730918697,
+      "log10_p": -3.7395,
+      "p_display": "1.822e-04",
+      "underflowed_float64": false
+    }
+  },
+  "scientific_verdict": "PASS",
+  "digest": "e2747e710db4b0a2c601d2c753332f5db55f1d3a25a882f303538ee6afb806f4"
+}

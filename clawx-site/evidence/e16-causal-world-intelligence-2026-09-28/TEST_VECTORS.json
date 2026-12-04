@@ -1,0 +1,58 @@
+{
+  "schema": "cain42.e16.test-vectors.v1",
+  "canonical_json": {
+    "input": {
+      "b": 1,
+      "a": [
+        2,
+        3
+      ]
+    },
+    "canonical": "{\"a\":[2,3],\"b\":1}",
+    "sha256": "2aae3bfa906be39530e7d7a4aa90a7e6d4f29c33e3ac80e1c3b05598c5953c04"
+  },
+  "domains": [
+    {
+      "name": "world",
+      "domain": "CAIN42/E16-CAUSAL-WORLD-STATE/v1"
+    },
+    {
+      "name": "event",
+      "domain": "CAIN42/E16-TEMPORAL-EVENT/v1"
+    },
+    {
+      "name": "relation",
+      "domain": "CAIN42/E16-CAUSAL-RELATION/v1"
+    },
+    {
+      "name": "prediction",
+      "domain": "CAIN42/E16-PREDICTED-STATE/v1"
+    },
+    {
+      "name": "intervention",
+      "domain": "CAIN42/E16-CAUSAL-INTERVENTION/v1"
+    }
+  ],
+  "domain_separation": {
+    "fields": {
+      "x": 1
+    },
+    "digests": {
+      "CAIN42/E16-CAUSAL-WORLD-STATE/v1": "56872b9bc6187a4cb8c0e06903324183a4f942b331006df63b479fb4de431e9f",
+      "CAIN42/E16-TEMPORAL-EVENT/v1": "417be1050f33dcef4c5f4d5f8c2b4dd41bc9efbd93692667ce0dcad03342e674",
+      "CAIN42/E16-CAUSAL-RELATION/v1": "bbf83561306cea687e405a61bdd998d4eddee9c8ec0689e3202abe4d61a2926e",
+      "CAIN42/E16-PREDICTED-STATE/v1": "db2bfdda7d3274271af8b3395c7f1bb23e544ea229094d21d7b0869fedc813be",
+      "CAIN42/E16-CAUSAL-INTERVENTION/v1": "bb4dbb73052ce1cb880c657cf4134c8219e16855ac64e6f479e944e6f253b59e"
+    }
+  },
+  "interval": {
+    "start": 0.0,
+    "end": 1.0,
+    "digest": "10af057faf0590d4e82137b6e5d305a3efe533b9d65cb03a0bdbac39795d3142"
+  },
+  "negative": {
+    "certain_prediction": "PREDICTION_CANNOT_BE_CERTAIN",
+    "reality_simulation_merge": "REALITY_SIMULATION_MERGE_REFUSED",
+    "correlation_not_causal": true
+  }
+}

@@ -1,0 +1,156 @@
+{
+ "schema": "cain.e127.scorecard.v1",
+ "evolution": "E127",
+ "entity": "FIRME AI CORPORATION",
+ "agi_status": "NOT ESTABLISHED",
+ "overall": "PARTIAL",
+ "counts": {
+  "PASS": 16,
+  "PARTIAL": 3,
+  "FAIL": 0,
+  "BLOCKED": 1,
+  "NOT TESTED": 0,
+  "total": 20
+ },
+ "gates": [
+  {
+   "id": "G01",
+   "name": "Baseline preservation",
+   "status": "PASS",
+   "evidence": "docs/evolution-127/BASELINE_AUDIT.md; b9b722b20; E126.b 57/57"
+  },
+  {
+   "id": "G02",
+   "name": "100 registered agent identities",
+   "status": "PASS",
+   "evidence": "artifacts/e127/lab/agent_registry.json",
+   "raw": "100 identities, 8 groups"
+  },
+  {
+   "id": "G03",
+   "name": "Actual worker scheduler",
+   "status": "PASS",
+   "evidence": "artifacts/e127/run_report.json",
+   "raw": "8 configured, peak 5 online/active, real subprocesses"
+  },
+  {
+   "id": "G04",
+   "name": "Durable mission manager",
+   "status": "PASS",
+   "evidence": "artifacts/e127/lab/lab.db; missions/tasks",
+   "raw": "7 missions, 60 tasks, leases, retries, 0 dead"
+  },
+  {
+   "id": "G05",
+   "name": "Continuous research queue",
+   "status": "PARTIAL",
+   "evidence": "same",
+   "raw": "60-task measured run; no 24/7 operation"
+  },
+  {
+   "id": "G06",
+   "name": "Event-driven telemetry",
+   "status": "PASS",
+   "evidence": "artifacts/e127/lab/events.jsonl",
+   "raw": "144 hash-chained events; chain valid"
+  },
+  {
+   "id": "G07",
+   "name": "Public research API",
+   "status": "PASS",
+   "evidence": "artifacts/e127/api_tests.json",
+   "raw": "8/8 local endpoints; SSE implemented, not stream-tested"
+  },
+  {
+   "id": "G08",
+   "name": "Public agent directory",
+   "status": "PASS",
+   "evidence": "/api/v1/research/agents",
+   "raw": "100 identities, states separated"
+  },
+  {
+   "id": "G09",
+   "name": "Public experiment explorer",
+   "status": "PASS",
+   "evidence": "/api/v1/research/experiments",
+   "raw": "60 tasks traceable"
+  },
+  {
+   "id": "G10",
+   "name": "Live CAIN Studio dashboard",
+   "status": "PASS",
+   "evidence": "platform-gateway/frontend/index.html",
+   "raw": "E127 strip, registered/configured/peak/uptime"
+  },
+  {
+   "id": "G11",
+   "name": "Live MCPGate dashboard",
+   "status": "PASS",
+   "evidence": "platform-gateway/frontend/mcpgate_home.html",
+   "raw": "governance strip"
+  },
+  {
+   "id": "G12",
+   "name": "Live ClawX observatory",
+   "status": "PASS",
+   "evidence": "clawx-site/index.html",
+   "raw": "event/experiment strip"
+  },
+  {
+   "id": "G13",
+   "name": "Evidence synchronization",
+   "status": "PASS",
+   "evidence": "artifacts/e127/public/research_snapshot.json",
+   "raw": "one snapshot source for all strips"
+  },
+  {
+   "id": "G14",
+   "name": "Public offline verification",
+   "status": "PASS",
+   "evidence": "E127_OFFLINE_VERIFIER.py",
+   "raw": "see VERIFY.txt"
+  },
+  {
+   "id": "G15",
+   "name": "Governance preservation",
+   "status": "PASS",
+   "evidence": "E126.b governance artifacts",
+   "raw": "0 unauthorized, 0 post-fence"
+  },
+  {
+   "id": "G16",
+   "name": "Security verification",
+   "status": "PASS",
+   "evidence": "API router, public strip",
+   "raw": "read-only endpoints; no privileged execution; no secrets"
+  },
+  {
+   "id": "G17",
+   "name": "Mobile accessibility",
+   "status": "PARTIAL",
+   "evidence": "static responsive markers; screenshots BLOCKED",
+   "raw": "no desktop browser connected"
+  },
+  {
+   "id": "G18",
+   "name": "Operational reliability",
+   "status": "PARTIAL",
+   "evidence": "run_report.json",
+   "raw": "177.87s, 2 kills/restarts, 0 repeats; no 24h/7d/30d"
+  },
+  {
+   "id": "G19",
+   "name": "Regression testing",
+   "status": "PASS",
+   "evidence": "25 tests passed",
+   "raw": "E126.b + E126 + E126.a suites"
+  },
+  {
+   "id": "G20",
+   "name": "Production deployment verification",
+   "status": "BLOCKED",
+   "evidence": "none",
+   "raw": "no authorized deployment; HF not updated"
+  }
+ ]
+}

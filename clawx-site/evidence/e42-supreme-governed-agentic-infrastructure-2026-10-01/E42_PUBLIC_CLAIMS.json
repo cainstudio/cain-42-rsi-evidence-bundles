@@ -1,0 +1,74 @@
+{
+ "claims": [
+  {
+   "claim": "one canonical governance kernel routes every consequential action through a single authorization path (IDENTITY..E8_COMMIT) and returns exactly one decision; an UNKNOWN stage is never ALLOW",
+   "evidence": [
+    "PLATFORM.json",
+    "END_TO_END.json"
+   ],
+   "id": "C42-E42-PLATFORM",
+   "level": "TESTED"
+  },
+  {
+   "claim": "one canonical governance ABI (Identity, Intent, Action, Capability, Policy, Authority, Risk, Evidence, Authorization, Execution, Outcome, Receipt, Incident, Evolution) is versioned, canonically serialized, hashed and signed, and fails closed on a bad version",
+   "evidence": [
+    "E42_GOVERNANCE_ABI.json"
+   ],
+   "id": "C42-E42-ABI",
+   "level": "TESTED"
+  },
+  {
+   "claim": "the coverage compiler never upgrades a weaker class: an UNKNOWN, OBSERVED or MONITORED path can never be claimed as ENFORCED",
+   "evidence": [
+    "E42_COVERAGE.json"
+   ],
+   "id": "C42-E42-COVERAGE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a machine-readable registry maps every prior evolution (E7-E41) to its module and bundle and reports honestly which are present",
+   "evidence": [
+    "INTEGRATION_MAP.json"
+   ],
+   "id": "C42-E42-INTEGRATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "1302 of 1302 platform scenarios across 16 categories held; 438 of 438 invariants; mutation 8 of 8",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E42-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "an independent verifier that imports none of CAIN re-derives the E42 invariants and rejects every crafted forgery",
+   "evidence": [
+    "verify_e42.py.txt",
+    "MALICIOUS.json"
+   ],
+   "id": "C42-E42-CLEANROOM",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a public truth engine scans public surfaces and flags unsupported claims (universal control, guaranteed safety, certified, customers, revenue) unless negated; it never auto-edits",
+   "evidence": [
+    "E42_PUBLIC_TRUTH.json"
+   ],
+   "id": "C42-E42-TRUTH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "E42 is an in-process TESTED integration library; no hosted platform, no external system integration, no customers or revenue is claimed",
+   "evidence": [
+    "REGISTERS.json",
+    "KNOWN_LIMITATIONS.json"
+   ],
+   "id": "C42-E42-HONEST-SCOPE",
+   "level": "TESTED"
+  }
+ ],
+ "schema": "cain42.e42.claims.v1"
+}

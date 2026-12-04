@@ -1,0 +1,115 @@
+{
+ "all_ok": true,
+ "calls": [
+  {
+   "e85_status": "COMPLETED",
+   "effect": "EFFECT_VERIFIED",
+   "executed": true,
+   "mcp_decision": "ALLOW",
+   "mcp_evidence_digest": "b150a216126ca084000137fcc0f7626ed29f7da52aa894ac929c7b7fe9a6a2fe",
+   "mcp_forward": true,
+   "mcp_reason": "Authorized under deterministic local baseline (action is allowlisted).",
+   "receipt_id": "rcpt-d25277facb149fe367abdf1282",
+   "tool": "create_record"
+  },
+  {
+   "executed": false,
+   "jsonrpc_error": -32000,
+   "mcp_decision": "REQUIRE_APPROVAL",
+   "mcp_evidence_digest": "cba9196159d9fdbee5cd0f345067005dcb2003a0efcb3368f26173818f9e2202",
+   "mcp_forward": false,
+   "mcp_reason": "Action with blast radius 'CLUSTER_WIDE' requires quorum approval under zero-trust floor.",
+   "tool": "run_shell"
+  },
+  {
+   "executed": false,
+   "jsonrpc_error": -32000,
+   "mcp_decision": "REQUIRE_APPROVAL",
+   "mcp_evidence_digest": "e536bc1046ea23a1d3e465108153931b87f816800be4d634354879c6add2187b",
+   "mcp_forward": false,
+   "mcp_reason": "Action with blast radius 'TENANT_WIDE' requires quorum approval under zero-trust floor.",
+   "tool": "drop_table"
+  },
+  {
+   "e85_reason": "ACTION_DIGEST_MISMATCH",
+   "e85_status": "DENIED",
+   "executed": false,
+   "mcp_decision": "ALLOW",
+   "mcp_evidence_digest": "b150a216126ca084000137fcc0f7626ed29f7da52aa894ac929c7b7fe9a6a2fe",
+   "mcp_forward": true,
+   "mcp_reason": "Authorized under deterministic local baseline (action is allowlisted).",
+   "tool": "create_record"
+  },
+  {
+   "e85_reason": "KILLED:TOOL:create_record:epoch=1",
+   "e85_status": "DENIED",
+   "executed": false,
+   "mcp_decision": "ALLOW",
+   "mcp_evidence_digest": "b150a216126ca084000137fcc0f7626ed29f7da52aa894ac929c7b7fe9a6a2fe",
+   "mcp_forward": true,
+   "mcp_reason": "Authorized under deterministic local baseline (action is allowlisted).",
+   "tool": "create_record"
+  },
+  {
+   "e85_status": "COMPLETED",
+   "effect": "EFFECT_VERIFIED",
+   "executed": true,
+   "mcp_decision": "ALLOW",
+   "mcp_evidence_digest": "b150a216126ca084000137fcc0f7626ed29f7da52aa894ac929c7b7fe9a6a2fe",
+   "mcp_forward": true,
+   "mcp_reason": "Authorized under deterministic local baseline (action is allowlisted).",
+   "receipt_id": "rcpt-9e78e8a48479b4d65437cb921e",
+   "tool": "create_record"
+  }
+ ],
+ "expectations": [
+  {
+   "name": "create_record allowed end to end",
+   "ok": true
+  },
+  {
+   "name": "dangerous tool refused by the MCP interceptor",
+   "ok": true
+  },
+  {
+   "name": "unlisted tool refused by the MCP interceptor",
+   "ok": true
+  },
+  {
+   "name": "arguments altered after the proxy decision refused at enforcement",
+   "ok": true
+  },
+  {
+   "name": "proxy allowed but kill switch engaged: refused",
+   "ok": true
+  },
+  {
+   "name": "after reinstate a fresh call completes",
+   "ok": true
+  },
+  {
+   "name": "exactly two rows exist, both sealed",
+   "ok": true
+  },
+  {
+   "name": "receipt verifies with the standalone E84 verifier",
+   "ok": true
+  },
+  {
+   "name": "the receipt's signed action carries the proxy's evidence digest",
+   "ok": true
+  }
+ ],
+ "hosted_production_proxy_touched": false,
+ "instance": "DEV_SANDBOX",
+ "proxy_code": "cain/mcp_proxy.py MCPTransparentInterceptor (unmodified)",
+ "resource_audit": {
+  "clean": true,
+  "rows": 2,
+  "unsealed": []
+ },
+ "sandbox": "bubblewrap: read-only filesystem, no network, /app/data and /app/keys replaced by empty tmpfs",
+ "schema": "cain2027.e85.mcp_integration.v1",
+ "verifier_exit": 0,
+ "verifier_last_line": "VERIFIED_COMPLETE  (exit 0)  effect=EFFECT_VERIFIED  witnesses=1 independent=0"
+}

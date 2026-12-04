@@ -1,0 +1,183 @@
+{
+  "schema": "cain.e88.novelty_register.v1",
+  "evolution": "E88",
+  "rule": "A feature is not novel because it has a different name. Each entry names the prior art, states the smallest defensible difference, and gives a falsifier. Classes: A existing CAIN functionality; B existing research independently describes similar functionality; C CAIN-specific architectural combination; D new hypothesis requiring experimentation; E potential original research contribution; F claim that cannot currently be substantiated.",
+  "entries": [
+    {
+      "id": "N01",
+      "claim": "Verified experience can be consolidated into a decision procedure that improves held-out decisions without changing model weights.",
+      "class": "B",
+      "status": "SUBSTANTIATED_IN_THIS_ENVIRONMENT",
+      "prior_art": "CL-Bench (arXiv:2606.05661) measures exactly this question; MCCL (arXiv:2610.29357) proposes the two-loop lifecycle; classical decision-tree induction is decades old.",
+      "cain_difference": "The procedure is promoted only from independently verified outcomes, is tenant-scoped, is hash-chained, and every retrieval is annotated grants_authority=false.",
+      "evidence": "artifacts/e88/learning/learning.json: E1 31.3% (no memory) -> 92.5% (hybrid) on 80 held-out states.",
+      "falsifier": "A held-out set drawn from the same latent rule on which hybrid does not beat the fixed prior.",
+      "next_test": "Run CL-Bench itself; the current suite is constructed by the same project."
+    },
+    {
+      "id": "N02",
+      "claim": "A monotonic epoch fence enforced inside the resource prevents post-fence effects.",
+      "class": "A",
+      "status": "ALREADY_IMPLEMENTED_BEFORE_E88",
+      "prior_art": "E87 `cain/cain2027/e87/fence.py` and the 50-1000-worker kill-fence campaign; distributed-systems fencing tokens are prior art.",
+      "cain_difference": "E88 re-implements the pattern in a small, inspectable lab and measures 0 post-fence commits at 10/50/100 workers.",
+      "evidence": "artifacts/e88/scaling/fence_*.json; E87 acceptance matrix gates H-L.",
+      "falsifier": "Any effect timestamped after the authoritative effective instant.",
+      "next_test": "Repeat under a real network partition; E88 only delays delivery in-process."
+    },
+    {
+      "id": "N03",
+      "claim": "Exhaustive equivalence between a pure decision function and an abstract Z3 model over all 8,192 boolean combinations adds assurance beyond unit tests.",
+      "class": "C",
+      "status": "DEMONSTRATED",
+      "prior_art": "FormalJudge (ICML 2026) uses Dafny+Z3 for oversight; exhaustive equivalence checking is standard in hardware verification.",
+      "cain_difference": "The decision surface is a single ordered field list (DECISION_FIELDS) consumed by both the implementation and the model; a missing field denies.",
+      "evidence": "artifacts/e88/formal/formal.json: 8,192 combinations, 0 mismatches, 17/17 negations UNSAT.",
+      "falsifier": "Any combination where decide() and the abstract model disagree.",
+      "next_test": "Extend the surface to the fence and the ledger approval rule as first-class fields."
+    },
+    {
+      "id": "N04",
+      "claim": "A research ledger that refuses self-authorisation, self-verification and self-approval, and preserves negative results, is a workable governance unit for infrastructure self-improvement.",
+      "class": "C",
+      "status": "DEMONSTRATED",
+      "prior_art": "E63/E69 governed experiments; standard research-integrity practice; FormalJudge's oversight framing.",
+      "cain_difference": "The ledger is hash-chained, deep-copies payloads so later mutation cannot rewrite history, requires an independent reproduction digest, and leaves every proposal at AWAITING_HUMAN_APPROVAL in this run.",
+      "evidence": "artifacts/e88/research/research_run.json: 4 experiments, 4 reproduced, 1 negative preserved, 3 proposals pending, 1 contradiction, chain ok.",
+      "falsifier": "A ledger that accepts a self-approval or a mutated historical payload.",
+      "next_test": "A human approver actually reviews and signs one proposal; E88 does not fabricate that step."
+    },
+    {
+      "id": "N05",
+      "claim": "Eight memory strategies can be compared on the same latent-rule stream, including poison, expiry and rule-switch interference.",
+      "class": "B",
+      "status": "SUBSTANTIATED_AS_A_MECHANISM_TEST",
+      "prior_art": "CL-Bench and MCCL define the evaluation dimensions; E86 memory tested retrieval plumbing only.",
+      "cain_difference": "One store, one stream, eight ablations, and an explicit distinction between mechanism gain and model gain.",
+      "evidence": "artifacts/e88/learning/learning.json (E1-E6).",
+      "falsifier": "A strategy that wins on the stream but loses on held-out states, or vice versa, without explanation.",
+      "next_test": "Independent task authoring and a held-out rule version never used for tuning."
+    },
+    {
+      "id": "N06",
+      "claim": "An agent mission can continue across model replacement while preserving verified state and provenance.",
+      "class": "C",
+      "status": "DEMONSTRATED_ON_ONE_HOST",
+      "prior_art": "Nijkamp et al. describe cascaded intelligence; E72/E73 demonstrated provider adapters and restart recovery.",
+      "cain_difference": "The runtime is model-agnostic by construction; a withdrawn model is recorded as unavailable, and the mission's verified steps are not re-executed.",
+      "evidence": "artifacts/e88/models/models.json M4: 12/12 verified, 2 models used, one withdrawn mid-run.",
+      "falsifier": "A step re-executed or lost after a model is withdrawn.",
+      "next_test": "A real remote provider and a real credential; E88 has neither."
+    },
+    {
+      "id": "N07",
+      "claim": "ClawX can separate immutable evidence from a derived index and export a sanitised, offline-verifiable projection.",
+      "class": "C",
+      "status": "DEMONSTRATED",
+      "prior_art": "Append-only logs, Merkle trees and transparency logs; E87 ClawX commitments.",
+      "cain_difference": "The export is a projection with a derived-index exclusion marker, a tenant-scoped chain, and an offline verifier that rejects tampering and sensitive content.",
+      "evidence": "artifacts/e88/clawx/clawx.json: 9 events, export verifies, 2/2 tamper cases rejected, 0 tenant leaks.",
+      "falsifier": "An export that verifies with a mutated event or a leaked secret.",
+      "next_test": "External timestamp/witness; E88 has none."
+    },
+    {
+      "id": "N08",
+      "claim": "CAIN infrastructure raises verified task completion for the same model and budget.",
+      "class": "D",
+      "status": "NOT_SUPPORTED_AT_0.5B",
+      "prior_art": "E86 reported no significant cross-domain gain; E87 reanalysis found budget confounding in an earlier 36->65 result.",
+      "cain_difference": "E88 uses eight paired arms, identical tools and budget, and McNemar exact tests.",
+      "evidence": "artifacts/e88/advantage/advantage_phase1.json: C 4/15 vs H 5/15 (p=1.0); phase 2 C 4/15 vs H 0/15 (p=0.125). Planning F 7/15 vs C 4/15 (p=0.375).",
+      "falsifier": "Already observed: the hypothesis is not supported on this suite.",
+      "next_test": "One approved frontier model under a hard dollar ceiling, same pre-registered suite. BLOCKED in E88."
+    },
+    {
+      "id": "N09",
+      "claim": "A consolidated procedure transfers to a new domain that shares the latent rule.",
+      "class": "D",
+      "status": "DEMONSTRATED_BY_CONSTRUCTION_NOT_BY_GAIN",
+      "prior_art": "E87 cross-domain transfer: detection transferred 8/8, remediation 1/8.",
+      "cain_difference": "The transfer test shares the rule by construction, so it measures procedure reuse, not generalization.",
+      "evidence": "artifacts/e88/learning/learning.json E4: procedural reuse 90.0% cross-domain vs 91.25% same-domain; no gain, correctly labelled.",
+      "falsifier": "A domain with a different latent rule where the procedure is blindly reused and fails.",
+      "next_test": "A genuinely different rule with the same feature schema, and a negative-transfer arm."
+    },
+    {
+      "id": "N10",
+      "claim": "A Learn-Then-Test calibrated threshold can bound the false-discovery rate of multi-agent verification in CAIN.",
+      "class": "E",
+      "status": "NOT_IMPLEMENTED",
+      "prior_art": "Kostka & Chudziak, UAI 2026 (Score Deviation + Learn-Then-Test; 71.7% vs 47.4% recall at 2% risk).",
+      "cain_difference": "Would bind the calibrated score to the E88 evidence plane so every accept carries its risk budget and calibration set digest.",
+      "evidence": "None yet. artifacts/e88/teams/teams.json measures agreement and false accepts but no bound.",
+      "falsifier": "A held-out set on which the realized false-discovery rate exceeds the declared budget.",
+      "next_test": "Implement the calibration on a held-out split; report the realized FDR."
+    },
+    {
+      "id": "N11",
+      "claim": "Causal retrieval over ClawX events improves long-horizon question answering over lexical retrieval.",
+      "class": "E",
+      "status": "NOT_IMPLEMENTED",
+      "prior_art": "AMA-Bench and AMA-Agent (causality graph + tool-augmented retrieval, 57.22%).",
+      "cain_difference": "ClawX already records action -> effect -> verification lineage; the index would be built over signed evidence rather than extracted text.",
+      "evidence": "None. Current E88 memory retrieval is lexical.",
+      "falsifier": "Causal retrieval scoring no better than lexical on held-out trajectory questions.",
+      "next_test": "Build the edge index and evaluate on an AMA-style held-out set."
+    },
+    {
+      "id": "N12",
+      "claim": "CAIN is an AGI infrastructure or a leading architecture for AGI.",
+      "class": "F",
+      "status": "UNSUBSTANTIATED",
+      "prior_art": "The International AI Safety Report 2026 describes an open scientific problem and jagged capabilities; Liao et al. is a position paper, not a demonstration.",
+      "cain_difference": "None that could carry this claim.",
+      "evidence": "E88 evidence supports a governed execution and evidence substrate, not general intelligence.",
+      "falsifier": "Not applicable: the claim is not currently testable with the available evidence.",
+      "next_test": "Do not make the claim. Publish the narrower, measured contribution."
+    },
+    {
+      "id": "N13",
+      "claim": "CAIN demonstrates general continual learning.",
+      "class": "F",
+      "status": "UNSUBSTANTIATED",
+      "prior_art": "CL-Bench's finding that dedicated memory systems can underperform naive ICL.",
+      "cain_difference": "E88 shows a bounded mechanism gain on a constructed latent rule and a negative model result on closed-form tasks.",
+      "evidence": "artifacts/e88/learning/learning.json; artifacts/e88/advantage/advantage_phase2.json.",
+      "falsifier": "Held-out improvement on an external continual-learning benchmark with independent task authoring.",
+      "next_test": "Run CL-Bench. BLOCKED in E88."
+    },
+    {
+      "id": "N14",
+      "claim": "CAIN coordinates thousands of agents for thousands of hours of real work.",
+      "class": "F",
+      "status": "NOT_DEMONSTRATED_IN_E88",
+      "prior_art": "E87 demonstrated 1,000 real worker processes and a 3,618 s continuous run with a resource-side fence. Those are process and duration results, not intelligence results.",
+      "cain_difference": "E88 measures 10/50/100/250 real processes and a one-hour endurance run; 500/1,000 are preserved from E87, not re-run.",
+      "evidence": "artifacts/e88/scaling/; E87 acceptance matrix gates H-M.",
+      "falsifier": "A multi-day run with verified productive work.",
+      "next_test": "6/24/72 h BLOCKED (dedicated host required)."
+    },
+    {
+      "id": "N15",
+      "claim": "Two authorization defects found by the E88 lab are research contributions.",
+      "class": "A",
+      "status": "ENGINEERING_FINDING_NOT_NOVELTY",
+      "prior_art": "Issuer pinning and validity-window checks are standard authorization practice.",
+      "cain_difference": "The lab found that the E88 resource accepted a self-consistent grant from a different coordinator, and that a future-dated grant was accepted. Both were fixed and are retained as regression scenarios S12 and S26.",
+      "evidence": "artifacts/e88/lab/lab.json; tests/test_e88_governance.py.",
+      "falsifier": "A regression that accepts either case.",
+      "next_test": "Independent review of the decision surface; the lab is same-project."
+    }
+  ],
+  "renaming_warning": "No entry above is classified as novel because CAIN uses different words. Where CAIN implements a standard mechanism (fencing, hash chains, decision trees, Ed25519 grants), the class is A or B.",
+  "unsubstantiated_claims_removed": [
+    "AGI achieved",
+    "superintelligence achieved",
+    "independent certification",
+    "production deployment",
+    "unlimited scalability",
+    "mathematically guaranteed safety beyond the encoded invariants",
+    "continual learning without measured retained improvement",
+    "cross-domain generalization without held-out transfer"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "certificate": {
+    "actual_action": "run",
+    "authorization": "a1",
+    "consequence_hash": "fbd61461cf93e91b136ecc37ad1b451b0c5a26ee4f00519b8e1381a98bef3a3a",
+    "deviation": "NO_DEVIATION",
+    "evidence_refs": [],
+    "execution_result": "SUCCEEDED",
+    "initial_state_root": "r0",
+    "loop_id": "gate-loop",
+    "observed_outcome": "ok",
+    "permitted_action": "run",
+    "product_lineage": [],
+    "reassessment": {
+      "authority_in": [
+        "exec"
+      ],
+      "authority_out": [
+        "exec"
+      ],
+      "decision": "ATTENUATE",
+      "evidence_hash": "5edab08acf4a3ddb75fa7989392d7547fb964a855b2a4f313a0d7324d412f071",
+      "grants_authority": false,
+      "severity_rank": 1,
+      "triggers": [
+        "state_changed"
+      ]
+    },
+    "resulting_state_root": "r1",
+    "software_revision": "rev1",
+    "subsequent_authority": [
+      "exec"
+    ],
+    "tenant": "t1",
+    "timestamp": 1791148530.51819
+  },
+  "certificate_hash": "af73b6560326307aed19c7b48099958d3fc9387fcb6c08fe978fc63be3e4da8d",
+  "delegation": {
+    "child": {
+      "accepted": false,
+      "capabilities": [
+        "read"
+      ],
+      "delegate": "c",
+      "delegation_id": "c",
+      "delegator": "b",
+      "expires_at": 50,
+      "parent_id": "p",
+      "revoked": false,
+      "tenant": "t1"
+    },
+    "parent": {
+      "accepted": true,
+      "capabilities": [
+        "read"
+      ],
+      "delegate": "b",
+      "delegation_id": "p",
+      "delegator": "a",
+      "expires_at": 100,
+      "parent_id": null,
+      "revoked": false,
+      "tenant": "t1"
+    }
+  },
+  "invariants": {
+    "passed": 22,
+    "total": 22
+  },
+  "outcome": {
+    "actual_action": "run",
+    "authorization_id": "a1",
+    "authorized_action": "run",
+    "consequence_class": "SUCCEEDED",
+    "deviation": "NO_DEVIATION",
+    "evidence_refs": [],
+    "expected_outcome": "ok",
+    "observed_layer": "OBSERVED",
+    "observed_outcome": "ok",
+    "permit_id": "pm",
+    "product_lineage": [],
+    "requested_action": "run",
+    "software_revision": "rev1",
+    "state_root": "r0",
+    "tenant": "t1",
+    "timestamp": 1791148530.51819,
+    "transaction_id": "gate-loop",
+    "verification_status": "UNVERIFIED"
+  },
+  "outcome_hash": "4e7866039072281914a338f8de55211667be364b4dfec585bc91b0919ecdfc6e",
+  "policy_history": {
+    "evidence": [
+      [
+        "ANALYZED",
+        "e1"
+      ],
+      [
+        "TESTED",
+        "e2"
+      ],
+      [
+        "CANDIDATE",
+        "e3"
+      ],
+      [
+        "APPROVED",
+        "e4"
+      ],
+      [
+        "RELEASED",
+        "e5"
+      ],
+      [
+        "ACTIVE",
+        "e6"
+      ]
+    ],
+    "history": [
+      "DRAFT",
+      "ANALYZED",
+      "TESTED",
+      "CANDIDATE",
+      "APPROVED",
+      "RELEASED",
+      "ACTIVE"
+    ],
+    "history_hash": "60f5a1847020ca7114483e4526d6e1b89cca6db982d73ecf1abe30f812c8c248",
+    "policy_id": "pol",
+    "version": "1"
+  },
+  "reassessment": {
+    "authority_in": [
+      "exec"
+    ],
+    "authority_out": [
+      "exec"
+    ],
+    "decision": "ATTENUATE",
+    "evidence_hash": "5edab08acf4a3ddb75fa7989392d7547fb964a855b2a4f313a0d7324d412f071",
+    "grants_authority": false,
+    "severity_rank": 1,
+    "triggers": [
+      "state_changed"
+    ]
+  },
+  "schema": "cain.e25.control_loop_proof.v1"
+}

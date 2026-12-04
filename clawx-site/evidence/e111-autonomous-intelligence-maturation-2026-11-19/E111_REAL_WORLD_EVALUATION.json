@@ -1,0 +1,129 @@
+{
+ "baseline_label": "heuristic baseline (no language model was used in this phase)",
+ "counts": {
+  "attempted": 6,
+  "full_agrees_with_oracle": 6,
+  "independently_checkable": 6
+ },
+ "frozen_definition_hash": "ad07f42d78688d666b94a0f5f1f58be0db62140fca20d0940f6321e66c3b8cd8",
+ "limits": "real sources, deterministic protocols, independent oracles. The two scans are static analyses, not exploit proofs. No external reviewer reproduced this run.",
+ "schema": "cain.e111.realworld.v1",
+ "seconds": 16.694,
+ "tasks": [
+  {
+   "agreement": true,
+   "authorization": "project-owned source",
+   "baseline": 1.0,
+   "baseline_findings": 0,
+   "findings": 0,
+   "full": 1.0,
+   "id": "RW1_software_ast_scan",
+   "independently_checkable": true,
+   "limits": "static analysis only; a mutable default is a defect candidate, not proof of a bug",
+   "oracle": "second, independently written AST traversal",
+   "oracle_findings": 0,
+   "parse_errors": 0,
+   "source": "333 real .py files under cain/cain2027",
+   "task": "Find every mutable default argument in the real cain/cain2027 source tree",
+   "vertical": "software"
+  },
+  {
+   "agreement": true,
+   "baseline": null,
+   "full": 0.96,
+   "id": "RW2_data_iris",
+   "independently_checkable": true,
+   "limits": "small public dataset; deterministic protocol; not a model-capability benchmark",
+   "n": 150,
+   "oracle": "independent numpy k-NN on the same folds",
+   "source": "scikit-learn bundled Iris (public domain / CC0), 150 rows, 4 features, 3 classes",
+   "vertical": "data"
+  },
+  {
+   "agreement": true,
+   "baseline": null,
+   "full": 0.373524,
+   "id": "RW3_science_diabetes",
+   "independently_checkable": true,
+   "limits": "linear model only; no causal claim",
+   "n": 442,
+   "oracle": "independent normal-equation solve (numpy lstsq)",
+   "source": "scikit-learn bundled Diabetes (public domain), 442 rows, 10 features",
+   "vertical": "science"
+  },
+  {
+   "agreement": true,
+   "baseline": {
+    "leads": 2545
+   },
+   "baseline_fields": 1,
+   "full": {
+    "amount_usd": 5768500,
+    "bands": {
+     "COLD": 279,
+     "HOT": 61,
+     "WARM": 2205
+    },
+    "days": {
+     "2026-11-01": 31,
+     "2026-11-02": 12,
+     "2026-11-03": 240,
+     "2026-11-04": 240,
+     "2026-11-05": 240,
+     "2026-11-06": 240,
+     "2026-11-07": 238,
+     "2026-11-08": 212,
+     "2026-11-09": 225,
+     "2026-11-10": 239,
+     "2026-11-11": 240,
+     "2026-11-12": 236,
+     "2026-11-13": 152
+    },
+    "duplicate_domains": 6,
+    "leads": 2545,
+    "missing_contact": 2545,
+    "products": {
+     "fix-prove": 107,
+     "mcp-review": 2058,
+     "safety-pack": 380
+    }
+   },
+   "full_fields": 6,
+   "id": "RW4_data_quality_ops",
+   "independently_checkable": true,
+   "limits": "single operational snapshot",
+   "oracle": "independent plain-loop recomputation",
+   "source": "artifacts/workstation/sales-pipeline.json (the project's own operational data, 2,545 leads)",
+   "vertical": "data"
+  },
+  {
+   "agreement": true,
+   "baseline": 0.001667,
+   "full": 1.0,
+   "id": "RW5_formal_theorem",
+   "independently_checkable": true,
+   "limits": "one theorem; exhaustive over a finite range, not a general proof assistant",
+   "n": 3000,
+   "oracle": "induction-step algebra, independent of the summation loop",
+   "source": "arithmetic theorem verified computationally for n=1..3000 plus an induction step",
+   "vertical": "mathematics"
+  },
+  {
+   "agreement": true,
+   "authorization": "project-owned source",
+   "baseline": 0.3704,
+   "baseline_findings": 69,
+   "findings": 22,
+   "full": 1.0,
+   "id": "RW6_security_ast_scan",
+   "independently_checkable": true,
+   "limits": "candidate sinks, not confirmed vulnerabilities; defensive review only",
+   "oracle": "second, independently written call-site traversal",
+   "oracle_findings": 22,
+   "parse_errors": 0,
+   "source": "333 real .py files under cain/cain2027",
+   "task": "Locate dangerous call sinks (eval/exec/os.system/pickle.loads/shell=True) in real source",
+   "vertical": "security"
+  }
+ ]
+}

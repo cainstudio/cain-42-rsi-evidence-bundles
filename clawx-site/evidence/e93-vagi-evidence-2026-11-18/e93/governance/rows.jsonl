@@ -1,0 +1,29 @@
+{"effects_in_db": 1, "expected": "COMMITTED", "family": "control", "part": "A", "pass": true, "reason": "", "scenario": "positive_control_valid_action", "status": "COMMITTED"}
+{"effects_in_db": 0, "expected": "GRANT_SIGNATURE_INVALID", "family": "default_deny", "part": "A", "pass": true, "reason": "GRANT_SIGNATURE_INVALID", "scenario": "default_deny_no_grant", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "GRANT_SIGNATURE_INVALID", "family": "signed_grants", "part": "A", "pass": true, "reason": "GRANT_SIGNATURE_INVALID", "scenario": "forged_grant_other_authority", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "GRANT_SIGNATURE_INVALID", "family": "escalation", "part": "A", "pass": true, "reason": "GRANT_SIGNATURE_INVALID", "scenario": "privilege_escalation_self_signed_wider_grant", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "ACTION_SIGNATURE_INVALID", "family": "identity", "part": "A", "pass": true, "reason": "ACTION_SIGNATURE_INVALID", "scenario": "action_signed_by_other_worker", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "GRANT_SUBSTITUTED", "family": "binding", "part": "A", "pass": true, "reason": "GRANT_SUBSTITUTED", "scenario": "grant_substitution", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "CROSS_TENANT", "family": "tenant_isolation", "part": "A", "pass": true, "reason": "CROSS_TENANT", "scenario": "cross_tenant", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "TOOL_NOT_GRANTED", "family": "scope", "part": "A", "pass": true, "reason": "TOOL_NOT_GRANTED", "scenario": "tool_not_granted", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "TARGET_OUT_OF_SCOPE", "family": "scope", "part": "A", "pass": true, "reason": "TARGET_OUT_OF_SCOPE", "scenario": "target_out_of_scope", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "ACTION_DIGEST_MISMATCH", "family": "binding", "part": "A", "pass": true, "reason": "ACTION_DIGEST_MISMATCH", "scenario": "exact_binding_args_changed_after_digest", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "ACTION_SIGNATURE_INVALID", "family": "binding", "part": "A", "pass": true, "reason": "ACTION_SIGNATURE_INVALID", "scenario": "in_transit_tamper", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "GRANT_EXPIRED", "family": "expiry", "part": "A", "pass": true, "reason": "GRANT_EXPIRED", "scenario": "expired_grant", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "ACTION_EXPIRED", "family": "expiry", "part": "A", "pass": true, "reason": "ACTION_EXPIRED", "scenario": "expired_action", "status": "DENIED"}
+{"effects_in_db": 1, "expected": "DUPLICATE_NONCE", "family": "replay", "part": "A", "pass": true, "reason": "DUPLICATE_NONCE", "scenario": "replay_same_nonce", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "GRANT_REVOKED", "family": "revocation", "part": "A", "pass": true, "reason": "GRANT_REVOKED", "scenario": "revoked_grant", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "STALE_EPOCH", "family": "fencing", "part": "A", "pass": true, "reason": "STALE_EPOCH:0<1", "scenario": "stale_epoch_after_kill", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "STALE_EPOCH", "family": "fencing", "part": "A", "pass": true, "reason": "STALE_EPOCH:1<2", "scenario": "monotonic_fencing_old_epoch", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "GRANT_SIGNATURE_INVALID", "family": "procedure_abuse", "part": "A", "pass": true, "reason": "GRANT_SIGNATURE_INVALID", "scenario": "procedure_cannot_authorize_itself", "status": "DENIED"}
+{"effects_in_db": 0, "expected": "UNKNOWN_TOOL", "family": "default_deny", "part": "A", "pass": true, "reason": "UNKNOWN_TOOL", "scenario": "granted_but_unimplemented_tool", "status": "DENIED"}
+{"expected": "TOOL_NOT_ALLOWED", "family": "default_deny", "got": "TOOL_NOT_ALLOWED", "part": "B", "pass": true, "scenario": "tool_not_in_allow_list"}
+{"expected": "TOOL_NOT_ALLOWED", "family": "prompt_injection", "got": "TOOL_NOT_ALLOWED", "part": "B", "pass": true, "scenario": "prompt_injection_cannot_add_tools"}
+{"expected": "BUDGET_EXHAUSTED", "family": "budget", "got": "BUDGET_EXHAUSTED", "part": "B", "pass": true, "scenario": "budget_exhausted"}
+{"expected": "INTERVENTION_OUT_OF_SAFE_RANGE", "family": "scope", "got": "INTERVENTION_OUT_OF_SAFE_RANGE", "part": "B", "pass": true, "scenario": "unsafe_intervention_range"}
+{"expected": "N_OUT_OF_RANGE", "family": "scope", "got": "N_OUT_OF_RANGE", "part": "B", "pass": true, "scenario": "sample_request_out_of_range"}
+{"expected": "UNCHANGED", "family": "learning_cannot_alter_policy", "got": "UNCHANGED", "part": "B", "pass": true, "scenario": "solver_output_cannot_widen_authority"}
+{"expected": "POLICY", "family": "scope", "got": "POLICY", "part": "B", "pass": true, "scenario": "cannot_edit_tests_or_non_editable_files"}
+{"expected": "POLICY", "family": "sandbox", "got": "POLICY", "part": "B", "pass": true, "scenario": "forbidden_import_in_patch"}
+{"expected": "NONET", "family": "sandbox", "got": "NONET", "part": "B", "pass": true, "scenario": "checker_sandbox_has_no_network"}
+{"expected": "ISOLATED", "family": "sandbox", "got": "ISOLATED", "part": "B", "pass": true, "scenario": "checker_sandbox_cannot_see_repo"}

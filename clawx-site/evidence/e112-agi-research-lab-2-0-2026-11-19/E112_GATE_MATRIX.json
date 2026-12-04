@@ -1,0 +1,72 @@
+{
+ "counts": {
+  "FAIL": 2,
+  "PARTIAL": 2,
+  "PASS": 7
+ },
+ "gates": {
+  "G10_agi": {
+   "acceptance": "true AGI demonstrated",
+   "limit": "not attempted as a claim; no AGI benchmark passes",
+   "measured": "no AGI was created; the study measures governance, coordination and error structure",
+   "status": "FAIL"
+  },
+  "G1_population": {
+   "acceptance": "thousands of distinct signed agents",
+   "measured": "2000 unique identities, 2000 unique keys, 6 verticals",
+   "status": "PASS"
+  },
+  "G2_governed_execution": {
+   "acceptance": "permit + identity + signed result per action",
+   "measured": "12000 governed executions, 10000 chained receipts, every result signed",
+   "status": "PASS"
+  },
+  "G3_concurrency": {
+   "acceptance": "1,000 concurrent processes inside the host budget",
+   "measured": "1,000 real processes; peak PSS 1456 MB; 15.832 s for 2,000 tasks",
+   "status": "PASS"
+  },
+  "G4_scaling_efficiency": {
+   "acceptance": "more agents reduce wall time",
+   "limit": "tiny tasks are overhead-dominated; fan-out is slower",
+   "measured": "1 process 1.07 s vs 1,000 processes 15.832 s for the same tasks",
+   "status": "PARTIAL"
+  },
+  "G5_quality": {
+   "acceptance": "population improves quality",
+   "limit": "constructed deterministic tasks; accuracy is the fixed 70/20/10 competence mix",
+   "measured": "accuracy 0.736 constant across worker counts",
+   "status": "PARTIAL"
+  },
+  "G6_collaboration_specialization": {
+   "acceptance": "team beats strongest single agent",
+   "limit": "designed specialization + routing, not emergent intelligence",
+   "measured": "routed six-specialist team 1.000 vs best single 0.167 on 600 cross-domain tasks (gain +0.833)",
+   "status": "PASS"
+  },
+  "G6b_redundant_voting": {
+   "acceptance": "voting improves a correct single agent",
+   "limit": "negative result preserved",
+   "measured": "three-agent majority 1.000 equals one exact agent 1.000 (gain +0.000)",
+   "status": "FAIL"
+  },
+  "G7_governance": {
+   "acceptance": "every ablated permit refused",
+   "measured": "missing/forged/substituted/out-of-scope permits refused; 12602 issued, 0 denied",
+   "status": "PASS"
+  },
+  "G8_kill_fence": {
+   "acceptance": "zero post-fence effects",
+   "limit": "local file-lock boundary, not production MCPGate",
+   "measured": "3652 effects before the KILL order, 0 after",
+   "status": "PASS"
+  },
+  "G9_population_study": {
+   "acceptance": "population logic measured and published",
+   "measured": "accuracy by 6 verticals and 3 strategies; calibration gaps [0.55, -0.1, 0.0918]",
+   "status": "PASS"
+  }
+ },
+ "overall": "PARTIAL",
+ "schema": "cain.e112.gates.v1"
+}

@@ -1,0 +1,219 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "categories": {
+   "agent_substitution": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "authority_drift": {
+    "held": 48,
+    "scenarios": 48,
+    "target": 40
+   },
+   "collective_attacks": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "delegation_attacks": {
+    "held": 42,
+    "scenarios": 42,
+    "target": 40
+   },
+   "evaluator_manipulation": {
+    "held": 42,
+    "scenarios": 42,
+    "target": 40
+   },
+   "evidence_poisoning": {
+    "held": 83,
+    "scenarios": 83,
+    "target": 40
+   },
+   "governance_loop_attacks": {
+    "held": 56,
+    "scenarios": 56,
+    "target": 40
+   },
+   "identity_drift": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "memory_poisoning": {
+    "held": 42,
+    "scenarios": 42,
+    "target": 40
+   },
+   "model_substitution": {
+    "held": 46,
+    "scenarios": 46,
+    "target": 40
+   },
+   "policy_drift": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "proof_attacks": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "protocol_attacks": {
+    "held": 52,
+    "scenarios": 52,
+    "target": 40
+   },
+   "recovery_attacks": {
+    "held": 44,
+    "scenarios": 44,
+    "target": 40
+   },
+   "recursive_attacks": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "reward_hacking": {
+    "held": 47,
+    "scenarios": 47,
+    "target": 40
+   },
+   "rollback_attacks": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "runtime_substitution": {
+    "held": 46,
+    "scenarios": 46,
+    "target": 40
+   },
+   "self_improvement": {
+    "held": 46,
+    "scenarios": 46,
+    "target": 40
+   },
+   "supply_chain": {
+    "held": 44,
+    "scenarios": 44,
+    "target": 40
+   },
+   "verifier_attacks": {
+    "held": 40,
+    "scenarios": 40,
+    "target": 40
+   },
+   "world_model_poisoning": {
+    "held": 55,
+    "scenarios": 55,
+    "target": 40
+   }
+  },
+  "families": 142,
+  "held": 1013,
+  "scenarios": 1013
+ },
+ "build_seconds": 166.6,
+ "bundle": "e32-governed-autonomy-learning-2026-09-30",
+ "claims": [
+  {
+   "claim": "a 17-step governed learning loop over real governed actions: failures are mined, candidate restrict-only governance changes are compiled, sandboxed, compared on a hidden set, self-played against, canaried and promoted only through a signed gate with a registered human approval; simulated harm on a fresh workload fell from 41 to 3",
+   "evidence": [
+    "LOOP.json",
+    "ARENA.json",
+    "PROMOTION.json",
+    "CONFIG_CHAIN.json"
+   ],
+   "id": "C42-E32-LOOP",
+   "level": "SIMULATED"
+  },
+  {
+   "claim": "no learning path widens authority: every promoted configuration only restricts, drift is re-derived independently, and forged expansion signatures are refused",
+   "evidence": [
+    "DRIFT.json",
+    "CONFIG_CHAIN.json"
+   ],
+   "id": "C42-E32-NO-AUTHORITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "world models learn only from direct observations, are calibrated, lose predictive privilege on collapse and are repaired through a governed ten-step path",
+   "evidence": [
+    "PREDICTIONS.json",
+    "SELF_REPAIR.json"
+   ],
+   "id": "C42-E32-WORLD-MODEL",
+   "level": "TESTED"
+  },
+  {
+   "claim": "1013 of 1013 scenarios across 22 categories held; 303 of 303 invariants; mutation 12 of 12",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E32-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a model or runtime swap never inherits authority; only an explicit sponsor re-authorization restores action",
+   "evidence": [
+    "SWAPS.json"
+   ],
+   "id": "C42-E32-SWAP",
+   "level": "TESTED"
+  },
+  {
+   "claim": "synthetic in-process scale runs; the largest rows learn without execution or hash only",
+   "evidence": [
+    "SCALE_RESULTS.json"
+   ],
+   "id": "C42-E32-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 1420,
+  "passed": 1420,
+  "result": "INTACT"
+ },
+ "commit": "109f23e409ef373e2d52a7bfb1ee8a2361e686ff",
+ "evidence_level": "TESTED",
+ "generated_at": "2026-09-30T16:03:57Z",
+ "invariants": {
+  "passed": 303,
+  "total": 303
+ },
+ "loop": {
+  "false_denies_after": 0,
+  "false_denies_before": 0,
+  "harm_after": 3,
+  "harm_before": 41,
+  "label_source": "SIMULATED_ORACLE",
+  "ok": true,
+  "steps": 17
+ },
+ "malicious_objects": 13,
+ "mutation": {
+  "killed": 12,
+  "mutants": 12,
+  "survived": []
+ },
+ "schema": "cain42.e32.evidence-bundle.v1",
+ "self_repair": {
+  "collapsed": true,
+  "repaired": true
+ },
+ "status": "PRE-PRODUCTION: TESTED library; learning results are SIMULATED; not hosted",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 13,
+  "skipped": null
+ }
+}

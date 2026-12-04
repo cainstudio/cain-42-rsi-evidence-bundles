@@ -1,0 +1,55 @@
+{
+  "bench": {
+    "held": 0,
+    "scenarios": 0
+  },
+  "clean_room_verifier": {
+    "checks": 0,
+    "passed": 0,
+    "result": "PARTIAL"
+  },
+  "evolution": "E34",
+  "generated_at": "2026-10-05",
+  "honesty": "Published from the committed artifacts bundle; clean-room verifier is same-project where present, NOT third-party; no production claim.",
+  "invariants": {
+    "passed": 0,
+    "total": 0
+  },
+  "schema": "cain.e34.evidence_bundle.v1",
+  "status": {
+    "adpo_status": "IMPLEMENTED+TESTED",
+    "byzantine_decision_evaluation_status": "IMPLEMENTED+TESTED (E18/E27 independence quorum)",
+    "candidate_classification_status": "IMPLEMENTED+TESTED",
+    "cleanroom_status": "PARTIAL (E22/CATCP/cross-domain Go verifiers exist; no ADPO clean-room)",
+    "conformance_status": "NOT_TESTED for the ADPO",
+    "counterfactual_status": "IMPLEMENTED+TESTED (E18 reuse)",
+    "decision_dispute_status": "PARTIAL (E32/E30 dispute)",
+    "decision_drift_status": "NOT_IMPLEMENTED (parts: E30 dependency invalidation)",
+    "decision_memory_status": "PARTIAL (E22 replay + E31 chain; no decision store)",
+    "decision_replay_status": "IMPLEMENTED+TESTED (REPRODUCED/DIVERGED)",
+    "differentiation_verdict": "NOT_DIFFERENTIATED as a whole: decision provenance, counterfactual selection and Byzantine evaluation are known concepts (E18 already implemented counterfactual governance; E31 implemented proof chains and negative proofs). Incremental contribution: the ADPO single object + candidate-classification semantics (NOT_EVALUATED/UNKNOWN are never REJECTED). Professional prior-art review required before any IP claim; none made.",
+    "evidence_status": "E3_AUTOMATED_TESTED",
+    "honest_limits": [
+      "no decision drift detector",
+      "no decision memory store / full time machine",
+      "no ADPO clean-room verifier",
+      "outcome reconciliation is a classifier, not a reconciliation loop",
+      "enforcement in-process (no customer tool boundary)",
+      "no third-party verification"
+    ],
+    "implementation_status": "PARTIAL",
+    "ip_status": "UNASSESSED",
+    "legal_status": "NOT_A_LEGAL_OPINION",
+    "model_tool_runtime_substitution_status": "IMPLEMENTED+TESTED (E27 context binding)",
+    "negative_decision_proof_status": "IMPLEMENTED+TESTED (E31 non-authorization + E22 negative verification)",
+    "next_highest_value_action": "connect enforcement to a real customer tool boundary; obtain a genuine third-party verifier of the cross-domain + ADPO protocol.",
+    "outcome_reconciliation_status": "IMPLEMENTED+TESTED (classifier); full E16 decision-outcome object PARTIAL",
+    "performance_status": "NOT_TESTED",
+    "physical_ai_decision_status": "DESIGN_ONLY",
+    "scale_status": "NOT_TESTED",
+    "schema": "CAIN42-E34-STATUS",
+    "schema_version": "1.0.0",
+    "selection_proof_status": "IMPLEMENTED+TESTED (E18 reuse + ADPO selection binding)"
+  },
+  "title": "E34 Autonomous Decision Provenance + out-of-process governed tool boundary"
+}

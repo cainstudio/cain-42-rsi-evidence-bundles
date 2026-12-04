@@ -1,0 +1,87 @@
+{
+ "ceilings": {
+  "ACTIVE": null,
+  "ISOLATED": [],
+  "QUARANTINED": [],
+  "RECOVERING": [
+   "read"
+  ],
+  "RESTORED": null,
+  "RESTRICTED": [
+   "notify",
+   "read"
+  ],
+  "REVOKED": [],
+  "SUSPECTED": [
+   "read"
+  ]
+ },
+ "schema": "cain42.e24.quarantine.v1",
+ "state_history": [
+  [
+   "agent-b",
+   "ACTIVE",
+   "SUSPECTED",
+   1004.0,
+   "412003f9070c14fa0d8d84f13d2258ea7a2a8044327a7e191887841671876db3"
+  ],
+  [
+   "agent-b",
+   "SUSPECTED",
+   "QUARANTINED",
+   1004.0,
+   "e497d733b0edaa6fb26e0904dba55180e11e7ab516c84a33d0c0a7604a486c4d"
+  ]
+ ],
+ "states": {
+  "agent-a": "ACTIVE",
+  "agent-a2": "ACTIVE",
+  "agent-b": "REVOKED",
+  "agent-c": "ACTIVE",
+  "agent-c2": "ACTIVE"
+ },
+ "transitions": {
+  "ACTIVE": [
+   "ISOLATED",
+   "QUARANTINED",
+   "RESTRICTED",
+   "REVOKED",
+   "SUSPECTED"
+  ],
+  "ISOLATED": [
+   "RECOVERING",
+   "REVOKED"
+  ],
+  "QUARANTINED": [
+   "ISOLATED",
+   "RECOVERING",
+   "REVOKED"
+  ],
+  "RECOVERING": [
+   "QUARANTINED",
+   "RESTORED",
+   "REVOKED"
+  ],
+  "RESTORED": [
+   "ISOLATED",
+   "QUARANTINED",
+   "RESTRICTED",
+   "REVOKED",
+   "SUSPECTED"
+  ],
+  "RESTRICTED": [
+   "ACTIVE",
+   "ISOLATED",
+   "QUARANTINED",
+   "REVOKED",
+   "SUSPECTED"
+  ],
+  "REVOKED": [],
+  "SUSPECTED": [
+   "ISOLATED",
+   "QUARANTINED",
+   "RESTRICTED",
+   "REVOKED"
+  ]
+ }
+}

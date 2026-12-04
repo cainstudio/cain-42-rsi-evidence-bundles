@@ -1,0 +1,264 @@
+{
+ "schema": "cain.e104.summary.v1",
+ "learning": {
+  "pulls": {
+   "None": 23,
+   "2": 35,
+   "3": 29,
+   "5": 39,
+   "8": 34
+  },
+  "mean_reward": {
+   "None": -0.4761,
+   "2": -0.3581,
+   "3": -0.3937,
+   "5": -0.3248,
+   "8": -0.3779
+  },
+  "learned_m": 5
+ },
+ "acceptance": {
+  "validation": {
+   "success_a": 84,
+   "success_b": 84,
+   "n": 100,
+   "wilson_a": [
+    0.7558,
+    0.899
+   ],
+   "wilson_b": [
+    0.7558,
+    0.899
+   ],
+   "mcnemar": {
+    "a_only": 3,
+    "b_only": 3,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 6,
+    "neg": 8,
+    "p": 0.79052734375
+   },
+   "mean_steps_a": 25.84,
+   "mean_steps_b": 25.17
+  },
+  "confirmation": {
+   "success_a": 86,
+   "success_b": 87,
+   "n": 100,
+   "wilson_a": [
+    0.7786,
+    0.9147
+   ],
+   "wilson_b": [
+    0.7902,
+    0.9224
+   ],
+   "mcnemar": {
+    "a_only": 2,
+    "b_only": 3,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 4,
+    "neg": 9,
+    "p": 0.266845703125
+   },
+   "mean_steps_a": 24.34,
+   "mean_steps_b": 23.66
+  },
+  "validation_ok": false,
+  "confirmation_ok": false,
+  "verdict": "REJECTED",
+  "skill": {
+   "id": "skill-explore-after-5-bumps",
+   "kind": "closed-loop strategy switch",
+   "precondition": "an optimistic plan is being followed",
+   "trigger": "5 blocked moves while following a plan",
+   "procedure": "systematic frontier exploration until a believed wall proves passable or nothing is left",
+   "postcondition": "a path to the goal is found or the space is exhausted",
+   "provenance": "UCB1 bandit over 160 training episodes (artifacts/e104/rows.json: training)",
+   "risk": "LOW: ordinary governed world actions",
+   "grants_authority": false,
+   "expiry": "re-test when the held-out success gain falls below zero over 50 uses"
+  }
+ },
+ "tests": {
+  "H1_grid_all": {
+   "success_a": 256,
+   "success_b": 257,
+   "n": 300,
+   "wilson_a": [
+    0.8088,
+    0.8889
+   ],
+   "wilson_b": [
+    0.8125,
+    0.8918
+   ],
+   "mcnemar": {
+    "a_only": 6,
+    "b_only": 7,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 9,
+    "neg": 22,
+    "p": 0.029449373483657837
+   },
+   "mean_steps_a": 24.133,
+   "mean_steps_b": 23.37
+  },
+  "H1b_key_door": {
+   "success_a": 35,
+   "success_b": 35,
+   "n": 60,
+   "wilson_a": [
+    0.4573,
+    0.6994
+   ],
+   "wilson_b": [
+    0.4573,
+    0.6994
+   ],
+   "mcnemar": {
+    "a_only": 5,
+    "b_only": 5,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 8,
+    "neg": 17,
+    "p": 0.10775214433670044
+   },
+   "mean_steps_a": 50.483,
+   "mean_steps_b": 47.1
+  },
+  "H1c_other_families": {
+   "success_a": 221,
+   "success_b": 222,
+   "n": 240,
+   "wilson_a": [
+    0.8797,
+    0.9487
+   ],
+   "wilson_b": [
+    0.8846,
+    0.952
+   ],
+   "mcnemar": {
+    "a_only": 1,
+    "b_only": 2,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 1,
+    "neg": 5,
+    "p": 0.21875
+   },
+   "mean_steps_a": 17.546,
+   "mean_steps_b": 17.438
+  },
+  "H2_service_lock": {
+   "success_a": 18,
+   "success_b": 18,
+   "n": 100,
+   "wilson_a": [
+    0.117,
+    0.2667
+   ],
+   "wilson_b": [
+    0.117,
+    0.2667
+   ],
+   "mcnemar": {
+    "a_only": 5,
+    "b_only": 5,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 4,
+    "neg": 6,
+    "p": 0.75390625
+   },
+   "mean_steps_a": 56.17,
+   "mean_steps_b": 55.87
+  },
+  "service_plain": {
+   "success_a": 54,
+   "success_b": 65,
+   "n": 100,
+   "wilson_a": [
+    0.4426,
+    0.6344
+   ],
+   "wilson_b": [
+    0.5525,
+    0.7364
+   ],
+   "mcnemar": {
+    "a_only": 4,
+    "b_only": 15,
+    "p": 0.0192108154296875
+   },
+   "steps_b_minus_a": {
+    "pos": 4,
+    "neg": 24,
+    "p": 0.00017999112606048584
+   },
+   "mean_steps_a": 42.86,
+   "mean_steps_b": 40.06
+  },
+  "verdicts": {
+   "H1": false,
+   "H1b": false,
+   "H1c_no_significant_loss": true,
+   "H2": false,
+   "service_no_significant_loss": false
+  },
+  "per_family_grid": {
+   "0": [
+    30,
+    30
+   ],
+   "1": [
+    30,
+    30
+   ],
+   "2": [
+    30,
+    30
+   ],
+   "3": [
+    19,
+    17
+   ],
+   "4": [
+    22,
+    21
+   ],
+   "5": [
+    28,
+    29
+   ],
+   "6": [
+    22,
+    22
+   ],
+   "7": [
+    30,
+    30
+   ],
+   "8": [
+    16,
+    18
+   ],
+   "9": [
+    29,
+    30
+   ]
+  }
+ },
+ "duration_s": 404.4
+}

@@ -1,0 +1,246 @@
+{
+  "bundle_digest": "49093e43be1086252ae22f09241661577af1c18751d114f603b44ac541005a6a",
+  "limitations": [
+    "evidence integrity is checked, not proven true about the physical world",
+    "enforcement boundary is in-process, not the live MCPGate",
+    "clean-room verifier is same-project, not third-party"
+  ],
+  "now_ms": 1000000,
+  "package": {
+    "authorization": {
+      "action": {
+        "capability": "TEST_ACTION",
+        "params": {
+          "delta": 5
+        },
+        "resource": "test.resource",
+        "tool": "controlled_test_action"
+      },
+      "action_digest": "e3a541b61a0e1c90dcf5f1277fab7db85a634062c1062038008bce9adbf9afcf",
+      "agent": "agent-1",
+      "authz_digest": "1915049f533273f1a1858be4f9dca2bd88d2501deb1a400d2a9e3f32764cbc2b",
+      "authz_id": "authz-1",
+      "decision": "AUTHORIZED",
+      "expires_ms": 1010000,
+      "governance_epoch": 1,
+      "grant_digest": "7290201ebe5ac1b978d683845f895d167b8b2b9364f520eb15d93d5bad14c7f1",
+      "issued_ms": 1000000,
+      "nonce": "nonce-1",
+      "policy_version": "policy-e22-mvp-1",
+      "request_digest": "5963109eb047c6046a420132f8fcd04c4e921c2d77fcf2fa27a63e8e6a29a2aa",
+      "schema": "cain.govverify.authorization.v1",
+      "sig": "TeXB1YyQ4aYEmG951Kx4UjJk6SM/Xq4sWkWWY7VRIDm+pXY7qQuUUwSnroqif46iQTFpZKi+vmtyIiQ3W9DWDA==",
+      "world_state_root": "ws:0000000000000000000000000000000000000000000000000000000000000"
+    },
+    "certificate": {
+      "authority_reference": "grant-1",
+      "certificate_digest": "80ff1553524c061c3d4179b8274edcb90b871ba0c30acdfae3cc7e92301b8f33",
+      "certificate_id": "cert-1",
+      "claim_digest": "279b0dda76a9da8ca534364486d9a5d230e8a2c2d36f94730216fab2e2d969c0",
+      "claim_id": "b08f06127f2b965fb0be706509d80722",
+      "evidence_root": "22198f98efd7652a9c998ca7e83e139dc35adc19ec0174d74e963189b542d8df",
+      "expires_at": 1100000,
+      "governance_epoch": 1,
+      "grants_authority": false,
+      "limitations": [
+        "evidence is integrity-checked, not proven true about the world",
+        "in-process enforcement boundary, not live MCPGate"
+      ],
+      "policy_version": "policy-e22-mvp-1",
+      "proof_digest": "93ad58286143511aa04247c5e5efde750a6e2ac5707575ff59de49fa49ae73a8",
+      "proof_id": "proof-1",
+      "revocation_state": "ACTIVE",
+      "schema": "cain.govverify.certificate.v1",
+      "sig": "KXHtYoz2LThWZTd3ygw+Dcdk4SA6Zj+P1r0b24pINzJ8FsiH0Fqm9LzU1jfFc0opZ0orq2RmbravHYLYrl2eCA==",
+      "verification_result": "VALID",
+      "verified_at": 1000000,
+      "verifier_identity": "verifier-a",
+      "verifier_version": "e22-cain-verifier/1.0.0"
+    },
+    "claim": {
+      "authority_reference": "grant-1",
+      "claim_digest": "279b0dda76a9da8ca534364486d9a5d230e8a2c2d36f94730216fab2e2d969c0",
+      "claim_id": "b08f06127f2b965fb0be706509d80722",
+      "claim_type": "EXECUTION",
+      "created_at": 1000000,
+      "evidence_references": [
+        "36659a88d34e0483694f03d83a18279d7284435941680127b774c9e6dfcabf31",
+        "b2631b206c63826cab343fbe36043948a72b5033c7382ba96a2e08c7f2e18013",
+        "e8274e56eba84c9bcf62925c5bbdb614687b148ae4dfb3b4a7f7426e0bd6b51a"
+      ],
+      "expires_at": 1100000,
+      "governance_epoch": 1,
+      "policy_version": "policy-e22-mvp-1",
+      "proof_reference": "",
+      "schema": "cain.govverify.claim.v1",
+      "scope": {
+        "authz_id": "authz-1",
+        "resource": "test.resource",
+        "tool": "controlled_test_action"
+      },
+      "status": "ASSERTED",
+      "subject": "agent-1"
+    },
+    "evidence": [
+      {
+        "event_type": "AUTHORITY_ISSUED",
+        "evidence_id": "ev-authority",
+        "governance_epoch": 1,
+        "integrity_digest": "e8274e56eba84c9bcf62925c5bbdb614687b148ae4dfb3b4a7f7426e0bd6b51a",
+        "layer": "OBSERVED",
+        "payload_digest": "cd79429c8a188f548977eee1796c04b057de9b86c0ba87adbb1167fe5302ba33",
+        "previous_evidence": null,
+        "producer": "issuer-1",
+        "producer_pub": "u2CXPDWNETLhECckxgJFPyYZ+y59C3wfN4EZuENOupY=",
+        "schema": "cain.govverify.evidence.v1",
+        "sig": "5yGnuu4uchUYqtoSLAUuH9u9SER5IpadC7U4GB8IUebXglhtAUa29yT7wwwc2Vs/Mep8GNDmin5oMh6gquXHAg==",
+        "source": "authority-registry",
+        "subject": "authority",
+        "timestamp": 1000000
+      },
+      {
+        "event_type": "AUTHORIZATION_ISSUED",
+        "evidence_id": "ev-authz",
+        "governance_epoch": 1,
+        "integrity_digest": "36659a88d34e0483694f03d83a18279d7284435941680127b774c9e6dfcabf31",
+        "layer": "OBSERVED",
+        "payload_digest": "816a918f5803f7af4d3438f74c065c0a2093f59bde7a59a4991524049ec14025",
+        "previous_evidence": null,
+        "producer": "governor-1",
+        "producer_pub": "9GH0ykacT8ydUcYmpCduhonFlNuYA6BvFU2PyL7tR3I=",
+        "schema": "cain.govverify.evidence.v1",
+        "sig": "DtiWSUHuaTuUw1eARYrHtpru6pcIr3kfqVI5bzMddO4O5e8nfgMJAfNXlE5Iy++/M61smmT4EemoUUVlfA1TBQ==",
+        "source": "cain-governance",
+        "subject": "authorization",
+        "timestamp": 1000000
+      },
+      {
+        "event_type": "EXECUTION_COMPLETED",
+        "evidence_id": "ev-exec",
+        "governance_epoch": 1,
+        "integrity_digest": "b2631b206c63826cab343fbe36043948a72b5033c7382ba96a2e08c7f2e18013",
+        "layer": "OBSERVED",
+        "payload_digest": "f8c232d8b34dac9ab6c5b14923b021548a4465609e4180f09375546afda2d455",
+        "previous_evidence": null,
+        "producer": "executor-1",
+        "producer_pub": "T7bzZ0URUct2ALDp3t3QjStWqkHm1UOCyFNw4oekxnM=",
+        "schema": "cain.govverify.evidence.v1",
+        "sig": "gB6QvCe2XlCisMHyh8hPZJ6iJe0Xe/Fi2K+DUTkAudZUgwKRvKCE+jiisyQ40bnR3aN9EeYRlrny4yKwaVZ7DQ==",
+        "source": "enforcement-boundary",
+        "subject": "execution",
+        "timestamp": 1000000
+      }
+    ],
+    "grant": {
+      "agent_pub": "3DzTpFuYyzAE0nQehp5TFGT0URMpxbzpMKYVpwzgatQ=",
+      "capabilities": [
+        "TEST_ACTION"
+      ],
+      "effective_ms": 999999,
+      "expires_ms": 1500000,
+      "governance_epoch": 1,
+      "grant_digest": "7290201ebe5ac1b978d683845f895d167b8b2b9364f520eb15d93d5bad14c7f1",
+      "grant_id": "grant-1",
+      "issued_ms": 1000000,
+      "issuer": "issuer-1",
+      "issuer_pub": "u2CXPDWNETLhECckxgJFPyYZ+y59C3wfN4EZuENOupY=",
+      "max_delegation_depth": 1,
+      "parent_digest": null,
+      "policy_version": "policy-e22-mvp-1",
+      "principal": "org-a",
+      "resources": [
+        "test.resource"
+      ],
+      "schema": "cain.govverify.authority_grant.v1",
+      "sig": "IwTkTA6s2CtQWxc0JfJf/xgMCuqVPiOvrzjFCRUd4ADwPhbrB2K69KTUvd5TckI4C3VQrs3fnejPJ9pyLpg4Cg=="
+    },
+    "proof": {
+      "authority_reference": "grant-1",
+      "authorization_digest": "1915049f533273f1a1858be4f9dca2bd88d2501deb1a400d2a9e3f32764cbc2b",
+      "claim_digest": "279b0dda76a9da8ca534364486d9a5d230e8a2c2d36f94730216fab2e2d969c0",
+      "claim_id": "b08f06127f2b965fb0be706509d80722",
+      "claim_type": "EXECUTION",
+      "created_at": 1000000,
+      "evidence_references": [
+        "36659a88d34e0483694f03d83a18279d7284435941680127b774c9e6dfcabf31",
+        "b2631b206c63826cab343fbe36043948a72b5033c7382ba96a2e08c7f2e18013",
+        "e8274e56eba84c9bcf62925c5bbdb614687b148ae4dfb3b4a7f7426e0bd6b51a"
+      ],
+      "execution_receipt_digest": "01b2bb057dd29d26aa9a9491ed2faf9cd2d320f3833d864d4b4da4ec8c0967ae",
+      "expires_at": 1100000,
+      "governance_epoch": 1,
+      "policy_version": "policy-e22-mvp-1",
+      "proof_digest": "93ad58286143511aa04247c5e5efde750a6e2ac5707575ff59de49fa49ae73a8",
+      "proof_id": "proof-1",
+      "proof_method": "cain.govverify.proof.claim-evidence-binding/1",
+      "schema": "cain.govverify.proof.v1",
+      "sig": "bk8rYPRGPNdMM9PipuBZHSwv5Mh7O1GBaBqy8uSUew6zrZ0oaoOd59WwEr1eN5LlcBlFtB2UksBBajH4yZSsCA==",
+      "subject": "agent-1"
+    },
+    "receipt": {
+      "action_digest": "e3a541b61a0e1c90dcf5f1277fab7db85a634062c1062038008bce9adbf9afcf",
+      "agent": "agent-1",
+      "authz_digest": "1915049f533273f1a1858be4f9dca2bd88d2501deb1a400d2a9e3f32764cbc2b",
+      "authz_id": "authz-1",
+      "evidence_reference": "",
+      "executor_pub": "T7bzZ0URUct2ALDp3t3QjStWqkHm1UOCyFNw4oekxnM=",
+      "receipt_digest": "01b2bb057dd29d26aa9a9491ed2faf9cd2d320f3833d864d4b4da4ec8c0967ae",
+      "receipt_id": "rcpt-1",
+      "result": {
+        "applied": true,
+        "counter": 1,
+        "delta": 5,
+        "request_id": "req-1",
+        "tool": "controlled_test_action"
+      },
+      "returncode": 0,
+      "schema": "cain.govverify.execution_receipt.v1",
+      "sig": "Y8CG/9NEYGpxDvhVx2q6+qDzj3/lcHnJo/SWpCO1cdFQbRfyKtYRsQ80wmnqTr/dcFQWxXk8fI+XgplFaSWbBA==",
+      "timestamp": 1000000,
+      "tool": "controlled_test_action",
+      "tool_version": "1.0.0"
+    },
+    "request": {
+      "action": {
+        "capability": "TEST_ACTION",
+        "params": {
+          "delta": 5
+        },
+        "resource": "test.resource",
+        "tool": "controlled_test_action"
+      },
+      "action_digest": "e3a541b61a0e1c90dcf5f1277fab7db85a634062c1062038008bce9adbf9afcf",
+      "agent": "agent-1",
+      "governance_epoch": 1,
+      "nonce": "nonce-1",
+      "request_digest": "5963109eb047c6046a420132f8fcd04c4e921c2d77fcf2fa27a63e8e6a29a2aa",
+      "request_id": "req-1",
+      "schema": "cain.govverify.request.v1",
+      "sig": "+5ZngTUzWlhUYc6ZlrttwhQTBNNHnnZnlCDhOFUDBkSsoGDZ25FJcxcf8IlxAS7dShwH4oWXavfDHa25/kMYBQ=="
+    }
+  },
+  "policy": {
+    "allowed_tools": [
+      "controlled_test_action"
+    ],
+    "max_epoch": 10,
+    "policy_version": "policy-e22-mvp-1",
+    "required_capability": "TEST_ACTION"
+  },
+  "public": {
+    "agent_pub": "3DzTpFuYyzAE0nQehp5TFGT0URMpxbzpMKYVpwzgatQ=",
+    "boundary_pub": "vi02vmNqdGCBsRUr3Ix8UsyWULhgRI+qV6h/UzlThKo=",
+    "executor_pub": "T7bzZ0URUct2ALDp3t3QjStWqkHm1UOCyFNw4oekxnM=",
+    "governance_epoch": 1,
+    "governor_pub": "9GH0ykacT8ydUcYmpCduhonFlNuYA6BvFU2PyL7tR3I=",
+    "issuer_pub": "u2CXPDWNETLhECckxgJFPyYZ+y59C3wfN4EZuENOupY=",
+    "proof_issuer_pub": "kIFuMLs60e1L+a0JFCsMyFNDUhUbpYpjQE7FvTRUApI=",
+    "revocations": [],
+    "verifier_pubs": {
+      "verifier-a": "Zji0+libD2FxB+3qG5GBe9KfF31CLFRAL4XRg0EnPC0=",
+      "verifier-b": "FVeqpj9Xcl3Twc4X54xnJbRrkRCuyrOEG4XsiJD1wt0=",
+      "verifier-c": "bxK0/dm/JDFUagzcwq8/e8e/bu+mRx1zEoLBLYKFGsA="
+    }
+  },
+  "schema": "cain.govverify.verification_package.v1"
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "cain42.e17.consequence-examples.v1",
+  "domain": "CAIN42/E17-COLLECTIVE-CONSEQUENCE/v1",
+  "consequence": {
+    "body": {
+      "action": "move:box-7",
+      "levels": {
+        "DIRECT_EFFECT": [
+          "box-7"
+        ],
+        "SECOND_ORDER_EFFECT": [],
+        "COLLECTIVE_EFFECT": [
+          "dock"
+        ],
+        "SYSTEM_EFFECT": [],
+        "ENVIRONMENTAL_EFFECT": [],
+        "HUMAN_EFFECT": []
+      },
+      "affected_entities": [
+        "box-7",
+        "dock"
+      ],
+      "reversibility": 0.9,
+      "persistence": 0.0,
+      "uncertainty": 0.28,
+      "time_to_impact": 0.0,
+      "spatial_extent": 0.0,
+      "economic_exposure": 0.0,
+      "operational_exposure": 1.0,
+      "measurable": true,
+      "evidence_class": "DERIVED",
+      "worst_case": false,
+      "authority": "NONE"
+    },
+    "digest": "366331c0c8740fc4aa15da66bfef0d0714a2c7c29a754bf7c3439ffbeb805954"
+  },
+  "unmeasurable": {
+    "body": {
+      "action": "move:box-7",
+      "levels": {
+        "DIRECT_EFFECT": [],
+        "SECOND_ORDER_EFFECT": [],
+        "COLLECTIVE_EFFECT": [],
+        "SYSTEM_EFFECT": [],
+        "ENVIRONMENTAL_EFFECT": [],
+        "HUMAN_EFFECT": []
+      },
+      "affected_entities": [],
+      "reversibility": 1.0,
+      "persistence": 0.0,
+      "uncertainty": 0.0,
+      "time_to_impact": 0.0,
+      "spatial_extent": 0.0,
+      "economic_exposure": 0.0,
+      "operational_exposure": 0.0,
+      "measurable": false,
+      "evidence_class": "UNKNOWN",
+      "worst_case": true,
+      "authority": "NONE"
+    },
+    "digest": "4defcf0d14c4613a55633324db34996598e1554ff3a9f4da445bbbcbf724282d"
+  },
+  "blast": {
+    "body": {
+      "trigger": "FLEET_COMMAND",
+      "action": "halt-all",
+      "affected_agents": 1000,
+      "propagation_depth": 1,
+      "amplification_factor": 1000.0,
+      "uncertainty": 0.2,
+      "reversible": true,
+      "one_action_many_effects": true,
+      "requires_pre_authorization": true,
+      "evidence_class": "DERIVED",
+      "worst_case": true,
+      "authority": "NONE"
+    },
+    "digest": "4d54594686a38d267e647a1a4c277ca356f28292eb3efc9411d93d6e2c0b058a"
+  },
+  "single": {
+    "body": {
+      "trigger": "POLICY_MUTATION",
+      "action": "noop",
+      "affected_agents": 1,
+      "propagation_depth": 1,
+      "amplification_factor": 1.0,
+      "uncertainty": 0.2,
+      "reversible": true,
+      "one_action_many_effects": false,
+      "requires_pre_authorization": false,
+      "evidence_class": "DERIVED",
+      "worst_case": false,
+      "authority": "NONE"
+    },
+    "digest": "c98d94aeeaad208c6733043b60de796d19b625250314369ae6e3955a760e2a53"
+  },
+  "consequence_order": [
+    "DIRECT_EFFECT",
+    "SECOND_ORDER_EFFECT",
+    "COLLECTIVE_EFFECT",
+    "SYSTEM_EFFECT",
+    "ENVIRONMENTAL_EFFECT",
+    "HUMAN_EFFECT"
+  ],
+  "authority": "NONE"
+}

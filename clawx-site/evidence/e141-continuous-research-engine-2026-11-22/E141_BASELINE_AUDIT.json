@@ -1,0 +1,29 @@
+{
+ "branch": "evolution-79",
+ "e139_commit": "7967b5058 (verified present)",
+ "e140_claimed_commit": "f668ee96d \u2014 this is the E127 homepage refresh commit, not E140. At E141 start E140 was uncommitted (code, artifacts and report untracked). A concurrent E140 session committed it during E141 as b8e304adf.",
+ "e140_detail": "published E140 bundle verifier 41/41; artifacts copy incomplete (recorded)",
+ "e140_gate": "PASS",
+ "e140_verifier": {
+  "artifacts_dir": "FAIL \u2014 artifacts/unified_apex/e140 lacks E140_CANONICAL_REGISTRY.json (copy incomplete)",
+  "published_bundle_at_start": "39/39 PASS",
+  "published_bundle_later": "41/41 PASS (bundle updated by the E140 session)"
+ },
+ "findings": [
+  "E140 CLADDER-v1 91.87%: the solver's parsing rules were written with knowledge of the full public 10,560-item set and evaluated on that same set; there is no development/held-out split. 'Zero leakage' only means answers were not passed at run time. The homepage 'breakthrough vs GPT-4 SOTA' framing is not supported; E141 relabels it.",
+  "clawx.click sends Content-Security-Policy style-src 'self'; inline style attributes (used by the E140 hero) are not applied there. E141 uses an external stylesheet.",
+  "cainstudio.online / mcpgate.online return 404 for files in frontend subdirectories unless explicitly mounted; E141 publishes its snapshot as a top-level file.",
+  "A concurrent E140 session re-runs sync_e140_universal_fabric.py, which rewrites the Hugging Face Space index.html and re-inserts the E140 hero at the top of the homepages. Coordination note: EVOLUTION141_COORDINATION.md.",
+  "Disk at 96% (27 GB free) and host load ~7\u201310 on 8 cores at start; E141 runs paced, niced, memory-capped workers with a 4 GB store cap."
+ ],
+ "head_at_start": "f668ee96d55bc93163cff0c6b23d7f175b119c78 (E127 top evidence refresh)",
+ "historical_verifiers": {
+  "APEX": "29/29",
+  "E127": "89/89",
+  "E129": "60/60",
+  "E138": "34/34",
+  "E139": "32/32",
+  "E140": "41/41"
+ },
+ "recorded_at": "2026-11-22T00:5x\u201301:0xZ (before any E141 code was written)"
+}

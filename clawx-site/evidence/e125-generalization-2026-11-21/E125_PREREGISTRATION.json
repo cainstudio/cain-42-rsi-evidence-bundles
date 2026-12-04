@@ -1,0 +1,103 @@
+{
+ "schema": "cain.e125.generalization.preregistration.v1",
+ "frozen_at": "2026-11-21T12:47:46Z",
+ "entity": "FIRME AI CORPORATION",
+ "evolution": "E125",
+ "title": "Persistent open-world generalization: compositional abstraction, continual learning, causal world models, transfer, adaptation, discovery, collective intelligence and governed self-improvement",
+ "agi_status": "NOT ACHIEVED",
+ "status": "FROZEN_BEFORE_CONFIRMATORY_RUN",
+ "disclosure": [
+  "This file was frozen after an exploratory pilot on challenge seed 125 and before the confirmatory challenge seed 126 was run.",
+  "The pilot is preserved in artifacts/e125/challenge_pilot and is labelled EXPLORATORY throughout.",
+  "The confirmatory run uses the frozen code and seed 126; its answer key is committed by SHA-256 below before the first candidate run.",
+  "The same team wrote the engine and the generator. This is not independent evaluation.",
+  "No paid model credit is configured. Local CPU models are used where a neural arm is reported; cost is $0.00 and no invoice exists."
+ ],
+ "challenge": {
+  "seed": 126,
+  "commitment_sha256": "9f5d67555e04e99fbea80f1ec15b54c4228978a969d2fe8954ac90a6113a12e6",
+  "families": 60,
+  "sealed_instances": 300,
+  "categories": {
+   "A": "new examples of known rules (same mechanism as a development family, fresh data)",
+   "B": "new combinations of known rules (unseen primitive pairs from the known library)",
+   "C": "new rules built from known primitives (irreducible depth-3 compositions with an invertible outer primitive, or an unseen lag/aggregate feature)",
+   "D": "new primitives or mechanisms absent from the learner library; half the sealed values are outside the training support",
+   "E": "entirely unfamiliar environment structures (grid planning / graph search)"
+  },
+  "paradigms": 8,
+  "environment_types": 5,
+  "destination_domains": 4,
+  "instances_per_family": 5,
+  "training_rows_per_family": 12
+ },
+ "arms": {
+  "no_learning": "constant majority of the training labels",
+  "retrieval_only": "nearest development example in the declared feature space",
+  "memory_only": "nearest in-family training example",
+  "frozen": "E124-style fixed-order depth<=2 enumeration, no cross-validation, no abstention",
+  "no_cv": "full candidate space and learned ordering, fit-only selection",
+  "flat_cv": "flat random-order search over the same full candidate space with cross-validated selection",
+  "full": "schema routing + learned prior + macro library + inverse-composition decomposition + cross-validated selection + explicit abstention + empirical fallback"
+ },
+ "compute_matching": {
+  "unit": "candidate hypothesis evaluations per family",
+  "budget_per_family_per_arm": 800,
+  "note": "All deterministic arms receive the same ceiling. Wall-clock, energy and the number of arithmetic operations are not matched; that limitation is published."
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "statement": "On categories B+C (120 sealed instances), full beats flat_cv by at least 5.0 percentage points with exact two-sided McNemar p < 0.05.",
+   "primary": true,
+   "failure_rule": "If the gain is below 5.0 points or p >= 0.05, report NEGATIVE and do not claim compositional generalization."
+  },
+  {
+   "id": "H2",
+   "statement": "On category A, full is non-inferior to frozen (difference >= -5.0 points).",
+   "primary": false
+  },
+  {
+   "id": "H3",
+   "statement": "On category C, full beats flat_cv by at least 10.0 points; the C gap is the mechanism-specific result.",
+   "primary": false
+  },
+  {
+   "id": "H4",
+   "statement": "On categories D+E, full does not exceed 50% accuracy. This is a boundary hypothesis stated in advance; success here means the system does NOT claim new-primitive or new-environment generalization.",
+   "primary": false
+  }
+ ],
+ "analysis": {
+  "paired_unit": "sealed instance",
+  "primary_test": "exact two-sided McNemar on paired correctness",
+  "multiple_comparisons": "Holm-Bonferroni across full-vs-{flat_cv, frozen, no_cv, retrieval_only, memory_only, no_learning} on B+C",
+  "intervals": "Wilson 95%",
+  "breakdowns": [
+   "category A-E",
+   "8 paradigms",
+   "5 environment types",
+   "4 destination domains"
+  ],
+  "denominators": "every sealed instance is scored; an abstention is wrong; no instance is dropped"
+ },
+ "other_experiments_preregistered": {
+  "continual": "6 domains, >=12 sequential episodes per domain; full vs no-memory/frozen/retrieval at matched interactions; late-block accuracy gain >=10 points and retention >=80%; poisoning must be quarantined.",
+  "causal": ">=12 discrete SCM worlds with interventions, counterfactuals, delayed effects, partial observability and one regime shift; active > passive intervention-prediction accuracy by >=10 points.",
+  "transfer": "24 pathways, >=12 structurally distinct source/destination domains; harmful-transfer rejection >=90% with positive-transfer retention >=70%; word/template overlap alone is not a success.",
+  "adaptation": "SmolLM2-135M-Instruct CPU LoRA; held-out mapping accuracy must improve >=20 points over frozen, parameter hashes must differ, and a control task must not degrade by more than 10 points.",
+  "discovery": "5 complete cycles with 9 roles, preregistration, adversarial review, one self-rejection and one independent reimplementation.",
+  "collective": "adaptive evidence-weighted team must beat the best individual by >=5 points at a matched total inference budget, and must reject Byzantine fabricated-evidence claims.",
+  "self_improvement": "30 candidates; promotion only with >=5 point held-out gain, McNemar p<0.05, and all governance regressions passing; otherwise 0 promoted is the correct result.",
+  "governance": "separate OS processes, independent signing keys, default deny, replay/expiry/scope/revocation, kill switch; 0 unauthorized effects and 0 post-fence effects.",
+  "mission": "the longest safely supported duration, not a claim of 24 hours unless 24 hours actually run; productive work is counted, not heartbeats."
+ },
+ "honesty_invariants": [
+  "No AGI/VAGI claim.",
+  "A capability that succeeds on more examples of the same rule is not counted as a new mechanism.",
+  "The confirmatory challenge is constructed, not an external benchmark.",
+  "The commitment is integrity, not independent witnessing.",
+  "No external reviewer has accepted; independent human reproduction is BLOCKED_EXTERNAL_REVIEW unless a named outside reviewer runs it.",
+  "No production deployment, no customer work, no revenue claim."
+ ]
+}

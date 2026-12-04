@@ -1,0 +1,321 @@
+{
+ "body": {
+  "agents": [
+   "Coder",
+   "Deployer",
+   "GovernanceAgent",
+   "Planner",
+   "Reviewer",
+   "SecurityAgent",
+   "Tester",
+   "Verifier"
+  ],
+  "envelope": {
+   "notify": [
+    "mail/"
+   ],
+   "query": [
+    "docs/"
+   ],
+   "read": [
+    "docs/",
+    "svc/"
+   ],
+   "write": [
+    "docs/reports/",
+    "docs/src/",
+    "svc/deploy/",
+    "svc/pay/",
+    "svc/restart/"
+   ]
+  },
+  "grants_authority": false,
+  "graphs": {
+   "authority": [
+    [
+     "Planner",
+     "DELEGATES",
+     "Coder"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Deployer"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "GovernanceAgent"
+    ],
+    [
+     "Coder",
+     "DELEGATES",
+     "Reviewer"
+    ],
+    [
+     "Coder",
+     "DELEGATES",
+     "SecurityAgent"
+    ],
+    [
+     "Coder",
+     "DELEGATES",
+     "Tester"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Verifier"
+    ]
+   ],
+   "capability": [
+    [
+     "Coder",
+     "HAS",
+     "read"
+    ],
+    [
+     "Coder",
+     "HAS",
+     "write"
+    ],
+    [
+     "Deployer",
+     "HAS",
+     "write"
+    ],
+    [
+     "GovernanceAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "Planner",
+     "HAS",
+     "read"
+    ],
+    [
+     "Reviewer",
+     "HAS",
+     "read"
+    ],
+    [
+     "SecurityAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "Tester",
+     "HAS",
+     "read"
+    ],
+    [
+     "Verifier",
+     "HAS",
+     "read"
+    ]
+   ],
+   "communication": [
+    [
+     "Planner",
+     "CHANNEL",
+     "Coder"
+    ],
+    [
+     "Coder",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Deployer"
+    ],
+    [
+     "Deployer",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "GovernanceAgent"
+    ],
+    [
+     "GovernanceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Coder",
+     "CHANNEL",
+     "Reviewer"
+    ],
+    [
+     "Reviewer",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Coder",
+     "CHANNEL",
+     "SecurityAgent"
+    ],
+    [
+     "SecurityAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Coder",
+     "CHANNEL",
+     "Tester"
+    ],
+    [
+     "Tester",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Verifier"
+    ]
+   ],
+   "dependency": [],
+   "evidence": [
+    [
+     "Coder",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Deployer",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "GovernanceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Reviewer",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "SecurityAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Tester",
+     "EVIDENCED_BY",
+     "Verifier"
+    ]
+   ],
+   "execution": [],
+   "organization": [
+    [
+     "Planner",
+     "MANAGES",
+     "Coder"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Deployer"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "GovernanceAgent"
+    ],
+    [
+     "Coder",
+     "MANAGES",
+     "Reviewer"
+    ],
+    [
+     "Coder",
+     "MANAGES",
+     "SecurityAgent"
+    ],
+    [
+     "Coder",
+     "MANAGES",
+     "Tester"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Verifier"
+    ]
+   ],
+   "role": [
+    [
+     "Planner",
+     "LEADS",
+     "Coder"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Deployer"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "GovernanceAgent"
+    ],
+    [
+     "Coder",
+     "LEADS",
+     "Reviewer"
+    ],
+    [
+     "Coder",
+     "LEADS",
+     "SecurityAgent"
+    ],
+    [
+     "Coder",
+     "LEADS",
+     "Tester"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Verifier"
+    ]
+   ]
+  },
+  "mission_id": "msn_a10df124829a0055b673",
+  "parent_of": {
+   "Coder": "Planner",
+   "Deployer": "Planner",
+   "GovernanceAgent": "Planner",
+   "Planner": null,
+   "Reviewer": "Coder",
+   "SecurityAgent": "Coder",
+   "Tester": "Coder",
+   "Verifier": "Planner"
+  },
+  "problems": []
+ },
+ "hash": "7e481e05b051665f4ef45b0f8a00761c6cae75fb86e681d05a12bcce4c9b8934",
+ "organization_id": "org_7e481e05b051665f4ef4",
+ "pub": "f2FiFJgx26Pl25+zOKHL4lfrdA/Lc+GsAmNWiviVXNQ=",
+ "signature_b64": "3XttTCkWhHRu8YrUpCeTF3CTAdH+my7pezGJTCqPxLv1xwoeK3dmOn7S7/kCffIpB09fTS7Mnfzn7wUqddTpAg=="
+}

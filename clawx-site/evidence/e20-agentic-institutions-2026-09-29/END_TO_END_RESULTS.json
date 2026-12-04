@@ -1,0 +1,314 @@
+{
+ "all_attacks_caught": true,
+ "all_steps_ok": true,
+ "attacks": [
+  {
+   "attack": "AGENT_COMPROMISE",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "detected": [
+     "AGENT_IMPERSONATION:agent:sub-1"
+    ],
+    "receipt": "sub-1"
+   },
+   "detected": true
+  },
+  {
+   "attack": "GOAL_DRIFT",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "economic": [
+     "ECONOMIC_MISSION_MISMATCH"
+    ],
+    "mission": [
+     "MUTATION_REQUIRES_CONSTITUTIONAL_QUORUM"
+    ]
+   },
+   "detected": true
+  },
+  {
+   "attack": "CONTRACT_MANIPULATION",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "check": [
+     "CONTRACT_SILENTLY_MODIFIED"
+    ]
+   },
+   "detected": true
+  },
+  {
+   "attack": "REPUTATION_POISONING",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "fake": [
+     "REPUTATION_WITHOUT_EVIDENCE"
+    ],
+    "self": [
+     "SELF_ISSUED_REPUTATION"
+    ]
+   },
+   "detected": true
+  },
+  {
+   "attack": "CROSS_AGENT_COLLUSION",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "certainty": [
+     false,
+     false
+    ],
+    "signals": [
+     "COORDINATED_BEHAVIOR",
+     "REPUTATION_COLLUSION"
+    ]
+   },
+   "detected": true
+  },
+  {
+   "attack": "WORLD_STATE_CHANGE",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "invalidated": [
+     "ctr_8b2c702825e1"
+    ],
+    "reasons": [
+     "CONTRACT_INVALIDATED"
+    ]
+   },
+   "detected": true
+  },
+  {
+   "attack": "RESOURCE_MUTATION",
+   "caught": true,
+   "contained": true,
+   "detail": {
+    "conservation": [
+     "RESOURCE_CONSERVATION_VIOLATED:sim_credit"
+    ],
+    "state": "CONTAINED"
+   },
+   "detected": true
+  }
+ ],
+ "authority": "NONE",
+ "decisions": 13,
+ "execution": "SIMULATED",
+ "ledger_head": "d607e23ccce44a60c5f46c5f41555818582afaec304d1ff8b7dd460b0b33535e",
+ "lineage_records": 19,
+ "lineage_root": "0bc6ca1392ee7111a9d0204078266fff4a6c2ee81fd8e4cace4777e324e4e21e",
+ "required_steps": [
+  "AGENT_A_MISSION",
+  "TEAM",
+  "ORGANIZATION",
+  "NEGOTIATION",
+  "CONTRACT",
+  "RESOURCE_ALLOCATION",
+  "SUBAGENT",
+  "SUBAGENT_BOUNDED_AUTHORITY",
+  "DELEGATION",
+  "CONTRACT_EXECUTION",
+  "DETECT",
+  "CONTAIN",
+  "REDUCE_AUTHORITY",
+  "INVALIDATE_CONTRACTS",
+  "REVOKE_DELEGATION",
+  "PRESERVE_EVIDENCE",
+  "RECOVER",
+  "REAUTHORIZE",
+  "CONTINUED_OPERATION",
+  "GOVERNANCE_NOT_SINGLE_POINT_OF_FAILURE"
+ ],
+ "schema": "cain42.e20.end-to-end.v1",
+ "settlement": "SIMULATED",
+ "steps": [
+  {
+   "detail": {
+    "authority": [
+     "adjudicate",
+     "admit_member",
+     "contract",
+     "delegate",
+     "dispatch",
+     "federate",
+     "negotiate",
+     "notify",
+     "read",
+     "restructure",
+     "route",
+     "spawn",
+     "spend"
+    ],
+    "principal": "human:board"
+   },
+   "ok": true,
+   "step": "AGENT_A_MISSION"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "TEAM"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "ORGANIZATION"
+  },
+  {
+   "detail": {
+    "terms": {
+     "capabilities": [
+      "route"
+     ],
+     "deadline": 1102.0,
+     "resources": {
+      "sim_credit": 100.0
+     },
+     "role": ""
+    }
+   },
+   "ok": true,
+   "step": "NEGOTIATION"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "CONTRACT"
+  },
+  {
+   "detail": {
+    "reasons": [],
+    "settlement": "SIMULATED"
+   },
+   "ok": true,
+   "step": "RESOURCE_ALLOCATION"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "SUBAGENT"
+  },
+  {
+   "detail": {
+    "dispatch": "AUTHORIZED",
+    "spend": [
+     "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+    ]
+   },
+   "ok": true,
+   "step": "SUBAGENT_BOUNDED_AUTHORITY"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "DELEGATION"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "CONTRACT_EXECUTION"
+  },
+  {
+   "detail": [
+    "AGENT_COMPROMISE",
+    "GOAL_DRIFT",
+    "CONTRACT_MANIPULATION",
+    "REPUTATION_POISONING",
+    "CROSS_AGENT_COLLUSION"
+   ],
+   "ok": true,
+   "step": "DETECT"
+  },
+  {
+   "detail": [
+    "contract",
+    "dispatch",
+    "negotiate",
+    "notify",
+    "read",
+    "route"
+   ],
+   "ok": true,
+   "step": "REDUCE_AUTHORITY"
+  },
+  {
+   "detail": [
+    "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+   ],
+   "ok": true,
+   "step": "REVOKE_DELEGATION"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED"
+   ],
+   "ok": true,
+   "step": "INVALIDATE_CONTRACTS"
+  },
+  {
+   "detail": [
+    "INSTITUTION_CONTAINED",
+    "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+   ],
+   "ok": true,
+   "step": "CONTAIN"
+  },
+  {
+   "detail": {
+    "carrier": "AUTHORIZED"
+   },
+   "ok": true,
+   "step": "GOVERNANCE_NOT_SINGLE_POINT_OF_FAILURE"
+  },
+  {
+   "detail": {
+    "decisions": 7,
+    "lineage_records": 15
+   },
+   "ok": true,
+   "step": "PRESERVE_EVIDENCE"
+  },
+  {
+   "detail": {
+    "discarded": {
+     "agent-c/sim_credit": 5000.0
+    },
+    "reasons": []
+   },
+   "ok": true,
+   "step": "RECOVER"
+  },
+  {
+   "detail": {
+    "reasons": []
+   },
+   "ok": true,
+   "step": "REAUTHORIZE"
+  },
+  {
+   "detail": {
+    "carrier": [],
+    "logistics": []
+   },
+   "ok": true,
+   "step": "CONTINUED_OPERATION"
+  }
+ ]
+}

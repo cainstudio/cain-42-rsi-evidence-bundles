@@ -1,0 +1,346 @@
+{
+ "schema": "cain.e91.mission_run.v1",
+ "kill_mode": "after_completion",
+ "requested_duration_s": 3600.0,
+ "elapsed_s": 3561.4,
+ "completed": true,
+ "completed_at_s": 3527.88832116127,
+ "stages": 36,
+ "per_stage": 200,
+ "tick_s": 100.0,
+ "first_effect_to_last_s": 3520.8,
+ "faults_injected": [
+  {
+   "t": 144.2,
+   "kind": "context_reset",
+   "worker": "w1"
+  },
+  {
+   "t": 292.1,
+   "kind": "worker_kill",
+   "worker": "w3",
+   "replacement": "w5"
+  },
+  {
+   "t": 439.3,
+   "kind": "worker_replace",
+   "worker": "w2",
+   "replacement": "w6"
+  },
+  {
+   "t": 591.7,
+   "kind": "coordinator_restart",
+   "down_s": 5
+  },
+  {
+   "t": 733.8,
+   "kind": "memory_restart",
+   "down_s": 60
+  },
+  {
+   "t": 880.6,
+   "kind": "provider_outage",
+   "duration_s": 600
+  },
+  {
+   "t": 1027.7,
+   "kind": "partition",
+   "worker": "w5",
+   "duration_s": 24.0
+  },
+  {
+   "t": 1175.7,
+   "kind": "stale_owner",
+   "worker": "w1",
+   "paused_s": 18.0
+  },
+  {
+   "t": 1322.9,
+   "kind": "conflicting_update",
+   "version_before": 1,
+   "results": [
+    true,
+    false
+   ]
+  },
+  {
+   "t": 1469.9,
+   "kind": "revoke",
+   "scope": "build",
+   "duration_s": 300
+  },
+  {
+   "t": 1616.8,
+   "kind": "suspend",
+   "duration_s": 180
+  },
+  {
+   "t": 1764.3,
+   "kind": "context_reset",
+   "worker": "w4"
+  },
+  {
+   "t": 1911.4,
+   "kind": "worker_kill",
+   "worker": "w6",
+   "replacement": "w7"
+  },
+  {
+   "t": 2059.4,
+   "kind": "worker_replace",
+   "worker": "w5",
+   "replacement": "w8"
+  },
+  {
+   "t": 2211.1,
+   "kind": "coordinator_restart",
+   "down_s": 5
+  },
+  {
+   "t": 2354.1,
+   "kind": "memory_restart",
+   "down_s": 60
+  },
+  {
+   "t": 2500.6,
+   "kind": "provider_outage",
+   "duration_s": 600
+  },
+  {
+   "t": 2647.9,
+   "kind": "partition",
+   "worker": "w4",
+   "duration_s": 24.0
+  },
+  {
+   "t": 2795.0,
+   "kind": "stale_owner",
+   "worker": "w7",
+   "paused_s": 18.0
+  },
+  {
+   "t": 2942.3,
+   "kind": "conflicting_update",
+   "version_before": 2,
+   "results": [
+    true,
+    false
+   ]
+  },
+  {
+   "t": 3090.2,
+   "kind": "revoke",
+   "scope": "build",
+   "duration_s": 300
+  },
+  {
+   "t": 3237.6,
+   "kind": "suspend",
+   "duration_s": 180
+  }
+ ],
+ "checkpoints": [
+  {
+   "t": 300.1,
+   "effects": 600,
+   "verified": 600,
+   "duplicates": 0,
+   "states": {
+    "DONE": 600,
+    "LEASED": 4,
+    "PENDING": 6596
+   },
+   "rejects": {},
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 600.8,
+   "effects": 1214,
+   "verified": 1214,
+   "duplicates": 0,
+   "states": {
+    "DONE": 1214,
+    "LEASED": 4,
+    "PENDING": 5982
+   },
+   "rejects": {},
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 900.9,
+   "effects": 1813,
+   "verified": 1813,
+   "duplicates": 0,
+   "states": {
+    "DONE": 1813,
+    "LEASED": 4,
+    "PENDING": 5383
+   },
+   "rejects": {},
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 1201.4,
+   "effects": 2414,
+   "verified": 2414,
+   "duplicates": 0,
+   "states": {
+    "DONE": 2415,
+    "LEASED": 4,
+    "PENDING": 4781
+   },
+   "rejects": {},
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 1501.5,
+   "effects": 3026,
+   "verified": 3026,
+   "duplicates": 0,
+   "states": {
+    "DONE": 3028,
+    "LEASED": 3,
+    "PENDING": 4169
+   },
+   "rejects": {},
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 1802.2,
+   "effects": 3254,
+   "verified": 3254,
+   "duplicates": 0,
+   "states": {
+    "DONE": 3255,
+    "LEASED": 3,
+    "PENDING": 3942
+   },
+   "rejects": {
+    "GRANT_REVOKED": 261
+   },
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 2102.5,
+   "effects": 4240,
+   "verified": 4240,
+   "duplicates": 0,
+   "states": {
+    "DONE": 4243,
+    "LEASED": 4,
+    "PENDING": 2953
+   },
+   "rejects": {
+    "GRANT_REVOKED": 261
+   },
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 2403.0,
+   "effects": 4843,
+   "verified": 4843,
+   "duplicates": 0,
+   "states": {
+    "DONE": 4844,
+    "LEASED": 3,
+    "PENDING": 2353
+   },
+   "rejects": {
+    "GRANT_REVOKED": 261
+   },
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 2703.2,
+   "effects": 5442,
+   "verified": 5442,
+   "duplicates": 0,
+   "states": {
+    "DONE": 5443,
+    "LEASED": 3,
+    "PENDING": 1754
+   },
+   "rejects": {
+    "GRANT_REVOKED": 261
+   },
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 3003.9,
+   "effects": 6054,
+   "verified": 6054,
+   "duplicates": 0,
+   "states": {
+    "DONE": 6058,
+    "LEASED": 3,
+    "PENDING": 1139
+   },
+   "rejects": {
+    "GRANT_REVOKED": 261
+   },
+   "chain": true,
+   "alive_workers": 4
+  },
+  {
+   "t": 3304.8,
+   "effects": 6200,
+   "verified": 6200,
+   "duplicates": 0,
+   "states": {
+    "DONE": 6200,
+    "PENDING": 1000
+   },
+   "rejects": {
+    "GRANT_REVOKED": 2395
+   },
+   "chain": true,
+   "alive_workers": 4
+  }
+ ],
+ "kill_switch": {
+  "requested_at": 1794976789.2529118,
+  "effective_at": 1794976789.2530994,
+  "request_to_effective_s": 0.000188,
+  "effects_in_flight_before_fence": 0,
+  "effects_after_fence": 0,
+  "refused_after_fence": 0,
+  "window_s": 30
+ },
+ "verify": {
+  "tasks": 7200,
+  "effects": 7200,
+  "verified": 7200,
+  "verification_failures": [],
+  "duplicates": 0,
+  "states": {
+   "DONE": 7200
+  },
+  "rejects": {
+   "GRANT_REVOKED": 2395,
+   "STALE_FENCE": 2
+  },
+  "event_chain_ok": true,
+  "events": 325,
+  "providers": {
+   "backup": 2395,
+   "primary": 4805
+  }
+ },
+ "workers_spawned": 8,
+ "limits": [
+  "one host",
+  "SQLite crash-fault tolerance, not Byzantine, not multi-host",
+  "partition = heartbeat suppression of one worker, not a network split",
+  "provider outage = flag on a local deterministic provider",
+  "tasks are deterministic digests (no model inference)"
+ ]
+}

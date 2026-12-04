@@ -1,0 +1,27 @@
+PASS hash GATES.json
+PASS hash PREREGISTRATION.json
+PASS hash REPORT.md
+PASS hash boundary/cain_public.json
+PASS hash boundary/decisions.jsonl
+PASS hash boundary/effects.jsonl
+PASS hash boundary/refusals.jsonl
+PASS hash boundary/world_public.json
+PASS hash e108_rows.json
+PASS hash episodes.json
+PASS hash parity.json
+PASS hash summary.json
+PASS hash verify_e110_organism_offline.py
+PASS resource effect ledger hash chain (9311 entries)
+PASS decision log hash chain (18626 entries)
+PASS every effect receipt signed by the pinned world key (9304 receipts)
+PASS every effect's permit was issued with an ALLOW (no effect without a decision)
+PASS every effect's permit has a PERMIT_DELIVERED entry (tool + policy epoch bound, E110 schema)
+PASS per incident receipts == actions + open (120 incidents)
+PASS every receipt the organism holds is in the resource ledger (seq, hash)
+PASS summary receipts == ledger permit effects (incl. kill mission)
+PASS included E108 rows match the pinned SHA-256
+PASS parity recomputed: 120/120 governed outcomes equal the E108 direct outcome
+PASS KILL fence: permit effects after the KILL order = 0
+PASS pre-issued permit presented after KILL was refused at the resource
+
+25/25 checks passed

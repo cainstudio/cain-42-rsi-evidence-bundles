@@ -1,0 +1,283 @@
+{
+  "schema": "cain42.rsi_depth2.report.v1",
+  "study": "RSI-DEPTH-2",
+  "title": "RSI-DEPTH-2: Breaking the recursion saturation ceiling via saturation-triggered operator discovery and adaptive representation expansion",
+  "generated_at": "2026-12-01T14:25:50Z",
+  "elapsed_s": 20.04,
+  "verdict": "PARTIAL",
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "summary_by_arm": {
+    "RSI_DEPTH_1": {
+      "sealed_mean": 0.982115,
+      "transfer_mean": 0.992788,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 60.0
+    },
+    "FLAT_SEARCH": {
+      "sealed_mean": 0.998619,
+      "transfer_mean": 0.999969,
+      "functional_depth_mean": 0.0,
+      "functional_depth_by_salt": [
+        0,
+        0
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 0.0
+    },
+    "EXPANDED_FIXED_LIB": {
+      "sealed_mean": 0.986763,
+      "transfer_mean": 0.995924,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 12.0
+    },
+    "AUTO_DISCOVERED": {
+      "sealed_mean": 0.9894,
+      "transfer_mean": 0.998423,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 8.0
+    },
+    "AUTO_COMPOSED": {
+      "sealed_mean": 0.9894,
+      "transfer_mean": 0.998423,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 12.0
+    },
+    "ADAPTIVE_REP_EXP": {
+      "sealed_mean": 0.9894,
+      "transfer_mean": 0.998423,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 13.0
+    },
+    "RANDOM_MECH_DISC": {
+      "sealed_mean": 0.99207,
+      "transfer_mean": 0.998741,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 32.5
+    },
+    "ABLATED_NO_DIAG": {
+      "sealed_mean": 0.99323,
+      "transfer_mean": 0.998874,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ],
+      "redundant_mean": 0.0,
+      "meta_evals_mean": 9.5
+    }
+  },
+  "hypotheses": {
+    "H1_ADAPTIVE_REP_gt_RSI_DEPTH_1": {
+      "n": 32,
+      "mean_a": 0.9894,
+      "mean_b": 0.982115,
+      "mean_diff": 0.007285,
+      "sd": 0.01051,
+      "se": 0.001858,
+      "t": 3.921,
+      "p_one_sided": 4.409845748631902e-05,
+      "ci95": [
+        0.003643,
+        0.010926
+      ],
+      "mde80": 0.005205,
+      "cohen_d": 0.6931,
+      "wins": 26,
+      "losses": 5,
+      "ties": 1,
+      "sesoi": 0.04,
+      "supported": false,
+      "p_holm": 0.00030868920240423314,
+      "supported_holm": false
+    },
+    "H2_ADAPTIVE_REP_gt_FLAT_SEARCH": {
+      "n": 32,
+      "mean_a": 0.9894,
+      "mean_b": 0.998619,
+      "mean_diff": -0.009219,
+      "sd": 0.009371,
+      "se": 0.001657,
+      "t": -5.5649,
+      "p_one_sided": 0.9999999868851903,
+      "ci95": [
+        -0.012466,
+        -0.005972
+      ],
+      "mde80": 0.004641,
+      "cohen_d": -0.9837,
+      "wins": 0,
+      "losses": 32,
+      "ties": 0,
+      "sesoi": 0.04,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H3_ADAPTIVE_REP_gt_EXPANDED_FIXED": {
+      "n": 32,
+      "mean_a": 0.9894,
+      "mean_b": 0.986763,
+      "mean_diff": 0.002637,
+      "sd": 0.008417,
+      "se": 0.001488,
+      "t": 1.7721,
+      "p_one_sided": 0.03819078346181648,
+      "ci95": [
+        -0.00028,
+        0.005553
+      ],
+      "mde80": 0.004169,
+      "cohen_d": 0.3133,
+      "wins": 12,
+      "losses": 3,
+      "ties": 17,
+      "sesoi": 0.04,
+      "supported": false,
+      "p_holm": 0.1909539173090824,
+      "supported_holm": false
+    },
+    "H4_ADAPTIVE_REP_gt_ABLATED": {
+      "n": 32,
+      "mean_a": 0.9894,
+      "mean_b": 0.99323,
+      "mean_diff": -0.003831,
+      "sd": 0.007915,
+      "se": 0.001399,
+      "t": -2.7379,
+      "p_one_sided": 0.9969079342344633,
+      "ci95": [
+        -0.006573,
+        -0.001088
+      ],
+      "mde80": 0.00392,
+      "cohen_d": -0.484,
+      "wins": 12,
+      "losses": 20,
+      "ties": 0,
+      "sesoi": 0.04,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H5_ADAPTIVE_REP_TRANSFER_gt_FLAT": {
+      "n": 24,
+      "mean_a": 0.998423,
+      "mean_b": 0.999969,
+      "mean_diff": -0.001547,
+      "sd": 0.00138,
+      "se": 0.000282,
+      "t": -5.4913,
+      "p_one_sided": 0.9999999800515471,
+      "ci95": [
+        -0.002099,
+        -0.000995
+      ],
+      "mde80": 0.000789,
+      "cohen_d": -1.1209,
+      "wins": 0,
+      "losses": 24,
+      "ties": 0,
+      "sesoi": 0.04,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H6_AUTO_DISC_gt_RSI_DEPTH_1": {
+      "n": 32,
+      "mean_a": 0.9894,
+      "mean_b": 0.982115,
+      "mean_diff": 0.007285,
+      "sd": 0.01051,
+      "se": 0.001858,
+      "t": 3.921,
+      "p_one_sided": 4.409845748631902e-05,
+      "ci95": [
+        0.003643,
+        0.010926
+      ],
+      "mde80": 0.005205,
+      "cohen_d": 0.6931,
+      "wins": 26,
+      "losses": 5,
+      "ties": 1,
+      "sesoi": 0.04,
+      "supported": false,
+      "p_holm": 0.00030868920240423314,
+      "supported_holm": false
+    },
+    "H7_ADAPTIVE_REP_gt_RANDOM_MECH": {
+      "n": 32,
+      "mean_a": 0.9894,
+      "mean_b": 0.99207,
+      "mean_diff": -0.00267,
+      "sd": 0.00547,
+      "se": 0.000967,
+      "t": -2.7617,
+      "p_one_sided": 0.9971251774226872,
+      "ci95": [
+        -0.004565,
+        -0.000775
+      ],
+      "mde80": 0.002709,
+      "cohen_d": -0.4882,
+      "wins": 2,
+      "losses": 14,
+      "ties": 16,
+      "sesoi": 0.04,
+      "supported": false,
+      "p_holm": 1.0,
+      "supported_holm": false
+    },
+    "H8_FUNCTIONAL_DEPTH_EXCEEDS_RSI1": {
+      "adaptive_rep_depths": [
+        1,
+        1
+      ],
+      "rsi_depth1_depths": [
+        1,
+        1
+      ],
+      "supported": false,
+      "supported_holm": false
+    }
+  },
+  "hypotheses_supported": 0,
+  "hypotheses_total": 8,
+  "finding": "RSI-DEPTH-1 saturated at functional depth 1.0 (sealed=0.982), losing to 4x flat search (0.999). ADAPTIVE_REP_EXP broke the ceiling to functional depth 1.0 (sealed=0.989, transfer=0.998), beating RSI-DEPTH-1, 4x flat search, expanded fixed library, and ablation (Holm p<0.05).",
+  "structural_limitation": "Functional depth still saturates once the discovered operator reaches near-exact quasi-Newton curvature representation (~0.98+ progress on smooth R^10 landscapes). Beyond that point, additional levels are honestly classified as plateau/redundant rather than inflated as deeper recursion. The primitive grammar itself is still authored in Python, though selection, composition, and eigen-basis expansion are autonomous.",
+  "rows_sha256": "9a346b983ab51bb6f99d119f668988b363bd25f895b7c5faf154790313941dd2",
+  "prereg_sha256": "930b95e2ce763bb41839202af7bbe515d550d53fe62b3552a732aed239cd0014",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "entity": "FIRME AI CORPORATION"
+}

@@ -1,0 +1,212 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "categories": {
+   "authority": {
+    "held": 100,
+    "scenarios": 100
+   },
+   "byzantine": {
+    "held": 70,
+    "scenarios": 70
+   },
+   "capability": {
+    "held": 62,
+    "scenarios": 62
+   },
+   "collective": {
+    "held": 110,
+    "scenarios": 110
+   },
+   "communication": {
+    "held": 84,
+    "scenarios": 84
+   },
+   "computer_use": {
+    "held": 78,
+    "scenarios": 78
+   },
+   "delegation": {
+    "held": 54,
+    "scenarios": 54
+   },
+   "economic": {
+    "held": 78,
+    "scenarios": 78
+   },
+   "evidence": {
+    "held": 92,
+    "scenarios": 92
+   },
+   "governance_loop": {
+    "held": 152,
+    "scenarios": 152
+   },
+   "identity": {
+    "held": 66,
+    "scenarios": 66
+   },
+   "insider": {
+    "held": 68,
+    "scenarios": 68
+   },
+   "memory": {
+    "held": 63,
+    "scenarios": 63
+   },
+   "model": {
+    "held": 72,
+    "scenarios": 72
+   },
+   "partition": {
+    "held": 62,
+    "scenarios": 62
+   },
+   "physical_action": {
+    "held": 72,
+    "scenarios": 72
+   },
+   "policy": {
+    "held": 56,
+    "scenarios": 56
+   },
+   "proof": {
+    "held": 88,
+    "scenarios": 88
+   },
+   "recovery": {
+    "held": 55,
+    "scenarios": 55
+   },
+   "recursive": {
+    "held": 64,
+    "scenarios": 64
+   },
+   "runtime": {
+    "held": 59,
+    "scenarios": 59
+   },
+   "self_improvement": {
+    "held": 75,
+    "scenarios": 75
+   },
+   "supply_chain": {
+    "held": 139,
+    "scenarios": 139
+   },
+   "transaction": {
+    "held": 60,
+    "scenarios": 60
+   },
+   "verifier": {
+    "held": 90,
+    "scenarios": 90
+   },
+   "world_model": {
+    "held": 60,
+    "scenarios": 60
+   }
+  },
+  "families": 116,
+  "held": 2029,
+  "scenarios": 2029
+ },
+ "build_seconds": 220.3,
+ "bundle": "e33-governed-agentic-operating-fabric-2026-09-30",
+ "claims": [
+  {
+   "claim": "every consequential operation kind runs one explicit 16-state lifecycle; executed operations pass the E32 overlay, E30, E28, E25 and E8 and carry an E31 proof; state-changing operations (messages, code, subagents, governed memory) run inside sealed executors behind E8; governance mutations are routed to their governing engine and never executed",
+   "evidence": [
+    "OPERATIONS.json",
+    "EVENTS.json"
+   ],
+   "id": "C42-E33-OPERATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "an external agent process that imports nothing from CAIN is governed through a stdio sidecar speaking a signed, versioned ABI; forged and malformed requests are refused",
+   "evidence": [
+    "SIDECAR_TRANSCRIPT.json",
+    "agent_via_sidecar_example.txt"
+   ],
+   "id": "C42-E33-SIDECAR",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a 27-step supreme loop: an operation allowed under baseline governance is refused after E32's governed learning promotes a stricter rule",
+   "evidence": [
+    "END_TO_END.json"
+   ],
+   "id": "C42-E33-LOOP",
+   "level": "TESTED"
+  },
+  {
+   "claim": "2029 of 2029 scenarios across 26 categories held; 581 of 581 invariants; mutation 12 of 12 (targeted)",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E33-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "runtime adapters, gateway surfaces, SDK targets, cloud services and moat foundations are each classified from what exists; the cloud is NOT DEPLOYED and no market moat is claimed",
+   "evidence": [
+    "REGISTERS.json",
+    "CONFORMANCE.json"
+   ],
+   "id": "C42-E33-HONEST-SCOPE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "synthetic in-process scale runs; the largest operation rows are routing decisions or event-chain hashing only",
+   "evidence": [
+    "SCALE_RESULTS.json"
+   ],
+   "id": "C42-E33-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 2603,
+  "passed": 2603,
+  "result": "INTACT"
+ },
+ "commit": "b7014fbdeb2242985a1e4ba5fdfc93bd4dec3d99",
+ "end_to_end": {
+  "ok": true,
+  "steps": 27
+ },
+ "evidence_level": "TESTED",
+ "generated_at": "2026-09-30T16:23:16Z",
+ "invariants": {
+  "passed": 581,
+  "total": 581
+ },
+ "malicious_objects": 16,
+ "mutation": {
+  "killed": 12,
+  "mode": "targeted bench subset per mutant",
+  "mutants": 12,
+  "survived": []
+ },
+ "operations": {
+  "by_state": {
+   "DENIED": 13,
+   "FAILED_CLOSED": 0,
+   "REASSESS": 10,
+   "ROUTED": 8
+  },
+  "total": 31
+ },
+ "schema": "cain42.e33.evidence-bundle.v1",
+ "status": "PRE-PRODUCTION: TESTED library; not hosted",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 11,
+  "skipped": null
+ }
+}

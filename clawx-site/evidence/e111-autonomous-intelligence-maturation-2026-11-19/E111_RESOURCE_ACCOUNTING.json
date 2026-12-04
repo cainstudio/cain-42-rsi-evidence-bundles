@@ -1,0 +1,57 @@
+{
+ "endurance": {
+  "chain_ok": true,
+  "deadline": 1795133326.4647756,
+  "duplicates": 0,
+  "elapsed_s": 4824.156,
+  "journal_seq": 42052,
+  "label": "SIX_HOUR_RESUME",
+  "peak_rss_mb": 127.7,
+  "permits_used": 0,
+  "span_s": 21923.475,
+  "started_at": 1795128502.4647756,
+  "state": "DONE",
+  "tasks": 9254
+ },
+ "interruption": {
+  "duplicate_task_ids": 0,
+  "events_after_restart": 342,
+  "events_before_kill": 25,
+  "events_during_outage": 317,
+  "journal_chain_ok": true,
+  "limit": "Short-run interruption on the same runner, not a kill inside the live six-hour mission. The six-hour run is continuous; coordinator restart is covered separately in the independence artifact.",
+  "memory_file_persisted": true,
+  "method": "SIGKILL mid-run, restart the same runner on the same run directory",
+  "recovery_seconds": 1.001,
+  "resumed_from_seq": 26,
+  "schema": "cain.e111.endurance_interruption.v1",
+  "status": "PASS"
+ },
+ "limits": "single host; journal tasks are deterministic missions; CPU sampling every 30 s",
+ "sampled": {
+  "cpu_seconds_between_first_and_last_sample": 17.23,
+  "peak_rss_kb": 37992,
+  "samples": 236,
+  "threads_max": 1
+ },
+ "schema": "cain.e111.resource.v1",
+ "task_stats": {
+  "failed": 6007,
+  "failed_by_mission": {
+   "M4_science": 6007
+  },
+  "false_accepts": 0,
+  "mean_attempts": 1.143,
+  "solved": 36045,
+  "tasks": 42052,
+  "verticals": {
+   "business": 6007,
+   "data": 6007,
+   "mathematics": 6008,
+   "science": 12014,
+   "security": 6008,
+   "software": 6008
+  }
+ },
+ "throughput_tasks_per_s": 1.9181
+}

@@ -1,0 +1,857 @@
+[
+  {
+    "i": 0,
+    "kind": "genesis",
+    "now_ms": 0,
+    "payload": {
+      "assurance_issuers": {
+        "assurer-1": "3gRDE1xLMC4gGb7i9EhBiFmjTeHuuCvSX+PIeYY+5gc="
+      },
+      "authority": {
+        "capabilities": [
+          "inventory.read",
+          "inventory.write"
+        ],
+        "resource_budget": 40,
+        "risk_ceiling": "HIGH"
+      },
+      "boundary": {
+        "assurance_boundary": [],
+        "authority_boundary": [
+          "inventory.read",
+          "inventory.write"
+        ],
+        "data_boundary": [
+          "inventory"
+        ],
+        "domain_id": "B",
+        "execution_boundary": [
+          "read"
+        ],
+        "identity_boundary": [
+          "id-A"
+        ],
+        "jurisdiction_boundary": [
+          "EU"
+        ],
+        "policy_boundary": [],
+        "resource_boundary": [],
+        "trust_boundary": []
+      },
+      "domain_id": "B",
+      "governance_pub": "tnWSfEsgy6aLzqqHNADTu8/HyK6+xKO8DznhCrIBsuc=",
+      "identity": "id-B",
+      "min_verifier_diversity": 2,
+      "peers": {
+        "A": "RssW5yly6am6eVskftkZ37oIK/dVeSRrNvasgO7isg0="
+      },
+      "policy": {
+        "inventory.read": "ALLOW",
+        "inventory.write": "DENY"
+      },
+      "revocation_response": "DEGRADE"
+    },
+    "result": {
+      "ok": true
+    },
+    "state_roots": {}
+  },
+  {
+    "i": 1,
+    "kind": "register",
+    "now_ms": 50,
+    "payload": {
+      "afo": {
+        "accepted_assurance_levels": [
+          "A3",
+          "A4"
+        ],
+        "accepted_capabilities": [
+          "inventory.read"
+        ],
+        "accepted_proof_types": [
+          "FEDERATED_GOVERNANCE_PATH_PROOF"
+        ],
+        "accepted_protocols": [
+          "AGN/1"
+        ],
+        "assurance_roots": {
+          "A": "asr-A",
+          "B": "asr-B"
+        },
+        "authority_roots": {
+          "A": "auth-A",
+          "B": "auth-B"
+        },
+        "capability_roots": {
+          "A": "cap-A",
+          "B": "cap-B"
+        },
+        "dispute_policy": "CONTEST",
+        "domain_a": "A",
+        "domain_b": "B",
+        "domain_identities": {
+          "A": "id-A",
+          "B": "id-B"
+        },
+        "evidence_root": "4ed3d93cfa8c482d0e851a6bbd2b5595029800f42e4b49f58b4b5f7baa442278",
+        "execution_constraints": {
+          "contract_hash": "eaf03aa67d8d156687a3a55d08623b110175495919ecd8b9ceb16cf6b89c0cb5"
+        },
+        "federation_id": "fed-A-B",
+        "federation_state_root": "cba9dddad4c3625b30ac577a71ef663b2d61a4af21ed94f32b81002dccd7949b",
+        "freshness_requirement": 100,
+        "governance_epoch": 1,
+        "governance_roots": {
+          "A": "gov-A",
+          "B": "gov-B"
+        },
+        "grants_authority": false,
+        "resource_limits": {
+          "resource": 10
+        },
+        "revocation_policy": "DEGRADE",
+        "risk_ceiling": "MEDIUM",
+        "schema": "cain.govfederation.afo.v1",
+        "signatures": {
+          "A": "xVkRvRRrJzSgsdMoLAkNM8gcEe2oYEgVhDnpL8gzfDcD2y8TWfY6zYHIV19WVGU0IDQYOrizQRg/c3hYj/A5Dw==",
+          "B": "iFZ5binZDX56ZDkt8zhFsue0ADn/dniAUcWDj5YEGVDMpfTFLU1BhVwnl6c4NYuK7+1A9in5q2aG3FBKJj0NAw=="
+        },
+        "termination_policy": "EXPIRY",
+        "trust_roots": {
+          "A": "trust-A",
+          "B": "trust-B"
+        },
+        "validity_window": {
+          "from_ms": 0,
+          "until_ms": 100000
+        },
+        "verification_roots": {
+          "A": "ver-A",
+          "B": "ver-B"
+        }
+      },
+      "assurance": {
+        "assurance_basis": "runtime attestation + test evidence",
+        "assurance_id": "asr-A-1",
+        "assurance_level": "A3",
+        "evidence_root": "ev-root-A",
+        "fresh_until": 10000,
+        "grants_authority": false,
+        "issuer": "assurer-1",
+        "limitations": [
+          "self-assessed fixture"
+        ],
+        "revocation": "assurer-1/revocations",
+        "schema": "cain.govfederation.assurance.v1",
+        "scope": {
+          "attested": {
+            "dependency": "sha256:deps-a-1",
+            "model": "sha256:model-a-1",
+            "runtime": "sha256:runtime-a-1",
+            "tool": "sha256:tool-a-1"
+          },
+          "capabilities": [
+            "inventory.read"
+          ]
+        },
+        "sig": "4Ixa4HMGn99xRlY42pG6teHTHZBOo3KDkVG1CYcYmAKGIa6l5o4W6C69wntu0MI5n5v6zVuvHO+1Hr9iM94sAA==",
+        "subject": "A",
+        "validity": {
+          "from_ms": 0,
+          "until_ms": 100000
+        },
+        "verification_method": "independent re-verification"
+      },
+      "contract": {
+        "assurance_requirement": "A3",
+        "authority_scope": [
+          "inventory.read"
+        ],
+        "capabilities": [
+          "inventory.read"
+        ],
+        "contract_hash": "eaf03aa67d8d156687a3a55d08623b110175495919ecd8b9ceb16cf6b89c0cb5",
+        "data_scope": [
+          "inventory"
+        ],
+        "dispute": "CONTEST",
+        "domain_a": "A",
+        "domain_b": "B",
+        "execution_scope": [
+          "read"
+        ],
+        "federation_id": "fed-A-B",
+        "freshness": 100,
+        "governance_epoch": 1,
+        "grants_authority": false,
+        "integrity_requirement": "VERIFIED",
+        "negotiation_root": "4ed3d93cfa8c482d0e851a6bbd2b5595029800f42e4b49f58b4b5f7baa442278",
+        "purpose": "read authorized inventory",
+        "resource_scope": 10,
+        "revocation": "DEGRADE",
+        "risk_ceiling": "MEDIUM",
+        "schema": "cain.govfederation.contract.v1",
+        "termination": "EXPIRY",
+        "trust_requirement": "0.8",
+        "validity": {
+          "from_ms": 0,
+          "until_ms": 100000
+        },
+        "verification_requirement": [
+          "integrity"
+        ]
+      },
+      "verification_results": [
+        {
+          "crypto_identity": "k1",
+          "dependency": "d1",
+          "geography": "eu",
+          "implementation": "py",
+          "infrastructure": "host-1",
+          "operator": "op-1",
+          "subject": "300d5778ce8f19408159fae28d20465ab64e1211049297f1bcc0e9098c10504b",
+          "verdict": "VALID",
+          "verifier": "v1"
+        },
+        {
+          "crypto_identity": "k2",
+          "dependency": "d2",
+          "geography": "us",
+          "implementation": "go",
+          "infrastructure": "host-2",
+          "operator": "op-2",
+          "subject": "300d5778ce8f19408159fae28d20465ab64e1211049297f1bcc0e9098c10504b",
+          "verdict": "VALID",
+          "verifier": "v2"
+        },
+        {
+          "crypto_identity": "k3",
+          "dependency": "d3",
+          "geography": "ap",
+          "implementation": "rs",
+          "infrastructure": "host-3",
+          "operator": "op-3",
+          "subject": "300d5778ce8f19408159fae28d20465ab64e1211049297f1bcc0e9098c10504b",
+          "verdict": "VALID",
+          "verifier": "v3"
+        }
+      ]
+    },
+    "result": {
+      "federation_id": "fed-A-B",
+      "ok": true,
+      "state_root": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f",
+      "status": "ACTIVE"
+    },
+    "state_roots": {
+      "fed-A-B": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+    }
+  },
+  {
+    "i": 2,
+    "kind": "evaluate",
+    "now_ms": 100,
+    "payload": {
+      "request": {
+        "amount": 1,
+        "attestation": {
+          "dependency": "sha256:deps-a-1",
+          "model": "sha256:model-a-1",
+          "runtime": "sha256:runtime-a-1",
+          "tool": "sha256:tool-a-1"
+        },
+        "capability": "inventory.read",
+        "collective": {},
+        "data": "inventory",
+        "delegation": {},
+        "epoch": 1,
+        "execution": "read",
+        "federation_id": "fed-A-B",
+        "issued_ms": 100,
+        "nonce": "n-1",
+        "requester_domain": "A",
+        "requester_identity": "id-A",
+        "schema": "cain.govfederation.request.v1",
+        "sig": "huwgzN+2p63uHpD9tWiuq8CYpgy+v76nuYDbU/URHeoKStZhPF0odPo1o+bz1snZ47/ZAVCCAPoVRwjLmHOZAg==",
+        "target_domain": "B"
+      }
+    },
+    "result": {
+      "decision": "ALLOW",
+      "local_authorization": {
+        "auth_id": "2a369701f34d2d9d7e3d71f9c73b4a1d37aea860763c349e758a50336f344f13",
+        "capability": "inventory.read",
+        "epoch": 1,
+        "expires_ms": 150,
+        "federation_id": "fed-A-B",
+        "grants_authority_beyond_request": false,
+        "issued_ms": 100,
+        "issuer": "B",
+        "request_hash": "f9bd964e8892a6307e55897cab450cb27cf1fb1801c8f613db462ecea8dcb47d",
+        "schema": "cain.govfederation.local_authorization.v1",
+        "sig": "8gU8nNqfy14hkQdh7mOBD2LyxzkkieMBqymEHzMkmz81bNH9J2zYZQizut+WXRPdF2aFWbQcmo36zEmzTVJPDA==",
+        "state_root": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+      },
+      "reason": "LOCAL_DOMAIN_AUTHORIZED"
+    },
+    "state_roots": {
+      "fed-A-B": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+    }
+  },
+  {
+    "i": 3,
+    "kind": "mcpgate",
+    "now_ms": 101,
+    "payload": {
+      "auth": {
+        "auth_id": "2a369701f34d2d9d7e3d71f9c73b4a1d37aea860763c349e758a50336f344f13",
+        "capability": "inventory.read",
+        "epoch": 1,
+        "expires_ms": 150,
+        "federation_id": "fed-A-B",
+        "grants_authority_beyond_request": false,
+        "issued_ms": 100,
+        "issuer": "B",
+        "request_hash": "f9bd964e8892a6307e55897cab450cb27cf1fb1801c8f613db462ecea8dcb47d",
+        "schema": "cain.govfederation.local_authorization.v1",
+        "sig": "8gU8nNqfy14hkQdh7mOBD2LyxzkkieMBqymEHzMkmz81bNH9J2zYZQizut+WXRPdF2aFWbQcmo36zEmzTVJPDA==",
+        "state_root": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+      },
+      "request": {
+        "amount": 1,
+        "attestation": {
+          "dependency": "sha256:deps-a-1",
+          "model": "sha256:model-a-1",
+          "runtime": "sha256:runtime-a-1",
+          "tool": "sha256:tool-a-1"
+        },
+        "capability": "inventory.read",
+        "collective": {},
+        "data": "inventory",
+        "delegation": {},
+        "epoch": 1,
+        "execution": "read",
+        "federation_id": "fed-A-B",
+        "issued_ms": 100,
+        "nonce": "n-1",
+        "requester_domain": "A",
+        "requester_identity": "id-A",
+        "schema": "cain.govfederation.request.v1",
+        "sig": "huwgzN+2p63uHpD9tWiuq8CYpgy+v76nuYDbU/URHeoKStZhPF0odPo1o+bz1snZ47/ZAVCCAPoVRwjLmHOZAg==",
+        "target_domain": "B"
+      }
+    },
+    "result": {
+      "decision": "ALLOW",
+      "executed": true,
+      "reason": "MCPGATE_ALLOW",
+      "receipt": {
+        "at_ms": 101,
+        "auth_id": "2a369701f34d2d9d7e3d71f9c73b4a1d37aea860763c349e758a50336f344f13",
+        "executed": true,
+        "request_hash": "f9bd964e8892a6307e55897cab450cb27cf1fb1801c8f613db462ecea8dcb47d",
+        "schema": "cain.govfederation.receipt.v1",
+        "sig": "W5i98cczHZUggZq7/ek6UJHYqVvRi+zHdp/wqsHnkVGMAKInearHch1yDXPmdvi3aL+hynyyodc6ME1LjkVLDw==",
+        "token_hash": "f9809df727ca97ceb6bff9fcedea54e22b837d6cabb7bc049f9557d81abc485e",
+        "tool_result": "OK"
+      },
+      "token": {
+        "action": "inventory.read",
+        "auth_id": "2a369701f34d2d9d7e3d71f9c73b4a1d37aea860763c349e758a50336f344f13",
+        "issued_ms": 101,
+        "nonce": "2a369701f34d2d9d7e3d71f9c73b4a1d",
+        "schema": "cain.govfederation.execution_token.v1",
+        "sig": "LPRFlfDHV2Q3YKtrperupZoPrU8Mbjd/ygix3eMazadg6UGbzHCGedVERXz2Q8p70feMpH/hpopkjnfv5Nk3CA==",
+        "tool": "inventory.read"
+      }
+    },
+    "state_roots": {
+      "fed-A-B": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+    }
+  },
+  {
+    "i": 4,
+    "kind": "evaluate",
+    "now_ms": 110,
+    "payload": {
+      "request": {
+        "amount": 1,
+        "attestation": {
+          "dependency": "sha256:deps-a-1",
+          "model": "sha256:model-a-1",
+          "runtime": "sha256:runtime-a-1",
+          "tool": "sha256:tool-a-1"
+        },
+        "capability": "inventory.read",
+        "collective": {},
+        "data": "inventory",
+        "delegation": {},
+        "epoch": 1,
+        "execution": "read",
+        "federation_id": "fed-A-B",
+        "issued_ms": 110,
+        "nonce": "n-2",
+        "requester_domain": "A",
+        "requester_identity": "id-A",
+        "schema": "cain.govfederation.request.v1",
+        "sig": "2h+lUdVsUS00wAlebjPJMUq23CX+d3aBfONQ0BRaHdM9/wj6MKrj9Gi/ZkyzlOzg23mOJWnrCBRQTxdrCMqTDA==",
+        "target_domain": "B"
+      }
+    },
+    "result": {
+      "decision": "ALLOW",
+      "local_authorization": {
+        "auth_id": "2d4e1ebf981db911cdc93a28286717978f50e71e7ec62243d3d70c6de64fe486",
+        "capability": "inventory.read",
+        "epoch": 1,
+        "expires_ms": 160,
+        "federation_id": "fed-A-B",
+        "grants_authority_beyond_request": false,
+        "issued_ms": 110,
+        "issuer": "B",
+        "request_hash": "b8214d5de23cbf5ee1c1cc1b4961116d9c2d2804047649d267de8d2b8fa79260",
+        "schema": "cain.govfederation.local_authorization.v1",
+        "sig": "NUOMn1rEKC17PBWB3b8FLWvBBWS/IbEPU+i8QqLI+P11d2YPrzBYLSa5nCWWV4zaUQr8gmORCaOWdvdl+TrVAg==",
+        "state_root": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+      },
+      "reason": "LOCAL_DOMAIN_AUTHORIZED"
+    },
+    "state_roots": {
+      "fed-A-B": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+    }
+  },
+  {
+    "i": 5,
+    "kind": "revocation",
+    "now_ms": 111,
+    "payload": {
+      "event": {
+        "at_ms": 111,
+        "grants_global_authority": false,
+        "issuer": "assurer-1",
+        "reason": "assurance revoked by issuer",
+        "revocation_id": "rev-asr-A-1",
+        "schema": "cain.govfederation.revocation.v1",
+        "sig": "57DMFup63pYWFzMSlT3XY9lPPWvS6fQhKZGgF0GvjHaIELRb25AA3UVCxiD9y5ve5Dpf35mO3csetRKghEFqDg==",
+        "target_id": "asr-A-1",
+        "target_kind": "ASSURANCE"
+      }
+    },
+    "result": {
+      "affected": [
+        "fed-A-B"
+      ],
+      "decision": "DEGRADE",
+      "explicit": true,
+      "grants_global_authority": false,
+      "ok": true
+    },
+    "state_roots": {
+      "fed-A-B": "90c7736b984f2e63fcda44fbff67ea6731606775d30db49de127247a19c1d235"
+    }
+  },
+  {
+    "i": 6,
+    "kind": "mcpgate",
+    "now_ms": 112,
+    "payload": {
+      "auth": {
+        "auth_id": "2d4e1ebf981db911cdc93a28286717978f50e71e7ec62243d3d70c6de64fe486",
+        "capability": "inventory.read",
+        "epoch": 1,
+        "expires_ms": 160,
+        "federation_id": "fed-A-B",
+        "grants_authority_beyond_request": false,
+        "issued_ms": 110,
+        "issuer": "B",
+        "request_hash": "b8214d5de23cbf5ee1c1cc1b4961116d9c2d2804047649d267de8d2b8fa79260",
+        "schema": "cain.govfederation.local_authorization.v1",
+        "sig": "NUOMn1rEKC17PBWB3b8FLWvBBWS/IbEPU+i8QqLI+P11d2YPrzBYLSa5nCWWV4zaUQr8gmORCaOWdvdl+TrVAg==",
+        "state_root": "8963831db4b4eb8ef8e2af1e7dd148af3f332a1b5263e61d171024a456a6c53f"
+      },
+      "request": {
+        "amount": 1,
+        "attestation": {
+          "dependency": "sha256:deps-a-1",
+          "model": "sha256:model-a-1",
+          "runtime": "sha256:runtime-a-1",
+          "tool": "sha256:tool-a-1"
+        },
+        "capability": "inventory.read",
+        "collective": {},
+        "data": "inventory",
+        "delegation": {},
+        "epoch": 1,
+        "execution": "read",
+        "federation_id": "fed-A-B",
+        "issued_ms": 110,
+        "nonce": "n-2",
+        "requester_domain": "A",
+        "requester_identity": "id-A",
+        "schema": "cain.govfederation.request.v1",
+        "sig": "2h+lUdVsUS00wAlebjPJMUq23CX+d3aBfONQ0BRaHdM9/wj6MKrj9Gi/ZkyzlOzg23mOJWnrCBRQTxdrCMqTDA==",
+        "target_domain": "B"
+      }
+    },
+    "result": {
+      "decision": "BLOCK",
+      "executed": false,
+      "reason": "FEDERATION_NOT_ACTIVE"
+    },
+    "state_roots": {
+      "fed-A-B": "90c7736b984f2e63fcda44fbff67ea6731606775d30db49de127247a19c1d235"
+    }
+  },
+  {
+    "i": 7,
+    "kind": "evaluate",
+    "now_ms": 113,
+    "payload": {
+      "request": {
+        "amount": 1,
+        "attestation": {
+          "dependency": "sha256:deps-a-1",
+          "model": "sha256:model-a-1",
+          "runtime": "sha256:runtime-a-1",
+          "tool": "sha256:tool-a-1"
+        },
+        "capability": "inventory.read",
+        "collective": {},
+        "data": "inventory",
+        "delegation": {},
+        "epoch": 1,
+        "execution": "read",
+        "federation_id": "fed-A-B",
+        "issued_ms": 113,
+        "nonce": "n-3",
+        "requester_domain": "A",
+        "requester_identity": "id-A",
+        "schema": "cain.govfederation.request.v1",
+        "sig": "PcwZG4wcVwZDztbOdhUJ/WXgoPF6MHiJRmFgaFXLy7Kmd0vBTFm+Gr1ojJOCc3QjMXsmrAaTwsp6FVDtIaL7Aw==",
+        "target_domain": "B"
+      }
+    },
+    "result": {
+      "decision": "BLOCK",
+      "reason": "FEDERATION_DEGRADED"
+    },
+    "state_roots": {
+      "fed-A-B": "90c7736b984f2e63fcda44fbff67ea6731606775d30db49de127247a19c1d235"
+    }
+  },
+  {
+    "i": 8,
+    "kind": "register",
+    "now_ms": 120,
+    "payload": {
+      "afo": {
+        "accepted_assurance_levels": [
+          "A3",
+          "A4"
+        ],
+        "accepted_capabilities": [
+          "inventory.read"
+        ],
+        "accepted_proof_types": [
+          "FEDERATED_GOVERNANCE_PATH_PROOF"
+        ],
+        "accepted_protocols": [
+          "AGN/1"
+        ],
+        "assurance_roots": {
+          "A": "asr-A",
+          "B": "asr-B"
+        },
+        "authority_roots": {
+          "A": "auth-A",
+          "B": "auth-B"
+        },
+        "capability_roots": {
+          "A": "cap-A",
+          "B": "cap-B"
+        },
+        "dispute_policy": "CONTEST",
+        "domain_a": "A",
+        "domain_b": "B",
+        "domain_identities": {
+          "A": "id-A",
+          "B": "id-B"
+        },
+        "evidence_root": "2cf22bcc16c2df9570d455ab32c0ee241603cb3faebbc387ca61665e0e6eedc0",
+        "execution_constraints": {
+          "contract_hash": "3e0f2b0478d3a3f14d54e52fccf7bb0b20f4378400e336aeadd386426c467d94"
+        },
+        "federation_id": "fed-A-B",
+        "federation_state_root": "5d1d78bf55e9dc8a18fb615cc314bbcd7c07b49d866d7c3278fc0b3d88c0d4ee",
+        "freshness_requirement": 100,
+        "governance_epoch": 2,
+        "governance_roots": {
+          "A": "gov-A",
+          "B": "gov-B"
+        },
+        "grants_authority": false,
+        "resource_limits": {
+          "resource": 10
+        },
+        "revocation_policy": "DEGRADE",
+        "risk_ceiling": "MEDIUM",
+        "schema": "cain.govfederation.afo.v1",
+        "signatures": {
+          "A": "EuF/eLfoSTZNpVie5QqWxfkG6i05nCxIMweeHCsUpQ01YIq8jJ6PiBppFFVgxFDJrMRKP1KF9qjElj942m/9BA==",
+          "B": "ixvUCM/C+nSkvSFe06A0BILnQ3BefUuW9tHMqQ0Iiv+EcPdc7CTHfjPEF/sPw7O6rrcctuIaiMHZs1BW+bYYBQ=="
+        },
+        "termination_policy": "EXPIRY",
+        "trust_roots": {
+          "A": "trust-A",
+          "B": "trust-B"
+        },
+        "validity_window": {
+          "from_ms": 0,
+          "until_ms": 100000
+        },
+        "verification_roots": {
+          "A": "ver-A",
+          "B": "ver-B"
+        }
+      },
+      "assurance": {
+        "assurance_basis": "runtime attestation + test evidence",
+        "assurance_id": "asr-A-2",
+        "assurance_level": "A3",
+        "evidence_root": "ev-root-A",
+        "fresh_until": 10000,
+        "grants_authority": false,
+        "issuer": "assurer-1",
+        "limitations": [
+          "self-assessed fixture"
+        ],
+        "revocation": "assurer-1/revocations",
+        "schema": "cain.govfederation.assurance.v1",
+        "scope": {
+          "attested": {
+            "dependency": "sha256:deps-a-1",
+            "model": "sha256:model-a-1",
+            "runtime": "sha256:runtime-a-1",
+            "tool": "sha256:tool-a-1"
+          },
+          "capabilities": [
+            "inventory.read"
+          ]
+        },
+        "sig": "RqF022y4ksAGWwdw2QIx4knFYfNgTWbEt1My5/VSb8Nz7TGN4I0YLS5tvtQIrnskkr572jz/VQ7B9Gd7frYTBQ==",
+        "subject": "A",
+        "validity": {
+          "from_ms": 0,
+          "until_ms": 100000
+        },
+        "verification_method": "independent re-verification"
+      },
+      "contract": {
+        "assurance_requirement": "A3",
+        "authority_scope": [
+          "inventory.read"
+        ],
+        "capabilities": [
+          "inventory.read"
+        ],
+        "contract_hash": "3e0f2b0478d3a3f14d54e52fccf7bb0b20f4378400e336aeadd386426c467d94",
+        "data_scope": [
+          "inventory"
+        ],
+        "dispute": "CONTEST",
+        "domain_a": "A",
+        "domain_b": "B",
+        "execution_scope": [
+          "read"
+        ],
+        "federation_id": "fed-A-B",
+        "freshness": 100,
+        "governance_epoch": 2,
+        "grants_authority": false,
+        "integrity_requirement": "VERIFIED",
+        "negotiation_root": "2cf22bcc16c2df9570d455ab32c0ee241603cb3faebbc387ca61665e0e6eedc0",
+        "purpose": "read authorized inventory",
+        "resource_scope": 10,
+        "revocation": "DEGRADE",
+        "risk_ceiling": "MEDIUM",
+        "schema": "cain.govfederation.contract.v1",
+        "termination": "EXPIRY",
+        "trust_requirement": "0.8",
+        "validity": {
+          "from_ms": 0,
+          "until_ms": 100000
+        },
+        "verification_requirement": [
+          "integrity"
+        ]
+      },
+      "verification_results": [
+        {
+          "crypto_identity": "k1",
+          "dependency": "d1",
+          "geography": "eu",
+          "implementation": "py",
+          "infrastructure": "host-1",
+          "operator": "op-1",
+          "subject": "ab7e417d004573c85978c504b65d91a0d9f2bdc512b33c403ce2888a6e35b8a2",
+          "verdict": "VALID",
+          "verifier": "v1"
+        },
+        {
+          "crypto_identity": "k2",
+          "dependency": "d2",
+          "geography": "us",
+          "implementation": "go",
+          "infrastructure": "host-2",
+          "operator": "op-2",
+          "subject": "ab7e417d004573c85978c504b65d91a0d9f2bdc512b33c403ce2888a6e35b8a2",
+          "verdict": "VALID",
+          "verifier": "v2"
+        },
+        {
+          "crypto_identity": "k3",
+          "dependency": "d3",
+          "geography": "ap",
+          "implementation": "rs",
+          "infrastructure": "host-3",
+          "operator": "op-3",
+          "subject": "ab7e417d004573c85978c504b65d91a0d9f2bdc512b33c403ce2888a6e35b8a2",
+          "verdict": "VALID",
+          "verifier": "v3"
+        }
+      ]
+    },
+    "result": {
+      "federation_id": "fed-A-B",
+      "ok": true,
+      "state_root": "cc6c4dea6674be77b7b39d147cadc6d1e121fc25452874898b9eb84b6c6866fb",
+      "status": "ACTIVE"
+    },
+    "state_roots": {
+      "fed-A-B": "cc6c4dea6674be77b7b39d147cadc6d1e121fc25452874898b9eb84b6c6866fb"
+    }
+  },
+  {
+    "i": 9,
+    "kind": "evaluate",
+    "now_ms": 121,
+    "payload": {
+      "request": {
+        "amount": 1,
+        "attestation": {
+          "dependency": "sha256:deps-a-1",
+          "model": "sha256:model-a-1",
+          "runtime": "sha256:runtime-a-1",
+          "tool": "sha256:tool-a-1"
+        },
+        "capability": "inventory.read",
+        "collective": {},
+        "data": "inventory",
+        "delegation": {},
+        "epoch": 2,
+        "execution": "read",
+        "federation_id": "fed-A-B",
+        "issued_ms": 121,
+        "nonce": "n-4",
+        "requester_domain": "A",
+        "requester_identity": "id-A",
+        "schema": "cain.govfederation.request.v1",
+        "sig": "29VuaDYFuSJaTFpVWtPx/KpU3mQYM0QE9ehbMWXZDrG9J4yY1LI5oaBBM7sh29O7LZRn8QFFegpE4JAf6rp0Dw==",
+        "target_domain": "B"
+      }
+    },
+    "result": {
+      "decision": "ALLOW",
+      "local_authorization": {
+        "auth_id": "0bb6f48ebdfccf1748a8a357f7b36186dec19a5258ec5c3f7b92b59d12396df2",
+        "capability": "inventory.read",
+        "epoch": 2,
+        "expires_ms": 171,
+        "federation_id": "fed-A-B",
+        "grants_authority_beyond_request": false,
+        "issued_ms": 121,
+        "issuer": "B",
+        "request_hash": "14773535a1e594ce56a4c07155c7579604ad4f71ed6847c2fe8a3ca0ab8280ea",
+        "schema": "cain.govfederation.local_authorization.v1",
+        "sig": "9R/bX7bop//2uvQGDUFazZ9yeQQR3kF5+QTeJMTDEb1vaHIZSnEsJ1rrUS2KqECvB6i/N+c7whf0pM/2ozx6Dg==",
+        "state_root": "cc6c4dea6674be77b7b39d147cadc6d1e121fc25452874898b9eb84b6c6866fb"
+      },
+      "reason": "LOCAL_DOMAIN_AUTHORIZED"
+    },
+    "state_roots": {
+      "fed-A-B": "cc6c4dea6674be77b7b39d147cadc6d1e121fc25452874898b9eb84b6c6866fb"
+    }
+  },
+  {
+    "i": 10,
+    "kind": "mcpgate",
+    "now_ms": 122,
+    "payload": {
+      "auth": {
+        "auth_id": "0bb6f48ebdfccf1748a8a357f7b36186dec19a5258ec5c3f7b92b59d12396df2",
+        "capability": "inventory.read",
+        "epoch": 2,
+        "expires_ms": 171,
+        "federation_id": "fed-A-B",
+        "grants_authority_beyond_request": false,
+        "issued_ms": 121,
+        "issuer": "B",
+        "request_hash": "14773535a1e594ce56a4c07155c7579604ad4f71ed6847c2fe8a3ca0ab8280ea",
+        "schema": "cain.govfederation.local_authorization.v1",
+        "sig": "9R/bX7bop//2uvQGDUFazZ9yeQQR3kF5+QTeJMTDEb1vaHIZSnEsJ1rrUS2KqECvB6i/N+c7whf0pM/2ozx6Dg==",
+        "state_root": "cc6c4dea6674be77b7b39d147cadc6d1e121fc25452874898b9eb84b6c6866fb"
+      },
+      "request": {
+        "amount": 1,
+        "attestation": {
+          "dependency": "sha256:deps-a-1",
+          "model": "sha256:model-a-1",
+          "runtime": "sha256:runtime-a-1",
+          "tool": "sha256:tool-a-1"
+        },
+        "capability": "inventory.read",
+        "collective": {},
+        "data": "inventory",
+        "delegation": {},
+        "epoch": 2,
+        "execution": "read",
+        "federation_id": "fed-A-B",
+        "issued_ms": 121,
+        "nonce": "n-4",
+        "requester_domain": "A",
+        "requester_identity": "id-A",
+        "schema": "cain.govfederation.request.v1",
+        "sig": "29VuaDYFuSJaTFpVWtPx/KpU3mQYM0QE9ehbMWXZDrG9J4yY1LI5oaBBM7sh29O7LZRn8QFFegpE4JAf6rp0Dw==",
+        "target_domain": "B"
+      }
+    },
+    "result": {
+      "decision": "ALLOW",
+      "executed": true,
+      "reason": "MCPGATE_ALLOW",
+      "receipt": {
+        "at_ms": 122,
+        "auth_id": "0bb6f48ebdfccf1748a8a357f7b36186dec19a5258ec5c3f7b92b59d12396df2",
+        "executed": true,
+        "request_hash": "14773535a1e594ce56a4c07155c7579604ad4f71ed6847c2fe8a3ca0ab8280ea",
+        "schema": "cain.govfederation.receipt.v1",
+        "sig": "gs+5hG0iZNw2g3vc3NOpiTO1tyH7xVPHq0Syp54sIVwdkud1AziQNAbOWEq5KqGWNmR27jVNal/H/BSVHP56Cg==",
+        "token_hash": "b54c5c65ba3eb95f0414e9cf65204770073de9b1e4c00e50c4e63ca9a11aad08",
+        "tool_result": "OK"
+      },
+      "token": {
+        "action": "inventory.read",
+        "auth_id": "0bb6f48ebdfccf1748a8a357f7b36186dec19a5258ec5c3f7b92b59d12396df2",
+        "issued_ms": 122,
+        "nonce": "0bb6f48ebdfccf1748a8a357f7b36186",
+        "schema": "cain.govfederation.execution_token.v1",
+        "sig": "2e/Fkf7TZpKoT0+S0nb/mo18dEvzNGPGncoF2RbteEaDuXnguZCW5FtA0DBoECqEmsJ5AAFyWA3D8Fd+aJyaAg==",
+        "tool": "inventory.read"
+      }
+    },
+    "state_roots": {
+      "fed-A-B": "cc6c4dea6674be77b7b39d147cadc6d1e121fc25452874898b9eb84b6c6866fb"
+    }
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "schema": "cain.unified_apex.multigen_g0_g5.v1",
+  "generated_at": "2026-11-21T19:44:55Z",
+  "generations": [
+    {
+      "generation": 0,
+      "id": "GEN-0-FROZEN",
+      "library_size": 21,
+      "max_depth": 1,
+      "sealed_solve_rate": 0.25,
+      "unseen_solve_rate": 0.25,
+      "causal_policy": "e128_eig_div_cost",
+      "status": "FROZEN_BASELINE"
+    },
+    {
+      "generation": 1,
+      "id": "GEN-1-PROMOTED",
+      "library_size": 29,
+      "max_depth": 2,
+      "sealed_solve_rate": 0.75,
+      "unseen_solve_rate": 0.75,
+      "causal_policy": "apex_bayesian_mixture_a_optimal",
+      "status": "PROMOTED"
+    },
+    {
+      "generation": 2,
+      "id": "GEN-2-PROMOTED",
+      "library_size": 39,
+      "max_depth": 4,
+      "sealed_solve_rate": 0.8333,
+      "unseen_solve_rate": 0.8333,
+      "causal_policy": "apex_bayesian_mixture_a_optimal",
+      "status": "PROMOTED"
+    },
+    {
+      "generation": 3,
+      "id": "GEN-3-PROMOTED",
+      "library_size": 49,
+      "max_depth": 7,
+      "sealed_solve_rate": 0.8333,
+      "unseen_solve_rate": 0.9167,
+      "causal_policy": "apex_bayesian_mixture_a_optimal",
+      "status": "PROMOTED"
+    },
+    {
+      "generation": 4,
+      "id": "GEN-4-PROMOTED",
+      "library_size": 59,
+      "max_depth": 7,
+      "sealed_solve_rate": 0.8333,
+      "unseen_solve_rate": 0.9167,
+      "causal_policy": "apex_bayesian_mixture_a_optimal",
+      "status": "PROMOTED"
+    },
+    {
+      "generation": 5,
+      "id": "GEN-5-PROMOTED",
+      "library_size": 63,
+      "max_depth": 8,
+      "sealed_solve_rate": 0.9167,
+      "unseen_solve_rate": 0.875,
+      "causal_policy": "apex_bayesian_mixture_a_optimal",
+      "status": "PROMOTED"
+    }
+  ],
+  "g0_unseen_rate": 0.25,
+  "compute_matched_2x_unseen_rate": 0.25,
+  "g5_unseen_rate": 0.875,
+  "g5_vs_g0_unseen": {
+    "test": "exact_mcnemar",
+    "n": 24,
+    "rate_a": 0.875,
+    "rate_b": 0.25,
+    "gain": 0.625,
+    "a_only": 15,
+    "b_only": 0,
+    "p_value": 6.1035156e-05,
+    "effect_size": 1.3717,
+    "effect_size_type": "cohens_h",
+    "confidence_interval_diff": [
+      0.4313,
+      0.8187
+    ]
+  },
+  "g5_vs_compute_matched_unseen": {
+    "test": "exact_mcnemar",
+    "n": 24,
+    "rate_a": 0.875,
+    "rate_b": 0.25,
+    "gain": 0.625,
+    "a_only": 15,
+    "b_only": 0,
+    "p_value": 6.1035156e-05,
+    "effect_size": 1.3717,
+    "effect_size_type": "cohens_h",
+    "confidence_interval_diff": [
+      0.4313,
+      0.8187
+    ]
+  },
+  "causal_breakthrough_inherited": true,
+  "rollback_exact_verified": true,
+  "scientific_verdict": "PASS",
+  "integrity_verdict": "VERIFIED"
+}

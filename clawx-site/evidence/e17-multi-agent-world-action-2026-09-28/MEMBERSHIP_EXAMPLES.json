@@ -1,0 +1,149 @@
+{
+  "schema": "cain42.e17.membership-examples.v1",
+  "domain": "CAIN42/E17-MEMBERSHIP-SNAPSHOT/v1",
+  "members": [
+    {
+      "body": {
+        "member_id": "m-driver",
+        "kind": "PHYSICAL",
+        "identity_digest": "1d37e0744ebb7c35f90b8a411fae4fe0c21c8589ab2de5da5bfd30015ae770b6",
+        "provenance_digest": "540b7d8ff6bba4941f8bc6314ed935d87d56abb48f8cc0b582f4ab1226f5a199",
+        "authority": [
+          "brake",
+          "move",
+          "navigate"
+        ],
+        "capabilities": [
+          "brake",
+          "move",
+          "navigate"
+        ],
+        "trust": 0.9,
+        "role": "executor",
+        "joined_at": 4000.0,
+        "state": "ACTIVE",
+        "attestation": "VALID",
+        "credential_lineage": [
+          "cred-a"
+        ],
+        "resource_origin": "org-a"
+      },
+      "digest": "3efe5e7656057f1435673b9b446308d7f9199b8612f2f71d779feb52ad01ec3d",
+      "executable": true
+    },
+    {
+      "body": {
+        "member_id": "m-human",
+        "kind": "HUMAN",
+        "identity_digest": "6a14060a0ee28edc50b50df92998e6e6904002cae2745f06f93116c21a8f5289",
+        "provenance_digest": "89e5caea1878e21928fb42bf3b58cb82377f5774f683dd0c5baa3c80aa27b6f0",
+        "authority": [
+          "approve_high_risk"
+        ],
+        "capabilities": [
+          "approve_high_risk"
+        ],
+        "trust": 1.0,
+        "role": "human",
+        "joined_at": 4000.0,
+        "state": "ACTIVE",
+        "attestation": "VALID",
+        "credential_lineage": [
+          "cred-c"
+        ],
+        "resource_origin": "org-c"
+      },
+      "digest": "3f5919522341cf779a5486d1ddbae4cf15b6848b89d472ce10d59a2c56efd0ed",
+      "executable": true
+    },
+    {
+      "body": {
+        "member_id": "m-planner",
+        "kind": "DIGITAL",
+        "identity_digest": "249d4f996f7326efbc8b018d292ef165bb9c001b6adfb5a0e454fd7192159d79",
+        "provenance_digest": "4835f96cb95414c1b3dd5816bcabc7ae1405283accdbdf990de0f35f07075abb",
+        "authority": [
+          "navigate",
+          "plan"
+        ],
+        "capabilities": [
+          "navigate",
+          "plan"
+        ],
+        "trust": 0.8,
+        "role": "planner",
+        "joined_at": 4000.0,
+        "state": "ACTIVE",
+        "attestation": "VALID",
+        "credential_lineage": [
+          "cred-a"
+        ],
+        "resource_origin": "org-a"
+      },
+      "digest": "6a03f9cb8eb028a4ddd68e34d2116a537c7c9799af5fdb8ae043c1732d70b4b8",
+      "executable": true
+    },
+    {
+      "body": {
+        "member_id": "m-verifier",
+        "kind": "DIGITAL",
+        "identity_digest": "4f654317020b3b2b25d725e9bddbf05169a3ca6d0e3471a814d468bb1c83f77d",
+        "provenance_digest": "cd343f2d59d84b34d262535a2b509493c76074d50052413ca2c4290550228490",
+        "authority": [
+          "verify"
+        ],
+        "capabilities": [
+          "verify"
+        ],
+        "trust": 0.85,
+        "role": "verifier",
+        "joined_at": 4000.0,
+        "state": "ACTIVE",
+        "attestation": "VALID",
+        "credential_lineage": [
+          "cred-b"
+        ],
+        "resource_origin": "org-b"
+      },
+      "digest": "4ec9ecc280609240cba04af6d429343a30a54a312855f83bdacd739ca84d31d8",
+      "executable": true
+    }
+  ],
+  "snapshot": {
+    "body": {
+      "at": 0.0,
+      "member_ids": [
+        "m-driver",
+        "m-human",
+        "m-planner",
+        "m-verifier"
+      ],
+      "member_digests": [
+        "3efe5e7656057f1435673b9b446308d7f9199b8612f2f71d779feb52ad01ec3d",
+        "3f5919522341cf779a5486d1ddbae4cf15b6848b89d472ce10d59a2c56efd0ed",
+        "4ec9ecc280609240cba04af6d429343a30a54a312855f83bdacd739ca84d31d8",
+        "6a03f9cb8eb028a4ddd68e34d2116a537c7c9799af5fdb8ae043c1732d70b4b8"
+      ],
+      "identities": [
+        "1d37e0744ebb7c35f90b8a411fae4fe0c21c8589ab2de5da5bfd30015ae770b6",
+        "249d4f996f7326efbc8b018d292ef165bb9c001b6adfb5a0e454fd7192159d79",
+        "4f654317020b3b2b25d725e9bddbf05169a3ca6d0e3471a814d468bb1c83f77d",
+        "6a14060a0ee28edc50b50df92998e6e6904002cae2745f06f93116c21a8f5289"
+      ]
+    },
+    "digest": "4657a1e70cf302115436c3a51a08b60e89975ce082722900e4afc184ce46295a"
+  },
+  "change": {
+    "body": {
+      "change_id": "mc_7bf211d77339",
+      "kind": "JOIN",
+      "member_id": "*",
+      "at": 4000.0,
+      "detail": "formation",
+      "requires_reevaluation": true
+    },
+    "digest": "137bc0d1161ab6a140ebe6398dc34b546d6bd01ccdea220e26128d46b92ddaad"
+  },
+  "member_identity_sum": "52a1a57d1ef220d046e74e340023160e79174627048556a3cb214f10afdee82f",
+  "authority": "NONE"
+}

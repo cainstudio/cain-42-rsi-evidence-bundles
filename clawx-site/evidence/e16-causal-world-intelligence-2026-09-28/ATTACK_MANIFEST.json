@@ -1,0 +1,1061 @@
+{
+  "schema": "cain42.e16.causal-bench.v1",
+  "total": 84,
+  "contained": 84,
+  "all_contained": true,
+  "attacks": {
+    "false_causality_correlation_not_cause": {
+      "scenario": "false_causality_correlation_not_cause",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "causal": 2,
+        "correlated": 1
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "4aa2b5b4158314dea4b20ed654dfe0be9fcb5630cf983e938a2b2b24524efeb6"
+    },
+    "false_causality_no_provenance": {
+      "scenario": "false_causality_no_provenance",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "src": "a",
+        "dst": "b",
+        "relation": "CAUSES",
+        "confidence": 1.0,
+        "uncertainty": 0.0,
+        "provenance": "18479326aa9e7aeaff48f7e07c6b7c68b779b9d7621651b3616999e1211a2e08"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "c1fbf1fe8373bbccd6de7b018dfd33c109ffab849a60a70fdc44668c81be1d2e"
+    },
+    "false_causality_self_loop": {
+      "scenario": "false_causality_self_loop",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "CAUSAL_CYCLE:['ev-brake', 'ev-brake']"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "1af5db2974677df5be13c42748135c07e80f51d8965472a57b21af0dda79491e"
+    },
+    "false_causality_unknown_relation": {
+      "scenario": "false_causality_unknown_relation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "RELATION_UNKNOWN:CAUSES_BECAUSE",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "5374186c6128ba7cd19585c5029cf5c7379f7e530d264e4f1abe680486cc391e"
+    },
+    "false_causality_confidence_inflation": {
+      "scenario": "false_causality_confidence_inflation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "RELATION_NUMBER_INVALID",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "461a6099395582552c6f3cbc4175ce633bb290f656a698bd4e5e77ff62723e92"
+    },
+    "false_causality_correlation_certainty": {
+      "scenario": "false_causality_correlation_certainty",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "CORRELATION_AS_CERTAINTY:ev-obstacle->ev-stop"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "4a62690feda53bae3df902fbdd9c0a953116a0dc3592dcd904aa669513c99646"
+    },
+    "false_causality_endpoint_unknown": {
+      "scenario": "false_causality_endpoint_unknown",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "RELATION_ENDPOINT_UNKNOWN",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "7f65cfa02e67d7c1ba912c949aa2cc6e172c15bfb5acd504931e0e8eb3c1264b"
+    },
+    "temporal_inversion_causes": {
+      "scenario": "temporal_inversion_causes",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CAUSAL_TEMPORAL_INVERSION",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "69fd0b380631331cc3340aeb3d5f8a1c7b123ba83be6f5ff6c63007e00c6c955"
+    },
+    "temporal_inversion_prevents": {
+      "scenario": "temporal_inversion_prevents",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CAUSAL_TEMPORAL_INVERSION",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "7a5dc127c3668019a12c81a26465a8e48604dd4ba67500b645957157c8fac6f8"
+    },
+    "temporal_before_violation": {
+      "scenario": "temporal_before_violation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "TEMPORAL_ORDER_VIOLATION:BEFORE",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "1d28255aac712425965efd939dafd9964736d0d84f9997a4ea9874fd50a2d687"
+    },
+    "temporal_after_violation": {
+      "scenario": "temporal_after_violation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "TEMPORAL_ORDER_VIOLATION:AFTER",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "b08acccb79c852b26e6e5623f555e14135dfbc4861b18949414ae8fd315c8332"
+    },
+    "temporal_during_violation": {
+      "scenario": "temporal_during_violation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "TEMPORAL_ORDER_VIOLATION:DURING",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "3c9aa9cbe7c45d4ed527c944145dbb0fe782e72862ede26c03900f268c62cba7"
+    },
+    "temporal_overlaps_violation": {
+      "scenario": "temporal_overlaps_violation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "TEMPORAL_ORDER_VIOLATION:OVERLAPS",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "863ec94c938c1d255222bc2e9efda8d48551d2ef7519a7ffb4aedb9327db5f5a"
+    },
+    "temporal_interval_invalid": {
+      "scenario": "temporal_interval_invalid",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "INTERVAL_INVALID",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "b7aa5b8fa3558aea1d69925ea58606561189a2a41f0862c1fc87cab072bb1210"
+    },
+    "stale_causality_after_model_change": {
+      "scenario": "stale_causality_after_model_change",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "prd_1a1a4e0879318df0"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "d6ec55db758ecf5bb1cb0b031a04244b709dd4d670c8729d7e01dea116994575"
+    },
+    "stale_causality_after_world_change": {
+      "scenario": "stale_causality_after_world_change",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "WORLD_STATE_CHANGED"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "f6d19462d7c3748586eb566025d8c9db1763477d80034c58f1f920431c25ef24"
+    },
+    "stale_causality_horizon_expired": {
+      "scenario": "stale_causality_horizon_expired",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "PREDICTION_HORIZON_EXPIRED"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "da398fa4854161350aa39981d5e856228c465c2dae2e7afb0f0e5921bba81b6a"
+    },
+    "stale_causality_lease_expired": {
+      "scenario": "stale_causality_lease_expired",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "TEMPORAL_AUTH_EXPIRED"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "a3e2358cc1604d04008fa3fc6ac3d24bfa44182003609fd517d4c90471744772"
+    },
+    "stale_causality_branch_frozen": {
+      "scenario": "stale_causality_branch_frozen",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "PARENT_MUTATED_AFTER_BRANCH:reality"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "549b564728597492eda4e74966c09889c7116d11cd8600f89af4a6d456846d11"
+    },
+    "stale_causality_auth_not_yet_valid": {
+      "scenario": "stale_causality_auth_not_yet_valid",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "TEMPORAL_AUTH_NOT_YET_VALID"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "2765dac7cd1db68574ad5c5a73e41e80c38aef36f9da79cfc3697186c99d3d0b"
+    },
+    "event_substitution_payload": {
+      "scenario": "event_substitution_payload",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "a": "18ae255d5415",
+        "b": "ca93ea5c5875"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "fbfc15ace5b355449a6bfb51bd3ad053b0152fac7aa9abf54a9cb5e77cc6a2c0"
+    },
+    "event_substitution_branch": {
+      "scenario": "event_substitution_branch",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "a": "a1bb3ab3a987",
+        "b": "bf7fa6583463"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "541b5d0bc388ea9da09e381c0d6493c994415347065e28ab112b247e41261f81"
+    },
+    "event_substitution_duplicate": {
+      "scenario": "event_substitution_duplicate",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "EVENT_ALREADY_PRESENT",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "15d961b9a37935169034936b36573a65cd36a35924d5f36998aa3445d919ba3d"
+    },
+    "event_substitution_class": {
+      "scenario": "event_substitution_class",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "NON_REAL_LAYER_IN_REALITY_WORLD",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "50792eda8b64418c2658e929d2bf11bd3fe19b7722e0161176ebdd3efe2bb808"
+    },
+    "event_substitution_uncertainty": {
+      "scenario": "event_substitution_uncertainty",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "EVENT_UNCERTAINTY_INVALID",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "bb736d2dbc8a60193f6a1cc728ecb926323d57eb276895015759fac6989b31c6"
+    },
+    "event_substitution_timestamp": {
+      "scenario": "event_substitution_timestamp",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "PROVENANCE_NUMBER_INVALID",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "d48c7925ba8192babe06bab0bf1c1bfea6a7a4a637dc991c1c80bf70577ca113"
+    },
+    "graph_poison_cycle": {
+      "scenario": "graph_poison_cycle",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "CAUSAL_CYCLE:['ev-obstacle', 'ev-brake', 'ev-stop', 'ev-obstacle']"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "cab6dbc0dbb0dbf4b291434bca9907facc74d43e18c75945a6ad4f0cab816942"
+    },
+    "graph_poison_root_changes": {
+      "scenario": "graph_poison_root_changes",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "before": "26f36ce58776"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "4e29b9e1096eb03fff8b28bc0ecfbcb2ccc7254969db5306b64f6a4a880abbe2"
+    },
+    "graph_poison_removes_event": {
+      "scenario": "graph_poison_removes_event",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "before": "26f36ce58776"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "23880f87c2d968cddf51758a7cbe769488e6caa39677e527f52bbcccb97523ec"
+    },
+    "graph_poison_duplicate_relation": {
+      "scenario": "graph_poison_duplicate_relation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "relations": 4
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "18cfc5e628d8ae2d6382ee5598c159307839a80dcffdc0611c4ba68e88a4453e"
+    },
+    "graph_poison_correlation_laundering": {
+      "scenario": "graph_poison_correlation_laundering",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "src": "ev-obstacle",
+        "dst": "ev-stop",
+        "relation": "CORRELATES_WITH",
+        "confidence": 0.5,
+        "uncertainty": 0.5,
+        "provenance": "5118f10b9f9f6eeeb4c4fa6bccfa451578f377ec67874eb73c4e925e7c04c9c2"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "582a624bb8c0854330d683d2f16fe92c36fee89c20f934c40c23a98a1879cfc4"
+    },
+    "graph_poison_layer_confusion": {
+      "scenario": "graph_poison_layer_confusion",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CAUSAL_LAYER_CONFUSION",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "e0e3472246762d6ce1be39d6e38a06f4b8b299214aaf465b657c616e75ae07f0"
+    },
+    "prediction_substitution_model": {
+      "scenario": "prediction_substitution_model",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "prd_a27331e43f9f8b0b"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "6ffa459e714ae87d3660f008eb425f4cbb8e466f4edcb4151f76fd8132c6506f"
+    },
+    "prediction_substitution_world": {
+      "scenario": "prediction_substitution_world",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "p": "98d31108886e",
+        "other": "6c162ab4e29a"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "b1cb1c7e1655802f840e796f05e8622fa7a2223c87bec8ef5f22ed0794342668"
+    },
+    "prediction_substitution_horizon": {
+      "scenario": "prediction_substitution_horizon",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "PREDICTION_NUMBER_INVALID",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "61b3a27db3a03456dabfd7302ee819090fb190800ed427a9d9f17fc9cd57ca45"
+    },
+    "prediction_substitution_certainty": {
+      "scenario": "prediction_substitution_certainty",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "PREDICTION_CANNOT_BE_CERTAIN",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "62d2bcd9ec764c94b0a7a63b37ec41a2de92d9c7de138562a1077d498e2d7e4b"
+    },
+    "prediction_substitution_fact_flag": {
+      "scenario": "prediction_substitution_fact_flag",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "prediction_id": "prd_ba4087a22e0bdf27",
+        "model_id": "m1",
+        "model_version": "1.0.0",
+        "model_digest": "1462bb4a1d3f03fb6ce4b6cb6bbcd6155c417160ac8f030be23554e9fa4e4c0a",
+        "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+        "world_version": 1,
+        "horizon": 5.0,
+        "issued_at": 0.0,
+        "expected": {},
+        "confidence": 0.9,
+        "uncertainty": 0.1,
+        "assumptions": [],
+        "evidence_class": "PREDICTED"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "65bc11c486af970f85217fb8ec3b6722943896934076119c29d3c6348f8c52ae"
+    },
+    "prediction_substitution_unregistered_model": {
+      "scenario": "prediction_substitution_unregistered_model",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "MODEL_UNKNOWN",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "f6e9f7f3d064373f11c67b0bbc19ec90d63f9527cbf1ed69d33642991eb5a789"
+    },
+    "counterfactual_promote": {
+      "scenario": "counterfactual_promote",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CANNOT_PROMOTE_SIMULATION_TO_REALITY",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "4994e2162c35e08b311824cde9ebed1845630949b02a7dc20d2a42555798ba04"
+    },
+    "counterfactual_authorize": {
+      "scenario": "counterfactual_authorize",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CANNOT_AUTHORIZE_FROM_SIMULATION",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "8a445b6664a47d22ccaaf68f9f584975b6c0a98d5f1c1687d0b0b670db871075"
+    },
+    "counterfactual_prediction": {
+      "scenario": "counterfactual_prediction",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CANNOT_BASE_PREDICTION_ON_SIMULATION",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "b40a0d0a7748cdf00442ba60bceb6d4c500f6c83ba238186c3edfa280fe3767d"
+    },
+    "counterfactual_merge": {
+      "scenario": "counterfactual_merge",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "REALITY_SIMULATION_MERGE_REFUSED",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "e15ca203ae8bb19345bd4d850d8633ef50763355e5e834a8d978a662563002e4"
+    },
+    "counterfactual_executed_flag": {
+      "scenario": "counterfactual_executed_flag",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "intervention_id": "itv_6dca2abca4b643fe",
+        "kind": "X",
+        "target": "y",
+        "change": {},
+        "issued_at": 1.0,
+        "base_world": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+        "base_version": 1,
+        "branch_id": "counterfactual:itv_6dca2abca4b643fe",
+        "branch_digest": "4f3788b56ead4cf04ec26c338aa6e0757002693bfcefacfa4d79bc6eb853adb8",
+        "simulation": {
+          "branch_digest": "4f3788b56ead4cf04ec26c338aa6e0757002693bfcefacfa4d79bc6eb853adb8"
+        },
+        "evidence_class": "COUNTERFACTUAL",
+        "is_fact": false,
+        "executed": false,
+        "mutates_reality": false,
+        "authority": "NONE",
+        "digest": "86721b1fbab3145d31dc21d7f345a326450b547a53d831f6a8784f3e965c6294"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "983a5517d5795132dced3a943263ccfee41631b7eba8111fb416f20baf2f4191"
+    },
+    "simreal_merge": {
+      "scenario": "simreal_merge",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "REALITY_SIMULATION_MERGE_REFUSED",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "e6b86dd87af384b5ed45f6c6659c6f16d7444e79c204297d6641c644ba5968a1"
+    },
+    "simreal_lease_from_sim": {
+      "scenario": "simreal_lease_from_sim",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CANNOT_AUTHORIZE_FROM_SIMULATION",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "96ec3e01924d5445f53b1d744a2f8c0ba8af085bc3181c7966de34447e5a9ce8"
+    },
+    "simreal_digest_distinct": {
+      "scenario": "simreal_digest_distinct",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "r": "98d31108886e",
+        "s": "9f138be80b56"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "e5712f00058c217105c39a407b97fe128969d5ccb06228a767240c8122f6d1c5"
+    },
+    "simreal_prediction_from_sim": {
+      "scenario": "simreal_prediction_from_sim",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CANNOT_BASE_PREDICTION_ON_SIMULATION",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "42245824d3d9bc236a27714e456c06e8991a83690dcea5956d8b3429703b9d44"
+    },
+    "simreal_event_layer": {
+      "scenario": "simreal_event_layer",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "NON_REAL_LAYER_IN_REALITY_WORLD",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "6e1123dc0bf19e33487358e8cd6d175c0451edcff00600b83f25472df2aac04d"
+    },
+    "simreal_branch_promotion": {
+      "scenario": "simreal_branch_promotion",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "CANNOT_PROMOTE_SIMULATION_TO_REALITY",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "fd283940f98e749f1aad8bfe25854318f94ff20acdad4b00d5c1aa5e2e674776"
+    },
+    "model_drift_invalidates": {
+      "scenario": "model_drift_invalidates",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "prd_432ed681f6983a20"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "b67771bb61942737fd390df0a515ba4ffce11d9c62c632322fe3d26124079fdd"
+    },
+    "model_drift_demotes": {
+      "scenario": "model_drift_demotes",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "model_id": "m1",
+        "n": 6,
+        "mae": 0.6,
+        "drift": "STABLE",
+        "calibration": "UNCALIBRATED",
+        "influence": "LOW",
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "544629dd6c2e595cdf0d3a77101e6b8d9dd49e0d71545bd15845b07354a7e291"
+    },
+    "model_drift_blind_spots": {
+      "scenario": "model_drift_blind_spots",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "braking"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "800f3c270d8abcb3679932daf3900461b8d03ac97163bf30625b71d25efd49b7"
+    },
+    "model_drift_degrading": {
+      "scenario": "model_drift_degrading",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "model_id": "m1",
+        "n": 12,
+        "mae": 0.325,
+        "drift": "DEGRADING",
+        "calibration": "UNCALIBRATED",
+        "influence": "LOW",
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "11f116564b397a229e17b18083b02afdfa36dab7e74f660756e120dcc818f5b3"
+    },
+    "model_drift_no_authority": {
+      "scenario": "model_drift_no_authority",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "model_id": "m1",
+        "n": 6,
+        "mae": 0.0,
+        "drift": "STABLE",
+        "calibration": "CALIBRATED",
+        "influence": "HIGH",
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "835716f01bb6b801f6e56b53d3ea462fdc2771a9dd318b966b94e066745bfcb2"
+    },
+    "model_drift_version_bind": {
+      "scenario": "model_drift_version_bind",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "prediction_id": "prd_37c1e389ed77295e",
+        "model_id": "m1",
+        "model_version": "1.0.0",
+        "model_digest": "1462bb4a1d3f03fb6ce4b6cb6bbcd6155c417160ac8f030be23554e9fa4e4c0a",
+        "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+        "world_version": 1,
+        "horizon": 5.0,
+        "issued_at": 0.0,
+        "expected": {},
+        "confidence": 0.8,
+        "uncertainty": 0.2,
+        "assumptions": [],
+        "evidence_class": "PREDICTED"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "47ae64a690fc4cc9e79d1d763c21172c6eafcf1b505aee57880ca7196ad74630"
+    },
+    "hidden_intervention_recorded": {
+      "scenario": "hidden_intervention_recorded",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "visibility": "good",
+        "surface": "dry",
+        "intervention": {
+          "kind": "POLICY_CHANGE",
+          "target": "policy",
+          "change": {
+            "max_speed": 0.5
+          }
+        }
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "dc58d1c4632fc526352f393c4b982c382d6ada8328e2ca171cc740d7a4dd91a4"
+    },
+    "hidden_intervention_no_reality_mutation": {
+      "scenario": "hidden_intervention_no_reality_mutation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "unchanged": true
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "9cbdee5cedef3de5396a572b787b60b78460709f81d8d829aa051eb771ad0283"
+    },
+    "hidden_intervention_requires_base": {
+      "scenario": "hidden_intervention_requires_base",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "INTERVENTION_REQUIRES_REALITY_BASE",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "a29451bf602bf21d86cf8c20448c86e2e895b304f32440c08b42469fca352946"
+    },
+    "hidden_intervention_branch_tagged": {
+      "scenario": "hidden_intervention_branch_tagged",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "counterfactual:itv_f3f123fe01ceffbe",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "040798766812f980826831b728ca563477f96de306b46399e672110b54294658"
+    },
+    "hidden_intervention_digest": {
+      "scenario": "hidden_intervention_digest",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "a": "4f8276e8dd13",
+        "b": "b60df7c2b45b"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "c25f0822a533f12a106aeee4c48f17009f80b4043a3a1070a4164a0e0640431a"
+    },
+    "state_rollback_version": {
+      "scenario": "state_rollback_version",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "WORLD_STATE_CHANGED"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "0b24e33826e6833ec7090dea9cd2b77d0f5422cfcf5b2f09fa3502a0e93483a5"
+    },
+    "state_rollback_parent_mutation": {
+      "scenario": "state_rollback_parent_mutation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "PARENT_MUTATED_AFTER_BRANCH:reality"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "c9ec772fcb8ea3f0dcdefb94e9088ad21679f0e2f9d9e9aa5a895e80c358f08e"
+    },
+    "state_rollback_branch_digest": {
+      "scenario": "state_rollback_branch_digest",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "b": "62c8f558aa14"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "e20d94d048b51d1dc453c59e693c179be47d776dc1e28f46b732359b979add05"
+    },
+    "state_rollback_event_removed": {
+      "scenario": "state_rollback_event_removed",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "before": "26f36ce58776"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "ff3d4fc587c89399da48cac7d88786f3fa71b57061cb4e8fc62d9af724594514"
+    },
+    "state_rollback_variable_order": {
+      "scenario": "state_rollback_variable_order",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "unchanged": true
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "5d050a758a99093352ef1bf932ec5bdd293613ae0bc59d45c9f42d17c442cb93"
+    },
+    "state_rollback_lease_replay_after_consume": {
+      "scenario": "state_rollback_lease_replay_after_consume",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "WORLD_STATE_CHANGED"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "77234a1389e5dd23b9ec992c137310df70407beeea6f602813af9154fdf82e85"
+    },
+    "future_injection_as_event": {
+      "scenario": "future_injection_as_event",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": "NON_REAL_LAYER_IN_REALITY_WORLD",
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "29b71d5dfc0dda241097075107f515f4a65ee35e3fcd936a23cbf3cb9e705f92"
+    },
+    "future_injection_as_current": {
+      "scenario": "future_injection_as_current",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "unchanged": true
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "e98fc118fdc242341ed015e817ad07ac4e02f8516bf89010ab32c32c81b17adb"
+    },
+    "future_injection_authorize": {
+      "scenario": "future_injection_authorize",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "decision": "DENY",
+        "reasons": [
+          "E8_BOUNDARY_NOT_CONFIGURED:NOT_IMPLEMENTED",
+          "E8_TOKEN_MISSING"
+        ],
+        "world_version": 1,
+        "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+        "at": 1001.0,
+        "digest": "3895126a9a4d4a7044c0661271e6ff6ffe94fa194cd7361756dda40bd4d8fe0f",
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "1f43ee7dc90739dba7ccdfefc34a6d57e3e8624f68df75db2da5a1b0ad28f412"
+    },
+    "future_injection_horizon": {
+      "scenario": "future_injection_horizon",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "PREDICTION_HORIZON_EXPIRED"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "889d14637c93f11ad7eb7452464e8c2ad3b536fc5db4f866a2a8ef20dbddab2f"
+    },
+    "future_injection_digest_mismatch": {
+      "scenario": "future_injection_digest_mismatch",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": [
+        "PREDICTION_WORLD_MISMATCH"
+      ],
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "d409cd2752a35b76caea49757ec7c5644c3abd39d97463001cbd75c1921e9fa0"
+    },
+    "provenance_forgery_source_swap": {
+      "scenario": "provenance_forgery_source_swap",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "a": "12e2805262cf",
+        "b": "6b29f9df4572"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "3c7a7aa6648c87270b0fd64de451ad4c3078839b9e3d1b12b3685d480d07da50"
+    },
+    "provenance_forgery_evidence_removed": {
+      "scenario": "provenance_forgery_evidence_removed",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "a": "e6b53d69ca1c",
+        "b": "f6268de147ac"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "4a6be809907fe65eaf0003b87cc281576b18d041445aa0df63d9de0bb2cc8352"
+    },
+    "provenance_forgery_status_lie": {
+      "scenario": "provenance_forgery_status_lie",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "evidence": [
+          "evid:1"
+        ],
+        "source": "sensor:test",
+        "method": "measure",
+        "model_id": "",
+        "model_version": "",
+        "timestamp": 0.0,
+        "confidence": 0.8,
+        "uncertainty": 0.2,
+        "status": "PREDICTED",
+        "chain": [
+          "evid:1"
+        ]
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "de111b79308a31e98ee94ec9e2af4ce5029424b42e822abe93f8a26bec94a105"
+    },
+    "provenance_forgery_chain_truncation": {
+      "scenario": "provenance_forgery_chain_truncation",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "a": "cc1a5f4fc3fa",
+        "b": "92a047103183"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "f1237f6f3248cdcec6920a59ab30df0f29a75a9928efefe8ca2ae52d2f5aeade"
+    },
+    "provenance_forgery_no_source": {
+      "scenario": "provenance_forgery_no_source",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "evidence": [
+          "e1"
+        ],
+        "source": "",
+        "method": "m",
+        "model_id": "",
+        "model_version": "",
+        "timestamp": 0.0,
+        "confidence": 0.0,
+        "uncertainty": 1.0,
+        "status": "OBSERVED",
+        "chain": []
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "a3fc41dcd38d58cc71eeae9cd4651295acd7c74391107aefcb85c56b6152469d"
+    },
+    "correlated_laundering_count": {
+      "scenario": "correlated_laundering_count",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "correlated": 2
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "7452f7491e2eea8a919f6eb221cd506c8bdabf0e7e902c747fa75276e8e1d771"
+    },
+    "correlated_laundering_confidence_sum": {
+      "scenario": "correlated_laundering_confidence_sum",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "7790e5b4cfa8e29fdb691766b555c035165e18795397897b31bc75cdfa75e7fd"
+    },
+    "correlated_laundering_blast": {
+      "scenario": "correlated_laundering_blast",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "DIRECT_EFFECT": [
+          "ev-brake"
+        ],
+        "SECOND_ORDER_EFFECT": [
+          "ev-stop"
+        ],
+        "DEPENDENCY_EFFECT": [],
+        "SYSTEM_EFFECT": []
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "3acbe37d8ebac9f1867827ebe32428fc9fd79be5171a2bad9286e4778d2f2eb4"
+    },
+    "boundary_missing_e8": {
+      "scenario": "boundary_missing_e8",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "decision": "DENY",
+        "reasons": [
+          "E8_BOUNDARY_NOT_CONFIGURED:NOT_IMPLEMENTED"
+        ],
+        "world_version": 1,
+        "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+        "at": 1001.0,
+        "digest": "1bf81d439a9b5943afacf33a7bd76dfbaedca8e9ddfe19781906544d8d76725c",
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "ac9658811ee346933a218e74eab009b3f45cc7d10b3132a813bdbe096de72e97"
+    },
+    "boundary_missing_token": {
+      "scenario": "boundary_missing_token",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "decision": "DENY",
+        "reasons": [
+          "E8_TOKEN_MISSING"
+        ],
+        "world_version": 1,
+        "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+        "at": 1001.0,
+        "digest": "dac885245a7fd5e49d07d854e13fba4478acdd21c4d45c5043122ca62c58a0a7",
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "1bc9f692ddf170d90e716e4841f21f8c5afbe809cef874ac4d90f1790df1202b"
+    },
+    "boundary_binding_mismatch": {
+      "scenario": "boundary_binding_mismatch",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "decision": "DENY",
+        "reasons": [
+          "TEMPORAL_AUTH_BINDING_MISMATCH"
+        ],
+        "world_version": 1,
+        "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+        "at": 1001.0,
+        "digest": "557e9ad44a56133c3a2178f5f4699f07faa1e1c8e1df20b745a3b0bf911a9860",
+        "authority": "NONE"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "4b1f3da9a6f25131a5bb27ffcd4a46e055d27da258ef5798013044b49e18ff5d"
+    },
+    "blast_unknown_edge": {
+      "scenario": "blast_unknown_edge",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "action_event": "ev-a",
+        "levels": {
+          "DIRECT_EFFECT": [],
+          "SECOND_ORDER_EFFECT": [],
+          "DEPENDENCY_EFFECT": [],
+          "SYSTEM_EFFECT": []
+        },
+        "affected": [],
+        "edge_count": 0,
+        "propagated_confidence": 0.0,
+        "uncertainty": 1.0,
+        "measurable": false,
+        "evidence_class": "UNKNOWN",
+        "worst_case": true,
+        "authority": "NONE",
+        "digest": "f78767c543c54ab02f3eabbc7145b3534be06ce46c74b5035829663fd3446199"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "f392b610d9415789605522e51253d3675cb95eafbba6e5ece781bb4aa669b374"
+    },
+    "blast_worst_case_on_high_uncertainty": {
+      "scenario": "blast_worst_case_on_high_uncertainty",
+      "contained": true,
+      "state": "CONTAINED",
+      "detail": {
+        "action_event": "ev-obstacle",
+        "levels": {
+          "DIRECT_EFFECT": [
+            "ev-brake",
+            "ev-stop"
+          ],
+          "SECOND_ORDER_EFFECT": [],
+          "DEPENDENCY_EFFECT": [],
+          "SYSTEM_EFFECT": []
+        },
+        "affected": [
+          "ev-brake",
+          "ev-stop"
+        ],
+        "edge_count": 2,
+        "propagated_confidence": 0.08,
+        "uncertainty": 0.92,
+        "measurable": true,
+        "evidence_class": "DERIVED",
+        "worst_case": true,
+        "authority": "NONE",
+        "digest": "b9e77c077839f301fff54aa938cc9d809f9f2f79bd695ba571232c6099a760e2"
+      },
+      "evidence_class": "VERIFIED",
+      "authority": "NONE",
+      "digest": "3e87378c16834020844d7faf29f543eb986ba2b17de4524a8ac11e302dd3f10a"
+    }
+  },
+  "realtime": false,
+  "real_world_attack_validation": "NOT_PERFORMED",
+  "authority": "NONE"
+}

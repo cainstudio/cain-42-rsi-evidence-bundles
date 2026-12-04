@@ -1,0 +1,14 @@
+CAIN-42 E34 — E34 Autonomous Decision Provenance + out-of-process governed tool boundary
+
+This bundle is a published copy of the committed artifacts bundle. The clean-room verifier is
+SAME-PROJECT, not third-party. Verify byte-identity with manifest.json, then run:
+
+  git clone <repo> cain && cd cain
+  python3 -m pip install cryptography pytest
+  python3 -m pytest -q tests/test_cain42_e34c_decision.py
+  python3 -m pytest -q tests/test_cain42_e34c_boundary.py
+  python3 -m pytest -q tests/test_cain42_e34_proof_carrying_agency.py
+  # published bundle: https://clawx.click/evidence/e34-decision-provenance-2026-10-05/  (manifest.json verifies byte-identity)
+
+Expected: tests pass; the bundle builder re-emits the reports with the
+same counters. No production/deployment/third-party/certification claim is made.

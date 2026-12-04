@@ -1,0 +1,268 @@
+{
+ "agency_edges": [
+  "HIRES",
+  "DELEGATES",
+  "CONTRACTS",
+  "EXECUTES",
+  "PROVES",
+  "VERIFIES",
+  "PAYS",
+  "DEPENDS_ON",
+  "SUBCONTRACTS",
+  "REVOKES",
+  "RECOVERS",
+  "REVIEWS"
+ ],
+ "agency_nodes": [
+  "agent",
+  "service",
+  "organization",
+  "capability",
+  "contract",
+  "transaction",
+  "proof",
+  "identity",
+  "authority",
+  "tool",
+  "model",
+  "runtime",
+  "resource",
+  "incident",
+  "payment",
+  "dispute"
+ ],
+ "budget_dims": [
+  "money",
+  "compute",
+  "time",
+  "tools",
+  "delegation",
+  "messages",
+  "api_calls",
+  "physical_actions",
+  "risk",
+  "uncertainty"
+ ],
+ "contract_sections": [
+  "parties",
+  "identities",
+  "capabilities",
+  "objectives",
+  "obligations",
+  "prohibitions",
+  "permissions",
+  "resource_limits",
+  "time_limits",
+  "budget",
+  "evidence_requirements",
+  "proof_requirements",
+  "security_requirements",
+  "escalation",
+  "revocation",
+  "dispute",
+  "recovery",
+  "termination"
+ ],
+ "dispute_states": [
+  "OPEN",
+  "UNDER_REVIEW",
+  "EVIDENCE_REQUIRED",
+  "MEDIATION",
+  "RESOLVED",
+  "ESCALATED",
+  "UNKNOWN"
+ ],
+ "epistemic": null,
+ "escrow_states": [
+  "FUNDS_COMMITTED",
+  "CONDITIONS",
+  "EXECUTION",
+  "PROOF",
+  "VERIFICATION",
+  "SETTLEMENT",
+  "DISPUTE"
+ ],
+ "laws": [
+  {
+   "id": "E36-L1",
+   "law": "marketplace identity is not authority"
+  },
+  {
+   "id": "E36-L2",
+   "law": "reputation is not authority"
+  },
+  {
+   "id": "E36-L3",
+   "law": "a contract is not unrestricted authority"
+  },
+  {
+   "id": "E36-L4",
+   "law": "a bid does not authorize execution"
+  },
+  {
+   "id": "E36-L5",
+   "law": "payment does not authorize execution"
+  },
+  {
+   "id": "E36-L6",
+   "law": "successful history does not authorize the future"
+  },
+  {
+   "id": "E36-L7",
+   "law": "a subcontractor's authority cannot exceed its parent's"
+  },
+  {
+   "id": "E36-L8",
+   "law": "service substitution requires revalidation"
+  },
+  {
+   "id": "E36-L9",
+   "law": "an expired contract cannot authorize an action"
+  },
+  {
+   "id": "E36-L10",
+   "law": "a revoked service cannot continue on a stale authorization"
+  },
+  {
+   "id": "E36-L11",
+   "law": "a proof cannot be reused for another transaction"
+  },
+  {
+   "id": "E36-L12",
+   "law": "economic value cannot increase authority"
+  },
+  {
+   "id": "E36-L13",
+   "law": "marketplace ranking cannot create permission"
+  },
+  {
+   "id": "E36-L14",
+   "law": "reputation cannot override policy"
+  },
+  {
+   "id": "E36-L15",
+   "law": "a cheaper service cannot override governance requirements"
+  },
+  {
+   "id": "E36-L16",
+   "law": "no E8 commit, no verified governed transaction"
+  },
+  {
+   "id": "E36-L17",
+   "law": "unknown stays unknown"
+  },
+  {
+   "id": "E36-L18",
+   "law": "negotiation never creates authority"
+  },
+  {
+   "id": "E36-L19",
+   "law": "self-declared identity is not trusted identity"
+  },
+  {
+   "id": "E36-L20",
+   "law": "a self-reported SLA is not a verified SLA"
+  },
+  {
+   "id": "E36-L21",
+   "law": "correlation in the market is not proof of collusion"
+  },
+  {
+   "id": "E36-L22",
+   "law": "a simulation is not legal advice"
+  },
+  {
+   "id": "E36-L23",
+   "law": "a governance warranty is not universal safety"
+  },
+  {
+   "id": "E36-L24",
+   "law": "CAIN is not a financial regulator or a custodian"
+  },
+  {
+   "id": "E36-L25",
+   "law": "CAIN cannot purchase itself unlimited resources"
+  },
+  {
+   "id": "E36-L26",
+   "law": "a new service version does not inherit old permissions"
+  },
+  {
+   "id": "E36-L27",
+   "law": "a fallback authority never exceeds the original authority"
+  },
+  {
+   "id": "E36-L28",
+   "law": "the cheapest or highest-reputation bid is not automatically selected"
+  },
+  {
+   "id": "E36-L29",
+   "law": "economic safe mode reduces authority, never increases it"
+  },
+  {
+   "id": "E36-L30",
+   "law": "CONTRACT != AUTHORITY; AUTHORITY != EXECUTION"
+  }
+ ],
+ "lifecycle": [
+  "DISCOVER",
+  "IDENTIFY",
+  "VERIFY",
+  "EVALUATE",
+  "NEGOTIATE",
+  "CONTRACT",
+  "AUTHORIZE",
+  "EXECUTE",
+  "PROVE",
+  "SETTLE",
+  "RATE",
+  "REASSESS",
+  "RENEW_OR_REVOKE"
+ ],
+ "match_classes": [
+  "MATCH",
+  "PARTIAL_MATCH",
+  "UNKNOWN",
+  "NON_COMPLIANT"
+ ],
+ "passport_fields": [
+  "service_id",
+  "owner_id",
+  "operator_id",
+  "agent_id",
+  "model_id",
+  "runtime_id",
+  "capability_set",
+  "governance_profile",
+  "conformance_profile",
+  "proof_profile",
+  "service_version",
+  "uptime_evidence",
+  "incident_history",
+  "recovery_history",
+  "security_history",
+  "pricing_model",
+  "supported_protocols",
+  "authorization_model",
+  "revocation_endpoint",
+  "service_limits",
+  "unknown_surface"
+ ],
+ "receipt_fields": [
+  "buyer",
+  "seller",
+  "agent",
+  "service",
+  "contract",
+  "authorization",
+  "action",
+  "e8_commit",
+  "execution",
+  "proof",
+  "outcome",
+  "settlement",
+  "fees",
+  "disputed",
+  "verification_state"
+ ]
+}

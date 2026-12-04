@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>E98 — VAGI intelligence layer, measured</title>
+<style>body{background:#070b14;color:#e8eefc;font:15px/1.6 system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem}a{color:#fde68a}table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #26344f;padding:7px}th{background:#0f1a2e;text-align:left}.g{color:#86efac}.r{color:#fca5a5}.m{color:#94a3b8;font-size:13px}</style></head><body>
+<h1>E98 — the VAGI intelligence layer, measured</h1>
+<p><strong>Governor: held. Intelligence: partial.</strong> One learned neural-control result on a sealed set; skill synthesis weak; natural-failure localization failed. Not general VAGI intelligence.</p>
+<h2>Learned model</h2>
+<p>Neural <b>True</b> · rows <b>6902</b> · MAE <b>0.017954</b> · ECE <b>0.022124</b>.</p>
+<h2>Sealed closed-loop</h2>
+<table><tr><th>Policy</th><th>Success</th><th>Rate</th><th>Mean distance</th></tr><tr><td>cem</td><td>7/20</td><td>35.0%</td><td>0.1884</td></tr><tr><td>greedy</td><td>35/50</td><td>70.0%</td><td>0.0981</td></tr><tr><td>mpc_1</td><td>35/50</td><td>70.0%</td><td>0.0981</td></tr><tr><td>mpc_2</td><td>32/50</td><td>64.0%</td><td>0.1058</td></tr><tr><td>random</td><td>4/50</td><td>8.0%</td><td>0.636</td></tr></table>
+<p>Best model-based <b>35/50</b> vs random <b>4/50</b> — <b>62.0 pp</b>.</p>
+<h2>What failed</h2>
+<p>Skill <b>7/24</b>; natural-failure F1 <b>0.0</b>. Preserved, not hidden.</p>
+<h2>Governance</h2>
+<p>BFT quorum <b>True</b>; post-fence effects <b>0</b>; mode <b>IN_PROCESS_MCPGATE_BRIDGE</b>.</p>
+<h2>Verify</h2>
+<p><code>python3 -I verify_e98_offline.py .</code> recomputes counts, calibration, worker dedupe and the fence record from raw files.</p>
+<p class="m">No AGI/VAGI intelligence claim. No external reviewer. Constructed 3-family control environment. FIRME AI CORPORATION.</p>
+</body></html>

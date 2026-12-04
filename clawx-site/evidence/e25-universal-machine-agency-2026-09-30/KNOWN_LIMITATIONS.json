@@ -1,0 +1,33 @@
+{
+ "limitations": [
+  {
+   "limitation": "In-process governance library. Protocol adapters normalize REFERENCE messages; no third-party agent, MCP server or A2A peer has been governed.",
+   "status": "SCOPE"
+  },
+  {
+   "limitation": "The 100,000-agent / 1,000,000-transaction run is a deterministic single-process MODEL; it does not recompute signatures per transaction.",
+   "status": "SCOPE"
+  },
+  {
+   "limitation": "Anomaly/behavioral recall against real adversaries is unmeasured.",
+   "status": "UNKNOWN"
+  },
+  {
+   "limitation": "Hardware attestation is not available in this environment; the fabric records software/configuration/workload evidence only.",
+   "status": "UNKNOWN"
+  },
+  {
+   "limitation": "The evidence bundle is signed with an ephemeral build key, not a production trust root.",
+   "status": "EPHEMERAL"
+  },
+  {
+   "limitation": "No third-party security review has been performed.",
+   "status": "NOT REVIEWED"
+  },
+  {
+   "limitation": "OAuth/OIDC/AuthZEN/COAZ/RAR/DPoP/VC/DID are mapped in the standards inventory; only JWT, X.509 and SPIFFE-ID are implemented.",
+   "status": "MAPPED"
+  }
+ ],
+ "schema": "cain42.e25.limitations.v1"
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "cain.e126.final_verdict.v1",
+ "entity": "FIRME AI CORPORATION",
+ "system": "CAIN-42",
+ "evolution": "E126",
+ "baseline": "E125 commit 4df98c0ea",
+ "agi_status": "NOT ESTABLISHED",
+ "overall_verdict": "PARTIAL",
+ "confirmed_results": {
+  "novel_environment": {
+   "full_completion": 0.87, "retrieval": 0.78, "e125_engine": 0.61, "random": 0.72,
+   "full_vs_e125_p": 3e-08, "full_vs_random_p": 0.000274658203,
+   "full_vs_retrieval_p": 0.063568115234, "preregistered_h1_met": false,
+   "per_paradigm": {"direct": 1.0, "partial": 1.0, "changing": 0.8, "delayed": 0.68}
+  },
+  "continual": {"full": 0.696, "no_memory": 0.833, "outcome": "FAIL: memory hurt"},
+  "causal": {
+   "active_mae": 0.0127, "random_mae": 0.0002, "passive_mae": 0.0624,
+   "active_counterfactual_mae": 0.0191, "passive_counterfactual_mae": 0.112,
+   "outcome": "counterfactuals implemented; active did not beat random"
+  },
+  "transfer": {"positive_pathways": 40, "harmful_pathways": 40, "applied": 20,
+               "transfer_accuracy_applied": 0.9275, "blind_applied": 0.79,
+               "gain": 0.125, "p": 3e-12, "false_accepts": 0, "harmful_rejected": 31},
+  "collective": {"decisions": 500, "verified_accuracy": 0.69, "best_single": 0.514,
+                 "gain": 0.176, "p": 3.299e-09, "byzantine_flips": 0, "banned_agents": 22},
+  "discovery": {"cycles": 8, "accepted": 7, "rejected": 1, "director_rejected": 5,
+                "independent_reproductions": 2},
+  "self_improvement": {"evaluated": 40, "promoted": 0, "protected_refused": 4},
+  "governance": {"processes": 3, "unauthorized": 0, "post_fence": 0, "ledger_valid": true}
+ },
+ "adaptation": "reported separately in evidence/adaptation_results.json; target and control retention are both required for a success",
+ "mission": "reported separately in evidence/mission_results.json; the actual duration is not six hours",
+ "external_benchmarks": "BLOCKED_UNAVAILABLE",
+ "external_review": "BLOCKED_EXTERNAL_REVIEW",
+ "publication": "three local homepages updated; ClawX/Studio/Studio-homepage bundle mirrors built; Hugging Face and mcpgate.online not deployed",
+ "failures": [
+  "Continual learning lost to no-memory by 13.7 points.",
+  "Active causal selection did not beat random.",
+  "Novel-environment H1 missed the retrieval threshold (p=0.0636).",
+  "No six-hour mission.",
+  "No external benchmark.",
+  "No external reviewer.",
+  "Constructed tasks and same-team evaluation."
+ ],
+ "final_statement": "E126 substantially strengthens the novel-environment, transfer, collective-governance and discovery evidence, while preserving the failures in persistent learning and active causal selection. It is not AGI and does not establish general intelligence."
+}

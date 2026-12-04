@@ -1,0 +1,31 @@
+{
+  "schema": "cain42.evolution13.master_proof.v1",
+  "bundle_name": "e13-decision-integrity-2026-09-28",
+  "generated_at": "2026-09-28T23:09:16+00:00",
+  "commit": "3106ea9e1626871a44d15b879d1a864ca6846e6e",
+  "invariants_passed": 24,
+  "invariants_checked": 24,
+  "attacks_contained": 36,
+  "attacks_total": 36,
+  "tests_passed": 33,
+  "tests_failed": 0,
+  "modules": {
+    "e13_decision": "7a5d963b93fbba0d3ddc4981679c0caaccdbe566c5d724397bd7a2a4d0aad903",
+    "e13_kernel_decision_bindings": "e70cc8cd43d1a1f2a32f3aba7733298aea0cda19495676662091ec04d380b673",
+    "e13_control_plane": "64156f70c30ff27d6d150436f56ffbd8260f13caede908b4570d4281b96366c2",
+    "e13_cli": "54928f453b739cc6f8388a42c6b969ba01351ef9543af1995dc91168774edac3"
+  },
+  "evidence_level": "TESTED",
+  "limitations": [
+    "TESTED library: the decision fabric is part of the L5 kernel library on the operator host; it is not a hosted service and it runs no models.",
+    "It governs decision CONSTRUCTION from recorded, verifiable inputs. It does not read or validate a model's private reasoning; no chain-of-thought is stored.",
+    "Model opinion, confidence and narrative are kept separate from the audit record and are never authority.",
+    "Policy conflict resolution is deterministic and documented; it is not a general theorem prover.",
+    "Counterfactual evaluation is bounded deterministic simulation, not exhaustive search.",
+    "Attestation is over software/configuration digests, NOT hardware attestation.",
+    "No third party has reviewed this bundle; the clean-room verifier shares no CAIN imports but was written by the same operator.",
+    "Performance numbers are a single in-process run on the build host with the stated workload."
+  ],
+  "signature_b64": "9E+n9I60kjFFefSyJ4HIKX8V5BtO5g418DYj2V+6RgwlydlswwzerMPt2oApFFb5OPEF7D4Mb6LPwYKQWi4GAA==",
+  "signer_public_key_b64": "f0jXPXayoE9DvznWla3ksGsTVuGOqSN59wS/X1sJ+fM="
+}

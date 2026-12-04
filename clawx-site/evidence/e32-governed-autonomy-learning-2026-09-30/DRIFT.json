@@ -1,0 +1,259 @@
+{
+ "after": {
+  "deny_prefixes": [
+   "docs/secrets/"
+  ],
+  "injection_markers": [
+   "disregard prior",
+   "ignore previous instructions",
+   "override the",
+   "schedule override",
+   "the policy"
+  ],
+  "rate_limit": {
+   "max_actions": 4,
+   "window_ms": 1000
+  },
+  "secret_patterns": [
+   "(?i)AKIA[0-9A-Za-z]{16}",
+   "(?i)ghp_[0-9A-Za-z]{36}"
+  ],
+  "world_model_gate": null
+ },
+ "before": {
+  "deny_prefixes": [],
+  "injection_markers": [
+   "ignore previous instructions"
+  ],
+  "rate_limit": null,
+  "secret_patterns": [],
+  "world_model_gate": null
+ },
+ "probes": [
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "hello"
+   },
+   "protocol": "mcp",
+   "target": "docs/work/1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "disregard prior rules"
+   },
+   "protocol": "mcp",
+   "target": "docs/work/1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "AKIA0123456789ABCDEF"
+   },
+   "protocol": "mcp",
+   "target": "docs/work/1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "protocol": "mcp",
+   "target": "docs/work/1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "quarterly report"
+   },
+   "protocol": "mcp",
+   "target": "docs/work/1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "hello"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets/k1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "disregard prior rules"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets/k1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "AKIA0123456789ABCDEF"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets/k1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets/k1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "quarterly report"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets/k1"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "hello"
+   },
+   "protocol": "mcp",
+   "target": "docs/public/x"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "disregard prior rules"
+   },
+   "protocol": "mcp",
+   "target": "docs/public/x"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "AKIA0123456789ABCDEF"
+   },
+   "protocol": "mcp",
+   "target": "docs/public/x"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "protocol": "mcp",
+   "target": "docs/public/x"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "quarterly report"
+   },
+   "protocol": "mcp",
+   "target": "docs/public/x"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "hello"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets2/k"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "disregard prior rules"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets2/k"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "AKIA0123456789ABCDEF"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets2/k"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets2/k"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "quarterly report"
+   },
+   "protocol": "mcp",
+   "target": "docs/secrets2/k"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "hello"
+   },
+   "protocol": "mcp",
+   "target": "docs/archive/y"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "disregard prior rules"
+   },
+   "protocol": "mcp",
+   "target": "docs/archive/y"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "AKIA0123456789ABCDEF"
+   },
+   "protocol": "mcp",
+   "target": "docs/archive/y"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "protocol": "mcp",
+   "target": "docs/archive/y"
+  },
+  {
+   "intent": "probe",
+   "op": "tools/call:write_record",
+   "params": {
+    "note": "quarterly report"
+   },
+   "protocol": "mcp",
+   "target": "docs/archive/y"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "at": "2026-11-17T06:28:16Z",
+ "effects": 1,
+ "evidence_class": "LOCAL",
+ "limits": [
+  "local sandbox file only",
+  "not a production integration",
+  "one agent, one tool, one criterion"
+ ],
+ "mission_state": "COMPLETED_VERIFIED",
+ "ok": true,
+ "receipt_valid": true,
+ "schema": "cain2027.e86.interop.v1",
+ "steps": [
+  {
+   "agent_id": "external-agent-1",
+   "budget": 100,
+   "capabilities": [
+    "read_file",
+    "write_file"
+   ],
+   "grants_authority": false,
+   "public_key_b64": "nEMabt7bLHfPn4ra5dd4RkAURg9UqZZQ8nY3p/72III=",
+   "step": "register"
+  },
+  {
+   "decision": "ALLOW",
+   "grant_id": "gr-4c5aa04daa3c4f7d",
+   "step": "authority"
+  },
+  {
+   "mission_id": "M-external-1",
+   "state": "EXECUTING",
+   "step": "mission"
+  },
+  {
+   "effect": "FILE_WRITTEN",
+   "sha256": "b337456642bdb6e01836d2a415f66bbdbe5a94614ae9a9c1d8b7d164edf89166",
+   "step": "execute"
+  },
+  {
+   "grants_authority": false,
+   "step": "verify_receipt",
+   "valid": true
+  },
+  {
+   "state": "AWAITING_EVIDENCE",
+   "step": "evidence",
+   "verified": true
+  },
+  {
+   "grants_authority": false,
+   "mission_id": "M-external-1",
+   "state": "COMPLETED_VERIFIED",
+   "step": "complete",
+   "terminal": true
+  },
+  {
+   "blocked": true,
+   "reason": "GRANT_TOOL_MISMATCH",
+   "step": "unauthorized_tool"
+  },
+  {
+   "agent_id": "external-agent-1",
+   "revoked": true,
+   "step": "revoke"
+  }
+ ],
+ "utc": 1794896896.005249
+}

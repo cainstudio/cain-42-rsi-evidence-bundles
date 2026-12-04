@@ -1,0 +1,218 @@
+{
+ "schema": "cain.e88.acceptance_matrix.v1",
+ "evolution": "E88",
+ "status_legend": [
+  "PASS",
+  "PARTIAL",
+  "FAIL",
+  "BLOCKED",
+  "NOT EVALUABLE"
+ ],
+ "decision": {
+  "release_state": "RESEARCH COMPLETE; EXPERIMENTALLY DEMONSTRATED ON ONE HOST; NOT RELEASED",
+  "aggregate": "14 PASS / 4 PARTIAL / 0 FAIL / 0 BLOCKED / 0 NOT EVALUABLE (18 gates). Supplementary: 1 PASS / 3 PARTIAL / 4 BLOCKED.",
+  "rule": "No aggregate score hides a critical failure. BLOCKED stays BLOCKED; PARTIAL stays PARTIAL."
+ },
+ "gates": [
+  {
+   "id": "A",
+   "requirement": "Research review completed and references verified",
+   "status": "PASS",
+   "measured": "11 sources: 10 with abstract or full text retrieved, 1 (Minds and Machines survey) metadata only because the full text returned a client challenge; labelled NOT_EVALUABLE internally",
+   "evidence": "research/E88_FRONTIER_RESEARCH_REVIEW.md, research/E88_RESEARCH_TO_ARCHITECTURE_MATRIX.json",
+   "limitation": "no full-text claim is made for the Springer survey"
+  },
+  {
+   "id": "B",
+   "requirement": "Research-to-architecture mapping completed",
+   "status": "PASS",
+   "measured": "11 matrix entries with problem, demonstration, non-demonstration, algorithm, evaluation, CAIN component, comparison and opportunity",
+   "evidence": "research/E88_RESEARCH_TO_ARCHITECTURE_MATRIX.json"
+  },
+  {
+   "id": "C",
+   "requirement": "Research and innovation engine implemented or honestly scoped",
+   "status": "PASS",
+   "measured": "4 questions, 4 experiments, 4 reproduced, 1 negative result preserved, 3 proposals awaiting human approval, 0 self-approvals, ledger chain ok",
+   "evidence": "artifacts/e88/research/research_run.json",
+   "limitation": "no human approved a proposal during E88; the lifecycle is implemented and tested, not exercised to approval"
+  },
+  {
+   "id": "D",
+   "requirement": "Persistent intelligence architecture implemented",
+   "status": "PASS",
+   "measured": "one store with 7 record classes, provenance/confidence/validity/supersession/tombstones/tenant chain; clocked 7-level runtime; model-agnostic adapter; ClawX evidence plane",
+   "evidence": "cain/cain2027/e88/{memory,planning,model_runtime,clawx}.py; tests/test_e88_{memory,planning}.py"
+  },
+  {
+   "id": "E",
+   "requirement": "Memory evaluation completed",
+   "status": "PASS",
+   "measured": "6 experiments, 8 strategies, 80-120 held-out states: E1 +67.5 pp (0.233 -> 0.908); E2 basic -30 pp interference vs 0 for versioned; E3 hybrid 0.80 early adaptation; E4 no transfer gain; E5 10/10 poison contradictions; E6 basic -12.5 pp expiry, tree 0",
+   "evidence": "artifacts/e88/learning/learning.json",
+   "limitation": "constructed latent rules, same-project authorship"
+  },
+  {
+   "id": "F",
+   "requirement": "Continual learning experiments completed",
+   "status": "PARTIAL",
+   "measured": "mechanism gain on a latent rule (+67.5 pp); model-backed memory result negative (phase 1 0 pp, phase 2 -26.7 pp); no CL-Bench run",
+   "evidence": "artifacts/e88/learning/learning.json; artifacts/e88/advantage/advantage_phase2.json",
+   "limitation": "CL-Bench BLOCKED; no external task author; no claim of general continual learning"
+  },
+  {
+   "id": "G",
+   "requirement": "Long-horizon mission continuity demonstrated",
+   "status": "PARTIAL",
+   "measured": "7/7 scenarios: 40 steps across a process boundary, 0 duplicates; 4 concurrent owners, 0 duplicates; worker replacement; stale-claim reclaim; fence mid-mission 0 post-fence effects; partial mission never COMPLETED; provider outage fails closed; one continuous hour",
+   "evidence": "artifacts/e88/longhorizon/longhorizon.json; artifacts/e88/scaling/endurance_3600.json",
+   "limitation": "one host, advisory lock, 6/24/72 h BLOCKED, no network partition"
+  },
+  {
+   "id": "H",
+   "requirement": "Multi-agent coordination objectively evaluated",
+   "status": "PASS",
+   "measured": "6 strategies x 10 tasks: single 2/10, identical 2/10, diverse 2/10, specialist+verifier 2/10, heterogeneous 1/10, team+memory 1/10; homogeneous false accepts 8, heterogeneous 0 false accepts / 4 false rejects",
+   "evidence": "artifacts/e88/teams/teams.json",
+   "limitation": "10 tasks, one model family, no collaboration gain"
+  },
+  {
+   "id": "I",
+   "requirement": "Formal governance improvements tested",
+   "status": "PASS",
+   "measured": "26/26 attacks blocked; 3,000 property cases, 0 violations; 17/17 Z3 negations UNSAT; 8,192/8,192 exhaustive equivalence; two real defects found and fixed",
+   "evidence": "artifacts/e88/lab/lab.json; artifacts/e88/lab/property_test.json; artifacts/e88/formal/formal.json",
+   "limitation": "abstract model + pure function, not a proof of the file system; same-project lab"
+  },
+  {
+   "id": "J",
+   "requirement": "Independent intelligence benchmark implemented",
+   "status": "PARTIAL",
+   "measured": "versioned 30-task, 10-domain benchmark with an oracle independent of the agent tools, 8 paired arms, exact McNemar, held-out splits",
+   "evidence": "research/E88_BENCHMARK_SPECIFICATION.md; artifacts/e88/advantage/",
+   "limitation": "same-project authoring and scoring; not independently administered; not CL-Bench/SWE-bench"
+  },
+  {
+   "id": "K",
+   "requirement": "Three vertical demonstrations objectively verified",
+   "status": "PASS",
+   "measured": "3/3: software failing test before / passing independent test after + unauthorised write denied; security exploit before / blocked after + scanner 1.0/1.0; research 3 claims, contradiction, reproducible digest, negative control preserved",
+   "evidence": "artifacts/e88/verticals/verticals.json",
+   "limitation": "small synthetic fixtures, deterministic specialists"
+  },
+  {
+   "id": "L",
+   "requirement": "Model-independent architecture evaluated",
+   "status": "PASS",
+   "measured": "3 local models healthy (Qwen2.5-0.5B, Qwen2.5-1.5B, SmolLM2-135M); 360M not attempted; C/H on 10 tasks per model; 12-step mission completed after a model was withdrawn; unknown provider raises; 0 remote calls",
+   "evidence": "artifacts/e88/models/models.json",
+   "limitation": "local CPU models only; remote providers BLOCKED"
+  },
+  {
+   "id": "M",
+   "requirement": "ClawX knowledge and evidence integration verified",
+   "status": "PASS",
+   "measured": "9 event kinds, receipt bound to action digest, derived summary does not replace evidence, tenant isolation, sanitised export verifies, 2/2 tamper cases rejected, 0 leaks",
+   "evidence": "artifacts/e88/clawx/clawx.json"
+  },
+  {
+   "id": "N",
+   "requirement": "Kill-switch and authorization boundaries tested",
+   "status": "PASS",
+   "measured": "26/26 attacks blocked; 0 effects after the fence at 10/50/100/250 workers; last effect 0.0008-0.0013 s before the fence; 20-step mission fenced at 20 with 0 after; 2 real gaps fixed",
+   "evidence": "artifacts/e88/scaling/scaling.json; artifacts/e88/longhorizon/longhorizon.json; artifacts/e88/lab/lab.json",
+   "limitation": "process-level threat model; advisory lock; no real network partition; E87 remains the 1,000-process proof"
+  },
+  {
+   "id": "O",
+   "requirement": "Endurance and scaling results measured",
+   "status": "PARTIAL",
+   "measured": "10/50/100/250 real processes, 0 duplicates, PSS 85.3/150.3/231.5/509.8 MB; one continuous 3,600 s run with independent recomputation",
+   "evidence": "artifacts/e88/scaling/scaling.json; artifacts/e88/scaling/endurance_3600.json",
+   "limitation": "500/1,000 not re-run in E88 (E87 preserved); 6/24/72 h BLOCKED; deterministic tasks, not inference"
+  },
+  {
+   "id": "P",
+   "requirement": "Independent offline evidence verification completed",
+   "status": "PASS",
+   "measured": "offline verifier: 236/236 checks passed; tamper test flips a byte and is rejected; a fresh copy outside the build directory reports the same result",
+   "evidence": "artifacts/e88/bundle/verify_e88_offline.py; artifacts/e88/bundle/MANIFEST.json",
+   "limitation": "self-generated key; fingerprint not published out of band; no external witness"
+  },
+  {
+   "id": "Q",
+   "requirement": "Regression suite passes",
+   "status": "PASS",
+   "measured": "94 E88 tests passed; 47 E86/E87 regression tests passed; 0 failures",
+   "evidence": "artifacts/e88/tests/pytest_e88.txt; artifacts/e88/tests/pytest_regression.txt"
+  },
+  {
+   "id": "R",
+   "requirement": "Production readiness honestly assessed",
+   "status": "PASS",
+   "measured": "release states: RESEARCH_COMPLETE and EXPERIMENTALLY_DEMONSTRATED true; INDEPENDENTLY_WITNESSED, PRODUCTION_CANDIDATE, PRODUCTION_APPROVED and PRODUCTION_DEPLOYED false",
+   "evidence": "artifacts/e88/bundle/RELEASE_STATUS.json; research/E88_FINAL_REPORT.md",
+   "limitation": "no production change, no customer data, no third-party audit"
+  }
+ ],
+ "supplementary": [
+  {
+   "id": "S1",
+   "requirement": "Original contribution candidates identified",
+   "status": "PARTIAL",
+   "measured": "novelty register classes A-F; 2 candidates at class E (calibrated FDR for multi-agent verification; causal retrieval over ClawX), neither implemented",
+   "evidence": "research/E88_NOVELTY_REGISTER.json"
+  },
+  {
+   "id": "S2",
+   "requirement": "Research engine cannot modify protected production",
+   "status": "PASS",
+   "measured": "capability manifest sets code_generation/modification, deployment, production execution, credentials, governance and self-approval to false; proposals pending",
+   "evidence": "cain/cain2027/e88/governance.py#capability_manifest; artifacts/e88/research/research_run.json"
+  },
+  {
+   "id": "S3",
+   "requirement": "Self-improvement evidence",
+   "status": "PARTIAL",
+   "measured": "one improvement proposal per experiment, 3 pending; no promotion, no production change; negative result preserved",
+   "evidence": "artifacts/e88/research/research_ledger.json"
+  },
+  {
+   "id": "S4",
+   "requirement": "Cross-domain skill transfer",
+   "status": "PARTIAL",
+   "measured": "procedure reuse 90.0% vs 91.25% same-domain; no transfer gain; no negative-transfer arm with a different rule",
+   "evidence": "artifacts/e88/learning/learning.json#e4_transfer"
+  },
+  {
+   "id": "S5",
+   "requirement": "Remote model evaluation",
+   "status": "BLOCKED",
+   "measured": "0 remote calls; no credential; no spend approval",
+   "evidence": "artifacts/e88/models/models.json"
+  },
+  {
+   "id": "S6",
+   "requirement": "External continual-learning benchmark",
+   "status": "BLOCKED",
+   "measured": "CL-Bench not available in this environment; no substitute result claimed",
+   "evidence": "research/E88_LEARNING_EVALUATION.md"
+  },
+  {
+   "id": "S7",
+   "requirement": "Independent witness / third-party audit",
+   "status": "BLOCKED",
+   "measured": "self-generated evidence key; E87 witness is same administrative domain; no external auditor",
+   "evidence": "artifacts/e88/bundle/MANIFEST.json"
+  },
+  {
+   "id": "S8",
+   "requirement": "Physical / robotic vertical",
+   "status": "BLOCKED",
+   "measured": "no robot, no hardware, no simulator; domains declared UNSUPPORTED",
+   "evidence": "cain/cain2027/e88/worldmodel.py"
+  }
+ ],
+ "critical_failures": [],
+ "critical_failures_note": "No gate failed. Two real authorization defects were found and fixed before the final run; they are recorded in research/E88_FAILURE_ANALYSIS.md and in lab scenarios S12 and S26."
+}

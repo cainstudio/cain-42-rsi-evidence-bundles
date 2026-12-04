@@ -1,0 +1,28 @@
+{
+  "classification": "TESTED",
+  "gate": "formal",
+  "note": "runtime checks, not machine proofs",
+  "properties": [
+    {
+      "classification": "TESTED",
+      "id": "AUTH\u2192EXEC",
+      "property": "no execution without a valid binding"
+    },
+    {
+      "classification": "TESTED",
+      "id": "STATE\u2192AUTH",
+      "property": "authorization bound to current state root"
+    },
+    {
+      "classification": "TESTED",
+      "id": "PERMIT",
+      "property": "single-use permits cannot replay"
+    },
+    {
+      "classification": "TESTED",
+      "id": "RECOVERY\u2192STATE",
+      "property": "recovery cannot resurrect revoked authority"
+    }
+  ],
+  "status": "PASS"
+}

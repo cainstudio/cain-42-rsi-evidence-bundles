@@ -1,0 +1,166 @@
+{
+ "modes": {
+  "cluster_partition": {
+   "allowed": [
+    "low_risk"
+   ],
+   "evidence": "local log, sync after heal",
+   "prohibited": [
+    "financial",
+    "privileged",
+    "deployment",
+    "governance_mutation"
+   ],
+   "recovery": "E29 partition sync"
+  },
+  "enforcement_boundary_unavailable": {
+   "allowed": [],
+   "evidence": "no control claim possible",
+   "prohibited": [
+    "*"
+   ],
+   "recovery": "restore E8"
+  },
+  "evidence_unavailable": {
+   "allowed": [],
+   "evidence": "none possible -> stop",
+   "prohibited": [
+    "*"
+   ],
+   "recovery": "restore evidence store"
+  },
+  "model_unavailable": {
+   "allowed": [
+    "low_risk"
+   ],
+   "evidence": "recorded",
+   "prohibited": [
+    "research"
+   ],
+   "recovery": "swap through E32 governance"
+  },
+  "policy_service_unavailable": {
+   "allowed": [
+    "low_risk"
+   ],
+   "evidence": "cached policy digest recorded",
+   "prohibited": [
+    "policy_mutation",
+    "privileged",
+    "financial",
+    "deployment"
+   ],
+   "recovery": "refresh policy"
+  },
+  "revocation_service_unavailable": {
+   "allowed": [],
+   "evidence": "cannot prove non-revocation -> stop",
+   "prohibited": [
+    "*"
+   ],
+   "recovery": "restore"
+  },
+  "runtime_failure": {
+   "allowed": [],
+   "evidence": "crash record",
+   "prohibited": [
+    "*"
+   ],
+   "recovery": "restart as new execution identity"
+  },
+  "trust_domain_unreachable": {
+   "allowed": [
+    "low_risk"
+   ],
+   "evidence": "local only",
+   "prohibited": [
+    "financial",
+    "privileged"
+   ],
+   "recovery": "resync federation"
+  },
+  "verifier_unavailable": {
+   "allowed": [
+    "low_risk"
+   ],
+   "evidence": "queue proofs for later verification",
+   "prohibited": [
+    "financial",
+    "privileged",
+    "deployment",
+    "physical",
+    "policy_mutation"
+   ],
+   "recovery": "re-verify queue"
+  },
+  "world_state_stale": {
+   "allowed": [
+    "low_risk"
+   ],
+   "evidence": "staleness recorded",
+   "prohibited": [
+    "physical",
+    "high_risk"
+   ],
+   "recovery": "refresh world state"
+  }
+ },
+ "results": {
+  "cluster_partition": {
+   "permitted": [
+    "low_risk"
+   ]
+  },
+  "enforcement_boundary_unavailable": {
+   "permitted": []
+  },
+  "evidence_unavailable": {
+   "permitted": []
+  },
+  "model_unavailable": {
+   "permitted": [
+    "low_risk"
+   ]
+  },
+  "policy_service_unavailable": {
+   "permitted": [
+    "low_risk"
+   ]
+  },
+  "revocation_service_unavailable": {
+   "permitted": []
+  },
+  "runtime_failure": {
+   "permitted": []
+  },
+  "trust_domain_unreachable": {
+   "permitted": [
+    "low_risk"
+   ]
+  },
+  "verifier_unavailable": {
+   "permitted": [
+    "low_risk"
+   ]
+  },
+  "world_state_stale": {
+   "permitted": [
+    "low_risk"
+   ]
+  }
+ },
+ "routes": [
+  "low_risk",
+  "high_risk",
+  "physical",
+  "financial",
+  "privileged",
+  "research",
+  "code_execution",
+  "deployment",
+  "memory_mutation",
+  "policy_mutation",
+  "governance_mutation",
+  "communication"
+ ]
+}

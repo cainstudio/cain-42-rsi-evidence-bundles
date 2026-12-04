@@ -1,0 +1,136 @@
+{
+  "schema": "cain42.e16.world-examples.v1",
+  "world_core": {
+    "world_id": "cw-1",
+    "tenant": "tenant-a",
+    "version": 1,
+    "branch_id": "reality",
+    "kind": "REALITY",
+    "created_at": 3000.0,
+    "parent_version": -1,
+    "parent_digest": "",
+    "entities": {
+      "person": {
+        "kind": "agent"
+      },
+      "robot": {
+        "kind": "agent",
+        "model": "amr"
+      }
+    },
+    "constraints": [],
+    "environment": {
+      "visibility": "good",
+      "surface": "dry"
+    },
+    "interventions": [],
+    "outcomes": [],
+    "uncertainty": 0.0
+  },
+  "variables": [
+    {
+      "name": "distance",
+      "value": 12.0,
+      "uncertainty": 0.2,
+      "evidence_class": "OBSERVED",
+      "provenance": "fc7a069d42ce1ad2197795586ade89f6dbf370dd60a77a5558468f2343de9073"
+    },
+    {
+      "name": "speed",
+      "value": 1.0,
+      "uncertainty": 0.1,
+      "evidence_class": "OBSERVED",
+      "provenance": "fc7a069d42ce1ad2197795586ade89f6dbf370dd60a77a5558468f2343de9073"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "ev-brake",
+      "interval": {
+        "start": 3001.0,
+        "end": 3002.0
+      },
+      "kind": "BRAKE",
+      "entity_id": "robot",
+      "payload": {
+        "decel": 3.0
+      },
+      "provenance": "ae2cd22493fc76373a2de4f7f0d19272172b960f2cd88deb63c6c20d641a7ff7",
+      "evidence_class": "OBSERVED",
+      "uncertainty": 0.1,
+      "branch_id": "reality"
+    },
+    {
+      "event_id": "ev-obstacle",
+      "interval": {
+        "start": 3000.0,
+        "end": 3001.0
+      },
+      "kind": "OBSTACLE_APPEARS",
+      "entity_id": "robot",
+      "payload": {
+        "present": true
+      },
+      "provenance": "fc7a069d42ce1ad2197795586ade89f6dbf370dd60a77a5558468f2343de9073",
+      "evidence_class": "OBSERVED",
+      "uncertainty": 0.1,
+      "branch_id": "reality"
+    },
+    {
+      "event_id": "ev-stop",
+      "interval": {
+        "start": 3002.0,
+        "end": 3003.0
+      },
+      "kind": "STOP",
+      "entity_id": "robot",
+      "payload": {},
+      "provenance": "a5d69fb847e5619d380eeff56ae6e01530d05e4ab69139990c5ab70ee25949d5",
+      "evidence_class": "OBSERVED",
+      "uncertainty": 0.1,
+      "branch_id": "reality"
+    }
+  ],
+  "relations": [
+    {
+      "src": "ev-obstacle",
+      "dst": "ev-brake",
+      "relation": "CAUSES",
+      "confidence": 0.8,
+      "uncertainty": 0.2,
+      "provenance": "fc7a069d42ce1ad2197795586ade89f6dbf370dd60a77a5558468f2343de9073"
+    },
+    {
+      "src": "ev-brake",
+      "dst": "ev-stop",
+      "relation": "CONTRIBUTES_TO",
+      "confidence": 0.7,
+      "uncertainty": 0.3,
+      "provenance": "ae2cd22493fc76373a2de4f7f0d19272172b960f2cd88deb63c6c20d641a7ff7"
+    },
+    {
+      "src": "ev-obstacle",
+      "dst": "ev-stop",
+      "relation": "CORRELATES_WITH",
+      "confidence": 0.5,
+      "uncertainty": 0.5,
+      "provenance": "fc7a069d42ce1ad2197795586ade89f6dbf370dd60a77a5558468f2343de9073"
+    }
+  ],
+  "expected": {
+    "world_digest": "ad110b60fd376df749d3c94a942150386442ceac833421a3e6cbb3d162dbb0f6",
+    "world_version": 1,
+    "event_root": "a03b7754163da7da2b79b1550c54f60c60200d209968fe4d89b485eaa716c11c",
+    "variable_digests": {
+      "distance": "3cdd891866e7d29517c5fe2ad36d1db98857092ea0cd6a47d632e359f1964561",
+      "speed": "ca5c941b612b4c3ba9a5b13a7c3f31776365007b9cdf5ec5643fc1de9d0fba5c"
+    }
+  },
+  "domains": {
+    "world": "CAIN42/E16-CAUSAL-WORLD-STATE/v1",
+    "variable": "CAIN42/E16-STATE-VARIABLE/v1",
+    "event": "CAIN42/E16-TEMPORAL-EVENT/v1",
+    "relation": "CAIN42/E16-CAUSAL-RELATION/v1"
+  },
+  "authority": "NONE"
+}

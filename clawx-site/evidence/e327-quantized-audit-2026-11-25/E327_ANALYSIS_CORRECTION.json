@@ -1,0 +1,12 @@
+{
+ "schema": "cain42.e327.analysis_correction.v1",
+ "evolution": "E327",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "what": "The first pass tested H4 as t(M) <= t(M+1) + 1e-9 (non-decreasing in M), but the preregistered statement is that the quantized value is non-increasing as M doubles. The run therefore reported H4 NOT_SUPPORTED.",
+ "correction": "Recomputed from the same raw grid values with t(M) >= t(M+1) - 1e-9. Every captured family satisfies the correct direction (refining a schedule can only keep or lower the worst denial).",
+ "corrected_H4": "SUPPORTED",
+ "families": 24,
+ "all_non_increasing": true,
+ "raw_rows_changed": false,
+ "verdict_unchanged": "NOT_SUPPORTED (H1 87.5% < 90% and H3 25% < 50% still fail)"
+}

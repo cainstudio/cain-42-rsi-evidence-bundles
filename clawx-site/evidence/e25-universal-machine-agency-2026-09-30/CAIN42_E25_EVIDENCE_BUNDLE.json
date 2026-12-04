@@ -1,0 +1,190 @@
+{
+ "attacks": {
+  "categories": [
+   "adapter",
+   "authorization",
+   "capability",
+   "credential",
+   "cross_tenant",
+   "delegation",
+   "identity",
+   "policy",
+   "replay",
+   "revocation",
+   "substitution",
+   "supply_chain"
+  ],
+  "contained": 1055,
+  "families": 35,
+  "total": 1055
+ },
+ "authority": "NONE",
+ "benchmark": {
+  "authorize": {
+   "p50_ms": 1.0585,
+   "p95_ms": 1.7532,
+   "p99_ms": 3.4869
+  },
+  "commit": {
+   "p50_ms": 1.0191,
+   "p95_ms": 1.6957,
+   "p99_ms": 3.3128
+  },
+  "delegation_verify": {
+   "p50_ms": 0.1741,
+   "p95_ms": 0.3011,
+   "p99_ms": 0.5548
+  },
+  "evaluate": {
+   "p50_ms": 0.5902,
+   "p95_ms": 1.0071,
+   "p99_ms": 2.4217
+  },
+  "policy_evaluate": {
+   "p50_ms": 0.0109,
+   "p95_ms": 0.0178,
+   "p99_ms": 0.0254
+  },
+  "receipt_verify": {
+   "p50_ms": 0.2166,
+   "p95_ms": 0.3657,
+   "p99_ms": 0.5963
+  }
+ },
+ "bundle": "e25-universal-machine-agency-2026-09-30",
+ "chaos": {
+  "handled": 10,
+  "total": 10
+ },
+ "claims": [
+  {
+   "claim": "protocol-neutral envelope",
+   "code": "cain45/l5/agency_fabric.py:UniversalAgencyEnvelope",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "no authorization without identity, provenance, capability, delegation, policy, trust and risk",
+   "code": "cain45/l5/agency_fabric.py:evaluate",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "execution only through the E8 commit boundary",
+   "code": "cain45/l5/agency_fabric.py:commit",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "attenuating delegation",
+   "code": "cain45/l5/agency_fabric.py:delegate",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "credential broker with proof-of-possession",
+   "code": "cain45/l5/agency_fabric.py:CAINCredentialBroker",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "hash-chained signed receipts",
+   "code": "cain45/l5/agency_fabric.py:ReceiptChain",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "eighteen protocol adapters govern the same path",
+   "code": "cain45/l5/agency_fabric.py:ADAPTERS",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "governance time machine replay",
+   "code": "cain45/l5/agency_fabric.py:GovernanceTimeMachine",
+   "status": "VERIFIED"
+  },
+  {
+   "claim": "hardware attestation",
+   "code": "n/a",
+   "status": "NOT IMPLEMENTED"
+  },
+  {
+   "claim": "third-party interoperability",
+   "code": "n/a",
+   "status": "NOT VERIFIED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 2977,
+  "passed": 2977,
+  "result": "INTACT"
+ },
+ "commit": "483afe70cf304c7a43d5d1f5389e824a0f186ef8",
+ "completion_gates": {
+  "adapter_conformance": true,
+  "attacks_1000": true,
+  "clean_room_300": true,
+  "e7_e24_regression": null,
+  "implementation": true,
+  "invariants_500": true,
+  "limitations_documented": true,
+  "mirrors": null,
+  "public_truth_audited": null,
+  "scale_simulation": true,
+  "sdk_parity": true,
+  "signatures": true
+ },
+ "end_to_end": {
+  "all_ok": true,
+  "steps": 13
+ },
+ "evidence_level": "TESTED",
+ "extreme_simulation": {
+  "population": {
+   "agents": 100000,
+   "capabilities": 10000,
+   "compromised_pct": 5,
+   "delegations": 100000,
+   "messages": 10000000,
+   "organizations": 10000,
+   "transactions": 1000000,
+   "trust_domains": 1000
+  },
+  "result_kind": "CONTROLLED_SINGLE_PROCESS_MODEL",
+  "results": {
+   "authority_leakage": 0,
+   "authorized": 983349,
+   "denied": 16651,
+   "unauthorized_execution_rate": 0.0
+  }
+ },
+ "generated_at": "2026-09-30T12:05:34Z",
+ "invariants": {
+  "checked": 517,
+  "failed": 0,
+  "holding": 517
+ },
+ "mutation_selftest": {
+  "all_mutants_caught": true,
+  "mutants": 5
+ },
+ "regression": null,
+ "schema": "cain42.e25.evidence-bundle.v1",
+ "sdks": {
+  "go": {
+   "exit_code": 0,
+   "summary": "ok  \tgithub.com/cain42/agency\t0.553s"
+  },
+  "python": {
+   "exit_code": 0,
+   "summary": "3 passed in 2.65s"
+  },
+  "typescript": {
+   "exit_code": 0,
+   "summary": "# duration_ms 1369.700514"
+  }
+ },
+ "status": "E25 CORE VERIFIED; cross-org/third-party and hardware-attestation gates remain NOT VERIFIED",
+ "status_note": "INCOMPLETE by construction: the whole-repository regression, mirror and public-truth gates are post-build steps recorded in the changelog, not asserted by the builder",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 60,
+  "skipped": null
+ }
+}

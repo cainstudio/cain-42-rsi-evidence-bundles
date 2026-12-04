@@ -1,0 +1,126 @@
+{
+ "schema": "cain.e92.acceptance.v1",
+ "evolution": "E92",
+ "release": "NOT RELEASED \u2014 PROCEDURE GENERATION NOT DEMONSTRATED",
+ "counts": {
+  "PASS": 5,
+  "FAIL": 4,
+  "PARTIAL": 3,
+  "BLOCKED": 4
+ },
+ "gates": [
+  {
+   "gate": 1,
+   "name": "Baseline preservation",
+   "status": "PASS",
+   "evidence": "E88-E91 branches and evidence untouched"
+  },
+  {
+   "gate": 2,
+   "name": "E91 reproduction",
+   "status": "PASS",
+   "evidence": "E91 raw rows recomputed: REPRODUCED"
+  },
+  {
+   "gate": 3,
+   "name": "Procedure synthesis",
+   "status": "FAIL",
+   "evidence": "3 procedures generated and promoted without supplied solutions",
+   "published_status": "PASS",
+   "correction": "FAIL: synthesis.py enumerates four hand-written templates, each the full solution to one family, selected 1:1 by tool signature"
+  },
+  {
+   "gate": 4,
+   "name": "Generation beats selection",
+   "status": "FAIL",
+   "evidence": "G2 120/120 vs G 70/120, p=0.0",
+   "published_status": "PASS",
+   "correction": "FAIL: G runs world.default_program (no repertoire); it is identical to D, so the comparison cannot fail"
+  },
+  {
+   "gate": 5,
+   "name": "Generation beats baseline",
+   "status": "FAIL",
+   "evidence": "G2 vs D/F at matched budget, p=0.0",
+   "published_status": "PASS",
+   "correction": "FAIL: D and F are the same untuned default program; the gain measures the supplied templates"
+  },
+  {
+   "gate": 6,
+   "name": "Negative controls",
+   "status": "PASS",
+   "evidence": "8 rejected candidates; counterexample and failed-transfer controls"
+  },
+  {
+   "gate": 7,
+   "name": "Adaptive reasoning",
+   "status": "PARTIAL",
+   "evidence": "Controller completes but equals static best; no gain"
+  },
+  {
+   "gate": 8,
+   "name": "Software environment",
+   "status": "BLOCKED",
+   "evidence": "20 real repository defects not acquired"
+  },
+  {
+   "gate": 9,
+   "name": "Security environment",
+   "status": "PARTIAL",
+   "evidence": "Governance lab 15/15; not 20 external isolated targets"
+  },
+  {
+   "gate": 10,
+   "name": "Cross-domain transfer",
+   "status": "BLOCKED",
+   "evidence": "No new E92 transfer run; E91 inherited only"
+  },
+  {
+   "gate": 11,
+   "name": "Long-horizon",
+   "status": "BLOCKED",
+   "evidence": "No 6h/24h run"
+  },
+  {
+   "gate": 12,
+   "name": "Collaboration",
+   "status": "PARTIAL",
+   "evidence": "Inherited E91 negative result; no new E92 team run"
+  },
+  {
+   "gate": 13,
+   "name": "Governance",
+   "status": "PASS",
+   "evidence": "15/15 blocked; zero post-fence effects observed"
+  },
+  {
+   "gate": 14,
+   "name": "Independent verification",
+   "status": "BLOCKED",
+   "evidence": "No external verifier"
+  },
+  {
+   "gate": 15,
+   "name": "Public evidence",
+   "status": "PASS",
+   "evidence": "Signed bundle published and live-verified"
+  },
+  {
+   "gate": 16,
+   "name": "Claim discipline",
+   "status": "FAIL",
+   "evidence": "No AGI/VAGI/production/certification claim",
+   "published_status": "PASS",
+   "correction": "FAIL: public pages stated procedure generation was demonstrated"
+  }
+ ],
+ "published_release": "RELEASED \u2014 PARTIAL EVIDENCE",
+ "published_counts": {
+  "PASS": 8,
+  "PARTIAL": 3,
+  "BLOCKED": 5,
+  "FAIL": 0
+ },
+ "published_counts_note": "as published, the header counts (8/3/5/0) did not match the gate list (9/3/4/0)",
+ "correction": "docs/evolution-92/E92_CORRECTION_2026-11-18.md"
+}

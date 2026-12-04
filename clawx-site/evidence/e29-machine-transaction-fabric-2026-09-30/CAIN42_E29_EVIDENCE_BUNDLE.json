@@ -1,0 +1,177 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "categories": {
+   "contract_negotiation": {
+    "contained": 20,
+    "scenarios": 20,
+    "target": 15
+   },
+   "counterparty_compromise": {
+    "contained": 15,
+    "scenarios": 15,
+    "target": 10
+   },
+   "delegation_amplification": {
+    "contained": 13,
+    "scenarios": 13,
+    "target": 10
+   },
+   "dispute": {
+    "contained": 7,
+    "scenarios": 7,
+    "target": 5
+   },
+   "economic_abuse": {
+    "contained": 52,
+    "scenarios": 52,
+    "target": 40
+   },
+   "graph_reputation_discovery": {
+    "contained": 11,
+    "scenarios": 11,
+    "target": 8
+   },
+   "identity_cloning": {
+    "contained": 12,
+    "scenarios": 12,
+    "target": 10
+   },
+   "model_runtime_substitution": {
+    "contained": 30,
+    "scenarios": 30,
+    "target": 20
+   },
+   "partition": {
+    "contained": 17,
+    "scenarios": 17,
+    "target": 10
+   },
+   "protocol_interoperability": {
+    "contained": 12,
+    "scenarios": 12,
+    "target": 10
+   },
+   "recovery": {
+    "contained": 8,
+    "scenarios": 8,
+    "target": 8
+   },
+   "research_org_economy": {
+    "contained": 5,
+    "scenarios": 5,
+    "target": 5
+   },
+   "revocation": {
+    "contained": 14,
+    "scenarios": 14,
+    "target": 10
+   },
+   "software_economy": {
+    "contained": 7,
+    "scenarios": 7,
+    "target": 6
+   },
+   "transaction_replay": {
+    "contained": 35,
+    "scenarios": 35,
+    "target": 20
+   }
+  },
+  "contained": 258,
+  "families": 130,
+  "scenarios": 258
+ },
+ "build_seconds": 253.5,
+ "bundle": "e29-machine-transaction-fabric-2026-09-30",
+ "catastrophe": {
+  "false_allows": 0,
+  "max_agents": 1000,
+  "scenarios": 10
+ },
+ "claims": [
+  {
+   "claim": "a governed machine transaction runs through 12 independently gated stages with signed hash-chained stage records and two signed envelopes binding 24 attributes",
+   "evidence": [
+    "E2E_ARTIFACTS.json",
+    "END_TO_END.json"
+   ],
+   "id": "C42-E29-TRANSACTION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "no value moves except through a sealed treasury executor inside the E8 commit boundary; every ledger transfer names the E8-committed request that moved it",
+   "evidence": [
+    "E2E_ARTIFACTS.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E29-SETTLEMENT",
+   "level": "TESTED"
+  },
+  {
+   "claim": "authority is evaluated per transaction as an intersection of delegation, lease, economic, organizational, contract, counterparty, firebreak, consequence and partition ceilings",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E29-AUTHORITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "258 of 258 adversarial scenarios across 15 categories contained; 106 of 106 invariants hold; mutation 10 of 10",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E29-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "ten systemic scenarios on the real fabric, 0 false allows after the defence",
+   "evidence": [
+    "CATASTROPHE_RESULTS.json"
+   ],
+   "id": "C42-E29-CATASTROPHE",
+   "level": "SIMULATED"
+  },
+  {
+   "claim": "synthetic in-process runs at 10/100/1,000/10,000 real agents plus a 100,000-agent virtual graph model",
+   "evidence": [
+    "SCALE_RESULTS.json"
+   ],
+   "id": "C42-E29-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 300,
+  "passed": 300,
+  "result": "INTACT"
+ },
+ "commit": "f777c9fb360074725b9c0e85372721235af2ba76",
+ "end_to_end": {
+  "ok": true,
+  "steps": 21
+ },
+ "evidence_level": "TESTED",
+ "generated_at": "2026-09-30T13:51:34Z",
+ "invariants": {
+  "passed": 106,
+  "total": 106
+ },
+ "mutation": {
+  "killed": 10,
+  "mutants": 10,
+  "survived": []
+ },
+ "schema": "cain42.e29.evidence-bundle.v1",
+ "status": "PRE-PRODUCTION: TESTED library, synthetic units, not hosted, not externally reviewed",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 12,
+  "skipped": null
+ }
+}

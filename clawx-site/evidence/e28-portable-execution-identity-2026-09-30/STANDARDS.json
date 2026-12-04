@@ -1,0 +1,76 @@
+{
+ "mappings": [
+  {
+   "relation": "canonical form follows the same idea (sorted keys, no whitespace); CAIN additionally refuses floats",
+   "standard": "RFC 8785 JSON Canonicalization Scheme",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "transparency-log tree hashing, inclusion and consistency proofs implemented to the RFC algorithms",
+   "standard": "RFC 6962 / RFC 9162 Certificate Transparency",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "relation": "every transaction envelope needs a request signed by the identity's own key (proof of possession); not DPoP wire format",
+   "standard": "RFC 9449 OAuth DPoP",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "session envelope -> transaction envelope exchange and cross-domain translation are exchange-like; not RFC 8693 wire format",
+   "standard": "RFC 8693 OAuth Token Exchange",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "bounded, key-bound grants; not implemented",
+   "standard": "RFC 9635 GNAP",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "E26 CAINSPIFFEAdapter maps SPIFFE ids; E28 envelopes can carry a workload identity as material",
+   "standard": "SPIFFE / SVID",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "workload identity in multi-system environments; closest external work to the portable envelope; no conformance claimed",
+   "standard": "IETF WIMSE working group drafts",
+   "status": "WATCH"
+  },
+  {
+   "relation": "E26 CAINAuthZENAdapter; receivers can evaluate translated identities through an AuthZEN PDP",
+   "standard": "OpenID AuthZEN",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "passport and selective disclosure use the same concepts; not VC or SD-JWT encoded",
+   "standard": "W3C Verifiable Credentials 2.0 / SD-JWT",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "attenuating delegation prior art; E28 tokens are attenuating on 16 named dimensions with a delegator signature per hop",
+   "standard": "Macaroons / Biscuit / UCAN",
+   "status": "PRIOR_ART"
+  },
+  {
+   "relation": "identity carried in params._meta; E25 MCP adapter",
+   "standard": "Model Context Protocol",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "identity carried in message.metadata; E25 A2A adapter",
+   "standard": "A2A protocol",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "transparency and provenance prior art",
+   "standard": "Sigstore Rekor / in-toto / SLSA",
+   "status": "PRIOR_ART"
+  },
+  {
+   "relation": "per-request authorization, no implicit trust from location or identity alone",
+   "standard": "NIST SP 800-207 Zero Trust",
+   "status": "MAPPED"
+  }
+ ],
+ "position": "CAIN experimental reference protocol; not a standard; nobody external has adopted it",
+ "schema": "cain42.e28.standards.v1"
+}

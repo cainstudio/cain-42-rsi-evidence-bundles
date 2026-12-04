@@ -1,0 +1,20 @@
+CAIN-42 E31 Byzantine Governance Proof Fabric (proofs + recomputed quorum + non-authorization) — evidence bundle e31-governance-proof-fabric-2026-10-05
+
+E31 Byzantine Governance Proof Fabric (proofs + recomputed quorum + non-authorization) is an implemented, tested library in the CAIN-42 governed-autonomy stack. This bundle ships a
+clean-room verifier that imports none of CAIN-42's code, plus the exact fixture it verifies.
+
+Verify it yourself (Python 3.8+; no CAIN code, no account):
+  B=https://clawx.click/evidence/e31-governance-proof-fabric-2026-10-05/
+  python3 - <<'PY'
+  import json, urllib.request
+  E = "https://clawx.click/evidence/e31-governance-proof-fabric-2026-10-05/"
+  for f in ("manifest.json", "verify_e31.py.txt", "cleanroom/verify_e31.py", "fixture.json"):
+      urllib.request.urlretrieve(E + f, f.split("/")[-1])
+  PY
+  mv verify_e31.py.txt verify_e31.py
+  python3 verify_e31.py .
+
+Expected: {"result": "INTACT", ...} with a clean-room status of VALID. The bundle is also mirrored on
+mcpgate.online (/proof/bundle/e31-governance-proof-fabric-2026-10-05/) and countersigned with the CAIN publisher key
+(verify_publisher.py, pinned at /.well-known/cain-publisher-key.json). INTACT + publisher attestation means
+"published by us and internally consistent" — it is NOT independent third-party verification.

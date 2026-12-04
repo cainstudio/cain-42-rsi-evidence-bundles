@@ -1,0 +1,59 @@
+{
+ "all_completed_verified": true,
+ "all_expected_completed": true,
+ "cancel_succeeded": true,
+ "crash_exit_codes": [
+  -9,
+  -9,
+  -9,
+  -9
+ ],
+ "duplicate_external_effects": 0,
+ "elapsed_sec": 3.82,
+ "execution_class": "DETERMINISTIC_EXECUTION",
+ "expected_completed": 39,
+ "metrics": {
+  "blocked_budget": 2,
+  "cancelled": 1,
+  "completed": 39,
+  "dead_letter": 0,
+  "event_chain_ok": true,
+  "executing_now": 0,
+  "independently_verified": 39,
+  "leases_granted": 44,
+  "ledger_distinct_tasks": 39,
+  "ledger_effects": 39,
+  "ledger_stale_writes_rejected": 1,
+  "max_attempts_used": 2,
+  "reclaimed_after_lease_expiry": 5,
+  "scheduled_ever": 40,
+  "stale_completions_rejected": 1,
+  "states": {
+   "BLOCKED_BUDGET": 2,
+   "CANCELLED": 1,
+   "COMPLETED": 39
+  },
+  "task_records": 42
+ },
+ "normal_exit_codes": [
+  0,
+  0,
+  0
+ ],
+ "note": "Single host, SQLite. The external ledger is a local stand-in for a remote system; a real remote API must itself honour the idempotency key for this guarantee to hold.",
+ "real_os_worker_processes": 8,
+ "reconciliation": {
+  "effects_without_ack": []
+ },
+ "scheduled_results": {
+  "BLOCKED_BUDGET": 2,
+  "SCHEDULED": 40
+ },
+ "schema": "cain2027.e79.execution_failure_drill.v1",
+ "stalled_worker_report": {
+  "late_ack": "REJECTED_STALE_LEASE",
+  "late_effect": "REJECTED_STALE_FENCING_TOKEN",
+  "worker": "stall-0"
+ },
+ "workers_killed_by_sigkill": 4
+}

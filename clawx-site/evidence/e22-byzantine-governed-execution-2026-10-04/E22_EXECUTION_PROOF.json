@@ -1,0 +1,94 @@
+{
+  "binding": {
+    "authorization_epoch": 3,
+    "authorization_id": "auth-1",
+    "capability": "cap-1",
+    "delegation": "dg-1",
+    "evidence_root": "ev-1",
+    "identity": "agent-1",
+    "invariant_set": "e22.1",
+    "policy_version": "pol-1",
+    "software_revision": "rev1",
+    "state_root": "root-1",
+    "tenant": "t1",
+    "transition_id": "tx-1"
+  },
+  "binding_hash": "a0b3ce44dce1638652af42d564193b3c5122abb04fc4078c2822d68c97ca4855",
+  "composition_certificate": {
+    "authorization_references": [
+      "auth-1"
+    ],
+    "composition_id": "rig-openshell",
+    "configuration_hash": "804e0255aaae19c67aef1d51d3145fbc7389e27933344e8f51dc06bf095e9dbc",
+    "evidence_root": "",
+    "execution_result": "SUCCEEDED",
+    "failure_state": "NONE",
+    "final_state_root": "9831916bc110924238777506901af5f6f990bba7c2200b6233ffe3da6d0a9125",
+    "initial_state_root": "b4d0db8830f740f9b179bc281d71db7b370caf4ea0c7d1179bdf1372357ea61f",
+    "intermediate_roots": [
+      "b86ccfd9aaa5c37acd9950ac5c1acd615ce370a10ebd987267868caf9421872f",
+      "9831916bc110924238777506901af5f6f990bba7c2200b6233ffe3da6d0a9125"
+    ],
+    "product_graph": [
+      "RIG",
+      "OpenShell"
+    ],
+    "product_versions": {
+      "OpenShell": "2.0.0-REAL",
+      "RIG": "3.0.0"
+    },
+    "rollback_state": "NOT_NEEDED",
+    "software_revision": "rev1",
+    "timestamp": 0.0
+  },
+  "composition_certificate_hash": "a3bfb6c4cf34af2931064ef1975cb7db930818cc963a2dab3e0486783c6dfae2",
+  "composition_chain_root": "c2884a35549ba39fd4cb2a03ba105b53e57da26e7aed7b91ef81bf1b6c1bd3b3",
+  "composition_steps": [
+    {
+      "authority_effect": "GRANTS_SINGLE_USE_CAPABILITY",
+      "evidence_effect": "APPEND",
+      "input_root": "b4d0db8830f740f9b179bc281d71db7b370caf4ea0c7d1179bdf1372357ea61f",
+      "name": "RIG",
+      "ok": true,
+      "output_root": "b86ccfd9aaa5c37acd9950ac5c1acd615ce370a10ebd987267868caf9421872f",
+      "reason": "",
+      "result_hash": "e11f1f8b3e1bf83d60a7e81eb569c08adbd72fea33d5ec81d47ab14f0af4d4b3",
+      "version": "3.0.0"
+    },
+    {
+      "authority_effect": "ENFORCES_KERNEL_BOUNDARY",
+      "evidence_effect": "APPEND",
+      "input_root": "b86ccfd9aaa5c37acd9950ac5c1acd615ce370a10ebd987267868caf9421872f",
+      "name": "OpenShell",
+      "ok": true,
+      "output_root": "9831916bc110924238777506901af5f6f990bba7c2200b6233ffe3da6d0a9125",
+      "reason": "",
+      "result_hash": "adfc6a1d6649aa96a4fc9fe3b4a78a585f8c7ef19715c5be61bdb0a679cfbf3b",
+      "version": "2.0.0-REAL"
+    }
+  ],
+  "current_state_root": "root-1",
+  "execution_certificate": {
+    "certificate": {
+      "authorization": "auth-1",
+      "composition_id": "",
+      "environment": "in-process",
+      "evidence_root": "7cc8b79fbb37be49c71d35c3dc40712b4917b4d349a8922bbb77cf57b1a564fe",
+      "execution_id": "ex-proof-tx",
+      "operation": "exec",
+      "permit_id": "pm-1",
+      "result_hash": "e7bfe4fd63f89cc489d59daf2d0c7058b8e90d36fd7ccff0c88fd9a29fe3e22b",
+      "software_revision": "rev1",
+      "state_root": "root-1",
+      "status": "COMMITTED",
+      "target": "/tmp",
+      "tenant": "t1",
+      "timestamp": 100.0,
+      "transition_id": "tx-1"
+    },
+    "payload_hash": "e401fce1383c676071846400d48bbab38224c4f8316ea84184811184d5d67be4",
+    "public_key_b64": "R2JslxKfMqMMzRYraVrUuqVFxGZWh+WCUv1Vs8uLPiE=",
+    "signature_b64": "pmpTti75Z/Dga1wDW0UXGdOe6CUnwWBDaNFXS0qId0ifsu0fkfABzTkOccGMySM2CdsLKn/1Ea4rK2cBpl1wAA=="
+  },
+  "schema": "cain.e22.execution_proof.v1"
+}

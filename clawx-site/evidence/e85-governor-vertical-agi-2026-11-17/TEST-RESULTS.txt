@@ -1,0 +1,85 @@
+git HEAD: 481bae73f0ac0aa4d3475c3652daf08a80cad730
+generated: 2026-11-17T02:35:52Z
+
+== E85 tests (killswitch, governed, learning/eval) ==
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0
+rootdir: /root/cain-e85-worktree
+configfile: pytest.ini
+plugins: anyio-4.15.1, hypothesis-6.169.0, timeout-2.4.0, xdist-3.8.0, typeguard-4.4.4, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 28 items
+
+tests/test_e85_killswitch.py ...............                             [ 53%]
+tests/test_e85_governed.py ........                                      [ 82%]
+tests/test_e85_learning_eval.py .....                                    [100%]
+
+============================= 28 passed in 36.40s ==============================
+
+== E84 receipt standalone verifier ==
+PASS schema_is_cain_receipt_v1  (cain.receipt.v1)
+PASS required_sections_present
+PASS receipt_has_tenant_action_id  (tenant-a)
+PASS action_digest_recomputed  (dc70c06e36c8cf19… vs dc70c06e36c8cf19…)
+PASS action_tenant_matches_receipt
+PASS arguments_digest_recomputed
+PASS principal_present
+PASS agent_present  (specialist)
+PASS authorization_tenant_matches  (tenant-a)
+PASS enforcement_tenant_matches  (tenant-a)
+PASS execution_tenant_matches  (tenant-a)
+PASS effect_tenant_matches  (tenant-a)
+PASS receipt_digest_recomputed
+PASS receipt_signer_is_pinned_issuer  (H74+XSMA5hIXIWWm)
+PASS receipt_signature_valid
+PASS authorization_decision_allow  (ALLOW)
+PASS authorization_bound_to_action
+PASS authorization_policy_present  (policy-e84-demo)
+PASS authorization_not_expired_at_decision
+PASS policy_digest_recomputed
+PASS policy_version_matches_body
+PASS authorization_signer_is_pinned
+PASS authorization_signature_valid
+PASS grant_digest_recomputed
+PASS grant_signature_valid
+PASS grant_bound_to_action
+PASS grant_is_single_use  (1)
+PASS grant_nonce_present
+PASS enforcement_decision_allow  (ALLOW)
+PASS enforcement_bound_to_action
+PASS enforcement_resource_matches
+PASS enforcement_nonce_matches_grant
+PASS enforcement_signer_is_pinned
+PASS enforcement_signature_valid
+PASS execution_bound_to_action
+PASS execution_idempotency_matches
+PASS execution_completed_after_start
+PASS execution_status_present  (SUCCESS)
+PASS execution_has_output_digest
+PASS executor_signer_is_pinned
+PASS execution_signature_valid
+PASS effect_state_is_known  (EFFECT_VERIFIED)
+PASS effect_is_authoritative
+PASS effect_has_observation_digest
+PASS effect_resource_matches
+PASS effect_record_matches_action
+PASS execution_provider_matches_resource
+PASS execution_and_effect_do_not_contradict
+PASS execution_output_matches_effect
+PASS effect_signer_is_pinned
+PASS effect_signature_valid
+PASS delegation_chain_present  (1)
+PASS delegation_signatures_and_attenuation
+PASS delegation_child_is_the_action_agent  (specialist)
+PASS leaf_data_is_the_core_digest
+PASS merkle_inclusion_valid  (idx=1 size=2)
+PASS checkpoint_matches_tree
+PASS checkpoint_signer_is_pinned
+PASS checkpoint_signature_valid
+PASS cosignatures_valid  (1/1)
+PASS declared_witness_has_a_valid_cosignature  (1 valid)
+PASS witness_classification_not_overstated  (SIMULATED_LOCAL)
+
+VERIFIED_COMPLETE  (exit 0)  effect=EFFECT_VERIFIED  witnesses=1 independent=0
+
+Note: these are local/disposable tests. No remote model, no independent witness, no production service.

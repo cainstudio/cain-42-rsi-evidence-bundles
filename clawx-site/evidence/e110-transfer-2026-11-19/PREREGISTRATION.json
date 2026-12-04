@@ -1,0 +1,90 @@
+{
+ "schema": "cain.e110.g6.transfer.prereg.v1",
+ "written_before_sealed_runs": "2026-11-19",
+ "title": "E110 G6: verified cross-domain transfer of learned hidden laws (near transfer, two constructed domains)",
+ "disclosed_development": [
+  "dev seeds 2,100,000+: grid barrier_adj A 29 / B 40 / C 40 / D 29 of 40 (C vs A 11-0); C exact p 0.022 on 3/3; D could not learn from 3 rows",
+  "dev uniform: C rejected (0/3 hits) and equalled A (16 = 16); B 17",
+  "fix: E108 FramedGate crashed when no feature had expected count >= 1 (< 10 rows); it now returns usable=false; E108 sealed results unaffected (>= 51 rows there)",
+  "FramedGate fix commit 8d9f9894d; all 12 E108 gates re-derived identically with it; published E108 verifier still 65/65",
+  "D minimum attainable p (dev seeds 2,120,000+, grid, alpha 0.05, 999 perms): k=3 never reached the true feature (p None/0.1-1.0); first true-feature significance at k=6 (barrier_adj, edge), k=10 (row0), k=15 (start_row)"
+ ],
+ "frozen_design": {
+  "source": {
+   "service": "FramedGate (conditional) verdict over E108 practice rows (artifacts/e108/rows.json, sha256 pinned in results)",
+   "grid_for_P5": "FramedGate verdict over 150 fresh grid barrier_adj practice worlds, seed0 2830000"
+  },
+  "target_practice": "R = 5 replicate sets of k = 3 used (exact, census-complete) target experiments each, from consecutive target practice worlds starting at the condition's practice seed0",
+  "sealed_target": "100 DISTINCT target incidents per condition: 5 disjoint blocks of 20, block i uses replicate set i",
+  "arms": {
+   "A": "no knowledge",
+   "B": "blind transfer",
+   "C": "verified transfer: exact p = prod |f n S'|/|S'| over the 3 rows, one counterexample refutes, apply iff p <= 0.05",
+   "D": "learn from scratch on the same 3 rows: FramedGate full search, min_worlds 3, alpha 0.05 (secondary)",
+   "Dk": "learn from scratch with k in {3,6,10,15,20} target experiments (first k used rows of the condition's pool), alpha 0.05, evaluated on all 100 sealed incidents"
+  },
+  "organism_config_with_prior": {
+   "prior_subgoal": true,
+   "retest_when_precondition_done": true
+  },
+  "practice_attempts": {
+   "grid_target": 60,
+   "service_target": 90
+  }
+ },
+ "conditions": {
+  "P1": {
+   "source": "svc:barrier_adj",
+   "target": "grid:barrier_adj",
+   "practice_seed0": 2200000,
+   "sealed_seed0": 2210000
+  },
+  "P2": {
+   "source": "svc:start_row",
+   "target": "grid:start_row",
+   "practice_seed0": 2300000,
+   "sealed_seed0": 2310000
+  },
+  "P3": {
+   "source": "svc:row0",
+   "target": "grid:row0",
+   "practice_seed0": 2400000,
+   "sealed_seed0": 2410000
+  },
+  "P4": {
+   "source": "svc:edge",
+   "target": "grid:edge",
+   "practice_seed0": 2500000,
+   "sealed_seed0": 2510000
+  },
+  "P5": {
+   "source": "grid:barrier_adj",
+   "target": "svc:barrier_adj",
+   "practice_seed0": 2600000,
+   "sealed_seed0": 2610000
+  },
+  "N1": {
+   "source": "svc:barrier_adj",
+   "target": "grid:uniform",
+   "practice_seed0": 2700000,
+   "sealed_seed0": 2710000
+  },
+  "N2": {
+   "source": "svc:start_row",
+   "target": "grid:uniform",
+   "practice_seed0": 2800000,
+   "sealed_seed0": 2810000
+  }
+ },
+ "hypotheses": {
+  "G6_primary": "per pathway P1-P5: C solves more than A on the 100 distinct incidents (McNemar, treatment-only > control-only), Holm over 5 at 0.05, AND C >= A in at least 4 of 5 replicate blocks (cluster condition); G6 needs >= 3 of 5 pathways",
+  "S1_C_vs_D": "C vs D at k=3, McNemar (secondary; reported)",
+  "S2_experiments_saved": "D_k: the smallest k in {3,6,10,15,20} at which D_k's success is not significantly below C (McNemar p >= 0.05 or D_k >= C); experiments saved = k - 3 (reported; '> 17' if never)",
+  "S3_cost": "steps sign test C vs A; experiments: target 15 per pathway for C, plus amortised source experiments (E108 practice worlds for service sources; 150 grid worlds for P5); wall time",
+  "NEG1": "in N1 and N2: C rejects the law in >= 4 of 5 replicates AND no significant loss vs A (one-sided McNemar for C < A at 0.05)",
+  "NEG2_descriptive": "B vs A in N1 and N2"
+ },
+ "claim_ceiling": "near transfer between two constructed domains; G6 is reported PARTIAL even if G6_primary passes (the spec's six real verticals are not covered)",
+ "publication_rule": "all results reported pass or fail",
+ "peer_review": "infrastructure session review adopted: primary changed from C vs D to C vs A (C vs D at k=3 is predetermined: D cannot reach significance with 3 rows); D gets alpha 0.05; D_k added; cluster condition added; NEG criteria numeric; cost accounting includes source experiments; seeds kept in 2,200,000-2,849,999 (collective uses 2.90M+ and 3.0M+)"
+}

@@ -1,0 +1,3 @@
+# CAIN-42 Evolution 20 -- Governed Agentic Civilization Fabric
+
+Evidence measured at build time from the real E20 fabric, the real E19 gate and the real E8 kernel. Start with `CAIN42_E20_EVIDENCE_BUNDLE.json` (machine-readable summary), then `INVARIANTS.json`, `ATTACK_MANIFEST.json`, `END_TO_END_RESULTS.json`, `MUTATION_RESULTS.json`, `SCALE_RESULTS.json`, `ECONOMIC_SIMULATION_RESULTS.json`, `CONTRACT_RESULTS.json`, `COLLUSION_RESULTS.json`, `RECOVERY_RESULTS.json` and `PUBLIC_SAFE_EXAMPLES.json`. Verify everything with `verify_e20.py.txt` (see REPRODUCE.txt). Status: TESTED, pre-production, not third-party verified; every economy is SIMULATED; limitations in LIMITATIONS.md.

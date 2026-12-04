@@ -1,0 +1,173 @@
+{
+ "schema": "cain.e107.summary.v1",
+ "practice_edge": {
+  "n": 150,
+  "trial1_solved": 108,
+  "used": 84,
+  "reasons": {
+   "None": 84,
+   "NO_ATTRIBUTION": 8,
+   "NO_OPENING": 5,
+   "NOT_EXACT": 11,
+   "TRIAL1_UNSOLVED": 42
+  },
+  "oracle_cause_ok": 83,
+  "oracle_support_exact": 50,
+  "oracle_door_ok_among_attempted": [
+   93,
+   103
+  ],
+  "gate": {
+   "worlds": 84,
+   "observed_max_z": 14.472,
+   "feature": [
+    "col",
+    0
+   ],
+   "null_q99": 4.518,
+   "p_value": 0.001,
+   "usable": true
+  }
+ },
+ "practice_grid_kd": {
+  "n": 300,
+  "trial1_solved": 300,
+  "used": 204,
+  "reasons": {
+   "None": 204,
+   "NOT_EXACT": 31,
+   "NO_OPENING": 65
+  },
+  "oracle_cause_ok": 204,
+  "oracle_support_exact": 204,
+  "oracle_door_ok_among_attempted": [
+   235,
+   235
+  ],
+  "gate": {
+   "worlds": 204,
+   "observed_max_z": 3.803,
+   "feature": [
+    "col",
+    0
+   ],
+   "null_q99": 3.926,
+   "p_value": 0.018,
+   "usable": false
+  }
+ },
+ "tests": {
+  "edge_lock": {
+   "success_a": 64,
+   "success_b": 91,
+   "n": 200,
+   "wilson_a": [
+    0.2593,
+    0.3875
+   ],
+   "wilson_b": [
+    0.3875,
+    0.5242
+   ],
+   "mcnemar": {
+    "a_only": 0,
+    "b_only": 27,
+    "p": 1.4901161193847656e-08
+   },
+   "steps_b_minus_a": {
+    "pos": 0,
+    "neg": 80,
+    "p": 1.6543612251060553e-24
+   }
+  },
+  "grid_key_door": {
+   "success_a": 57,
+   "success_b": 57,
+   "n": 100,
+   "wilson_a": [
+    0.4722,
+    0.6627
+   ],
+   "wilson_b": [
+    0.4722,
+    0.6627
+   ],
+   "mcnemar": {
+    "a_only": 0,
+    "b_only": 0,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 0,
+    "neg": 0,
+    "p": 1.0
+   }
+  },
+  "grid_other": {
+   "success_a": 74,
+   "success_b": 74,
+   "n": 80,
+   "wilson_a": [
+    0.8459,
+    0.9652
+   ],
+   "wilson_b": [
+    0.8459,
+    0.9652
+   ],
+   "mcnemar": {
+    "a_only": 0,
+    "b_only": 0,
+    "p": 1.0
+   },
+   "steps_b_minus_a": {
+    "pos": 0,
+    "neg": 0,
+    "p": 1.0
+   }
+  },
+  "verdicts": {
+   "H1_primary": true,
+   "H1b": true,
+   "H2_gate_power": true,
+   "H3_gate_guardrail": true,
+   "H4_attribution": true,
+   "H5_no_harm": true
+  }
+ },
+ "duration_s": 733.5,
+ "post_hoc_findings": {
+  "label": "POST-HOC (found by the offline verifier after the sealed run; preregistered results unchanged)",
+  "edge": {
+   "cause_outside_support": [
+    "service_lock_edge-102-13000011"
+   ],
+   "gate_without_them": {
+    "worlds": 83,
+    "observed_max_z": 15.095,
+    "feature": [
+     "col",
+     0
+    ],
+    "null_q99": 4.501,
+    "p_value": 0.001,
+    "usable": true
+   }
+  },
+  "grid_kd": {
+   "cause_outside_support": [],
+   "gate_without_them": {
+    "worlds": 204,
+    "observed_max_z": 3.803,
+    "feature": [
+     "col",
+     0
+    ],
+    "null_q99": 3.926,
+    "p_value": 0.018,
+    "usable": false
+   }
+  },
+  "cause": "trial 1 named the wrong door ([1, 8] vs true [5, 1]) in edge-102-13000011; the experiment then 'opened' a mis-inferred wall, attributing the wrong cell with a one-cell support"
+ }
+}

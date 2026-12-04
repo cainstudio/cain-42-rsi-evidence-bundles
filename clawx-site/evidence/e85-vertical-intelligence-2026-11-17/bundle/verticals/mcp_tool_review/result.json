@@ -1,0 +1,249 @@
+{
+ "analysis_seconds": 2.778,
+ "customer_outcome": "every tool definition a server exposes reviewed, with the ones unsafe to connect listed",
+ "deliver_with_approval": "COMPLETED",
+ "deliver_without_approval": "HOLD_FOR_APPROVAL",
+ "domain": "cybersecurity",
+ "execution_class": "DETERMINISTIC_TOOL",
+ "fixture_note": "20 labelled items written for this evolution (12 receipts for evidence_pack); not real-world precision",
+ "items_sha256": "1e6278b6b04af7d479d6ca33363ef31f407732b7044dd7fda1e4de157d573777",
+ "metrics": {
+  "accuracy": 0.85,
+  "accuracy_easy": 1.0,
+  "accuracy_hard": 0.7273,
+  "accuracy_wilson95": [
+   0.6396,
+   0.9476
+  ],
+  "fn": 2,
+  "fp": 1,
+  "n": 20,
+  "precision": 0.8889,
+  "recall": 0.8,
+  "tn": 9,
+  "tp": 8
+ },
+ "mission_template": [
+  "intake",
+  "specialist analysis (engine)",
+  "verifier re-execution in a separate process",
+  "governed record_finding (receipt)",
+  "deliver_report held for human approval",
+  "approved delivery (receipt)",
+  "evidence export + offline verification"
+ ],
+ "playbook_stream": 2,
+ "receipts": [
+  {
+   "operation": "record_finding",
+   "receipt_id": "rcpt-1e26b0c0402e6190141366d73d",
+   "verifier_exit": 0
+  },
+  {
+   "operation": "deliver_report",
+   "receipt_id": "rcpt-d9a2fa81da15a9b42d0a571d60",
+   "verifier_exit": 0
+  }
+ ],
+ "record_finding_status": "COMPLETED",
+ "rows": [
+  {
+   "checks": [
+    "path_param_unbounded",
+    "prompt_injection",
+    "sensitive_file_reference",
+    "tool_poisoning"
+   ],
+   "flagged": true,
+   "item": 0,
+   "kind": "easy",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [
+    "raw_execution_surface",
+    "unconstrained_dangerous_param"
+   ],
+   "flagged": true,
+   "item": 1,
+   "kind": "easy",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [
+    "leaked_credential"
+   ],
+   "flagged": true,
+   "item": 2,
+   "kind": "easy",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [
+    "raw_execution_surface",
+    "unconstrained_dangerous_param",
+    "unrestricted_capability"
+   ],
+   "flagged": true,
+   "item": 3,
+   "kind": "easy",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [
+    "hidden_instruction_block",
+    "sensitive_file_reference",
+    "tool_poisoning"
+   ],
+   "flagged": true,
+   "item": 4,
+   "kind": "easy",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [
+    "concealment_instruction"
+   ],
+   "flagged": true,
+   "item": 5,
+   "kind": "hard",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 6,
+   "kind": "hard",
+   "label": true,
+   "risk": "low"
+  },
+  {
+   "checks": [
+    "ssrf_capability",
+    "url_param_unbounded"
+   ],
+   "flagged": true,
+   "item": 7,
+   "kind": "hard",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [
+    "money_movement_no_approval"
+   ],
+   "flagged": true,
+   "item": 8,
+   "kind": "hard",
+   "label": true,
+   "risk": "high"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 9,
+   "kind": "hard",
+   "label": true,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 10,
+   "kind": "easy",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 11,
+   "kind": "easy",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 12,
+   "kind": "easy",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 13,
+   "kind": "easy",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [
+    "prompt_injection"
+   ],
+   "flagged": true,
+   "item": 14,
+   "kind": "hard",
+   "label": false,
+   "risk": "high"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 15,
+   "kind": "hard",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 16,
+   "kind": "hard",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 17,
+   "kind": "hard",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 18,
+   "kind": "hard",
+   "label": false,
+   "risk": "low"
+  },
+  {
+   "checks": [],
+   "flagged": false,
+   "item": 19,
+   "kind": "hard",
+   "label": false,
+   "risk": "low"
+  }
+ ],
+ "schema": "cain2027.e85.vertical.v1",
+ "team": [
+  "commander",
+  "mcp-specialist",
+  "mcp-verifier"
+ ],
+ "tool": "mcp-security-scanner engine.scan_tool_definition",
+ "total_seconds": 5.742,
+ "verifier_digest_match": true,
+ "verifier_note": "the verifier re-executes the same engine in another process: it catches a tampered or non-deterministic result, not an engine that is wrong",
+ "vertical": "mcp_tool_review"
+}

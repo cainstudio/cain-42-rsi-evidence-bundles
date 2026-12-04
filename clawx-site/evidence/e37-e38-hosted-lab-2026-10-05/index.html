@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>CAIN-42 E37 E38 hosted lab</title>
+<meta name="description" content="E37 and E38 run live on the CAIN-42 production host."></head>
+<body><main><h1>CAIN-42 E37 + E38 hosted lab (2026-10-05)</h1>
+<p>The E37 Byzantine federation and E38 Byzantine mission-integrity engines now run on the production host. Their fixed adversarial suites re-run at most every 5 minutes, and anyone can call them:</p>
+<ul><li><a href="/api/v1/hosted-lab/e37">/api/v1/hosted-lab/e37</a>: 30 of 30 attacks blocked, 0 unauthorized executions, 30 of 30 invariants hold</li>
+<li><a href="/api/v1/hosted-lab/e38">/api/v1/hosted-lab/e38</a>: 40 of 40 attacks blocked, targeted mechanism fired in 40 of 40</li></ul>
+<p>Snapshot taken from all three domains right after deploy: <a href="LIVE_SNAPSHOT.json">LIVE_SNAPSHOT.json</a> &middot; <a href="manifest.json">manifest.json</a></p>
+<p><b>Limits.</b> Fixed same-project scenarios, not third-party. These engines are NOT wired into the hosted decision path, so live verdicts do not depend on them. Single operator, single cloud provider. PRE-PRODUCTION.</p>
+</main></body></html>

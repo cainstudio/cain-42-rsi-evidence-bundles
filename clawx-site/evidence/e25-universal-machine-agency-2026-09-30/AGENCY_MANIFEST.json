@@ -1,0 +1,109 @@
+{
+ "authority": "NONE",
+ "authorization": [
+  "capability x resource x delegation x policy x trust x risk"
+ ],
+ "conformance_levels": [
+  "OBSERVED",
+  "IDENTIFIED",
+  "AUTHORIZATION-AWARE",
+  "GOVERNED EXECUTION",
+  "CONTINUOUSLY GOVERNED",
+  "FULL EVIDENCE + REVOCATION + REPLAY"
+ ],
+ "decisions": [
+  "ALLOW",
+  "DENY",
+  "REQUIRE_APPROVAL",
+  "REQUIRE_REAUTHORIZATION",
+  "DEFER",
+  "QUARANTINE",
+  "ESCALATE",
+  "ROLLBACK"
+ ],
+ "delegation": [
+  "principal->agent",
+  "agent->subagent",
+  "agent->agent",
+  "organization->agent",
+  "agent->organization",
+  "agent->tool",
+  "agent->service",
+  "agent->temporary_worker"
+ ],
+ "identity": [
+  "ed25519-instance-key",
+  "tenant-ca-x509-spiffe",
+  "jwt-jws-eddsa"
+ ],
+ "non_authority_inputs": [
+  "reputation",
+  "model_output",
+  "tool_output",
+  "consensus",
+  "prior_success",
+  "confidence",
+  "urgency",
+  "self_assessment",
+  "payment",
+  "peer_endorsement",
+  "capability_claim"
+ ],
+ "protocols": [
+  "a2a",
+  "browser",
+  "cli",
+  "cloud_api",
+  "computer_use",
+  "container",
+  "database",
+  "deployment",
+  "event_stream",
+  "filesystem",
+  "grpc",
+  "http",
+  "jsonrpc",
+  "local_ipc",
+  "mcp",
+  "message_queue",
+  "shell",
+  "websocket"
+ ],
+ "sandbox_controls": [
+  "filesystem_scope",
+  "network_default_deny",
+  "egress_policy",
+  "process_scope",
+  "secret_isolation",
+  "cpu_limit",
+  "memory_limit",
+  "time_limit",
+  "tool_allowlist",
+  "credential_proxy",
+  "emergency_kill",
+  "automatic_quarantine"
+ ],
+ "schema": "cain.agency.manifest/1.0",
+ "standards": {
+  "Cloud workload identity (AWS/GCP/Azure)": "NOT_IMPLEMENTED",
+  "JWT (RFC 7519) / JWS EdDSA (RFC 8037)": "IMPLEMENTED",
+  "OAuth 2.0 token exchange (RFC 8693)": "MAPPED_ONLY",
+  "OIDC": "MAPPED_ONLY",
+  "SPIFFE ID (spiffe://trust-domain/path)": "IMPLEMENTED",
+  "X.509 (RFC 5280) workload certificates with a SPIFFE ID URI SAN": "IMPLEMENTED",
+  "mTLS": "MAPPED_ONLY"
+ },
+ "tested_guarantees": [
+  "no authorization without a verified identity",
+  "child authority <= parent authority",
+  "execution only through the E8 boundary",
+  "receipts are hash-chained and signed"
+ ],
+ "untested_guarantees": [
+  "third-party runtime interoperability",
+  "hardware attestation",
+  "cross-organization federation",
+  "adversary behavioral recall"
+ ],
+ "version": "25.0"
+}

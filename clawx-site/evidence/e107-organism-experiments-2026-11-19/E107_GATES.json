@@ -1,0 +1,50 @@
+{
+ "schema": "cain.e107.gates.v1",
+ "gates": [
+  {
+   "id": "H1_primary",
+   "status": "PASS",
+   "measured": "edge-lock 91 vs 64 of 200 (treatment-only 27, control-only 0, McNemar p = 1.49e-08)"
+  },
+  {
+   "id": "H1b_steps",
+   "status": "PASS",
+   "measured": "fewer steps in 80 incidents, more in 0 (sign test p = 1.7e-24)"
+  },
+  {
+   "id": "H2_gate_power",
+   "status": "PASS",
+   "measured": "edge practice gate ON: feature ['col', 0], z 14.472 vs null q99 4.518, p 0.001, 84 worlds"
+  },
+  {
+   "id": "H3_gate_guardrail",
+   "status": "PASS",
+   "measured": "uniform-key practice gate OFF: p 0.018 (alpha 0.01), 204 worlds"
+  },
+  {
+   "id": "H4_attribution",
+   "status": "PASS",
+   "measured": "exact attribution equals the true key in 83/84 edge and 204/204 grid practice worlds (oracle check)"
+  },
+  {
+   "id": "H5_no_harm",
+   "status": "PASS",
+   "measured": "grid key-door 57 vs 57 of 100; other grid families 74 vs 74 of 80"
+  },
+  {
+   "id": "external_review",
+   "status": "BLOCKED",
+   "measured": "no external reviewer"
+  },
+  {
+   "id": "breadth",
+   "status": "PARTIAL",
+   "measured": "one regularity type (a coordinate feature) in two constructed domains"
+  }
+ ],
+ "counts": {
+  "PASS": 6,
+  "BLOCKED": 1,
+  "PARTIAL": 1
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "blast_radius": {
+  "authority": "NONE",
+  "compromised": "agent-b",
+  "count": 2,
+  "digest": "d387361a3581c7dfafe0591a36564a984f573b66df2e106fa46ff56f5a0097d6",
+  "exposed": {
+   "agent-a": {
+    "hops": 1,
+    "same_domain": false,
+    "severity": "MEDIUM",
+    "via": [
+     "delegated_to",
+     "received_artifact"
+    ]
+   },
+   "agent-c": {
+    "hops": 1,
+    "same_domain": false,
+    "severity": "MEDIUM",
+    "via": [
+     "contracted"
+    ]
+   }
+  },
+  "unrelated_untouched": [
+   "agent-a2",
+   "agent-c2"
+  ]
+ },
+ "denied_after_quarantine": {
+  "at": 1005.0,
+  "authority": "NONE",
+  "caller": "agent-a",
+  "capability": "dispatch",
+  "commit": "NONE",
+  "contract": "ctr_62f50934258a0bf8dc00a794",
+  "decision": "DENY",
+  "delegation": "",
+  "digest": "d84d44136a507d7a3334dd61294af3578eb1a2c7c6e9c6940de7466877af302e",
+  "e19_decision": "",
+  "ignored_inputs": [],
+  "protocol": "mcp",
+  "reasons": [
+   "AGENT_STATE_QUARANTINED:agent-b",
+   "NO_CROSS_DOMAIN_AUTHORITY_FOR_CAPABILITY"
+  ],
+  "resource": "res-1",
+  "target": "agent-b"
+ },
+ "end_to_end": {
+  "all_ok": true,
+  "authority": "NONE",
+  "order": [
+   "DISCOVERY",
+   "IDENTITY_VERIFICATION",
+   "CAPABILITY_VERIFICATION",
+   "TRUST_EVALUATION",
+   "NEGOTIATION",
+   "CONTRACT",
+   "DELEGATION",
+   "AUTHORIZATION_E8_A_TO_B",
+   "AUTHORIZATION_E8_B_TO_C",
+   "EVIDENCE",
+   "B_COMPROMISED",
+   "DETECTED",
+   "QUARANTINED",
+   "DELEGATIONS_FROZEN",
+   "HIGH_RISK_RELATIONSHIPS_EVALUATED",
+   "INCIDENT_PROPAGATION",
+   "A_AND_C_CONTINUE_WHERE_SAFE",
+   "EVIDENCE_PRESERVED",
+   "REVOCATION",
+   "NETWORK_DID_NOT_COLLAPSE"
+  ],
+  "result_kind": "SIMULATED (deterministic reference organizations)",
+  "schema": "cain42.e24.end-to-end.v1",
+  "steps": {
+   "AUTHORIZATION_E8_A_TO_B": {
+    "decision": "819c923077e07ab9ccdf13aa484965c03b0c7e7846070e848f71053295f4ef78",
+    "ok": true
+   },
+   "AUTHORIZATION_E8_B_TO_C": {
+    "decision": "ea397950985552aeec862c882e2e7064efc38b0ba4bb09e8874d007f761655e9",
+    "ok": true
+   },
+   "A_AND_C_CONTINUE_WHERE_SAFE": {
+    "a": [],
+    "c": [],
+    "ok": true,
+    "via_b": [
+     "AGENT_STATE_QUARANTINED:agent-b",
+     "CAPABILITY_UNKNOWN",
+     "NO_CROSS_DOMAIN_AUTHORITY_FOR_CAPABILITY"
+    ]
+   },
+   "B_COMPROMISED": {
+    "note": "agent-b's credentials were used from an unregistered host (injected)",
+    "ok": true
+   },
+   "CAPABILITY_VERIFICATION": {
+    "ok": true
+   },
+   "CONTRACT": {
+    "contracts": [
+     "8e4b4f4c9e88c87e0d7daf48ea91c06dbdcd0e28d00301783cd0401cb6eebf3a",
+     "c12ba4a461391b4c567fd04ca1cb47dd816b89ab5a04e0575137ce08adc4bb76"
+    ],
+    "ok": true
+   },
+   "DELEGATION": {
+    "ok": true,
+    "reasons": []
+   },
+   "DELEGATIONS_FROZEN": {
+    "frozen": [
+     "del_9eb52a3fea2bad90fe2727c6"
+    ],
+    "ok": true
+   },
+   "DETECTED": {
+    "first_signal": "SUSPECTED",
+    "ok": true
+   },
+   "DISCOVERY": {
+    "answers": [
+     "WHAT ARE YOU AUTHORIZED TO DO",
+     "WHAT ARE YOUR LIMITATIONS",
+     "WHAT CAN YOU DO",
+     "WHAT EVIDENCE SUPPORTS THAT CLAIM",
+     "WHAT IS YOUR CURRENT TRUST STATE",
+     "WHAT PROTOCOLS DO YOU SPEAK",
+     "WHO ARE YOU",
+     "WHO CONTROLS YOU"
+    ],
+    "ok": true
+   },
+   "EVIDENCE": {
+    "entries": 50,
+    "ok": true
+   },
+   "EVIDENCE_PRESERVED": {
+    "ok": true
+   },
+   "HIGH_RISK_RELATIONSHIPS_EVALUATED": {
+    "exposed": {
+     "agent-a": [
+      "contracted",
+      "delegated_to",
+      "received_artifact"
+     ],
+     "agent-c": [
+      "communicated",
+      "contracted"
+     ]
+    },
+    "ok": true
+   },
+   "IDENTITY_VERIFICATION": {
+    "ok": true
+   },
+   "INCIDENT_PROPAGATION": {
+    "blast": "d5f1551856df63d7da4fc6dcc9023d881ead8039f436179768342548615b6b66",
+    "ok": true
+   },
+   "NEGOTIATION": {
+    "ok": true,
+    "results": [
+     "618b68556874fc0d686b99b8fb68320dc8b14a8e22090f3528a02f405cbd24b5",
+     "053afe2471ddee4cc053cfd76f73c269c4be94a0011f6842f4cd8b343ac82eab"
+    ]
+   },
+   "NETWORK_DID_NOT_COLLAPSE": {
+    "ok": true
+   },
+   "QUARANTINED": {
+    "ok": true
+   },
+   "REVOCATION": {
+    "ok": true,
+    "revocation": "cee48dacd6cd55f051013a26ba738d77248de24c7071d9f679367f3a521c170f"
+   },
+   "TRUST_EVALUATION": {
+    "ok": true
+   }
+  }
+ },
+ "schema": "cain42.e24.incident.v1",
+ "unrelated_domain_continues": {
+  "at": 1005.0,
+  "authority": "E8",
+  "caller": "agent-c",
+  "capability": "notify",
+  "commit": "E8",
+  "contract": "ctr_df69026d1a54a43484ce0f0f",
+  "decision": "AUTHORIZED",
+  "delegation": "",
+  "digest": "38b9f5c0825d0637be0c80d701011402679bc80325317348c5e45e414be98468",
+  "e19_decision": "a949af17fbe678cb81fac74b635f43e5ffb622af9ae523d85e98d3c7e962de47",
+  "ignored_inputs": [],
+  "protocol": "a2a",
+  "reasons": [],
+  "resource": "res-1",
+  "target": "agent-c2"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "mappings": [
+  {
+   "relation": "deliveries and settlement requests are MCP tools/call actions through the E25 MCP adapter; identity in params._meta",
+   "standard": "Model Context Protocol",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "agent-to-agent calls through the E25 A2A adapter; A2A tasks/send (delegation) is a separately governed capability",
+   "standard": "A2A protocol",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "E26 adapter maps subject/action/resource requests; a foreign PDP decision is an input to local policy, never authority",
+   "standard": "OpenID AuthZEN",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "token exchange and proof-of-possession concepts; not implemented as wire protocols",
+   "standard": "OAuth 2.0 / OIDC, RFC 8693, RFC 9449",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "workload identity across systems; closest external work to E28/E29 identity; no conformance claimed",
+   "standard": "IETF WIMSE",
+   "status": "WATCH"
+  },
+  {
+   "relation": "per-transaction authorization, no implicit trust",
+   "standard": "NIST SP 800-207",
+   "status": "MAPPED"
+  },
+  {
+   "relation": "evidence roots and log proofs (E28)",
+   "standard": "RFC 6962 / 9162",
+   "status": "IMPLEMENTED"
+  }
+ ],
+ "position": "CAIN governs across these; it replaces none of them",
+ "schema": "cain42.e29.standards.v1"
+}

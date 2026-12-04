@@ -1,0 +1,176 @@
+{
+  "schema": "cain.unified_apex.causal.v1",
+  "generated_at": "2026-11-21T19:29:16Z",
+  "duration_s": 12.65,
+  "seeds": [
+    13001,
+    13002,
+    13003,
+    13004,
+    13005
+  ],
+  "total_worlds": 200,
+  "topologies": [
+    "6_lever_confounded_hetero_cost",
+    "8_lever_confounded_hetero_cost"
+  ],
+  "mean_intervention_mae": {
+    "passive": 0.8787,
+    "random_naive": 0.7709,
+    "e128_eig_div_cost": 0.7832,
+    "random_mixture": 0.4632,
+    "apex_bayesian_mixture_a_optimal": 0.4119
+  },
+  "mean_counterfactual_mae": {
+    "passive": 1.3355,
+    "random_naive": 1.108,
+    "e128_eig_div_cost": 1.0526,
+    "random_mixture": 0.6382,
+    "apex_bayesian_mixture_a_optimal": 0.5606
+  },
+  "mean_regret": {
+    "passive": 0.56,
+    "random_naive": 0.535,
+    "e128_eig_div_cost": 0.365,
+    "random_mixture": 0.4275,
+    "apex_bayesian_mixture_a_optimal": 0.265
+  },
+  "confounder_avoidance_rate": {
+    "passive": 0.725,
+    "random_naive": 0.875,
+    "e128_eig_div_cost": 0.915,
+    "random_mixture": 0.89,
+    "apex_bayesian_mixture_a_optimal": 0.94
+  },
+  "comparisons": {
+    "apex_vs_random_naive": {
+      "test": "paired_wilcoxon_signed_rank",
+      "n": 200,
+      "mean_a": 0.4119,
+      "mean_b": 0.7709,
+      "mean_improvement": 0.359,
+      "wins": 177,
+      "losses": 23,
+      "ties": 0,
+      "p_value": 0.0,
+      "sign_test_p": 0.0,
+      "effect_size": 0.9837,
+      "effect_size_type": "paired_cohens_d",
+      "rank_biserial_r": 0.77,
+      "confidence_interval_diff": [
+        0.3081,
+        0.4099
+      ]
+    },
+    "apex_vs_random_mixture_matched_estimator": {
+      "test": "paired_wilcoxon_signed_rank",
+      "n": 200,
+      "mean_a": 0.4119,
+      "mean_b": 0.4632,
+      "mean_improvement": 0.0513,
+      "wins": 129,
+      "losses": 71,
+      "ties": 0,
+      "p_value": 0.000609259728,
+      "sign_test_p": 4.9729735e-05,
+      "effect_size": 0.1796,
+      "effect_size_type": "paired_cohens_d",
+      "rank_biserial_r": 0.29,
+      "confidence_interval_diff": [
+        0.0115,
+        0.0912
+      ]
+    },
+    "apex_vs_e128_eig_div_cost": {
+      "test": "paired_wilcoxon_signed_rank",
+      "n": 200,
+      "mean_a": 0.4119,
+      "mean_b": 0.7832,
+      "mean_improvement": 0.3713,
+      "wins": 171,
+      "losses": 29,
+      "ties": 0,
+      "p_value": 0.0,
+      "sign_test_p": 0.0,
+      "effect_size": 1.1029,
+      "effect_size_type": "paired_cohens_d",
+      "rank_biserial_r": 0.71,
+      "confidence_interval_diff": [
+        0.3244,
+        0.4183
+      ]
+    },
+    "apex_vs_passive": {
+      "test": "paired_wilcoxon_signed_rank",
+      "n": 200,
+      "mean_a": 0.4119,
+      "mean_b": 0.8787,
+      "mean_improvement": 0.4668,
+      "wins": 185,
+      "losses": 15,
+      "ties": 0,
+      "p_value": 0.0,
+      "sign_test_p": 0.0,
+      "effect_size": 1.2304,
+      "effect_size_type": "paired_cohens_d",
+      "rank_biserial_r": 0.85,
+      "confidence_interval_diff": [
+        0.4139,
+        0.5197
+      ]
+    },
+    "apex_vs_passive_cf": {
+      "test": "paired_wilcoxon_signed_rank",
+      "n": 200,
+      "mean_a": 0.5606,
+      "mean_b": 1.3355,
+      "mean_improvement": 0.7749,
+      "wins": 182,
+      "losses": 18,
+      "ties": 0,
+      "p_value": 0.0,
+      "sign_test_p": 0.0,
+      "effect_size": 1.1401,
+      "effect_size_type": "paired_cohens_d",
+      "rank_biserial_r": 0.82,
+      "confidence_interval_diff": [
+        0.6802,
+        0.8697
+      ]
+    },
+    "apex_vs_random_mixture_regret": {
+      "test": "paired_wilcoxon_signed_rank",
+      "n": 200,
+      "mean_a": 0.265,
+      "mean_b": 0.4275,
+      "mean_improvement": 0.1625,
+      "wins": 40,
+      "losses": 20,
+      "ties": 140,
+      "p_value": 0.010633640833,
+      "sign_test_p": 0.013489293731,
+      "effect_size": 0.1821,
+      "effect_size_type": "paired_cohens_d",
+      "rank_biserial_r": 0.3333,
+      "confidence_interval_diff": [
+        0.0381,
+        0.2869
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "vs_random_naive": 0.0,
+    "vs_e128_eig_div_cost": 0.0,
+    "vs_passive_cf": 0.0,
+    "vs_random_mixture_matched_estimator": 0.000609259728
+  },
+  "bh_fdr_q": {
+    "vs_random_naive": 0.0,
+    "vs_e128_eig_div_cost": 0.0,
+    "vs_passive_cf": 0.0,
+    "vs_random_mixture_matched_estimator": 0.000609259728
+  },
+  "scientific_verdict": "PASS",
+  "integrity_verdict": "VERIFIED",
+  "digest": "1b4885d590c6f9c5c97e4f2a0008346f0d6b129f8ad0e58e69e5d2fc32605dde"
+}

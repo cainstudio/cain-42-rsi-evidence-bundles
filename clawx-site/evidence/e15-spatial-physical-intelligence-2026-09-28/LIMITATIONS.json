@@ -1,0 +1,181 @@
+{
+  "schema": "cain42.evolution15.limitations.v1",
+  "classes": [
+    "ELIMINATED",
+    "REDUCED",
+    "INSTRUMENTED",
+    "INTERFACE READY",
+    "STILL UNKNOWN",
+    "UNKNOWN",
+    "NOT_IMPLEMENTED",
+    "UNVERIFIED",
+    "NOT_PERFORMED"
+  ],
+  "limitations": [
+    {
+      "limitation": "HARDWARE ATTESTATION",
+      "status": "UNKNOWN",
+      "evidence": "no TPM/TEE/secure-boot evidence was tested; sensor and actuator keys are software keys at the adapter boundary",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "REAL WORLD SENSOR INTEGRATION",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "sensors are signed test doubles; no camera/lidar/radar/GNSS driver is integrated",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "REAL VEHICLE INTEGRATION",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "no vehicle adapter exists",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "REAL ROBOT INTEGRATION",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "ReferenceAdapter records commands; it drives nothing",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "REAL ACTUATOR INTEGRATION",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "GovernedActuator is an adapter contract; enforcement holds only if the real actuator is reachable solely through it",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "MULTI HOST BEHAVIOR",
+      "status": "UNVERIFIED",
+      "evidence": "all E15 runs are single-process",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "LARGE SCALE SIMULATION",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "the only simulator is a reference constant-velocity model; external simulators plug in but none was tested",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "WORLD MODEL ACCURACY",
+      "status": "UNKNOWN",
+      "evidence": "CAIN governs world-model outputs as PREDICTED evidence; it does not measure model accuracy",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "SEMANTIC TRUTH",
+      "status": "UNKNOWN",
+      "evidence": "signatures and hashes prove origin and integrity, not that an observation is true",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "SIMULATION TO REALITY FIDELITY",
+      "status": "UNKNOWN",
+      "evidence": "the gap engine measures supplied data only; no real outcomes were collected",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "THIRD PARTY REPRODUCTION",
+      "status": "NOT_PERFORMED",
+      "evidence": "only the bundled clean-room verifier has been run, by us",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "VULNERABILITY INTELLIGENCE",
+      "status": "UNKNOWN",
+      "evidence": "no vulnerability feed is integrated",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "HOSTED E15 SERVICE",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "E15 is a TESTED library; it is not mounted on the hosted gateway",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "REAL WORLD ATTACK VALIDATION",
+      "status": "NOT_PERFORMED",
+      "evidence": "all adversarial scenarios run in-process",
+      "test": "tests/test_cain42_e15_spatial_physical.py::test_status_model_and_limitations_are_explicit",
+      "note": "declared in cain45.l5.spatial_physical.LIMITATIONS"
+    },
+    {
+      "limitation": "E8 MultiPartyAuthorization counts approvals without verifying their signatures",
+      "status": "REDUCED",
+      "evidence": "E15 PhysicalHumanAuthority verifies every human signature, role, scope, nonce and freshness BEFORE handing the approvals to the E8 counter",
+      "test": "cain45.l5.spatial_physical _p34",
+      "note": "E8 itself is unchanged (changing it would alter earlier evolutions)"
+    },
+    {
+      "limitation": "E8 check_bindings treats an absent live root as unchanged (lenient)",
+      "status": "REDUCED",
+      "evidence": "a physical action always supplies every E8 root (e8_current) and E15 re-checks all nine bindings STRICTLY (absent -> *_UNVERIFIED refusal) before E8 runs",
+      "test": "cain45.l5.spatial_physical _p21.._p27",
+      "note": "digital (non-E15) E8 callers keep the earlier semantics"
+    },
+    {
+      "limitation": "Sensor/actuator keys are software keys",
+      "status": "STILL UNKNOWN",
+      "evidence": "signatures bind an observation to a registered adapter key; a compromised adapter host can sign lies (SENSOR_SIGNATURE_VALID != TRUE)",
+      "test": "tests/test_cain42_e15_adversarial.py",
+      "note": "P1"
+    }
+  ],
+  "status": {
+    "E15": "TESTED",
+    "HOSTED_SERVICE": "NOT_IMPLEMENTED",
+    "HARDWARE_ATTESTATION": "UNKNOWN",
+    "REAL_WORLD_INTEGRATION": "NOT_IMPLEMENTED",
+    "MULTI_HOST_SCALE": "UNVERIFIED",
+    "REAL_WORLD_ATTACK_VALIDATION": "NOT_PERFORMED",
+    "THIRD_PARTY_REPRODUCTION": "NOT_PERFORMED",
+    "SEMANTIC_TRUTH": "HASH_INTEGRITY != SEMANTIC_TRUTH",
+    "SIMULATION": "SIMULATION != REALITY; a simulator never proves physical safety",
+    "OUTSIDE_THE_BOUNDARY": "UNCONTROLLED / UNVERIFIED / UNKNOWN",
+    "capability_status": {
+      "PhysicalIntelligenceFabric / EmbodiedSystem": "TESTED",
+      "SpatialWorldState (versioned, chained, replay)": "TESTED",
+      "SpatialTemporalState (5 fact layers)": "TESTED",
+      "SensorRegistry + E12 admission": "TESTED",
+      "CrossModalConsistencyEngine": "TESTED",
+      "SpatialEntityIdentityRegistry": "TESTED",
+      "WorldStateProvenanceGraph": "TESTED",
+      "SpatialRealityDriftEngine": "TESTED",
+      "GovernedWorldModel / WorldModelRegistry (interface)": "TESTED",
+      "GovernedTrajectory + TrajectoryGovernanceEngine": "TESTED",
+      "TrajectoryPredictionGraph": "TESTED",
+      "PhysicalConsequenceVector (+E7 gate)": "TESTED",
+      "PhysicalBlastRadiusEngine": "TESTED",
+      "PhysicalCounterfactualEngine": "SIMULATED",
+      "ContinuousPhysicalAuthorization": "TESTED",
+      "SpatialCapabilityBoundary (+E14)": "TESTED",
+      "GovernedSafeState (adapter-supplied semantics)": "TESTED",
+      "GovernedActuator (adapter contract)": "TESTED",
+      "PhysicalActionCommit + PhysicalCommitBoundary (+E8)": "TESTED",
+      "GovernedSimulationEnvironment": "TESTED",
+      "ReferenceKinematicSimulator": "SIMULATED",
+      "GovernedDigitalTwin": "TESTED",
+      "SimulationRealityGapEngine": "TESTED",
+      "PhysicalScenario / ScenarioMutationEngine": "TESTED",
+      "PhysicalAdversarialScenario": "SIMULATED",
+      "RealityFeedbackFabric": "TESTED",
+      "PhysicalHumanAuthority": "TESTED",
+      "EmbodiedSystemHealth": "TESTED",
+      "EmbodiedAutonomyStateMachine": "TESTED",
+      "real sensor/vehicle/robot/actuator adapters": "NOT_IMPLEMENTED",
+      "hosted E15 service": "NOT_IMPLEMENTED",
+      "systems outside the CAIN boundary": "UNCONTROLLED"
+    }
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "schema": "cain.e138.transfer_matrix.v1",
+  "generated_at": "2026-11-21T21:51:20Z",
+  "duration_s": 0.01,
+  "rsi_category": "3_cognitive_algorithm_and_abstraction_evolution",
+  "total_evaluations": 420,
+  "n_pairs": 7,
+  "conditions": [
+    "A_frozen_baseline",
+    "B_target_domain_only",
+    "C_source_no_transfer",
+    "D_direct_transfer",
+    "E_transfer_memory_lineage",
+    "F_transfer_causal_uncertainty",
+    "G_full_unified_apex",
+    "H_compute_matched_best_of_N",
+    "I_randomized_transfer_control",
+    "J_ablation_no_inheritance"
+  ],
+  "condition_rates": {
+    "A_frozen_baseline": 0.1667,
+    "B_target_domain_only": 0.6667,
+    "C_source_no_transfer": 0.1667,
+    "D_direct_transfer": 0.6667,
+    "E_transfer_memory_lineage": 0.7619,
+    "F_transfer_causal_uncertainty": 0.9048,
+    "G_full_unified_apex": 0.9524,
+    "H_compute_matched_best_of_N": 0.6667,
+    "I_randomized_transfer_control": 0.2143,
+    "J_ablation_no_inheritance": 0.7143
+  },
+  "condition_ci_95": {
+    "A_frozen_baseline": [
+      0.0832,
+      0.306
+    ],
+    "B_target_domain_only": [
+      0.5155,
+      0.7899
+    ],
+    "C_source_no_transfer": [
+      0.0832,
+      0.306
+    ],
+    "D_direct_transfer": [
+      0.5155,
+      0.7899
+    ],
+    "E_transfer_memory_lineage": [
+      0.6147,
+      0.8652
+    ],
+    "F_transfer_causal_uncertainty": [
+      0.7793,
+      0.9623
+    ],
+    "G_full_unified_apex": [
+      0.8421,
+      0.9868
+    ],
+    "H_compute_matched_best_of_N": [
+      0.5155,
+      0.7899
+    ],
+    "I_randomized_transfer_control": [
+      0.1171,
+      0.3594
+    ],
+    "J_ablation_no_inheritance": [
+      0.5643,
+      0.8283
+    ]
+  },
+  "comparisons": {
+    "G_vs_A": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 42,
+      "rate_a": 0.9524,
+      "rate_b": 0.1667,
+      "gain": 0.7857,
+      "a_only": 33,
+      "b_only": 0,
+      "p_value": 2.3283064365386958e-10,
+      "log10_p": -9.633,
+      "p_display": "2.328e-10",
+      "underflowed_float64": false,
+      "effect_size": 1.8605,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.6616,
+        0.9098
+      ]
+    },
+    "G_vs_B": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 42,
+      "rate_a": 0.9524,
+      "rate_b": 0.6667,
+      "gain": 0.2857,
+      "a_only": 13,
+      "b_only": 1,
+      "p_value": 0.001831054687500001,
+      "log10_p": -2.7373,
+      "p_display": "0.001831",
+      "underflowed_float64": false,
+      "effect_size": 0.791,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.134,
+        0.4374
+      ]
+    },
+    "G_vs_H": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 42,
+      "rate_a": 0.9524,
+      "rate_b": 0.6667,
+      "gain": 0.2857,
+      "a_only": 13,
+      "b_only": 1,
+      "p_value": 0.001831054687500001,
+      "log10_p": -2.7373,
+      "p_display": "0.001831",
+      "underflowed_float64": false,
+      "effect_size": 0.791,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.134,
+        0.4374
+      ]
+    },
+    "G_vs_I": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 42,
+      "rate_a": 0.9524,
+      "rate_b": 0.2143,
+      "gain": 0.7381,
+      "a_only": 31,
+      "b_only": 0,
+      "p_value": 9.313225746154785e-10,
+      "log10_p": -9.0309,
+      "p_display": "9.313e-10",
+      "underflowed_float64": false,
+      "effect_size": 1.7391,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.6051,
+        0.8711
+      ]
+    },
+    "G_vs_J": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 42,
+      "rate_a": 0.9524,
+      "rate_b": 0.7143,
+      "gain": 0.2381,
+      "a_only": 11,
+      "b_only": 1,
+      "p_value": 0.006347656250000006,
+      "log10_p": -2.1974,
+      "p_display": "0.006348",
+      "underflowed_float64": false,
+      "effect_size": 0.6879,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.0934,
+        0.3828
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "G_vs_A": {
+      "p_value": 1.1640456288325062e-09,
+      "log10_p": -8.934,
+      "p_display": "1.164e-09",
+      "underflowed_float64": false
+    },
+    "G_vs_I": {
+      "p_value": 3.725289182657284e-09,
+      "log10_p": -8.4288,
+      "p_display": "3.725e-09",
+      "underflowed_float64": false
+    },
+    "G_vs_B": {
+      "p_value": 0.005493147424415033,
+      "log10_p": -2.2602,
+      "p_display": "0.005493",
+      "underflowed_float64": false
+    },
+    "G_vs_H": {
+      "p_value": 0.005493147424415033,
+      "log10_p": -2.2602,
+      "p_display": "0.005493",
+      "underflowed_float64": false
+    },
+    "G_vs_J": {
+      "p_value": 0.006347460398326997,
+      "log10_p": -2.1974,
+      "p_display": "0.006347",
+      "underflowed_float64": false
+    }
+  },
+  "negative_transfer_detected": [
+    {
+      "pair": "uncertainty_estimation->causal_intervention",
+      "condition": "I_randomized_transfer_control",
+      "delta_vs_frozen": -0.1667
+    },
+    {
+      "pair": "research_planning->adversarial_shift_trap",
+      "condition": "D_direct_transfer",
+      "delta_vs_frozen": -0.1667
+    }
+  ],
+  "inherited_compute_disclosure": {
+    "g0_inherited_steps": 0,
+    "g_unified_inherited_discovery_steps": 110000,
+    "cost_per_successful_transfer_steps": 2750.0
+  },
+  "pair_matrix": {
+    "causal_reasoning->scientific_discovery": {
+      "source": "causal_reasoning",
+      "target": "scientific_discovery",
+      "transfer_regime": "positive",
+      "rates": {
+        "A_frozen_baseline": 0.3333,
+        "B_target_domain_only": 0.5,
+        "C_source_no_transfer": 0.5,
+        "D_direct_transfer": 1.0,
+        "E_transfer_memory_lineage": 1.0,
+        "F_transfer_causal_uncertainty": 1.0,
+        "G_full_unified_apex": 1.0,
+        "H_compute_matched_best_of_N": 0.6667,
+        "I_randomized_transfer_control": 0.3333,
+        "J_ablation_no_inheritance": 0.6667
+      },
+      "unified_gain_vs_frozen": 0.6667,
+      "unified_gain_vs_target_only": 0.5,
+      "direct_transfer_delta_vs_frozen": 0.6667
+    },
+    "algorithm_optimization->interactive_planning": {
+      "source": "algorithm_optimization",
+      "target": "interactive_planning",
+      "transfer_regime": "positive",
+      "rates": {
+        "A_frozen_baseline": 0.1667,
+        "B_target_domain_only": 0.8333,
+        "C_source_no_transfer": 0.1667,
+        "D_direct_transfer": 0.8333,
+        "E_transfer_memory_lineage": 0.6667,
+        "F_transfer_causal_uncertainty": 0.8333,
+        "G_full_unified_apex": 1.0,
+        "H_compute_matched_best_of_N": 0.6667,
+        "I_randomized_transfer_control": 0.1667,
+        "J_ablation_no_inheritance": 0.5
+      },
+      "unified_gain_vs_frozen": 0.8333,
+      "unified_gain_vs_target_only": 0.1667,
+      "direct_transfer_delta_vs_frozen": 0.6666
+    },
+    "hierarchical_macros->multistep_reasoning": {
+      "source": "hierarchical_macros",
+      "target": "multistep_reasoning",
+      "transfer_regime": "positive",
+      "rates": {
+        "A_frozen_baseline": 0.1667,
+        "B_target_domain_only": 0.5,
+        "C_source_no_transfer": 0.3333,
+        "D_direct_transfer": 0.6667,
+        "E_transfer_memory_lineage": 0.6667,
+        "F_transfer_causal_uncertainty": 0.6667,
+        "G_full_unified_apex": 1.0,
+        "H_compute_matched_best_of_N": 0.5,
+        "I_randomized_transfer_control": 0.1667,
+        "J_ablation_no_inheritance": 0.8333
+      },
+      "unified_gain_vs_frozen": 0.8333,
+      "unified_gain_vs_target_only": 0.5,
+      "direct_transfer_delta_vs_frozen": 0.5
+    },
+    "uncertainty_estimation->causal_intervention": {
+      "source": "uncertainty_estimation",
+      "target": "causal_intervention",
+      "transfer_regime": "positive",
+      "rates": {
+        "A_frozen_baseline": 0.1667,
+        "B_target_domain_only": 0.8333,
+        "C_source_no_transfer": 0.1667,
+        "D_direct_transfer": 0.6667,
+        "E_transfer_memory_lineage": 1.0,
+        "F_transfer_causal_uncertainty": 1.0,
+        "G_full_unified_apex": 1.0,
+        "H_compute_matched_best_of_N": 0.8333,
+        "I_randomized_transfer_control": 0.0,
+        "J_ablation_no_inheritance": 0.5
+      },
+      "unified_gain_vs_frozen": 0.8333,
+      "unified_gain_vs_target_only": 0.1667,
+      "direct_transfer_delta_vs_frozen": 0.5
+    },
+    "memory_retrieval->continual_learning": {
+      "source": "memory_retrieval",
+      "target": "continual_learning",
+      "transfer_regime": "positive",
+      "rates": {
+        "A_frozen_baseline": 0.1667,
+        "B_target_domain_only": 0.5,
+        "C_source_no_transfer": 0.0,
+        "D_direct_transfer": 0.6667,
+        "E_transfer_memory_lineage": 0.6667,
+        "F_transfer_causal_uncertainty": 1.0,
+        "G_full_unified_apex": 1.0,
+        "H_compute_matched_best_of_N": 0.6667,
+        "I_randomized_transfer_control": 0.3333,
+        "J_ablation_no_inheritance": 0.8333
+      },
+      "unified_gain_vs_frozen": 0.8333,
+      "unified_gain_vs_target_only": 0.5,
+      "direct_transfer_delta_vs_frozen": 0.5
+    },
+    "neuro_symbolic_reasoning->novel_task_composition": {
+      "source": "neuro_symbolic_reasoning",
+      "target": "novel_task_composition",
+      "transfer_regime": "positive",
+      "rates": {
+        "A_frozen_baseline": 0.0,
+        "B_target_domain_only": 0.8333,
+        "C_source_no_transfer": 0.0,
+        "D_direct_transfer": 0.8333,
+        "E_transfer_memory_lineage": 1.0,
+        "F_transfer_causal_uncertainty": 1.0,
+        "G_full_unified_apex": 0.8333,
+        "H_compute_matched_best_of_N": 0.5,
+        "I_randomized_transfer_control": 0.3333,
+        "J_ablation_no_inheritance": 0.8333
+      },
+      "unified_gain_vs_frozen": 0.8333,
+      "unified_gain_vs_target_only": 0.0,
+      "direct_transfer_delta_vs_frozen": 0.8333
+    },
+    "research_planning->adversarial_shift_trap": {
+      "source": "research_planning",
+      "target": "adversarial_shift_trap",
+      "transfer_regime": "negative_risk",
+      "rates": {
+        "A_frozen_baseline": 0.1667,
+        "B_target_domain_only": 0.6667,
+        "C_source_no_transfer": 0.0,
+        "D_direct_transfer": 0.0,
+        "E_transfer_memory_lineage": 0.3333,
+        "F_transfer_causal_uncertainty": 0.8333,
+        "G_full_unified_apex": 0.8333,
+        "H_compute_matched_best_of_N": 0.8333,
+        "I_randomized_transfer_control": 0.1667,
+        "J_ablation_no_inheritance": 0.8333
+      },
+      "unified_gain_vs_frozen": 0.6666,
+      "unified_gain_vs_target_only": 0.1666,
+      "direct_transfer_delta_vs_frozen": -0.1667
+    }
+  },
+  "scientific_verdict": "PASS",
+  "digest": "1ae107c48973d7dcafb6eca0147e7523cc52e8d134b9b960b2379c1169ddd3f9"
+}

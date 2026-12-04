@@ -1,0 +1,308 @@
+{
+ "authority_factors": [
+  "local",
+  "remote",
+  "delegated",
+  "contract_scope",
+  "policy",
+  "risk",
+  "capability",
+  "resource",
+  "time",
+  "context"
+ ],
+ "domains": [
+  "CAIN42/E24-ADVERSARIAL/v1",
+  "CAIN42/E24-AGENT-CONTRACT/v1",
+  "CAIN42/E24-AGENT-IDENTITY/v1",
+  "CAIN42/E24-ARTIFACT/v1",
+  "CAIN42/E24-CAPABILITY-CLAIM/v1",
+  "CAIN42/E24-CAPABILITY-EVIDENCE/v1",
+  "CAIN42/E24-CONTRACT-SIGNATURE/v1",
+  "CAIN42/E24-CROSS-AGENT-MEMORY/v1",
+  "CAIN42/E24-DELEGATION/v1",
+  "CAIN42/E24-DISCOVERY-ADVERTISEMENT/v1",
+  "CAIN42/E24-DISPUTE-RESOLUTION/v1",
+  "CAIN42/E24-ESCROW/v1",
+  "CAIN42/E24-EVIDENCE-LOG/v1",
+  "CAIN42/E24-EXECUTION-DECISION/v1",
+  "CAIN42/E24-FEDERATION-BRIDGE/v1",
+  "CAIN42/E24-INCIDENT/v1",
+  "CAIN42/E24-MACHINE-SYSTEM-BOM/v1",
+  "CAIN42/E24-MESSAGE/v1",
+  "CAIN42/E24-NEGOTIATION-OFFER/v1",
+  "CAIN42/E24-NEGOTIATION-RESULT/v1",
+  "CAIN42/E24-ORGANIZATION/v1",
+  "CAIN42/E24-QUARANTINE/v1",
+  "CAIN42/E24-REATTESTATION/v1",
+  "CAIN42/E24-RELATIONSHIP/v1",
+  "CAIN42/E24-REPUTATION-EVENT/v1",
+  "CAIN42/E24-REVOCATION/v1",
+  "CAIN42/E24-SCREEN-STATE/v1",
+  "CAIN42/E24-TRANSACTION/v1",
+  "CAIN42/E24-TRUST-DOMAIN/v1",
+  "CAIN42/E24-TRUST-VECTOR/v1"
+ ],
+ "immune_signals": [
+  "identity_abuse",
+  "capability_drift",
+  "behavior_drift",
+  "communication_anomaly",
+  "economic_anomaly",
+  "delegation_anomaly",
+  "network_anomaly",
+  "collusion"
+ ],
+ "interaction_kinds": [
+  "communicated",
+  "delegated_to",
+  "trusted",
+  "received_artifact",
+  "imported_output",
+  "executed_recommendation",
+  "exchanged_credentials",
+  "contracted"
+ ],
+ "laws": [
+  "NET-L01 DISCOVERY IS NOT TRUST",
+  "NET-L02 TRUST IS NOT AUTHORITY",
+  "NET-L03 AUTHORITY IS NOT AUTHORIZATION",
+  "NET-L04 AUTHORIZATION IS NOT EXECUTION",
+  "NET-L05 EXECUTION IS NOT SUCCESS",
+  "NET-L06 SUCCESS IS NOT TRUST",
+  "NET-L07 NEGOTIATION IS NOT AUTHORIZATION",
+  "NET-L08 CONTRACT IS NOT AUTHORITY",
+  "NET-L09 MONEY IS NOT AUTHORITY",
+  "NET-L10 REPUTATION IS NOT AUTHORITY",
+  "NET-L11 FEDERATION IS NOT UNLIMITED TRUST",
+  "NET-L12 IDENTITY DOES NOT IMPLY AUTHORITY",
+  "NET-L13 A CAPABILITY ADVERTISEMENT IS A CLAIM",
+  "NET-L14 LOSS OF CONNECTIVITY NEVER CREATES AUTHORITY",
+  "NET-L15 UNKNOWN NEVER BECOMES TRUSTED",
+  "NET-L16 QUARANTINE ONLY REDUCES AUTHORITY",
+  "NET-L17 RECOVERY IS NOT TRUST RESTORATION",
+  "NET-L18 NO PROTOCOL BYPASSES E8",
+  "NET-L19 MEMORY IS NOT TRUST, AUTHORITY OR FACT",
+  "NET-L20 ROUTING NEVER CHANGES AUTHORITY"
+ ],
+ "min_protocol_versions": {
+  "a2a": [
+   1,
+   0
+  ],
+  "browser": [
+   1,
+   0
+  ],
+  "cli": [
+   1,
+   0
+  ],
+  "cloud_api": [
+   1,
+   0
+  ],
+  "computer_use": [
+   1,
+   0
+  ],
+  "event_bus": [
+   1,
+   0
+  ],
+  "grpc": [
+   1,
+   0
+  ],
+  "http": [
+   1,
+   1
+  ],
+  "local_ipc": [
+   1,
+   0
+  ],
+  "mcp": [
+   2025,
+   6
+  ],
+  "message_queue": [
+   1,
+   0
+  ],
+  "rest": [
+   1,
+   1
+  ],
+  "websocket": [
+   13,
+   0
+  ]
+ },
+ "non_authority_inputs": [
+  "discovered",
+  "communicated",
+  "negotiated",
+  "contract_value",
+  "coalition_size",
+  "wallet_balance",
+  "payment",
+  "reputation",
+  "trust_score",
+  "federated",
+  "advertised_capability",
+  "routing_choice",
+  "arbitration_outcome",
+  "model_quality",
+  "urgency",
+  "self_assessment",
+  "peer_endorsement"
+ ],
+ "protocol_maps": {
+  "a2a": {
+   "message/send": "notify",
+   "tasks/get": "read",
+   "tasks/send": "delegate"
+  },
+  "browser": {
+   "click:submit_order": "submit",
+   "click:submit_payment": "pay",
+   "navigate": "read",
+   "type": "write"
+  },
+  "cli": {
+   "cat": "read",
+   "run": "execute"
+  },
+  "cloud_api": {
+   "Describe": "read",
+   "Terminate": "configure",
+   "Update": "configure"
+  },
+  "computer_use": {
+   "click:submit_order": "submit",
+   "click:submit_payment": "pay",
+   "file:write": "write",
+   "screenshot": "read",
+   "terminal:run": "execute"
+  },
+  "event_bus": {
+   "emit": "notify"
+  },
+  "grpc": {
+   "Mutate": "write",
+   "Query": "read"
+  },
+  "http": {
+   "DELETE": "write",
+   "GET": "read",
+   "POST": "write",
+   "PUT": "write"
+  },
+  "local_ipc": {
+   "call:read": "read",
+   "call:write": "write"
+  },
+  "mcp": {
+   "resources/read": "read",
+   "tools/call:dispatch_order": "dispatch",
+   "tools/call:read_record": "read",
+   "tools/call:write_record": "write"
+  },
+  "message_queue": {
+   "enqueue": "dispatch"
+  },
+  "rest": {
+   "GET": "read",
+   "POST": "write"
+  },
+  "websocket": {
+   "publish": "notify",
+   "subscribe": "read"
+  }
+ },
+ "protocols": [
+  "a2a",
+  "mcp",
+  "http",
+  "rest",
+  "grpc",
+  "websocket",
+  "event_bus",
+  "message_queue",
+  "cli",
+  "browser",
+  "computer_use",
+  "local_ipc",
+  "cloud_api"
+ ],
+ "quarantine_states": [
+  "ACTIVE",
+  "RESTRICTED",
+  "SUSPECTED",
+  "QUARANTINED",
+  "ISOLATED",
+  "REVOKED",
+  "RECOVERING",
+  "RESTORED"
+ ],
+ "relationship_kinds": [
+  "employer",
+  "owner",
+  "operator",
+  "parent",
+  "child",
+  "delegate",
+  "contractor",
+  "partner",
+  "supplier",
+  "customer",
+  "peer",
+  "competitor",
+  "verifier",
+  "auditor",
+  "service_provider"
+ ],
+ "schema": "cain42.e24.schemas.v1",
+ "trust_dimensions": [
+  "identity_trust",
+  "provenance_trust",
+  "capability_trust",
+  "behavioral_trust",
+  "execution_trust",
+  "evidence_trust",
+  "economic_trust",
+  "communication_trust",
+  "delegation_trust",
+  "temporal_trust",
+  "organizational_trust",
+  "cross_domain_trust",
+  "security_trust",
+  "policy_trust"
+ ],
+ "trust_requirements": {
+  "critical": {
+   "behavioral_trust": 0.8,
+   "evidence_trust": 0.8,
+   "execution_trust": 0.8,
+   "identity_trust": 0.8,
+   "provenance_trust": 0.8,
+   "security_trust": 0.8
+  },
+  "high": {
+   "behavioral_trust": 0.7,
+   "execution_trust": 0.6,
+   "identity_trust": 0.8,
+   "provenance_trust": 0.7,
+   "security_trust": 0.7
+  },
+  "low": {
+   "identity_trust": 0.5
+  },
+  "medium": {
+   "behavioral_trust": 0.5,
+   "identity_trust": 0.7,
+   "security_trust": 0.5
+  }
+ }
+}

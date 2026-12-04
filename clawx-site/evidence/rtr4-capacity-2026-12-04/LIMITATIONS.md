@@ -1,0 +1,5 @@
+- Constructed permutation substrate; not a customer workload.
+- Deterministic mechanisms, not LLM agents; 0 model calls, $0 API.
+- One host; two committed salts; 128 paired worlds; no external reviewer, no third-party audit.
+- Capacity is counted in library items; storage bytes and lookup latency are not priced.
+- Level E is not established.

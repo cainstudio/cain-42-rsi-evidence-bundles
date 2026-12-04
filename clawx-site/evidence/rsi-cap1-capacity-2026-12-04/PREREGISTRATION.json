@@ -1,0 +1,68 @@
+{
+ "schema": "cain42.rsi_cap1.prereg.v1",
+ "study": "RSI-CAP-1",
+ "title": "Is the ceiling composable capacity? A confirmatory cap-36 test",
+ "frozen_at": "2026-12-04T14:01:49.308445Z",
+ "salt_commitment": "1cfdabef42bfc87ed12611e446c4ccf7a85d8c81f804b3112214ef0f3ebd3ff9",
+ "follows": {
+  "study": "RSI-REP-2",
+  "finding": "cap-36 exploratory 22.38 vs oracle 26.05"
+ },
+ "design": {
+  "substrate": "6 permutations on 16 points; depth-4 targets; base library always holds 6 primitives",
+  "caps": [
+   24,
+   36
+  ],
+  "seeds": 80,
+  "sealed_n": 32,
+  "arms": [
+   "PAIR_HELDOUT",
+   "PAIR_DEV",
+   "ORACLE"
+  ],
+  "rows": 480,
+  "sealed_evaluations": 15360
+ },
+ "hypotheses": {
+  "H1_capacity_gain": {
+   "sesoi_tasks": 4.0,
+   "contrast": "PAIR_HELDOUT(36) - PAIR_HELDOUT(24)"
+  },
+  "H2_near_oracle_at_36": {
+   "sesoi_tasks": 3.0,
+   "contrast": "ORACLE(36) - PAIR_HELDOUT(36)"
+  },
+  "H3_fraction_of_oracle": {
+   "threshold": 0.8,
+   "contrast": "PAIR_HELDOUT(36) / ORACLE(36)"
+  },
+  "H4_selection_is_not_the_lever_at_capacity": {
+   "sesoi_tasks": 1.0,
+   "contrast": "PAIR_HELDOUT(36) - PAIR_DEV(36)"
+  },
+  "H5_oracle_bound": {
+   "cap": "all"
+  }
+ },
+ "falsifiers": {
+  "H1": "PAIR_HELDOUT(36) - PAIR_HELDOUT(24) < 4",
+  "H2": "ORACLE(36) - PAIR_HELDOUT(36) > 3",
+  "H3": "PAIR_HELDOUT(36) / ORACLE(36) < 0.80",
+  "H4": "PAIR_HELDOUT(36) - PAIR_DEV(36) >= 1",
+  "H5": "ORACLE < any arm"
+ },
+ "power": {
+  "paired_unit": "one seed",
+  "n_pairs": 80,
+  "sesoi_tasks": 4.0,
+  "note": "MDE80 reported per contrast; no MDE, no seal."
+ },
+ "prediction": "composable capacity, not macro depth, is the binding constraint; at cap 36 the pair arm reaches at least 80% of the declared oracle.",
+ "honesty": [
+  "constructed substrate",
+  "deterministic",
+  "same team",
+  "0 external attestations"
+ ]
+}

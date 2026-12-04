@@ -1,0 +1,92 @@
+{
+  "conditions": {
+    "host": "vultr",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 2,
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "topology": "single process, in-process library calls",
+    "warm_state": "warm (objects pre-built once, timed in a loop)",
+    "concurrency": 1,
+    "workload": {
+      "canonicalize_message": "message body digest",
+      "verify_message": "signature+ expiry+nonce/session",
+      "build_intent": "AgentIntent digest",
+      "taint_propagate": "derive_taint of 1 flag",
+      "provenance_traverse": "IntentProvenanceGraph.all_influences",
+      "conflict_detect": "2-claim conflict",
+      "authorization_binding": "objective->intent->action binding",
+      "tool_output_classify": "regex classification of a 1-line output"
+    },
+    "samples_per_case": 2000,
+    "unit": "microseconds"
+  },
+  "results": {
+    "message_canonicalization": {
+      "p50_us": 15.563,
+      "p95_us": 28.421,
+      "p99_us": 184.95,
+      "max_us": 2595.641,
+      "mean_us": 25.761,
+      "samples": 2000
+    },
+    "message_verification": {
+      "p50_us": 170.77,
+      "p95_us": 340.724,
+      "p99_us": 2086.718,
+      "max_us": 8438.622,
+      "mean_us": 236.145,
+      "samples": 2000
+    },
+    "intent_construction": {
+      "p50_us": 11.859,
+      "p95_us": 19.822,
+      "p99_us": 38.664,
+      "max_us": 358.904,
+      "mean_us": 13.495,
+      "samples": 2000
+    },
+    "taint_propagation": {
+      "p50_us": 1.405,
+      "p95_us": 2.344,
+      "p99_us": 3.093,
+      "max_us": 50.481,
+      "mean_us": 1.592,
+      "samples": 2000
+    },
+    "intent_graph_traversal": {
+      "p50_us": 0.707,
+      "p95_us": 1.036,
+      "p99_us": 1.309,
+      "max_us": 20.103,
+      "mean_us": 0.773,
+      "samples": 2000
+    },
+    "conflict_detection": {
+      "p50_us": 2.319,
+      "p95_us": 3.738,
+      "p99_us": 10.263,
+      "max_us": 1933.675,
+      "mean_us": 4.27,
+      "samples": 2000
+    },
+    "authorization_binding": {
+      "p50_us": 35.972,
+      "p95_us": 131.714,
+      "p99_us": 429.208,
+      "max_us": 2231.825,
+      "mean_us": 60.049,
+      "samples": 2000
+    },
+    "tool_output_classify": {
+      "p50_us": 16.775,
+      "p95_us": 26.718,
+      "p99_us": 51.621,
+      "max_us": 843.573,
+      "mean_us": 19.413,
+      "samples": 2000
+    }
+  },
+  "note": "single host, single operator, in-process, warm; not a production benchmark; no extrapolation"
+}

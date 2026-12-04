@@ -1,0 +1,228 @@
+{
+  "assurance": {
+    "assurance_constraints": {
+      "region": "eu"
+    },
+    "assurance_digest": "09ddf01718c704ec2094dd04f31aa7b9508f7f86392277e8c19355ddbec7a65d",
+    "assurance_id": "assur-1",
+    "assurance_level": "A3",
+    "assurance_scope": {
+      "resource": "test.resource",
+      "tool": "controlled_test_action"
+    },
+    "authority_reference": "grant-1",
+    "capability_reference": "deliver",
+    "claim_reference": "ac5b4f0cdb20db3bb6595d10fd0032a1",
+    "dependencies": {
+      "model": "model-sha-v1",
+      "policy": "policy-e22-mvp-1",
+      "runtime": "python-3.14",
+      "software": "build-sha-abc"
+    },
+    "evidence_root": "7626fefe1767ae1ad8317d7cd20f3ecc6aa9efdd8c75d575eba36805d268cecc",
+    "failure_conditions": [
+      "dependency change",
+      "freshness expiry",
+      "revocation"
+    ],
+    "freshness_requirement": 50000,
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "identity_reference": "id:agent-1",
+    "independent_groups": 2,
+    "limitations": [
+      "A3 proves: >=2 independent verification groups agree",
+      "does NOT prove: future behavior or world truth"
+    ],
+    "policy_reference": "policy-e22-mvp-1",
+    "proof_reference": "proof-1",
+    "revocation_reference": "",
+    "schema": "cain.govassurance.object.v1",
+    "status": "ASSURED",
+    "subject_id": "agent-1",
+    "subject_type": "AGENT",
+    "valid_from": 1000000,
+    "valid_until": 1100000,
+    "verification_method": "cain.govverify.verify_package",
+    "verification_root": "7a9bf69145b0601ff9aa4bdbd9e7cb2a75bc618ee0247f24368cc9a4100379c4",
+    "verifier_set": [
+      "verifier-a",
+      "verifier-b",
+      "verifier-c"
+    ],
+    "version": 1
+  },
+  "contract": {
+    "accepted_assurance_levels": [
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "accepted_control_versions": [
+      "catcp/0.1"
+    ],
+    "capability_scope": [
+      "controlled_test_action"
+    ],
+    "contract_hash": "058377401bfdc935d8d63cd0d1ea22419243a0cf08f85cba66cc5c9156f43af1",
+    "contract_id": "xdc-A-B",
+    "created_at": 1000000,
+    "dispute_rules": "two_phase",
+    "domain_a": "domain-A",
+    "domain_a_root": "9fa3193a6e9f677766fb88a19d0089e9d9ea097958391f324a328cd67c2d962a",
+    "domain_b": "domain-B",
+    "domain_b_root": "4f02eec38fde1c42763d146799240bc07f6d02776da2739cbdd752904cc1d5e3",
+    "epoch_rules": "explicit",
+    "execution_scope": {
+      "region": "eu"
+    },
+    "expires_at": 1100000,
+    "freshness_limit": 50000,
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "revocation_rules": "cross_domain_signed",
+    "risk_ceiling": 2,
+    "schema": "cain.govdomain.cross_domain_contract.v1",
+    "status": "ACTIVE"
+  },
+  "control": {
+    "a2a_context": {
+      "peer": "system-B"
+    },
+    "allowed_actions": [
+      "controlled_test_action"
+    ],
+    "assurance_reference": "assur-1",
+    "authority_reference": "grant-1",
+    "capability": "inventory.read",
+    "context_digest": "494ef229ca5ec52eb8d5ff6e5b6250f23e085fd588118262daaf1c4ddb23a8aa",
+    "control_hash": "965e71efe929ca523b2e81065f81d9062944c9cfb83c7968e30965298b341a46",
+    "control_id": "ctrl-child",
+    "denied_actions": [
+      "write_inventory"
+    ],
+    "dependencies": {
+      "model": "model-v1",
+      "runtime": "python-3.14"
+    },
+    "evidence_root": "grant-1",
+    "execution_context": {
+      "agent": "system-B",
+      "environment": "eu",
+      "model": "model-v1",
+      "policy": "catcp-policy-1",
+      "resource": "warehouse-X",
+      "runtime": "python-3.14",
+      "tool": "controlled_test_action"
+    },
+    "execution_scope": {
+      "capabilities": [
+        "inventory.read"
+      ],
+      "resources": [
+        "warehouse-X"
+      ]
+    },
+    "freshness_limit": 20000,
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "identity_reference": "id:system-B",
+    "intent_reference": "intent-2",
+    "issuer_id": "system-A",
+    "mcp_context": {
+      "tool": "controlled_test_action"
+    },
+    "parent_control_id": "ctrl-root",
+    "policy_reference": "catcp-policy-1",
+    "proof_reference": "proof-1",
+    "requester_id": "system-A",
+    "revocation_reference": "",
+    "risk_constraints": {
+      "max": "LOW"
+    },
+    "schema": "cain.govcontrol.control.v1",
+    "status": "ACTIVE",
+    "subject_id": "system-B",
+    "trust_reference": "trust-1",
+    "valid_from": 1000000,
+    "valid_until": 1050000,
+    "version": 1
+  },
+  "dependency_state": {
+    "model": "model-v1",
+    "runtime": "python-3.14"
+  },
+  "local_authority_ok": true,
+  "now_ms": 1000000,
+  "origin_domain": {
+    "allowed_capabilities": [
+      "controlled_test_action",
+      "inventory.read"
+    ],
+    "authority_root": "root:A",
+    "domain_hash": "9fa3193a6e9f677766fb88a19d0089e9d9ea097958391f324a328cd67c2d962a",
+    "domain_id": "domain-A",
+    "execution_scope": {
+      "region": "eu"
+    },
+    "governance_epoch": 1,
+    "governor_pub": "PfmJ+Hl6gw4hd0lr0F9HR9MKfH5LIvt2kmDcJ6ojnIM=",
+    "jurisdiction": "EU",
+    "policy_root": "pol:A",
+    "revocation_endpoint": "https://a.example/revocations",
+    "risk_ceiling": 3,
+    "schema": "cain.govdomain.domain.v1",
+    "sovereign": true,
+    "status": "ACTIVE",
+    "supported_assurance_levels": [
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "supported_control_versions": [
+      "catcp/0.1"
+    ],
+    "trust_root": "tr:A"
+  },
+  "presented_context": {
+    "agent": "system-B",
+    "environment": "eu",
+    "model": "model-v1",
+    "policy": "catcp-policy-1",
+    "resource": "warehouse-X",
+    "runtime": "python-3.14",
+    "tool": "controlled_test_action"
+  },
+  "revocations": [],
+  "risk": 0,
+  "target_domain": {
+    "allowed_capabilities": [
+      "controlled_test_action"
+    ],
+    "authority_root": "root:B",
+    "domain_hash": "4f02eec38fde1c42763d146799240bc07f6d02776da2739cbdd752904cc1d5e3",
+    "domain_id": "domain-B",
+    "execution_scope": {
+      "region": "eu"
+    },
+    "governance_epoch": 1,
+    "governor_pub": "v+ypXy0l2VSLo7RcB8kbKWB/NoTDU3jgHVCI6dK/OUo=",
+    "jurisdiction": "EU",
+    "policy_root": "pol:B",
+    "revocation_endpoint": "https://b.example/revocations",
+    "risk_ceiling": 2,
+    "schema": "cain.govdomain.domain.v1",
+    "sovereign": true,
+    "status": "ACTIVE",
+    "supported_assurance_levels": [
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "supported_control_versions": [
+      "catcp/0.1"
+    ],
+    "trust_root": "tr:B"
+  },
+  "verifier_claims": []
+}

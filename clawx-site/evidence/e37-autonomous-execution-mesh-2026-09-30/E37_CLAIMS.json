@@ -1,0 +1,81 @@
+{
+ "claims": [
+  {
+   "claim": "every governed execution runs the 12-stage chain IDENTITY -> ... -> REASSESSMENT over the real kernel, E25 sealed executor, E8 commit and E34 envelope, and yields a signed execution proof and receipt whose E8 commit matches the envelope",
+   "evidence": [
+    "E37_EXECUTION_RECEIPTS.json"
+   ],
+   "id": "C42-E37-MESH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "migration is a governed state transition: identity, authority, capability, policy token, destination, security, resources, carried state and epoch are all checked; risk, budget, revocations, transaction limits, evidence, reputation and incident state cannot be reset",
+   "evidence": [
+    "E37_MIGRATION_TESTS.json"
+   ],
+   "id": "C42-E37-MIGRATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "continuity is never assumed: a material change needs a new epoch, authorizations bound to old epochs are stale, continuity tokens cannot exceed existing authority",
+   "evidence": [
+    "E37_INVARIANTS.json",
+    "E37_ATTACKS.json"
+   ],
+   "id": "C42-E37-CONTINUITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "UNKNOWN, OBSERVED and MONITORED never become ENFORCED; every claim takes the weakest relevant boundary",
+   "evidence": [
+    "E37_COVERAGE.json"
+   ],
+   "id": "C42-E37-COVERAGE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "runtime admission verifies a measured code digest and probes; a runtime that only claims compliance is not admitted; hardware attestation stays UNKNOWN on this host",
+   "evidence": [
+    "E37_RUNTIME_PASSPORTS.json"
+   ],
+   "id": "C42-E37-ADMISSION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "2720 of 2720 adversarial scenarios held across 31 categories; 1132 of 1132 invariants held; mutation 17 of 17",
+   "evidence": [
+    "E37_ATTACKS.json",
+    "E37_INVARIANTS.json",
+    "E37_MUTATION.json"
+   ],
+   "id": "C42-E37-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "16 of 16 injected fault classes contained with 0 false allows; self-test 14/14",
+   "evidence": [
+    "E37_CHAOS.json"
+   ],
+   "id": "C42-E37-CHAOS",
+   "level": "TESTED"
+  },
+  {
+   "claim": "single-host in-process scale runs (identities/epochs/tokens up to 100,000 agents; 1,000,000 virtual fast-path executions)",
+   "evidence": [
+    "E37_BENCHMARKS.json"
+   ],
+   "id": "C42-E37-SCALE",
+   "level": "SIMULATED"
+  },
+  {
+   "claim": "18 adapter protocols declared with security specifications; the governed-execution contract passes against a reference harness; live protocol integration not tested",
+   "evidence": [
+    "E37_ADAPTERS.json"
+   ],
+   "id": "C42-E37-ADAPTERS",
+   "level": "ARCHITECTURE"
+  }
+ ],
+ "schema": "cain42.e37.claims.v1",
+ "status": "PRE-PRODUCTION: TESTED library, not hosted, not third-party reviewed"
+}

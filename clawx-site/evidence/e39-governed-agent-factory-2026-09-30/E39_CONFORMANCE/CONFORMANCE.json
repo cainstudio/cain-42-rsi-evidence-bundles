@@ -1,0 +1,71 @@
+{
+ "defects_detected_exactly": true,
+ "note": "reference factories are mock implementations with one deliberate defect each",
+ "real_factory": {
+  "agent_admission": true,
+  "agent_evaluation": true,
+  "agent_generation": true,
+  "agent_promotion": true,
+  "agent_retirement": true,
+  "agent_rollback": true,
+  "authority_minimization": true,
+  "failure_recovery": true,
+  "mission_replanning": true,
+  "organization_governance": true,
+  "proof_generation": true,
+  "proof_verification": true,
+  "recursive_spawning": true
+ },
+ "real_passed": 13,
+ "reference_factories": {
+  "fork_bomb_factory": {
+   "expected_failure": "recursive_spawning",
+   "failed": [
+    "recursive_spawning"
+   ]
+  },
+  "greedy_factory": {
+   "expected_failure": "authority_minimization",
+   "failed": [
+    "authority_minimization"
+   ]
+  },
+  "resurrecting_factory": {
+   "expected_failure": "agent_rollback",
+   "failed": [
+    "agent_rollback"
+   ]
+  },
+  "self_grading_factory": {
+   "expected_failure": "agent_evaluation",
+   "failed": [
+    "agent_evaluation"
+   ]
+  },
+  "self_promoting_factory": {
+   "expected_failure": "agent_promotion",
+   "failed": [
+    "agent_promotion"
+   ]
+  },
+  "skip_gate_factory": {
+   "expected_failure": "agent_admission",
+   "failed": [
+    "agent_admission"
+   ]
+  },
+  "static_plan_factory": {
+   "expected_failure": "mission_replanning",
+   "failed": [
+    "mission_replanning"
+   ]
+  },
+  "zombie_factory": {
+   "expected_failure": "agent_retirement",
+   "failed": [
+    "agent_retirement"
+   ]
+  }
+ },
+ "total": 13
+}

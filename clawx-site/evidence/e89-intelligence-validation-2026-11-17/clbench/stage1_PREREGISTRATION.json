@@ -1,0 +1,9 @@
+{"schema":"cain.e89.frontier.stage1.preregistration.v1","registered_at":"2026-11-17T23:41:33Z",
+ "authorization":"owner 2026-11-17: 'ok i added $100 run stage 1'","hard_ceiling_usd":100,
+ "per_arm_ceiling_usd":{"icl":65,"cain_structured":17.5,"cain_retrieval":17.5},
+ "model":"claude-opus-5-5","benchmark":"CL-Bench blind_spectrum_monitoring default (90 scans), corpus mixed_grid_lifecycle, official scorer",
+ "runs_per_arm":3,"run_mode":"harness default for the schedule (permute), same seeds across arms",
+ "deviation":"scripts/evolution89/clbench_shim/sitecustomize.py routes all arms to the harness's prompt-based structured output because claude-opus-5-5 rejects forced tool_choice",
+ "prior_attempts":"attempt1 invalid (HTTP 400, $0); attempt2 incomplete (credit exhausted, $11.19) - both archived, neither counted",
+ "hypotheses":{"H1":"cain_structured cumulative_gain > 0 over its stateless baseline","H2":"cain_structured total_reward >= icl total_reward","H3":"cain_retrieval total_reward <= icl total_reward","H4":"cain arms use < 20% of icl input tokens"},
+ "stopping":"a proxy refusal ends that arm; an incomplete arm is reported as incomplete and not re-run past the ceiling"}

@@ -1,0 +1,41 @@
+{
+ "at": "2026-11-27T12:00:00Z",
+ "design": {
+  "agents": 4,
+  "generations": 3,
+  "isolated_arm": "one store per agent",
+  "model_calls": 0,
+  "poison_agent": 1,
+  "sealed_salts": [
+   "salt1",
+   "salt2"
+  ],
+  "shared_arm": "one store"
+ },
+ "evolution": "E403-MR",
+ "hypotheses": {
+  "H1": "shared library larger than every isolated library",
+  "H2": "shared cross-agent sealed coverage >=22/24 and best isolated <=6/24",
+  "H3": "generation-3 compounding works only with the shared library",
+  "H4": "poisoned claims and fabricated promotions are refused; library unchanged",
+  "H5": "every memory entry signature and hash chain verifies",
+  "H6": "replication salt repeats H2",
+  "H7": "external review not obtained"
+ },
+ "limits": [
+  "constructed 6-value, 6-primitive microcosm",
+  "deterministic in-process research agents, not LLM agents",
+  "one host; SQLite store",
+  "0 model calls",
+  "no external reviewer"
+ ],
+ "question": "Do four agents sharing one signed, hash-chained memory compose macros across ownership boundaries that isolated agents cannot, with poison and authority refused?",
+ "salt_commitments_sha256": {
+  "salt1": "84e31ae8d324607e5bcb667ee4add4ca6831feb64604e6aeea3c3c96d469b003",
+  "salt2": "6c9fc38ed9214c2a570fcd9748549d31570b8ff524dec76152b20e1865f5fe0b",
+  "shared": "9c64e68d3e70e8c066cc9a094f6d4ab0e680dc410b2c4bf54a5b53cdeecc5c74"
+ },
+ "schema": "cain42.e403mr.preregistration.v1",
+ "status": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+ "title": "Independent replication: one governed memory for bounded multi-agent composition"
+}

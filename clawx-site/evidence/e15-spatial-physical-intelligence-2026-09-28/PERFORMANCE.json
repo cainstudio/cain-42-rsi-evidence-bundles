@@ -1,0 +1,117 @@
+{
+  "conditions": {
+    "hardware": {
+      "cpu_model": "Intel Xeon Processor (Cascadelake)",
+      "logical_cpus": 2,
+      "ram_total": "3474344 kB"
+    },
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "process_model": "single process, in-process library calls",
+    "concurrency": 1,
+    "warm_state": "warm: objects built once and each case timed in a loop, except 'world_state_construction_cold' (a fresh fabric + world per sample)",
+    "dataset_size": {
+      "reference_world_components": 3,
+      "reference_world_history": 510,
+      "lookup_world_entities": 2000,
+      "observations_ingested_during_bench": 500
+    },
+    "graph_size": {
+      "provenance_nodes": 17,
+      "provenance_edges": 18
+    },
+    "unit": "microseconds"
+  },
+  "results": {
+    "world_state_construction_cold": {
+      "p50_us": 6449.11,
+      "p95_us": 12101.28,
+      "p99_us": 14504.35,
+      "max_us": 14504.35,
+      "mean_us": 7210.14,
+      "samples": 40
+    },
+    "observation_ingestion_admit_e12_identity_world": {
+      "p50_us": 1433.5,
+      "p95_us": 4836.75,
+      "p99_us": 11355.89,
+      "max_us": 28803.19,
+      "mean_us": 1954.15,
+      "samples": 500
+    },
+    "provenance_validation_action_to_sensor": {
+      "p50_us": 11.86,
+      "p95_us": 23.6,
+      "p99_us": 40.05,
+      "max_us": 55.84,
+      "mean_us": 13.78,
+      "samples": 500
+    },
+    "spatial_lookup_2000_entities_r25m": {
+      "p50_us": 54.21,
+      "p95_us": 94.35,
+      "p99_us": 277.8,
+      "max_us": 1233.22,
+      "mean_us": 66.92,
+      "samples": 500
+    },
+    "trajectory_evaluation": {
+      "p50_us": 116.65,
+      "p95_us": 258.16,
+      "p99_us": 481.84,
+      "max_us": 2198.2,
+      "mean_us": 144.34,
+      "samples": 500
+    },
+    "cross_modal_consistency_6_obs": {
+      "p50_us": 12.99,
+      "p95_us": 23.35,
+      "p99_us": 53.32,
+      "max_us": 900.06,
+      "mean_us": 16.99,
+      "samples": 500
+    },
+    "reality_drift_detection": {
+      "p50_us": 197.42,
+      "p95_us": 309.95,
+      "p99_us": 525.95,
+      "max_us": 2598.52,
+      "mean_us": 224.09,
+      "samples": 500
+    },
+    "counterfactual_evaluation_8_alternatives": {
+      "p50_us": 43.62,
+      "p95_us": 82.16,
+      "p99_us": 127.14,
+      "max_us": 3850.73,
+      "mean_us": 60.5,
+      "samples": 500
+    },
+    "physical_consequence_evaluation_with_e7_gate": {
+      "p50_us": 17.97,
+      "p95_us": 41.59,
+      "p99_us": 110.3,
+      "max_us": 272.3,
+      "mean_us": 22.48,
+      "samples": 500
+    },
+    "authorization_validation_step_9_bindings": {
+      "p50_us": 209.99,
+      "p95_us": 738.46,
+      "p99_us": 3650.71,
+      "max_us": 8085.61,
+      "mean_us": 346.85,
+      "samples": 500
+    },
+    "live_binding_recomputation": {
+      "p50_us": 605.73,
+      "p95_us": 2465.06,
+      "p99_us": 5733.73,
+      "max_us": 44039.51,
+      "mean_us": 985.99,
+      "samples": 500
+    }
+  },
+  "multi_host_scale": "UNVERIFIED",
+  "note": "single host, single operator, in-process; NOT a production-scale benchmark; no extrapolation"
+}

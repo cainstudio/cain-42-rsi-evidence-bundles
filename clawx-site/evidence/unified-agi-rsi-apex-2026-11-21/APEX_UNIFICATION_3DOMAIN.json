@@ -1,0 +1,125 @@
+{
+  "schema": "cain.unified_apex.unification_3domain.v1",
+  "generated_at": "2026-11-21T19:45:16Z",
+  "seeds": [
+    13001,
+    13002,
+    13003,
+    13004,
+    13005
+  ],
+  "total_scored_evaluations": 1200,
+  "full_lifecycle_compute_equalized": true,
+  "arms": {
+    "A": {
+      "n_tasks": 300,
+      "composite_success": 0.14,
+      "composite_ci_95": [
+        0.1053,
+        0.1838
+      ],
+      "macro_rate": 0.25,
+      "causal_pass_rate_le_045": 0.1,
+      "causal_mean_mae": 0.8081,
+      "world_model_grid_rate": 0.07
+    },
+    "B": {
+      "n_tasks": 300,
+      "composite_success": 0.3667,
+      "composite_ci_95": [
+        0.3141,
+        0.4226
+      ],
+      "macro_rate": 0.34,
+      "causal_pass_rate_le_045": 0.57,
+      "causal_mean_mae": 0.443,
+      "world_model_grid_rate": 0.19
+    },
+    "C": {
+      "n_tasks": 300,
+      "composite_success": 0.3433,
+      "composite_ci_95": [
+        0.2919,
+        0.3987
+      ],
+      "macro_rate": 0.79,
+      "causal_pass_rate_le_045": 0.15,
+      "causal_mean_mae": 0.7629,
+      "world_model_grid_rate": 0.09
+    },
+    "D": {
+      "n_tasks": 300,
+      "composite_success": 0.8133,
+      "composite_ci_95": [
+        0.7654,
+        0.8534
+      ],
+      "macro_rate": 0.88,
+      "causal_pass_rate_le_045": 0.71,
+      "causal_mean_mae": 0.381,
+      "world_model_grid_rate": 0.85
+    }
+  },
+  "comparisons": {
+    "D_vs_A": {
+      "test": "exact_mcnemar",
+      "n": 300,
+      "rate_a": 0.8133,
+      "rate_b": 0.14,
+      "gain": 0.6733,
+      "a_only": 206,
+      "b_only": 4,
+      "p_value": 0.0,
+      "effect_size": 1.4811,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.6171,
+        0.7295
+      ]
+    },
+    "D_vs_B": {
+      "test": "exact_mcnemar",
+      "n": 300,
+      "rate_a": 0.8133,
+      "rate_b": 0.3667,
+      "gain": 0.4467,
+      "a_only": 151,
+      "b_only": 17,
+      "p_value": 0.0,
+      "effect_size": 0.9472,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.3787,
+        0.5146
+      ]
+    },
+    "D_vs_C": {
+      "test": "exact_mcnemar",
+      "n": 300,
+      "rate_a": 0.8133,
+      "rate_b": 0.3433,
+      "gain": 0.47,
+      "a_only": 148,
+      "b_only": 7,
+      "p_value": 0.0,
+      "effect_size": 0.996,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.4085,
+        0.5315
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "D_vs_A": 0.0,
+    "D_vs_B": 0.0,
+    "D_vs_C": 0.0
+  },
+  "bh_fdr_q": {
+    "D_vs_A": 0.0,
+    "D_vs_B": 0.0,
+    "D_vs_C": 0.0
+  },
+  "scientific_verdict": "PASS",
+  "integrity_verdict": "VERIFIED"
+}

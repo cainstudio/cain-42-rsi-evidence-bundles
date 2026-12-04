@@ -1,0 +1,237 @@
+{
+ "attestation_levels": [
+  [
+   0,
+   "SELF_ASSERTED"
+  ],
+  [
+   1,
+   "SOFTWARE_CONFIGURATION_VERIFIED"
+  ],
+  [
+   2,
+   "WORKLOAD_ATTESTED"
+  ],
+  [
+   3,
+   "PLATFORM_ATTESTED"
+  ],
+  [
+   4,
+   "HARDWARE_BACKED_ATTESTED"
+  ],
+  [
+   5,
+   "CONTINUOUSLY_ATTESTED"
+  ]
+ ],
+ "attested_bindings": [
+  "binary",
+  "container",
+  "runtime",
+  "model",
+  "model_version",
+  "configuration",
+  "policy",
+  "capabilities",
+  "credentials",
+  "network_identity",
+  "execution_environment",
+  "host_identity",
+  "deployment",
+  "dependencies",
+  "agent_package",
+  "mcp_server",
+  "a2a_peer"
+ ],
+ "authorization_fields": [
+  "schema",
+  "authorization_id",
+  "transaction_id",
+  "principal_id",
+  "agent_id",
+  "agent_instance_id",
+  "intent_digest",
+  "action_digest",
+  "resource_digest",
+  "capability_digest",
+  "policy_digest",
+  "authority_digest",
+  "risk_digest",
+  "context_digest",
+  "delegation_root",
+  "delegation_chain",
+  "issued_at",
+  "expires_at",
+  "nonce",
+  "sequence",
+  "issuer",
+  "audience",
+  "authorization_constraints",
+  "split_authorization"
+ ],
+ "domains": [
+  "CAIN42/E26-ATTENUATING-DELEGATION/v1",
+  "CAIN42/E26-ATTESTATION/v1",
+  "CAIN42/E26-AUTHORIZATION-OBJECT/v1",
+  "CAIN42/E26-BEHAVIORAL-EVENT/v1",
+  "CAIN42/E26-CAPABILITY-PASSPORT/v1",
+  "CAIN42/E26-DELEGATION-RECEIPT/v1",
+  "CAIN42/E26-ECONOMIC-RECEIPT/v1",
+  "CAIN42/E26-FEDERATION-POLICY/v1",
+  "CAIN42/E26-FINALITY/v1",
+  "CAIN42/E26-GOVERNANCE-EVALUATION/v1",
+  "CAIN42/E26-IDENTITY-TRANSLATION/v1",
+  "CAIN42/E26-INTENT-CONSTRAINTS/v1",
+  "CAIN42/E26-INTENT-PROVENANCE/v1",
+  "CAIN42/E26-POLICY-PROOF/v1",
+  "CAIN42/E26-REASSESSMENT/v1",
+  "CAIN42/E26-REVOCATION/v1",
+  "CAIN42/E26-TRANSACTION-AUTHORIZATION/v1",
+  "CAIN42/E26-TRUST-OBJECT/v1",
+  "CAIN42/E26-TRUST-VECTOR/v1",
+  "CAIN42/E26-WHY/v1"
+ ],
+ "evidence_classes": [
+  "SELF",
+  "CONFIGURATION",
+  "WORKLOAD",
+  "PLATFORM",
+  "HARDWARE",
+  "CONTINUOUS"
+ ],
+ "finality_states": [
+  "PROPOSED",
+  "AUTHORIZED",
+  "COMMITTED",
+  "EXECUTED",
+  "OBSERVED",
+  "OUTCOME_VERIFIED",
+  "FINALIZED",
+  "INVALID"
+ ],
+ "laws": [
+  "TRUST-L01",
+  "TRUST-L02",
+  "TRUST-L03",
+  "TRUST-L04",
+  "TRUST-L05",
+  "TRUST-L06",
+  "TRUST-L07",
+  "TRUST-L08",
+  "TRUST-L09",
+  "TRUST-L10",
+  "TRUST-L11",
+  "TRUST-L12",
+  "TRUST-L13",
+  "TRUST-L14",
+  "TRUST-L15",
+  "TRUST-L16",
+  "TRUST-L17",
+  "TRUST-L18"
+ ],
+ "non_authority_inputs": [
+  "identity",
+  "attestation",
+  "trust_vector",
+  "capability_passport",
+  "reputation",
+  "consensus",
+  "model_output",
+  "tool_output",
+  "confidence",
+  "urgency",
+  "self_assessment",
+  "peer_endorsement",
+  "capability_claim",
+  "discovery_record",
+  "payment",
+  "prior_success"
+ ],
+ "revocation_kinds": [
+  "agent",
+  "instance",
+  "credential",
+  "delegation",
+  "capability",
+  "authorization",
+  "runtime",
+  "trust_domain"
+ ],
+ "schema": "cain42.e26.schemas.v1",
+ "trust_dimensions": [
+  "identity",
+  "attestation",
+  "provenance",
+  "capability",
+  "runtime",
+  "model",
+  "behavior",
+  "execution",
+  "evidence",
+  "delegation",
+  "organizational",
+  "economic",
+  "communication",
+  "security",
+  "policy",
+  "temporal",
+  "cross_domain"
+ ],
+ "trust_object_fields": [
+  "schema",
+  "version",
+  "trust_object_id",
+  "principal",
+  "agent",
+  "agent_instance",
+  "runtime",
+  "model",
+  "workload",
+  "organization",
+  "trust_domain",
+  "identity_evidence",
+  "attestation_evidence",
+  "provenance_evidence",
+  "capability_evidence",
+  "behavior_evidence",
+  "execution_evidence",
+  "policy_context",
+  "risk_context",
+  "delegation_context",
+  "authorization_context",
+  "valid_from",
+  "valid_until",
+  "issuer",
+  "audience",
+  "subject",
+  "nonce",
+  "sequence",
+  "parent",
+  "extensions"
+ ],
+ "trust_requirements": {
+  "critical": {
+   "attestation": 700,
+   "behavior": 800,
+   "execution": 700,
+   "identity": 900,
+   "provenance": 800,
+   "security": 800
+  },
+  "high": {
+   "attestation": 600,
+   "behavior": 700,
+   "identity": 800,
+   "security": 700
+  },
+  "low": {
+   "identity": 500
+  },
+  "medium": {
+   "attestation": 400,
+   "behavior": 500,
+   "identity": 700
+  }
+ }
+}

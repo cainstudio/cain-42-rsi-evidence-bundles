@@ -1,0 +1,393 @@
+{
+  "gates": {
+    "compositions": {
+      "defined": 11,
+      "executed": 0,
+      "gate": "compositions",
+      "reason": "composition definitions exist; end-to-end execution is not yet implemented",
+      "status": "NOT_MEASURED"
+    },
+    "formal": {
+      "all_pass": true,
+      "digest": "c4df6ebedf06b98ccb1a0e2a69bf3d2fbb7c41e325fe6306e0ef83d624b54697",
+      "failed": 0,
+      "failures": [],
+      "gate": "e20_formal_invariants",
+      "invariants": [
+        {
+          "detail": "inside=True outside=False after_revoke=False",
+          "invariant_id": "I13",
+          "status": "PASS",
+          "title": "temporal authorization cannot outlive its validity interval"
+        },
+        {
+          "detail": "before=True after=False",
+          "invariant_id": "I14",
+          "status": "PASS",
+          "title": "revoked capability cannot execute"
+        },
+        {
+          "detail": "escalation_refused=True",
+          "invariant_id": "I15",
+          "status": "PASS",
+          "title": "delegation cannot exceed delegated scope"
+        },
+        {
+          "detail": "over_scope_refused=True child_in_parent=True",
+          "invariant_id": "I16",
+          "status": "PASS",
+          "title": "child authority cannot exceed parent authority"
+        },
+        {
+          "detail": "grants_authority=False transition_ok=False",
+          "invariant_id": "I17",
+          "status": "PASS",
+          "title": "simulation cannot directly create authority"
+        },
+        {
+          "detail": "silent_refused=True explicit_observation_ok=True",
+          "invariant_id": "I18",
+          "status": "PASS",
+          "title": "prediction cannot become observed fact"
+        },
+        {
+          "detail": "silent_refused=True verified_promotion=0.9",
+          "invariant_id": "I19",
+          "status": "PASS",
+          "title": "uncertain evidence cannot silently become certain"
+        },
+        {
+          "detail": "in_scope=True out_of_scope=False",
+          "invariant_id": "I20",
+          "status": "PASS",
+          "title": "federation cannot silently transfer authority"
+        },
+        {
+          "detail": "unauthorized_refused=True authorized=True",
+          "invariant_id": "I21",
+          "status": "PASS",
+          "title": "rollback cannot bypass authorization"
+        },
+        {
+          "detail": "unapproved=False false_allow=False clean=True",
+          "invariant_id": "I22",
+          "status": "PASS",
+          "title": "policy change cannot silently bypass release governance"
+        },
+        {
+          "detail": "same=True cross=False explicit_share=True",
+          "invariant_id": "I23",
+          "status": "PASS",
+          "title": "cross-tenant authority cannot cross tenant boundaries"
+        },
+        {
+          "detail": "asof15={'known': 'A'} asof25={'known': 'B'}",
+          "invariant_id": "I24",
+          "status": "PASS",
+          "title": "historical replay cannot alter authoritative history"
+        },
+        {
+          "detail": "reputation_grants_authority=False",
+          "invariant_id": "I25",
+          "status": "PASS",
+          "title": "reputation cannot create authority"
+        },
+        {
+          "detail": "protected=False quorum=True selfonly=False",
+          "invariant_id": "I26",
+          "status": "PASS",
+          "title": "adaptive learning cannot directly modify protected authority"
+        }
+      ],
+      "passed": 14,
+      "status": "PASS",
+      "total": 14
+    },
+    "performance": {
+      "gate": "performance",
+      "reason": "no reproducible workload benchmark executed in this session; see docs/maximum-evolution/MASTER_MATURITY_REPORT.md",
+      "status": "NOT_MEASURED"
+    },
+    "products": {
+      "fleet_size": 20,
+      "gate": "frontier20_live",
+      "note": "reachability only; correctness is claimed only where product tests exist",
+      "operational": 20,
+      "per_product": [
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 1,
+          "key": "openshell_gateway",
+          "latency_ms": 29.248,
+          "name": "CAIN OpenShell Enterprise Gateway",
+          "payload_sha256": "c425469571ac9405da5c5d14fc3a4b99a3d9bef595ba22b9ab3ee73c21c7b384",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/openshell/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 2,
+          "key": "memvault",
+          "latency_ms": 18.706,
+          "name": "CAIN MemVault (Vector DB & Memory Firewall)",
+          "payload_sha256": "71acdc876334f53787eb1d79afa9435fa7d14f649e270c26975f4e1d6a0ebcf5",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/memvault/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 3,
+          "key": "vigil_prm",
+          "latency_ms": 10.296,
+          "name": "CAIN VIGIL: Step-Wise Behavioral PRM Engine",
+          "payload_sha256": "f25643a1e80ea9249ec659902b1750e0539d27eae62c92bf5e12f023b4b2d313",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/vigil/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 4,
+          "key": "scitt_clearinghouse",
+          "latency_ms": 17.037,
+          "name": "CAIN SCITT Autonomous Evidence Clearinghouse",
+          "payload_sha256": "c525328d0e93d1816c33a57079a9568e83dcd2f72e6e921943c3d0f7a170e378",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/scitt/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 5,
+          "key": "hardware_sentry",
+          "latency_ms": 13.298,
+          "name": "CAIN Hardware Sentry (DPU/SmartNIC)",
+          "payload_sha256": "828d10a56d93bc9ca1380be424932eeae3308ac1c621a28198153ea3d13ac021",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/hardware-sentry/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 6,
+          "key": "rig_identity",
+          "latency_ms": 8.393,
+          "name": "CAIN RIG: Cryptographic Agent Identity",
+          "payload_sha256": "23473b10d9cd786aefcbc835f0eee4dc34eab0fcb65adaa6a1baa12cf67177c2",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/rig/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 7,
+          "key": "digital_twin",
+          "latency_ms": 8.241,
+          "name": "CAIN Digital Twin Shadow Sandbox",
+          "payload_sha256": "27ca7e1cc482a5fc7f5221c170cf40bc88d5bbda3d64cba11c6433b34a8f38d0",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/digital-twin/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 8,
+          "key": "exploit_shield",
+          "latency_ms": 11.016,
+          "name": "CAIN Exploit Shield: AST Injection Blocker",
+          "payload_sha256": "6803d64b919d7d2292241e27ea096f1bcaa9f8d32c18f9db63d5694841a9a78b",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/exploit-shield/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 9,
+          "key": "epistemic_quorum",
+          "latency_ms": 11.531,
+          "name": "CAIN Epistemic Quorum Consensus Gate",
+          "payload_sha256": "c5786e40514b8f511d1a1b4f569e7780158dfd8d4cd87838179718d8916e270c",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/epistemic-quorum/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 10,
+          "key": "steganography_firewall",
+          "latency_ms": 8.608,
+          "name": "CAIN Steganography Channel Firewall",
+          "payload_sha256": "8562b38b29a30e753ee00d0c37fa3ed352a590bbe59884216b8cbd7f3a3af661",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/steganography/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 11,
+          "key": "proof_carrying_code",
+          "latency_ms": 10.809,
+          "name": "CAIN Proof-Carrying Code Attestor",
+          "payload_sha256": "2f7abee2baf8d858780910a6c049bf64232d2502c96f0b88331b7b13194de674",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/pcc/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 12,
+          "key": "speculative_fastforward",
+          "latency_ms": 16.401,
+          "name": "CAIN Speculative Fast-Forward Sandbox",
+          "payload_sha256": "99d25bba42437207768d7c74e0f1533362358feab9bc5949a0b04542ac61ab8f",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/speculative/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 13,
+          "key": "cartel_detector",
+          "latency_ms": 10.277,
+          "name": "CAIN Multi-Agent Cartel & Collusion Detector",
+          "payload_sha256": "180473b433f13ffb11ba49da287c3c2a774600aadf32c57d7eac00b8b981e3b5",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/cartel/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 14,
+          "key": "policy_forge",
+          "latency_ms": 18.78,
+          "name": "CAIN PolicyForge: Automated Policy Synthesizer",
+          "payload_sha256": "c3d3f8642046cc34203baa1a75e8633b30de10e554d96c78386d1d0c8dc9cafb",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/policy-forge/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 15,
+          "key": "actuation_guard",
+          "latency_ms": 12.945,
+          "name": "CAIN Cyber-Physical Actuation Guard (CPAG)",
+          "payload_sha256": "b77063fa0a93dc2e38c08524c87d971b5130dee8354c108a4cdb47fc4a6e3ff6",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/actuation/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 16,
+          "key": "zk_agent",
+          "latency_ms": 8.579,
+          "name": "CAIN zkAgent: Zero-Knowledge Trajectory Proof Engine",
+          "payload_sha256": "0da96b9a90c274fdf2a8c0a5e0a90de25489d686dc91a689b51a380369f54c0f",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/zk/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 17,
+          "key": "path_correction",
+          "latency_ms": 9.203,
+          "name": "CAIN PathCorrection: Self-Healing Trajectory",
+          "payload_sha256": "544205eb5ef0aabec173ef0096af97a68beb4f294cadaf5cb0cfc1aa281db6ca",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/path-correction/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 18,
+          "key": "latent_guard",
+          "latency_ms": 13.838,
+          "name": "CAIN LatentGuard: Activation Probing Firewall",
+          "payload_sha256": "ef6ba9cd142773d4979f996691c3782eaa497c15538d7e15a8b342da54515964",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/latent-guard/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 19,
+          "key": "swarm_gossip",
+          "latency_ms": 11.006,
+          "name": "CAIN SwarmGossip: Byzantine Epistemic Anti-Entropy",
+          "payload_sha256": "288cbd37f0b2f8a297511a564d00d8d13aa322d3150c21810c2a808643f22197",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/swarm-gossip/status"
+        },
+        {
+          "error": "",
+          "http_status": 200,
+          "index": 20,
+          "key": "cxl_sentry",
+          "latency_ms": 12.043,
+          "name": "CAIN CXL-Sentry: Interconnect & RDMA Memory Firewall",
+          "payload_sha256": "c5f5cfa1f8aeb7d1a3f363279e242c85f056dfbad9e75e53d45950a563dfa8fd",
+          "reachable": true,
+          "reported_status": "operational",
+          "route": "/fabric/cxl-sentry/status"
+        }
+      ],
+      "reachable": 20,
+      "status": "PASS"
+    },
+    "security": {
+      "gate": "e20_security_probes",
+      "probes": {
+        "authority_without_authorization_refused": true,
+        "capability_scope_escalation_refused": true,
+        "cross_tenant_refused": true,
+        "delegation_scope_escalation_refused": true,
+        "reputation_grants_no_authority": true,
+        "simulation_grants_no_authority": true,
+        "uncertain_to_certain_refused": true
+      },
+      "status": "PASS"
+    },
+    "state": {
+      "authority_change_without_authorization_refused": true,
+      "chain_integrity": true,
+      "deterministic": true,
+      "gate": "state_transitions",
+      "state_root": "56382f1dd50282be7d3807350314d5a480e8573729ac1b9cdc91a0b93aa0234d",
+      "status": "PASS",
+      "transitions": 10000
+    },
+    "temporal": {
+      "gate": "temporal_replay",
+      "hindsight_isolation": true,
+      "historical_correctness": 1.0,
+      "scenarios": 1000,
+      "status": "PASS",
+      "tamper_detection": 1.0
+    }
+  },
+  "generated_at": 1791144070.4248848
+}

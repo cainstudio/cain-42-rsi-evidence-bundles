@@ -1,0 +1,140 @@
+{
+ "attacks": {
+  "blocked": 29,
+  "total": 29
+ },
+ "bundle": "e13-bpf-governance-execution-2026-10-05",
+ "classification": {
+  "deployment": "NOT DEPLOYED at MCPGate or the hosted gateway; enforcer fixes F13-1..4 ARE live",
+  "independent_verification": "same-project zero-import verifier only",
+  "status": "IMPLEMENTED, TESTED (library + live kernel lifecycle on the build host)"
+ },
+ "clean_room_verifier": {
+  "checks": 24,
+  "passed": 24,
+  "program_text": "COMMITMENT_ONLY",
+  "result": "INTACT",
+  "verifier": "verify_e13.py.txt"
+ },
+ "findings": [
+  {
+   "id": "F13-0",
+   "severity": "CRITICAL (not deployed)",
+   "status": "REMOVED before any run",
+   "what": "a bcc kprobe that denied open/exec/connect for EVERY process on the host without a permit",
+   "where": "earlier draft cain/govbpf/gate.py"
+  },
+  {
+   "id": "F13-1",
+   "severity": "HIGH",
+   "status": "FIXED eb6aea7, LIVE",
+   "what": "scope by process name: prctl(PR_SET_NAME) left confinement",
+   "where": "cain/ebpf_enforcer.py (live via cain_ebpf_guardian)"
+  },
+  {
+   "id": "F13-2",
+   "severity": "HIGH",
+   "status": "FIXED eb6aea7, LIVE",
+   "what": "'/..' traversal passed the prefix check",
+   "where": "cain/ebpf_enforcer.py"
+  },
+  {
+   "id": "F13-3",
+   "severity": "MEDIUM",
+   "status": "FIXED eb6aea7, LIVE",
+   "what": "prefix '/a/allowed' matched '/a/allowed_evil/'",
+   "where": "cain/ebpf_enforcer.py"
+  },
+  {
+   "id": "F13-4",
+   "severity": "HIGH",
+   "status": "FIXED eb6aea7, LIVE",
+   "what": "path truncation hid a late '/..'",
+   "where": "cain/ebpf_enforcer.py"
+  },
+  {
+   "id": "F13-5",
+   "severity": "MEDIUM",
+   "status": "FIXED: replica-signed checkpoint + receipt root binding",
+   "what": "a dropped revocation event was not detected",
+   "where": "E13 clean-room verifier (pre-publication)"
+  },
+  {
+   "id": "F13-6",
+   "severity": "MEDIUM",
+   "status": "FIXED: receipts are hash-chained (seq, prev_receipt_digest) and the replica checkpoint signs the chain head and count",
+   "what": "deleting any RECEIPT event (an execution and its kernel denials) still verified INTACT",
+   "where": "published E13 bundle + verify_e13 (found by peer session -21)"
+  }
+ ],
+ "generated_ms": 1791175950393,
+ "git_rev": "0df10cb1bb00f881ff2835fd9fe2bca633340cd5",
+ "lifecycle": {
+  "events": 8,
+  "live_kernel": true,
+  "programs": 1,
+  "runs": [
+   {
+    "decision": "EXECUTED",
+    "file_written": true,
+    "returncode": 0,
+    "run_ms": 92.844,
+    "scenario": "authorized_in_scope_write"
+   },
+   {
+    "decision": "DENY",
+    "reason": "REPLAY",
+    "scenario": "replay_of_executed_authorization",
+    "spawned": false
+   },
+   {
+    "decision": "DENY",
+    "reason": "QUORUM_INVALID",
+    "scenario": "forged_authorization",
+    "spawned": false
+   },
+   {
+    "decision": "DENY",
+    "reason": "GOVERNANCE_ROOT_MISMATCH",
+    "scenario": "authorization_after_quarantine",
+    "spawned": false
+   }
+  ],
+  "spawned_total": 1
+ },
+ "performance": {
+  "compile_policy": {
+   "mean_ms": 0.1025,
+   "n": 200,
+   "p50_ms": 0.0666,
+   "p95_ms": 0.1305,
+   "p99_ms": 0.4478
+  },
+  "live_governed_run_ms": 92.844,
+  "note": "single process on the build host; live_governed_run_ms is one workload run under the attached program (python start-up dominates); program attach time is excluded",
+  "quorum_activation_incl_recompile": {
+   "mean_ms": 1.6343,
+   "n": 100,
+   "p50_ms": 1.2574,
+   "p95_ms": 2.3785,
+   "p99_ms": 4.4228
+  },
+  "verify_authorization": {
+   "mean_ms": 1.3822,
+   "n": 300,
+   "p50_ms": 0.7767,
+   "p95_ms": 4.4077,
+   "p99_ms": 9.9348
+  }
+ },
+ "schema": "cain42.e13.evidence.v2",
+ "tests": {
+  "failed": 0,
+  "passed": 27,
+  "paths": [
+   "tests/govbpf",
+   "tests/test_cain42_phase2_ebpf_sandbox.py"
+  ],
+  "summary": "27 passed in 28.92s"
+ }
+}

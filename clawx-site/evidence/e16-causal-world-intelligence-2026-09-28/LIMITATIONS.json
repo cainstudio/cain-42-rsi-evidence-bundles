@@ -1,0 +1,50 @@
+{
+  "schema": "cain42.e16.limitations.v1",
+  "limitations": [
+    {
+      "limitation": "no neural / learned world model",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "PredictiveModel.kind is 'tabular'; the engine represents and governs claims, it does not learn"
+    },
+    {
+      "limitation": "no simulator, vehicle, robot or actuator control",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": "the module has no actuator surface; interventions are counterfactual branches only"
+    },
+    {
+      "limitation": "semantic truth of observations / causal claims",
+      "status": "UNKNOWN",
+      "evidence": "a hash verifies integrity, never that a cause is real"
+    },
+    {
+      "limitation": "world-model accuracy",
+      "status": "UNKNOWN",
+      "evidence": "calibration measures error, not truth"
+    },
+    {
+      "limitation": "sim-to-real fidelity",
+      "status": "UNKNOWN",
+      "evidence": "no real sensor/actuator integration"
+    },
+    {
+      "limitation": "multi-host production behaviour",
+      "status": "UNVERIFIED",
+      "evidence": "single-host in-process"
+    },
+    {
+      "limitation": "real-world attack testing",
+      "status": "NOT_PERFORMED",
+      "evidence": "adversarial bench is in-process"
+    },
+    {
+      "limitation": "third-party reproduction",
+      "status": "NOT_PERFORMED",
+      "evidence": "one operator; no external review"
+    },
+    {
+      "limitation": "hardware attestation",
+      "status": "UNKNOWN",
+      "evidence": "no TPM/SEV/TDX behind this bundle"
+    }
+  ]
+}

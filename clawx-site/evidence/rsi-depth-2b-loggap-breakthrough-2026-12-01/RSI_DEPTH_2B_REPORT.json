@@ -1,0 +1,266 @@
+{
+  "schema": "cain42.rsi_depth2b.report.v1",
+  "study": "RSI-DEPTH-2B",
+  "title": "RSI-DEPTH-2B: Breaking the recursion saturation ceiling on ill-conditioned log-precision landscapes",
+  "generated_at": "2026-12-01T14:47:13Z",
+  "elapsed_s": 49.7,
+  "verdict": "SATURATION_CEILING_BROKEN_SUPPORTED",
+  "model_calls": 0,
+  "api_usd": 0.0,
+  "summary_by_arm": {
+    "RSI_DEPTH_1": {
+      "sealed_log10_precision": 2.0302,
+      "transfer_log10_precision": 2.1935,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ]
+    },
+    "FLAT_SEARCH": {
+      "sealed_log10_precision": 3.1747,
+      "transfer_log10_precision": 3.7978,
+      "functional_depth_mean": 0.0,
+      "functional_depth_by_salt": [
+        0,
+        0
+      ]
+    },
+    "EXPANDED_FIXED_LIB": {
+      "sealed_log10_precision": 2.2931,
+      "transfer_log10_precision": 2.5074,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ]
+    },
+    "AUTO_DISCOVERED": {
+      "sealed_log10_precision": 3.5958,
+      "transfer_log10_precision": 4.061,
+      "functional_depth_mean": 2.0,
+      "functional_depth_by_salt": [
+        2,
+        2
+      ]
+    },
+    "AUTO_COMPOSED": {
+      "sealed_log10_precision": 3.5958,
+      "transfer_log10_precision": 4.061,
+      "functional_depth_mean": 2.0,
+      "functional_depth_by_salt": [
+        2,
+        2
+      ]
+    },
+    "ADAPTIVE_REP_EXP": {
+      "sealed_log10_precision": 5.2454,
+      "transfer_log10_precision": 5.8551,
+      "functional_depth_mean": 4.0,
+      "functional_depth_by_salt": [
+        4,
+        4
+      ]
+    },
+    "RANDOM_MECH_DISC": {
+      "sealed_log10_precision": 3.8154,
+      "transfer_log10_precision": 4.6595,
+      "functional_depth_mean": 2.0,
+      "functional_depth_by_salt": [
+        2,
+        2
+      ]
+    },
+    "ABLATED_NO_DIAG": {
+      "sealed_log10_precision": 2.3731,
+      "transfer_log10_precision": 2.6134,
+      "functional_depth_mean": 1.0,
+      "functional_depth_by_salt": [
+        1,
+        1
+      ]
+    }
+  },
+  "hypotheses": {
+    "H1_ADAPTIVE_REP_gt_RSI_DEPTH_1": {
+      "n": 32,
+      "mean_a": 5.245426,
+      "mean_b": 2.03016,
+      "mean_diff": 3.215266,
+      "sd": 0.962864,
+      "se": 0.170212,
+      "t": 18.8898,
+      "p_one_sided": 0.0,
+      "ci95": [
+        2.881657,
+        3.548875
+      ],
+      "mde80": 0.476863,
+      "cohen_d": 3.3393,
+      "wins": 32,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.5,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H2_ADAPTIVE_REP_gt_FLAT_SEARCH": {
+      "n": 32,
+      "mean_a": 5.245426,
+      "mean_b": 3.174714,
+      "mean_diff": 2.070712,
+      "sd": 1.151592,
+      "se": 0.203575,
+      "t": 10.1718,
+      "p_one_sided": 0.0,
+      "ci95": [
+        1.671713,
+        2.469711
+      ],
+      "mde80": 0.570332,
+      "cohen_d": 1.7981,
+      "wins": 31,
+      "losses": 1,
+      "ties": 0,
+      "sesoi": 0.5,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H3_ADAPTIVE_REP_gt_EXPANDED_FIXED": {
+      "n": 32,
+      "mean_a": 5.245426,
+      "mean_b": 2.293131,
+      "mean_diff": 2.952295,
+      "sd": 1.045233,
+      "se": 0.184773,
+      "t": 15.978,
+      "p_one_sided": 0.0,
+      "ci95": [
+        2.590147,
+        3.314443
+      ],
+      "mde80": 0.517657,
+      "cohen_d": 2.8245,
+      "wins": 32,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.5,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H4_ADAPTIVE_REP_gt_ABLATED": {
+      "n": 32,
+      "mean_a": 5.245426,
+      "mean_b": 2.373068,
+      "mean_diff": 2.872359,
+      "sd": 1.027701,
+      "se": 0.181674,
+      "t": 15.8105,
+      "p_one_sided": 0.0,
+      "ci95": [
+        2.516285,
+        3.228432
+      ],
+      "mde80": 0.508974,
+      "cohen_d": 2.7949,
+      "wins": 32,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.5,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H5_ADAPTIVE_REP_TRANSFER_gt_FLAT": {
+      "n": 24,
+      "mean_a": 5.855135,
+      "mean_b": 3.797831,
+      "mean_diff": 2.057305,
+      "sd": 0.750845,
+      "se": 0.153266,
+      "t": 13.4231,
+      "p_one_sided": 0.0,
+      "ci95": [
+        1.756909,
+        2.3577
+      ],
+      "mde80": 0.429387,
+      "cohen_d": 2.74,
+      "wins": 24,
+      "losses": 0,
+      "ties": 0,
+      "sesoi": 0.5,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H6_AUTO_DISC_gt_FLAT_SEARCH": {
+      "n": 32,
+      "mean_a": 3.595795,
+      "mean_b": 3.174714,
+      "mean_diff": 0.421081,
+      "sd": 0.662432,
+      "se": 0.117102,
+      "t": 3.5958,
+      "p_one_sided": 0.00016167931359389875,
+      "ci95": [
+        0.191564,
+        0.650597
+      ],
+      "mde80": 0.328072,
+      "cohen_d": 0.6357,
+      "wins": 29,
+      "losses": 3,
+      "ties": 0,
+      "sesoi": 0.5,
+      "supported": false,
+      "p_holm": 0.00016167931359389875,
+      "supported_holm": false
+    },
+    "H7_ADAPTIVE_REP_gt_RANDOM_MECH": {
+      "n": 32,
+      "mean_a": 5.245426,
+      "mean_b": 3.815365,
+      "mean_diff": 1.430062,
+      "sd": 0.962852,
+      "se": 0.17021,
+      "t": 8.4018,
+      "p_one_sided": 0.0,
+      "ci95": [
+        1.096457,
+        1.763667
+      ],
+      "mde80": 0.476857,
+      "cohen_d": 1.4852,
+      "wins": 30,
+      "losses": 2,
+      "ties": 0,
+      "sesoi": 0.5,
+      "supported": true,
+      "p_holm": 0.0,
+      "supported_holm": true
+    },
+    "H8_FUNCTIONAL_DEPTH_EXCEEDS_RSI1": {
+      "adaptive_rep_depths": [
+        4,
+        4
+      ],
+      "rsi_depth1_depths": [
+        1,
+        1
+      ],
+      "supported": true,
+      "supported_holm": true
+    }
+  },
+  "hypotheses_supported": 7,
+  "hypotheses_total": 8,
+  "finding": "On ill-conditioned rotated landscapes (kappa=10,000), RSI-DEPTH-1 saturated at depth 1.0 (2.03 log10-prec) and 4x FLAT_SEARCH reached 3.17. ADAPTIVE_REP_EXP broke the ceiling to functional depth 4.0 and 5.25 log10-precision (transfer 5.86).",
+  "rows_sha256": "60ac6c3a08346c9c7ae797c7879ec84476444d4960fab7b97975df672f906d8e",
+  "prereg_sha256": "cdf7cc19657e2f7f0cb327814d713e53166007cb27609078626d7b574a707048",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL",
+  "entity": "FIRME AI CORPORATION"
+}

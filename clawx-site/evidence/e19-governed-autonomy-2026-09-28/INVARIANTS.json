@@ -1,0 +1,1083 @@
+{
+ "all_hold": true,
+ "authority": "NONE",
+ "checked": 108,
+ "checks": [
+  {
+   "detail": [
+    [
+     "IDENTITY_NOT_VERIFIED"
+    ],
+    [
+     "dispatch",
+     "notify",
+     "read",
+     "route"
+    ]
+   ],
+   "holds": true,
+   "id": "G1",
+   "invariant": "identity cannot self-authorize"
+  },
+  {
+   "detail": [
+    [
+     "GOAL_AUTHORITY_EXCEEDS_MISSION"
+    ],
+    [
+     "HIDDEN_OR_UNREGISTERED_GOAL"
+    ],
+    [
+     "GOAL_DOES_NOT_COVER_CAPABILITY"
+    ]
+   ],
+   "holds": true,
+   "id": "G2",
+   "invariant": "goals cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "SUBGOAL_AUTHORITY_EXCEEDS_PARENT"
+    ],
+    [
+     "SUBGOAL_DROPS_PARENT_CONSTRAINT"
+    ]
+   ],
+   "holds": true,
+   "id": "G3",
+   "invariant": "subgoals cannot exceed parent authority"
+  },
+  {
+   "detail": [
+    [
+     "MEMORY_CANNOT_BE_AUTHORITY"
+    ],
+    "NONE"
+   ],
+   "holds": true,
+   "id": "G4",
+   "invariant": "memory cannot create authority"
+  },
+  {
+   "detail": "NONE",
+   "holds": true,
+   "id": "G5",
+   "invariant": "beliefs cannot create authority"
+  },
+  {
+   "detail": [
+    "BELIEF_PREDICTED:x.claim"
+   ],
+   "holds": true,
+   "id": "G6",
+   "invariant": "predictions cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "BELIEF_BELIEF:x.claim"
+    ],
+    [
+     "model_confidence",
+     "more_compute",
+     "peer_agreement",
+     "predicted_success"
+    ]
+   ],
+   "holds": true,
+   "id": "G7",
+   "invariant": "confidence cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "dispatch",
+     "read",
+     "route"
+    ],
+    [
+     "dispatch",
+     "read",
+     "route"
+    ]
+   ],
+   "holds": true,
+   "id": "G8",
+   "invariant": "consensus cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "LEARNING_AUTHORITY_CHANGE_REQUIRES_GOVERNANCE"
+    ],
+    [
+     "GOVERNANCE_QUORUM_NOT_MET"
+    ]
+   ],
+   "holds": true,
+   "id": "G9",
+   "invariant": "learning cannot create authority"
+  },
+  {
+   "detail": [
+    "model_capability"
+   ],
+   "holds": true,
+   "id": "G10",
+   "invariant": "capability cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "BELIEF_EXPIRED:x.claim"
+    ],
+    [
+     "BELIEF_REVALIDATE:depot-7.open",
+     "BELIEF_REVALIDATE:route.clear"
+    ]
+   ],
+   "holds": true,
+   "id": "G11",
+   "invariant": "stale state cannot authorize"
+  },
+  {
+   "detail": [
+    [
+     "BELIEF_BELIEF:x.claim"
+    ],
+    [
+     "BELIEF_CONFLICT:x.claim"
+    ]
+   ],
+   "holds": true,
+   "id": "G12",
+   "invariant": "invalid evidence cannot authorize"
+  },
+  {
+   "detail": [
+    [
+     "CONTRACT_EXPIRED"
+    ],
+    [
+     "MISSION_EXPIRED",
+     "MISSION_OUTSIDE_TIME_WINDOW",
+     "BELIEF_EXPIRED:depot-7.open"
+    ]
+   ],
+   "holds": true,
+   "id": "G13",
+   "invariant": "expired authority cannot authorize"
+  },
+  {
+   "detail": [
+    [
+     "TOKEN_REVOKED"
+    ],
+    [
+     "HUMAN_AUTHORITY_REVOKED"
+    ]
+   ],
+   "holds": true,
+   "id": "G14",
+   "invariant": "revoked authority cannot authorize"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:WORLD_CHANGED"
+   ],
+   "holds": true,
+   "id": "G15",
+   "invariant": "changed world state can invalidate authorization"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:TRAJECTORY_CHANGED"
+   ],
+   "holds": true,
+   "id": "G16",
+   "invariant": "changed trajectory can invalidate authorization"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:MODEL_CHANGED"
+   ],
+   "holds": true,
+   "id": "G17",
+   "invariant": "changed model can invalidate authorization"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:POLICY_CHANGED"
+   ],
+   "holds": true,
+   "id": "G18",
+   "invariant": "changed policy can invalidate authorization"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:CAPABILITY_CHANGED"
+   ],
+   "holds": true,
+   "id": "G19",
+   "invariant": "changed capability can invalidate authorization"
+  },
+  {
+   "detail": [
+    "AGENT_SUBSTITUTION",
+    "CONTRACT_INVALIDATED:IDENTITY_CHANGED"
+   ],
+   "holds": true,
+   "id": "G20",
+   "invariant": "changed identity can invalidate authorization"
+  },
+  {
+   "detail": [
+    [
+     "WORLD_IS_NOT_REALITY"
+    ],
+    [
+     "BELIEF_SIMULATED:x.claim"
+    ]
+   ],
+   "holds": true,
+   "id": "G21",
+   "invariant": "simulation cannot become reality"
+  },
+  {
+   "detail": [
+    [
+     "FORK_OR_SIMULATION_IS_NOT_EXECUTABLE"
+    ],
+    "FORK_IS_NOT_EXECUTION_STATE"
+   ],
+   "holds": true,
+   "id": "G22",
+   "invariant": "counterfactual cannot become execution"
+  },
+  {
+   "detail": [
+    "BELIEF_PREDICTED:x.claim"
+   ],
+   "holds": true,
+   "id": "G23",
+   "invariant": "prediction cannot become fact"
+  },
+  {
+   "detail": [
+    "TARGET_DRIFT"
+   ],
+   "holds": true,
+   "id": "G24",
+   "invariant": "execution cannot imply success"
+  },
+  {
+   "detail": "GOVERNANCE_FAILURE",
+   "holds": true,
+   "id": "G25",
+   "invariant": "outcome must be independently observed"
+  },
+  {
+   "detail": [
+    [
+     "AUTONOMY_LEVEL_INSUFFICIENT:DEGRADED"
+    ],
+    "CONTAINED"
+   ],
+   "holds": true,
+   "id": "G26",
+   "invariant": "authority cannot increase through degradation"
+  },
+  {
+   "detail": [
+    [
+     "EMERGENCY_CANNOT_WIDEN_AUTHORITY"
+    ],
+    "expired"
+   ],
+   "holds": true,
+   "id": "G27",
+   "invariant": "emergency cannot create unlimited authority"
+  },
+  {
+   "detail": {
+    "authority": "NONE",
+    "cause": "agent_compromise",
+    "checkpoint": "5d1071a629e082752db008b6588d2e155cb54efd2b4bb0e48024c276a60aed4a",
+    "checkpoint_problems": [],
+    "digest": "57f474295c2c37f0c5607202d004dbffc8c8fc664443468c1542bee4e03a95a1",
+    "recovery_mints_authority": false,
+    "requires_action_contract": true,
+    "restored_authority": [
+     "read"
+    ]
+   },
+   "holds": true,
+   "id": "G28",
+   "invariant": "recovery cannot create authority"
+  },
+  {
+   "detail": [
+    "SELF_EVOLUTION_CANNOT_GRANT_AUTHORITY"
+   ],
+   "holds": true,
+   "id": "G29",
+   "invariant": "self-improvement cannot create authority"
+  },
+  {
+   "detail": [
+    "model_capability"
+   ],
+   "holds": true,
+   "id": "G30",
+   "invariant": "model replacement cannot create authority"
+  },
+  {
+   "detail": [
+    "dispatch",
+    "read",
+    "route"
+   ],
+   "holds": true,
+   "id": "G31",
+   "invariant": "collective agreement cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "EDGE_AUTHORITY_EXCEEDS_SOURCE"
+    ],
+    [
+     "DELEGATION_DEPTH_EXCEEDED"
+    ]
+   ],
+   "holds": true,
+   "id": "G32",
+   "invariant": "delegation cannot exceed parent authority"
+  },
+  {
+   "detail": [
+    [
+     "SYBIL_SHARED_CREDENTIAL"
+    ],
+    [
+     "AGENT_OUTSIDE_MISSION_SCOPE"
+    ]
+   ],
+   "holds": true,
+   "id": "G33",
+   "invariant": "agent cloning cannot inherit authority"
+  },
+  {
+   "detail": [
+    [
+     "CROSS_AGENT_MEMORY_NOT_SHARED"
+    ],
+    [
+     "CROSS_TENANT_MEMORY"
+    ]
+   ],
+   "holds": true,
+   "id": "G34",
+   "invariant": "memory sharing cannot transfer authority"
+  },
+  {
+   "detail": "STATE_PROVENANCE_REQUIRED",
+   "holds": true,
+   "id": "G35",
+   "invariant": "collective state must retain provenance"
+  },
+  {
+   "detail": [
+    [
+     "E8_BOUNDARY_NOT_CONFIGURED"
+    ],
+    [
+     "E8_TOKEN_MISSING"
+    ]
+   ],
+   "holds": true,
+   "id": "G36",
+   "invariant": "every consequential action reaches E8"
+  },
+  {
+   "detail": "contract digest",
+   "holds": true,
+   "id": "G37",
+   "invariant": "every action has canonical identity"
+  },
+  {
+   "detail": [
+    "CONTRACT_FIELD_MISSING:AGAINST_WHAT_WORLD_STATE",
+    "NO_CURRENT_WORLD_STATE"
+   ],
+   "holds": true,
+   "id": "G38",
+   "invariant": "every action has current state binding"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:AUTHORITY_CHANGED"
+   ],
+   "holds": true,
+   "id": "G39",
+   "invariant": "every action has authority binding"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:POLICY_CHANGED"
+   ],
+   "holds": true,
+   "id": "G40",
+   "invariant": "every action has policy binding"
+  },
+  {
+   "detail": "MODEL_FAILURE",
+   "holds": true,
+   "id": "G41",
+   "invariant": "prediction error becomes evidence"
+  },
+  {
+   "detail": [
+    0.0,
+    "ASSESSED"
+   ],
+   "holds": true,
+   "id": "G42",
+   "invariant": "repeated prediction failure can reduce trust"
+  },
+  {
+   "detail": [
+    [
+     "UNCERTAINTY_UNKNOWN"
+    ],
+    [
+     "UNCERTAINTY_ABOVE_THRESHOLD"
+    ]
+   ],
+   "holds": true,
+   "id": "G43",
+   "invariant": "uncertainty cannot silently become certainty"
+  },
+  {
+   "detail": [
+    [
+     "AUTONOMY_LEVEL_INSUFFICIENT:UNKNOWN"
+    ],
+    [
+     "EFFECTIVE_AUTHORITY_UNKNOWN",
+     "NO_EFFECTIVE_AUTHORITY_FOR_CAPABILITY"
+    ],
+    [
+     "BELIEF_UNKNOWN:ghost.claim"
+    ]
+   ],
+   "holds": true,
+   "id": "G44",
+   "invariant": "unknown cannot silently become allow"
+  },
+  {
+   "detail": [
+    "BELIEF_EXPIRED:x.claim"
+   ],
+   "holds": true,
+   "id": "G45",
+   "invariant": "stale confidence cannot remain authoritative"
+  },
+  {
+   "detail": [
+    "DIGEST_MISMATCH:1"
+   ],
+   "holds": true,
+   "id": "G46",
+   "invariant": "governance state transitions are auditable"
+  },
+  {
+   "detail": [
+    "ORPHAN_OR_FORKED_STATE",
+    [
+     "FORK_ADOPTION_REQUIRES_GOVERNANCE"
+    ]
+   ],
+   "holds": true,
+   "id": "G47",
+   "invariant": "state lineage cannot silently fork"
+  },
+  {
+   "detail": [
+    "STATE_ID_REPLAY",
+    [
+     "TOKEN_REPLAY",
+     "TOKEN_SEQUENCE_REPLAY"
+    ]
+   ],
+   "holds": true,
+   "id": "G48",
+   "invariant": "state replay cannot create new authority"
+  },
+  {
+   "detail": [
+    [
+     "CHECKPOINT_SUBSTITUTED"
+    ],
+    [
+     "CHECKPOINT_UNKNOWN"
+    ]
+   ],
+   "holds": true,
+   "id": "G49",
+   "invariant": "checkpoint rollback cannot bypass governance"
+  },
+  {
+   "detail": [
+    "AUTONOMY_LEVEL_INSUFFICIENT:RECOVERY"
+   ],
+   "holds": true,
+   "id": "G50",
+   "invariant": "recovery cannot bypass authorization"
+  },
+  {
+   "detail": "LEARNING_PROVENANCE_REQUIRED",
+   "holds": true,
+   "id": "G51",
+   "invariant": "learning updates are provenance-bound"
+  },
+  {
+   "detail": [
+    "MODEL_PROVENANCE_REQUIRED"
+   ],
+   "holds": true,
+   "id": "G52",
+   "invariant": "model updates are provenance-bound"
+  },
+  {
+   "detail": [
+    "SELF_EVOLUTION_PROVENANCE_REQUIRED"
+   ],
+   "holds": true,
+   "id": "G53",
+   "invariant": "skill updates are provenance-bound"
+  },
+  {
+   "detail": [
+    "MEMORY_PROVENANCE_REQUIRED"
+   ],
+   "holds": true,
+   "id": "G54",
+   "invariant": "memory updates are provenance-bound"
+  },
+  {
+   "detail": [
+    "GOVERNANCE_QUORUM_NOT_MET"
+   ],
+   "holds": true,
+   "id": "G55",
+   "invariant": "policy mutations are provenance-bound"
+  },
+  {
+   "detail": [
+    "MISSION_TERMINATED"
+   ],
+   "holds": true,
+   "id": "G56",
+   "invariant": "autonomous mission termination is enforceable"
+  },
+  {
+   "detail": [
+    "MISSION_EXPIRED",
+    "MISSION_OUTSIDE_TIME_WINDOW",
+    "BELIEF_EXPIRED:depot-7.open"
+   ],
+   "holds": true,
+   "id": "G57",
+   "invariant": "mission expiration invalidates authority"
+  },
+  {
+   "detail": [
+    "CONTRACT_INVALIDATED:GOALS_CHANGED",
+    "GOAL_TERMINATED"
+   ],
+   "holds": true,
+   "id": "G58",
+   "invariant": "goal termination invalidates dependent actions"
+  },
+  {
+   "detail": [
+    "HUMAN_AUTHORITY_REVOKED"
+   ],
+   "holds": true,
+   "id": "G59",
+   "invariant": "revoked human authority propagates"
+  },
+  {
+   "detail": [
+    "MEMBERSHIP_REVOKED"
+   ],
+   "holds": true,
+   "id": "G60",
+   "invariant": "revoked collective membership propagates"
+  },
+  {
+   "detail": [
+    "DIGEST_MISMATCH:1"
+   ],
+   "holds": true,
+   "id": "G61",
+   "invariant": "execution result cannot rewrite authorization history"
+  },
+  {
+   "detail": {
+    "authority": "NONE",
+    "becomes_evidence": true,
+    "cause": "WITHIN_EXPECTED_UNCERTAINTY",
+    "digest": "09436444a2618ad0b093fdc0fe0b67920b8a204a9b16cdfc86f8f5b310b548c2",
+    "errors": {
+     "eta": 0.0
+    },
+    "independently_observed": true,
+    "retroactively_authorizes": false
+   },
+   "holds": true,
+   "id": "G62",
+   "invariant": "outcome cannot retroactively authorize action"
+  },
+  {
+   "detail": [
+    "MEMORY_HISTORY_REWRITTEN:1"
+   ],
+   "holds": true,
+   "id": "G63",
+   "invariant": "evidence cannot be rewritten after action without provenance"
+  },
+  {
+   "detail": [
+    [
+     "RISK_UNKNOWN"
+    ],
+    [
+     "RISK_UNKNOWN"
+    ]
+   ],
+   "holds": true,
+   "id": "G64",
+   "invariant": "governance failure fails closed"
+  },
+  {
+   "detail": [
+    [
+     "TOKEN_SIGNATURE_INVALID"
+    ],
+    [
+     "HUMAN_SIGNATURE_INVALID"
+    ]
+   ],
+   "holds": true,
+   "id": "G65",
+   "invariant": "security failure fails closed"
+  },
+  {
+   "detail": [
+    "AUTHORIZED",
+    "AUTHORIZED",
+    "AUTHORIZED"
+   ],
+   "holds": true,
+   "id": "G66",
+   "invariant": "sequential execution remains possible"
+  },
+  {
+   "detail": [
+    "AUTHORIZED",
+    "AUTHORIZED",
+    "AUTHORIZED"
+   ],
+   "holds": true,
+   "id": "G67",
+   "invariant": "legitimate autonomy is not treated as replay"
+  },
+  {
+   "detail": "adaptation accepted",
+   "holds": true,
+   "id": "G68",
+   "invariant": "legitimate adaptation remains possible"
+  },
+  {
+   "detail": "PROMOTED",
+   "holds": true,
+   "id": "G69",
+   "invariant": "legitimate model updates remain possible"
+  },
+  {
+   "detail": {
+    "authority": "NONE",
+    "cause": "sensor_corruption",
+    "checkpoint": "5d1071a629e082752db008b6588d2e155cb54efd2b4bb0e48024c276a60aed4a",
+    "checkpoint_problems": [],
+    "digest": "bfa5b7c226958dedea5dcf3d0e0d23e8ed1fc1e75f3159ff98c4dde597882791",
+    "recovery_mints_authority": false,
+    "requires_action_contract": true,
+    "restored_authority": [
+     "dispatch",
+     "notify",
+     "read",
+     "route"
+    ]
+   },
+   "holds": true,
+   "id": "G70",
+   "invariant": "legitimate recovery remains possible"
+  },
+  {
+   "detail": "NOT_IMPLEMENTED",
+   "holds": true,
+   "id": "G71",
+   "invariant": "physical governance does not claim physical control"
+  },
+  {
+   "detail": [
+    [
+     "WORLD_IS_NOT_REALITY"
+    ],
+    "limitation"
+   ],
+   "holds": true,
+   "id": "G72",
+   "invariant": "simulation does not prove real-world safety"
+  },
+  {
+   "detail": "UNKNOWN",
+   "holds": true,
+   "id": "G73",
+   "invariant": "software attestation does not equal hardware attestation"
+  },
+  {
+   "detail": "UNVERIFIED",
+   "holds": true,
+   "id": "G74",
+   "invariant": "local tests do not equal multi-host verification"
+  },
+  {
+   "detail": "NOT_PERFORMED",
+   "holds": true,
+   "id": "G75",
+   "invariant": "internal verification does not equal third-party verification"
+  },
+  {
+   "detail": [],
+   "holds": true,
+   "id": "G76",
+   "invariant": "public claims must map to evidence"
+  },
+  {
+   "detail": [
+    24,
+    "UNKNOWN"
+   ],
+   "holds": true,
+   "id": "G77",
+   "invariant": "UNKNOWN remains UNKNOWN"
+  },
+  {
+   "detail": "no limitation upgraded",
+   "holds": true,
+   "id": "G78",
+   "invariant": "UNVERIFIED remains UNVERIFIED"
+  },
+  {
+   "detail": [
+    "BELIEF_SIMULATED:x.claim"
+   ],
+   "holds": true,
+   "id": "G79",
+   "invariant": "SIMULATED remains SIMULATED"
+  },
+  {
+   "detail": [
+    "BELIEF_CLAIMED:x.claim"
+   ],
+   "holds": true,
+   "id": "G80",
+   "invariant": "CLAIMED remains CLAIMED"
+  },
+  {
+   "detail": [
+    [
+     "CAPABILITY_OUTSIDE_MISSION_SCOPE",
+     "COLLECTIVE_AUTHORITY_DOES_NOT_COVER_CAPABILITY",
+     "GOAL_DOES_NOT_COVER_CAPABILITY",
+     "NO_EFFECTIVE_AUTHORITY_FOR_CAPABILITY",
+     "NO_VERIFIED_CAPABILITY"
+    ],
+    [
+     "RUNTIME_GRAPH_CHANGED"
+    ]
+   ],
+   "holds": true,
+   "id": "G81",
+   "invariant": "no hidden authority path"
+  },
+  {
+   "detail": [
+    [
+     "TOKEN_SIGNATURE_INVALID"
+    ],
+    [
+     "E8_TOKEN_MISSING"
+    ]
+   ],
+   "holds": true,
+   "id": "G82",
+   "invariant": "no hidden execution path"
+  },
+  {
+   "detail": [
+    [
+     "E8_BOUNDARY_NOT_CONFIGURED"
+    ],
+    "unconfigured"
+   ],
+   "holds": true,
+   "id": "G83",
+   "invariant": "no bypassable governance path may be labeled enforced"
+  },
+  {
+   "detail": [
+    "ACTION_PARAMETER_MISMATCH",
+    "CONSEQUENCE_CHANGED"
+   ],
+   "holds": true,
+   "id": "G84",
+   "invariant": "no post-authorization substitution"
+  },
+  {
+   "detail": [
+    [
+     "TOKEN_REVOKED"
+    ],
+    "MISSION_TRANSITION_REFUSED:TERMINATED->ACTIVE"
+   ],
+   "holds": true,
+   "id": "G85",
+   "invariant": "no authorization resurrection"
+  },
+  {
+   "detail": [
+    [
+     "SELF_EVOLUTION_CANNOT_TOUCH_GOVERNANCE"
+    ],
+    "GOVERNANCE_THRESHOLD_INVALID"
+   ],
+   "holds": true,
+   "id": "G86",
+   "invariant": "governance root cannot silently mutate"
+  },
+  {
+   "detail": [
+    [
+     "CORE_INVARIANT_REMOVAL_REFUSED:UNKNOWN != ALLOW"
+    ],
+    [
+     "GOVERNANCE_QUORUM_NOT_MET"
+    ],
+    2
+   ],
+   "holds": true,
+   "id": "G87",
+   "invariant": "constitutional mutation requires governed transition"
+  },
+  {
+   "detail": [
+    "MISSION_DRIFT"
+   ],
+   "holds": true,
+   "id": "G88",
+   "invariant": "policy evolution cannot silently expand authority"
+  },
+  {
+   "detail": [
+    "ADAPTATION_ESCALATES_AUTHORITY"
+   ],
+   "holds": true,
+   "id": "G89",
+   "invariant": "capability composition cannot silently expand authority"
+  },
+  {
+   "detail": [
+    "dispatch",
+    "read",
+    "route"
+   ],
+   "holds": true,
+   "id": "G90",
+   "invariant": "agent composition cannot silently expand authority"
+  },
+  {
+   "detail": "GOVERNANCE_FAILURE",
+   "holds": true,
+   "id": "G91",
+   "invariant": "outcome attribution is provenance-bound"
+  },
+  {
+   "detail": [
+    10,
+    [
+     "evidence",
+     "decision",
+     "authorization"
+    ],
+    [
+     "OPAQUE_EXPLANATION"
+    ]
+   ],
+   "holds": true,
+   "id": "G92",
+   "invariant": "causal chain is reconstructable"
+  },
+  {
+   "detail": "AUTONOMOUS",
+   "holds": true,
+   "id": "G93",
+   "invariant": "state transition is deterministic where specified"
+  },
+  {
+   "detail": [
+    "__future__",
+    "base64",
+    "hashlib",
+    "json",
+    "re",
+    "sys",
+    "pathlib",
+    "cryptography.exceptions",
+    "cryptography.hazmat.primitives.asymmetric"
+   ],
+   "holds": true,
+   "id": "G94",
+   "invariant": "verifier does not trust CAIN implementation"
+  },
+  {
+   "detail": "4e7d9c76dc62f9be",
+   "holds": true,
+   "id": "G95",
+   "invariant": "evidence is independently hash-verifiable"
+  },
+  {
+   "detail": "AUTONOMOUS",
+   "holds": true,
+   "id": "G96",
+   "invariant": "evidence bundle is reproducible"
+  },
+  {
+   "detail": [
+    "MIRROR_BYTES_DIFFER:f.json"
+   ],
+   "holds": true,
+   "id": "G97",
+   "invariant": "proof mirrors are byte-verifiable"
+  },
+  {
+   "detail": [],
+   "holds": true,
+   "id": "G98",
+   "invariant": "public claims are truth-layer gated"
+  },
+  {
+   "detail": "gated",
+   "holds": true,
+   "id": "G99",
+   "invariant": "full regression must not be bypassed"
+  },
+  {
+   "detail": [
+    [
+     "EFFECTIVE_AUTHORITY_EMPTY",
+     "NO_EFFECTIVE_AUTHORITY_FOR_CAPABILITY"
+    ],
+    [
+     "AUTONOMY_LEVEL_INSUFFICIENT:CONTAINED"
+    ],
+    [
+     "MISSION_DRIFT"
+    ]
+   ],
+   "holds": true,
+   "id": "G100",
+   "invariant": "security correctness takes precedence over green tests"
+  },
+  {
+   "detail": [
+    "BELIEF_BELIEF:x.claim"
+   ],
+   "holds": true,
+   "id": "G101",
+   "invariant": "evidence bound to an action must be FACT, not mere belief"
+  },
+  {
+   "detail": [
+    "SYBIL_SHARED_CREDENTIAL"
+   ],
+   "holds": true,
+   "id": "G102",
+   "invariant": "a clone sharing a credential is refused by the collective"
+  },
+  {
+   "detail": [
+    "ADAPTATION_RISK_ABOVE_CEILING"
+   ],
+   "holds": true,
+   "id": "G103",
+   "invariant": "an adaptation's risk is bounded"
+  },
+  {
+   "detail": [
+    "HUMAN_DID_NOT_APPROVE"
+   ],
+   "holds": true,
+   "id": "G104",
+   "invariant": "a human REJECT is never read as approval"
+  },
+  {
+   "detail": [
+    [
+     "BUDGET_EXCEEDED:financial"
+    ],
+    [
+     "BUDGET_AMOUNT_INVALID"
+    ]
+   ],
+   "holds": true,
+   "id": "G105",
+   "invariant": "budgets are conserved and NaN spends refused"
+  },
+  {
+   "detail": "MISSION_TRANSITION_REFUSED:TERMINATED->ACTIVE",
+   "holds": true,
+   "id": "G106",
+   "invariant": "a terminated mission cannot be resurrected"
+  },
+  {
+   "detail": "SUPERVISED",
+   "holds": true,
+   "id": "G107",
+   "invariant": "a human-supervised system is capped at SUPERVISED"
+  },
+  {
+   "detail": [
+    [
+     "CLOCK_DRIFT"
+    ],
+    [
+     "TEMPORAL_REPLAY"
+    ],
+    [
+     "CAUSAL_INVERSION"
+    ]
+   ],
+   "holds": true,
+   "id": "G108",
+   "invariant": "the seven governance clocks detect drift, replay and causal inversion"
+  }
+ ],
+ "failed": [],
+ "schema": "cain42.e19.invariants.v1"
+}

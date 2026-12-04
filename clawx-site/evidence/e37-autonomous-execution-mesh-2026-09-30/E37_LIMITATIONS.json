@@ -1,0 +1,16 @@
+{
+ "limitations": [
+  "In-process TESTED library: the mesh, its nodes, regions and clouds are governance records in one process on one VPS; there is no multi-cloud or multi-node deployment of E37.",
+  "Only this host is measured (environment passport); declared destinations are not measured.",
+  "Hardware attestation is UNKNOWN: no TEE on this host; the admission attestation probe has nothing to call.",
+  "Adapters were tested against a reference in-process harness; no live MCP/A2A/HTTP/gRPC server integration.",
+  "Federated cloud targets (AWS/Azure/GCP/private/bare metal/edge/hybrid) are ARCHITECTURE only.",
+  "The governance quorum is in-process (3f+1 keys, no network); it is not the networked PBFT cluster.",
+  "Event-log tail truncation is detectable only against a signed checkpoint.",
+  "Executions run on the E33 reference executors; their effects are in-process, not in an external system.",
+  "Scale numbers are single-host, in-process; 1M virtual executions exercise the fence+fingerprint fast path only (SIMULATION).",
+  "Competitor capabilities were not assessed; research radar items are unimplemented proposals.",
+  "Not hosted, no customers, not third-party reviewed."
+ ],
+ "status": "PRE-PRODUCTION"
+}

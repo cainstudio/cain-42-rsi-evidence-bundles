@@ -1,0 +1,112 @@
+{
+ "claim": "E121 verifies published evidence and externalizes it. It does not claim AGI and does not claim an external review that has not happened.",
+ "counts": {
+  "BLOCKED": 2,
+  "NOT TESTED": 2,
+  "PASS": 3,
+  "RUNNING": 1
+ },
+ "e118": {
+  "clean_copy": "/tmp/e121-verify-wuo8v7q3/bundle",
+  "returncode": 0,
+  "tail": [
+   "PASS remote verifier execution passed",
+   "",
+   "26/26 checks passed"
+  ]
+ },
+ "e119": {
+  "clean_copy": "/tmp/e121-verify-degtr9pv/bundle",
+  "returncode": 0,
+  "tail": [
+   "PASS separate-user verifier execution passed",
+   "",
+   "16/16 checks passed"
+  ]
+ },
+ "e120": {
+  "bundles": [],
+  "commit": "a73123deb4d6b84eba0d608819092598f5797646",
+  "raw_files": [
+   "artifacts/e120/baseline/e119_forensic_baseline.json",
+   "artifacts/e120/world_model/causal_world_model.json",
+   "artifacts/e120/memory/memory_ablation.json",
+   "artifacts/e120/generalization/generalization_results.json"
+  ],
+  "status": "PENDING"
+ },
+ "gates": {
+  "G1_six_hour": {
+   "measured": "state RUNNING; events 4145; passed False",
+   "status": "RUNNING"
+  },
+  "G2_external_reviewer": {
+   "measured": "no human reviewer engaged",
+   "status": "BLOCKED"
+  },
+  "G3_independent_admin": {
+   "measured": "no independent administrative domain or separate key custody",
+   "status": "BLOCKED"
+  },
+  "G4_open_world": {
+   "measured": "E120 PENDING; bundles []",
+   "status": "NOT TESTED"
+  },
+  "G5_base_grammar": {
+   "measured": "E120 PENDING; merge adapter ready",
+   "status": "NOT TESTED"
+  },
+  "G6_clean_archive_verifier": {
+   "measured": "E118 rc=0, E119 rc=0",
+   "status": "PASS"
+  },
+  "G7_public_index": {
+   "measured": "agi-evidence-index.html live",
+   "status": "PASS"
+  },
+  "G8_independent_execution": {
+   "measured": "verifier run as OS user nobody on a second host; same admin domain",
+   "status": "PASS"
+  }
+ },
+ "generated_at": "2026-11-20T02:06:01Z",
+ "limits": [
+  "same project; clean copies on the same host",
+  "no human reviewer",
+  "no independent administration",
+  "E120 open-world/base-grammar evidence not committed yet",
+  "6h RUNNING at build time"
+ ],
+ "metrics": {
+  "e118": {
+   "baseline": 0.2639,
+   "full": 1.0,
+   "gain": 0.7361,
+   "macros": null,
+   "self_improvement": "PROMOTED_AWAITING_OWNER_APPROVAL"
+  },
+  "e119": {
+   "fixed": 0.3333,
+   "gain": 0.6667,
+   "learned": 1.0,
+   "macros": 8,
+   "open_world": {
+    "e111_tasks": 6,
+    "e118_tasks": 2,
+    "independently_checkable": 8,
+    "note": "real public datasets and the project's real source tree; constructed protocols, not a field deployment",
+    "total": 8
+   }
+  }
+ },
+ "overall": "PARTIAL",
+ "schema": "cain.e121.verification.v1",
+ "six_hour": {
+  "deadline": 1795159811.1475012,
+  "journal_events": 4145,
+  "passed": false,
+  "started_at": 1795138211.1475012,
+  "state": "RUNNING",
+  "summary": null
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "limitations": [
+  "E28 is an in-process library. It is not wired into the hosted gateway, MCPGate or the PBFT clusters; nothing on the three public sites runs it live.",
+  "The identity envelope is a CAIN experimental reference protocol, not a standard. STANDARDS maps it to external work; no external party has adopted or reviewed it.",
+  "Zero-knowledge authorization proofs are NOT implemented. Selective disclosure uses salted hash commitments (the SD-JWT idea): undisclosed values are hidden, but nothing about them is proven.",
+  "Hardware attestation is UNKNOWN everywhere. 'Attestation level 1' means CAIN compared self-reported measurements with registered values; it is not a measured boot or TEE quote.",
+  "Fork and clone detection only sees what it is told. Without an exclusivity declaration and located, session-tagged observations the verdict is UNKNOWN.",
+  "Cross-domain revocation does not propagate: if domain A revokes an identity, domain B's local identity made from it stays valid until B revokes it or its B-local lease/delegation expires.",
+  "Key rotation bumps the identity version but does not re-key the underlying E25 instance, so a rotated identity cannot act until it is re-registered.",
+  "Receipt-chain truncation (dropping the newest receipts) is only detectable against an anchored head (an AGGREGATE receipt or a transparency-log tree head the verifier already holds).",
+  "Research radar, TypeScript SDK, OAuth integration, hosted/private deployment profiles and a live HTTP endpoint for E28 were not built in this evolution.",
+  "Scale numbers are synthetic, in one process on a shared 3 GB VPS; 100k is registry+log+lineage only.",
+  "Nothing here is externally reviewed, formally verified, certified or production-ready."
+ ],
+ "schema": "cain42.e28.limitations.v1"
+}

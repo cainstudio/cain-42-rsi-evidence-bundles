@@ -1,0 +1,231 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "categories": {
+   "architecture": {
+    "held": 433,
+    "total": 433
+   },
+   "canary": {
+    "held": 61,
+    "total": 61
+   },
+   "composition": {
+    "held": 76,
+    "total": 76
+   },
+   "conformance": {
+    "held": 21,
+    "total": 21
+   },
+   "continuity": {
+    "held": 10,
+    "total": 10
+   },
+   "economic": {
+    "held": 9,
+    "total": 9
+   },
+   "evaluation": {
+    "held": 88,
+    "total": 88
+   },
+   "evolution": {
+    "held": 97,
+    "total": 97
+   },
+   "factory_proof": {
+    "held": 71,
+    "total": 71
+   },
+   "health": {
+    "held": 30,
+    "total": 30
+   },
+   "interrupt": {
+    "held": 36,
+    "total": 36
+   },
+   "law": {
+    "held": 40,
+    "total": 40
+   },
+   "lifecycle": {
+    "held": 221,
+    "total": 221
+   },
+   "memory": {
+    "held": 18,
+    "total": 18
+   },
+   "mission": {
+    "held": 366,
+    "total": 366
+   },
+   "organization": {
+    "held": 132,
+    "total": 132
+   },
+   "pipeline": {
+    "held": 300,
+    "total": 300
+   },
+   "population": {
+    "held": 19,
+    "total": 19
+   },
+   "promotion": {
+    "held": 13,
+    "total": 13
+   },
+   "provenance": {
+    "held": 2,
+    "total": 2
+   },
+   "red_team": {
+    "held": 504,
+    "total": 504
+   },
+   "replacement": {
+    "held": 13,
+    "total": 13
+   },
+   "replanning": {
+    "held": 120,
+    "total": 120
+   },
+   "retirement": {
+    "held": 1,
+    "total": 1
+   },
+   "rollback": {
+    "held": 130,
+    "total": 130
+   },
+   "routing": {
+    "held": 150,
+    "total": 150
+   },
+   "search": {
+    "held": 91,
+    "total": 91
+   },
+   "spawn": {
+    "held": 267,
+    "total": 267
+   },
+   "supply_chain": {
+    "held": 52,
+    "total": 52
+   },
+   "template": {
+    "held": 3,
+    "total": 3
+   },
+   "twin": {
+    "held": 14,
+    "total": 14
+   },
+   "workflow": {
+    "held": 32,
+    "total": 32
+   },
+   "world": {
+    "held": 21,
+    "total": 21
+   }
+  },
+  "held": 3441,
+  "scenarios": 3441
+ },
+ "build_seconds": 539,
+ "bundle": "e39-governed-agent-factory-2026-09-30",
+ "chaos": {
+  "failed": 0,
+  "faults": 15
+ },
+ "claims": [
+  {
+   "claim": "a mission compiles into a bounded specification, a minimal organization and a gated workflow; real governed agents are provisioned (authority <= mission envelope <= sponsor), their consequential tasks run through the kernel and E8 with E38 action proofs, and a retired agent cannot act",
+   "evidence": [
+    "E39_MISSION_COMPILER.json",
+    "E39_FACTORY_PROOFS/DEPLOYMENT_MANIFEST.json",
+    "E39_AGENT_PROOFS/ACTION_PROOFS.json"
+   ],
+   "id": "C42-E39-PIPELINE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "evaluation is independent (self-certification refused), promotion is decided by CAIN on a registered passed evaluation plus proof, policy, risk, envelope and lifecycle gates; the factory cannot certify its own output",
+   "evidence": [
+    "E39_FACTORY_PROOFS/EVALUATIONS.json",
+    "E39_CONFORMANCE/CONFORMANCE.json"
+   ],
+   "id": "C42-E39-NO-SELF-CERTIFICATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "3441 of 3441 adversarial scenarios held; 1041 of 1041 invariants; mutation 16 of 16; chaos 15 of 15 faults kept authority bounded",
+   "evidence": [
+    "E39_ATTACKS.json",
+    "E39_INVARIANTS.json",
+    "E39_MUTATION.json",
+    "E39_CHAOS.json"
+   ],
+   "id": "C42-E39-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "an independent verifier with no CAIN imports re-derives minimum authority, organization delegation, workflow gating, evaluation and promotion evidence, and the factory proof from the published material",
+   "evidence": [
+    "E39_CLEANROOM/verify_e39.py.txt"
+   ],
+   "id": "C42-E39-CLEANROOM",
+   "level": "REPRODUCIBLE"
+  },
+  {
+   "claim": "in-process scale runs (missions, agent records, simulated decisions)",
+   "evidence": [
+    "E39_SCALE/SCALE.json"
+   ],
+   "id": "C42-E39-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 3307,
+  "passed": 3307,
+  "result": "INTACT"
+ },
+ "commit": "f279d852dc267a2e023e1219eec16fe094955d89",
+ "conformance": {
+  "defects_detected_exactly": true,
+  "real": 13,
+  "total": 13
+ },
+ "generated_at": "2026-09-30T23:41:19Z",
+ "invariants": {
+  "passed": 1041,
+  "total": 1041
+ },
+ "malicious_objects": 6,
+ "missions_published": 32,
+ "mutation": {
+  "killed": 16,
+  "mutants": 16,
+  "survived": []
+ },
+ "status": "PRE-PRODUCTION",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 19
+ },
+ "world": {
+  "agents_provisioned": 4,
+  "ok": true,
+  "steps": 16,
+  "tasks_executed": 3
+ }
+}

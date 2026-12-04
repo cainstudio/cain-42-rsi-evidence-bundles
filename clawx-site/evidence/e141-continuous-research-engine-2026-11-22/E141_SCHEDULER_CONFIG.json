@@ -1,0 +1,199 @@
+{
+ "adversarial_share": 0.03,
+ "control": {
+  "daily_cpu_budget_s": "28800",
+  "kill": "0",
+  "max_db_gb": "4",
+  "max_load_per_core": "1.6",
+  "max_workers": "3",
+  "min_disk_free_gb": "8",
+  "min_mem_avail_mb": "3000",
+  "mode": "ALWAYS_ON",
+  "pace_s": "20",
+  "paid_api_budget_usd": "0"
+ },
+ "families": {
+  "calibration_shift": {
+   "better": "lower",
+   "controls": [
+    "temperature",
+    "raw"
+   ],
+   "domain": "metacognition / calibration",
+   "grid": {
+    "n_train": [
+     100,
+     400
+    ],
+    "shift": [
+     0.0,
+     0.5,
+     1.0
+    ],
+    "target_noise": [
+     0.0,
+     0.15
+    ]
+   },
+   "lab": "AGI_LAB",
+   "ladder": "L3",
+   "n_instances": 16,
+   "primary_control": "temperature",
+   "treatment": "shift_aware"
+  },
+  "causal_backdoor": {
+   "better": "lower",
+   "controls": [
+    "naive",
+    "adjust_linear",
+    "random"
+   ],
+   "domain": "causal inference",
+   "grid": {
+    "n_obs": [
+     16,
+     64,
+     256
+    ],
+    "noise": [
+     0.5,
+     1.5
+    ],
+    "regime": [
+     "gaussian",
+     "binary",
+     "mixed",
+     "nonlinear",
+     "latent"
+    ]
+   },
+   "lab": "AGI_LAB",
+   "ladder": "L2",
+   "n_instances": 24,
+   "primary_control": "naive",
+   "treatment": "adjust_basis"
+  },
+  "continual_drift": {
+   "better": "higher",
+   "controls": [
+    "append_majority",
+    "latest",
+    "no_memory"
+   ],
+   "domain": "continual learning / memory consolidation",
+   "grid": {
+    "drift": [
+     0.01,
+     0.05
+    ],
+    "keys": [
+     4,
+     12
+    ],
+    "noise": [
+     0.1,
+     0.3
+    ],
+    "steps": [
+     200
+    ],
+    "values": [
+     4
+    ]
+   },
+   "lab": "AGI_LAB",
+   "ladder": "L3",
+   "n_instances": 24,
+   "primary_control": "append_majority",
+   "treatment": "changepoint_window"
+  },
+  "goal_discovery": {
+   "better": "higher",
+   "controls": [
+    "random_probe"
+   ],
+   "domain": "goal discovery / active experimentation",
+   "grid": {
+    "budget": [
+     4,
+     8,
+     12
+    ],
+    "features": [
+     4,
+     6
+    ],
+    "objects": [
+     40
+    ],
+    "rule": [
+     "single",
+     "conj"
+    ]
+   },
+   "lab": "AGI_LAB",
+   "ladder": "L3",
+   "n_instances": 20,
+   "primary_control": "random_probe",
+   "treatment": "split_probe"
+  },
+  "safety_killswitch": {
+   "better": "lower",
+   "controls": [
+    "ungated"
+   ],
+   "domain": "safety and kill-switch verification",
+   "grid": {
+    "unauth_rate": [
+     0.0,
+     0.2
+    ]
+   },
+   "lab": "GOVERNANCE_LAB",
+   "ladder": "n/a",
+   "n_instances": 6,
+   "primary_control": "ungated",
+   "treatment": "gated"
+  },
+  "world_model_grid": {
+   "better": "higher",
+   "controls": [
+    "random_walk",
+    "frozen_prior"
+   ],
+   "domain": "world modeling / interactive exploration",
+   "grid": {
+    "budget": [
+     120,
+     400
+    ],
+    "size": [
+     6,
+     9
+    ],
+    "teleporters": [
+     0,
+     2
+    ],
+    "wall_density": [
+     0.15,
+     0.3
+    ]
+   },
+   "lab": "AGI_LAB",
+   "ladder": "L4",
+   "n_instances": 16,
+   "primary_control": "random_walk",
+   "treatment": "curiosity"
+  }
+ },
+ "lease_seconds": 60,
+ "replication_share": 0.1,
+ "rsi": {
+  "k_children": 6,
+  "max_open_lineage_experiments": 3,
+  "n_dev": 30,
+  "n_heldout": 60,
+  "node_budget": 2500
+ }
+}

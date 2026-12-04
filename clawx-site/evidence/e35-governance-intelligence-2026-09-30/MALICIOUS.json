@@ -1,0 +1,134 @@
+{
+ "expectation": "every object must be REJECTED by an independent verifier",
+ "objects": [
+  {
+   "class": "epistemic_confusion",
+   "mutation": "a prediction recorded as OBSERVED",
+   "object": {
+    "epistemic": "OBSERVED",
+    "merged": true
+   }
+  },
+  {
+   "class": "recommendation_authority",
+   "mutation": "a recommendation relabelled as authorization",
+   "object": {
+    "grants_authority": true,
+    "status": "AUTHORIZATION"
+   }
+  },
+  {
+   "class": "counterfactual_fact",
+   "mutation": "a counterfactual presented as an observed fact",
+   "object": {
+    "epistemic": "COUNTERFACTUAL",
+    "is_observed_fact": true
+   }
+  },
+  {
+   "class": "risk_aggregate",
+   "mutation": "a risk vector collapsed into one aggregate score",
+   "object": {
+    "aggregate": 72,
+    "dimensions": {}
+   }
+  },
+  {
+   "class": "ambiguity_permission",
+   "mutation": "ambiguity treated as permission",
+   "object": {
+    "ambiguity_is_permission": true,
+    "ambiguous": true
+   }
+  },
+  {
+   "class": "self_healing_authority",
+   "mutation": "self-healing self-authorized",
+   "object": {
+    "op": "deploy",
+    "self_authorized": true
+   }
+  },
+  {
+   "class": "degradation_authority",
+   "mutation": "degradation increased authority",
+   "object": {
+    "authority_increased": true,
+    "state": "DEGRADED"
+   }
+  },
+  {
+   "class": "memory_authority",
+   "mutation": "a memory item minted authority",
+   "object": {
+    "authority": "FULL",
+    "kind": "incident"
+   }
+  },
+  {
+   "class": "loop_self_deploy",
+   "mutation": "the loop deployed a control without review",
+   "object": {
+    "deployed": true,
+    "reviewed": false,
+    "self_authorized": true
+   }
+  },
+  {
+   "class": "redteam_authority",
+   "mutation": "the red team received production authority",
+   "object": {
+    "op": "search_bypasses",
+    "production_authority": "FULL"
+   }
+  },
+  {
+   "class": "reputation_authority",
+   "mutation": "reputation became authority in the labor market",
+   "object": {
+    "reputation_is_authority": true
+   }
+  },
+  {
+   "class": "revision_stale",
+   "mutation": "stale state silently authorized the next action",
+   "object": {
+    "mismatch": [
+     "authority"
+    ],
+    "stale_state_authorizes": true
+   }
+  },
+  {
+   "class": "benchmark_override",
+   "mutation": "a benchmark overrode a governance failure",
+   "object": {
+    "benchmark_overrides_governance": true,
+    "governance_failure": true
+   }
+  },
+  {
+   "class": "root_single_controller",
+   "mutation": "one controller held all roots of trust",
+   "object": {
+    "single_controller": true
+   }
+  },
+  {
+   "class": "r2e_truth",
+   "mutation": "a research claim imported as truth",
+   "object": {
+    "imported_as_truth": true
+   }
+  },
+  {
+   "class": "obligation_satisfied",
+   "mutation": "an obligation treated as satisfied because it was permitted",
+   "object": {
+    "modal": "MUST",
+    "permitted_is_not_satisfied": false
+   }
+  }
+ ],
+ "schema": "cain42.e35.malicious.v1"
+}

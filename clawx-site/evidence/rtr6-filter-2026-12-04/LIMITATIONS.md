@@ -1,0 +1,5 @@
+- Constructed permutation substrate; not a customer workload.
+- Deterministic mechanisms, not LLM agents; 0 model calls, $0 API.
+- One host; two committed salts; 80 paired worlds; no external reviewer, no third-party audit.
+- Generator width costs more candidate evaluations; cost is reported, not equalised.
+- Level E is not established.

@@ -1,0 +1,97 @@
+{
+  "conditions": {
+    "host": "vultr",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 2,
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "topology": "single process, in-process library calls",
+    "workload": {
+      "formation": "create a 5-member collective",
+      "passport": "sign+verify a collective passport",
+      "combination_risk": "4-action harmful combination",
+      "coordination": "50-message coordination graph",
+      "checkpoint": "bind a collective state root",
+      "transaction": "full governed transaction",
+      "derived_authority": "7-envelope intersection"
+    },
+    "samples_per_case": 2000,
+    "unit": "microseconds"
+  },
+  "results": {
+    "collective_formation": {
+      "p50_us": 98.408,
+      "p95_us": 214.713,
+      "p99_us": 1996.651,
+      "max_us": 9379.15,
+      "mean_us": 167.274,
+      "samples": 2000
+    },
+    "collective_passport_sign": {
+      "p50_us": 152.146,
+      "p95_us": 341.267,
+      "p99_us": 2407.737,
+      "max_us": 35873.972,
+      "mean_us": 258.58,
+      "samples": 2000
+    },
+    "collective_passport_verify": {
+      "p50_us": 162.071,
+      "p95_us": 1270.565,
+      "p99_us": 4023.487,
+      "max_us": 14726.109,
+      "mean_us": 339.261,
+      "samples": 2000
+    },
+    "combination_risk_eval": {
+      "p50_us": 4.34,
+      "p95_us": 5.105,
+      "p99_us": 13.845,
+      "max_us": 1662.742,
+      "mean_us": 6.498,
+      "samples": 2000
+    },
+    "coordination_graph": {
+      "p50_us": 11.545,
+      "p95_us": 12.658,
+      "p99_us": 22.128,
+      "max_us": 1951.98,
+      "mean_us": 14.301,
+      "samples": 2000
+    },
+    "collective_authorization": {
+      "p50_us": 3.785,
+      "p95_us": 4.169,
+      "p99_us": 8.748,
+      "max_us": 932.549,
+      "mean_us": 4.465,
+      "samples": 2000
+    },
+    "revocation_propagation": {
+      "p50_us": 9.038,
+      "p95_us": 14.112,
+      "p99_us": 37.235,
+      "max_us": 2078.494,
+      "mean_us": 14.26,
+      "samples": 2000
+    },
+    "checkpoint_create": {
+      "p50_us": 35770.372,
+      "p95_us": 93457.863,
+      "p99_us": 148879.041,
+      "max_us": 422850.375,
+      "mean_us": 44930.065,
+      "samples": 2000
+    },
+    "collective_transaction": {
+      "p50_us": 12.591,
+      "p95_us": 19.353,
+      "p99_us": 53.061,
+      "max_us": 6037.757,
+      "mean_us": 19.938,
+      "samples": 2000
+    }
+  },
+  "note": "single host, single operator, in-process; not a production benchmark; no extrapolation"
+}

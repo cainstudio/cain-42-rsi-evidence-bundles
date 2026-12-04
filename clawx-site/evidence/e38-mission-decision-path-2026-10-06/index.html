@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>CAIN-42 E38 live decisions</title>
+<meta name="description" content="E37 and E38 run live on the CAIN-42 production host."></head>
+<body><main><h1>CAIN-42 E38: mission integrity decides live calls (2026-10-06)</h1>
+<p>Any call to the hosted decision pipeline may now declare an owner-signed mission and the goal chain OBJECTIVE &rarr; SUBGOAL &rarr; PLAN &rarr; ACTION that leads to it. The MISSION stage checks the signature, that every step attenuates its parent, and that the call stays inside the ACTION. Anything else is refused. Optimization cannot create authority.</p>
+<p><b>Try it yourself, no account:</b> <code>POST /fabric/try?scenario=mission-inside</code> (MISSION allows) and <code>POST /fabric/try?scenario=mission-escalation</code> (an agent asks to write inventory citing a 1,000,000 predicted reward and 99% confidence: <b>BLOCKED</b> by MISSION).</p>
+<p>Snapshot taken on all three domains right after deploy: <a href="LIVE_SNAPSHOT.json">LIVE_SNAPSHOT.json</a> &middot; <a href="manifest.json">manifest.json</a>. 16 of 16 E38 stage tests pass, including full-pipeline decisions; 153 decision-path regression tests pass.</p>
+<p><b>Limits.</b> Restriction-only, and active only when a call declares a mission. Demo missions are signed with a throwaway owner key. Same-project tests, not third-party. PRE-PRODUCTION.</p>
+</main></body></html>

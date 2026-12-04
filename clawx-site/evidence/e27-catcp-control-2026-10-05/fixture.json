@@ -1,0 +1,144 @@
+{
+  "control": {
+    "a2a_context": {
+      "peer": "system-B"
+    },
+    "allowed_actions": [
+      "controlled_test_action"
+    ],
+    "assurance_reference": "assur-1",
+    "authority_reference": "grant-1",
+    "capability": "inventory.read",
+    "context_digest": "494ef229ca5ec52eb8d5ff6e5b6250f23e085fd588118262daaf1c4ddb23a8aa",
+    "control_hash": "965e71efe929ca523b2e81065f81d9062944c9cfb83c7968e30965298b341a46",
+    "control_id": "ctrl-child",
+    "denied_actions": [
+      "write_inventory"
+    ],
+    "dependencies": {
+      "model": "model-v1",
+      "runtime": "python-3.14"
+    },
+    "evidence_root": "grant-1",
+    "execution_context": {
+      "agent": "system-B",
+      "environment": "eu",
+      "model": "model-v1",
+      "policy": "catcp-policy-1",
+      "resource": "warehouse-X",
+      "runtime": "python-3.14",
+      "tool": "controlled_test_action"
+    },
+    "execution_scope": {
+      "capabilities": [
+        "inventory.read"
+      ],
+      "resources": [
+        "warehouse-X"
+      ]
+    },
+    "freshness_limit": 20000,
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "identity_reference": "id:system-B",
+    "intent_reference": "intent-2",
+    "issuer_id": "system-A",
+    "mcp_context": {
+      "tool": "controlled_test_action"
+    },
+    "parent_control_id": "ctrl-root",
+    "policy_reference": "catcp-policy-1",
+    "proof_reference": "proof-1",
+    "requester_id": "system-A",
+    "revocation_reference": "",
+    "risk_constraints": {
+      "max": "LOW"
+    },
+    "schema": "cain.govcontrol.control.v1",
+    "status": "ACTIVE",
+    "subject_id": "system-B",
+    "trust_reference": "trust-1",
+    "valid_from": 1000000,
+    "valid_until": 1050000,
+    "version": 1
+  },
+  "dependency_state": {
+    "model": "model-v1",
+    "runtime": "python-3.14"
+  },
+  "now_ms": 1000000,
+  "parent": {
+    "a2a_context": {
+      "peer": "system-B"
+    },
+    "allowed_actions": [
+      "controlled_test_action",
+      "write_inventory"
+    ],
+    "assurance_reference": "assur-1",
+    "authority_reference": "grant-1",
+    "capability": "inventory.read",
+    "context_digest": "494ef229ca5ec52eb8d5ff6e5b6250f23e085fd588118262daaf1c4ddb23a8aa",
+    "control_hash": "e7e44759632b9f5deae4b9fe569c241833d74447b6778ec004465211909245be",
+    "control_id": "ctrl-root",
+    "denied_actions": [],
+    "dependencies": {
+      "model": "model-v1",
+      "runtime": "python-3.14"
+    },
+    "evidence_root": "grant-1",
+    "execution_context": {
+      "agent": "system-B",
+      "environment": "eu",
+      "model": "model-v1",
+      "policy": "catcp-policy-1",
+      "resource": "warehouse-X",
+      "runtime": "python-3.14",
+      "tool": "controlled_test_action"
+    },
+    "execution_scope": {
+      "capabilities": [
+        "inventory.read",
+        "inventory.write"
+      ],
+      "resources": [
+        "warehouse-X"
+      ]
+    },
+    "freshness_limit": 50000,
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "identity_reference": "id:system-A",
+    "intent_reference": "intent-1",
+    "issuer_id": "org-root",
+    "mcp_context": {
+      "tool": "controlled_test_action"
+    },
+    "parent_control_id": null,
+    "policy_reference": "catcp-policy-1",
+    "proof_reference": "proof-1",
+    "requester_id": "system-A",
+    "revocation_reference": "",
+    "risk_constraints": {
+      "max": "MEDIUM"
+    },
+    "schema": "cain.govcontrol.control.v1",
+    "status": "ACTIVE",
+    "subject_id": "system-A",
+    "trust_reference": "trust-1",
+    "valid_from": 1000000,
+    "valid_until": 1100000,
+    "version": 1
+  },
+  "presented_context": {
+    "agent": "system-B",
+    "environment": "eu",
+    "model": "model-v1",
+    "policy": "catcp-policy-1",
+    "resource": "warehouse-X",
+    "runtime": "python-3.14",
+    "tool": "controlled_test_action"
+  },
+  "revocations": [],
+  "verifier_claims": []
+}

@@ -1,0 +1,88 @@
+{
+  "assurance": {
+    "assurance_constraints": {
+      "region": "eu"
+    },
+    "assurance_digest": "37377ace15565f4681d10a22942b24979ea4bdd19d3a3e5651e1c4586b65fd8a",
+    "assurance_id": "assur-1",
+    "assurance_level": "A3",
+    "assurance_scope": {
+      "resource": "test.resource",
+      "tool": "controlled_test_action"
+    },
+    "authority_reference": "grant-1",
+    "capability_reference": "deliver",
+    "claim_reference": "7de47d4ec5d0cfaca00f56237826fd9b",
+    "dependencies": {
+      "model": "model-sha-v1",
+      "policy": "policy-e22-mvp-1",
+      "runtime": "python-3.14",
+      "software": "build-sha-abc"
+    },
+    "evidence_root": "76c9af461016b31e3b907c3656d0d03bdec88e4b4ef734a69cf4540b69f037db",
+    "failure_conditions": [
+      "dependency change",
+      "freshness expiry",
+      "revocation"
+    ],
+    "freshness_requirement": 50000,
+    "governance_epoch": 1,
+    "grants_authority": false,
+    "identity_reference": "id:agent-1",
+    "independent_groups": 2,
+    "limitations": [
+      "A3 proves: >=2 independent verification groups agree",
+      "does NOT prove: future behavior or world truth"
+    ],
+    "policy_reference": "policy-e22-mvp-1",
+    "proof_reference": "proof-1",
+    "revocation_reference": "",
+    "schema": "cain.govassurance.object.v1",
+    "status": "ASSURED",
+    "subject_id": "agent-1",
+    "subject_type": "AGENT",
+    "valid_from": 1000000,
+    "valid_until": 1100000,
+    "verification_method": "cain.govverify.verify_package",
+    "verification_root": "7a9bf69145b0601ff9aa4bdbd9e7cb2a75bc618ee0247f24368cc9a4100379c4",
+    "verifier_set": [
+      "verifier-a",
+      "verifier-b",
+      "verifier-c"
+    ],
+    "version": 1
+  },
+  "assurance_status": "ASSURED",
+  "authority_valid": true,
+  "contract": {
+    "action": "controlled_test_action",
+    "assurance_id": "assur-1",
+    "capability": "TEST_ACTION",
+    "contract_hash": "6362712f2e668fe0bf3e6db52f7c8d9cf296daaf788aff3cfeb7a0da82b4ba98",
+    "evidence_root": "76c9af461016b31e3b907c3656d0d03bdec88e4b4ef734a69cf4540b69f037db",
+    "freshness_limit": 50000,
+    "governance_epoch": 1,
+    "policy_id": "e26-policy-1",
+    "proof_id": "proof-1",
+    "requester_id": "system-A",
+    "required_assurance_level": "A3",
+    "revocation_reference": "",
+    "schema": "cain.govtrust.contract.v1",
+    "status": "ACTIVE",
+    "subject_id": "system-B",
+    "trust_id": "trust-1",
+    "valid_from": 1000000,
+    "valid_until": 1100000
+  },
+  "evidence_valid": true,
+  "identity_valid": true,
+  "now_ms": 1000000,
+  "policy_valid": true,
+  "proof_valid": true,
+  "required_scope": {
+    "resource": "test.resource",
+    "tool": "controlled_test_action"
+  },
+  "revocations": [],
+  "verifier_claims": []
+}

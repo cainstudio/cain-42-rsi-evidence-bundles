@@ -1,0 +1,26 @@
+{
+ "schema": "cain.e102.capability_inventory.v1",
+ "statuses": ["IMPLEMENTED", "TESTED", "REPRODUCED", "LIVE", "INDEPENDENTLY_VERIFIED", "BLOCKED", "NOT_IMPLEMENTED"],
+ "note": "Each capability gets the highest status its evidence supports. INDEPENDENTLY_VERIFIED is never used: no external reviewer exists.",
+ "capabilities": [
+  {"capability": "E100 recurrent world model beats non-recurrent", "status": "NOT_SUPPORTED_ON_REPRODUCTION", "evidence": "phase0: corrected MLP 57/60 vs GRU 53/60"},
+  {"capability": "E100 latent model beats random on held-out families", "status": "REPRODUCED", "evidence": "phase0: corrected 53/60 vs 4/60"},
+  {"capability": "E100 few-shot adaptation", "status": "REPRODUCED", "evidence": "corrected 56/60 vs zero-shot 53/60; published -56.7pp was an artifact"},
+  {"capability": "E101 harder held-out families", "status": "IMPLEMENTED", "evidence": "cb848cebd; inherits the oracle-contamination defect"},
+  {"capability": "E102 online world model (hypothesis posterior, change points, info-gain probes)", "status": "TESTED", "evidence": "artifacts/e102/e1"},
+  {"capability": "E102 causal memory (5 arms, invalidation, restart)", "status": "TESTED", "evidence": "artifacts/e102/e2"},
+  {"capability": "E102 metacognition (calibrated success prediction, abstention)", "status": "TESTED", "evidence": "artifacts/e102/e4"},
+  {"capability": "E102 collective with independent verifier and Byzantine worker", "status": "TESTED", "evidence": "artifacts/e102/e5"},
+  {"capability": "E102 controlled self-improvement", "status": "TESTED", "evidence": "artifacts/e102/e10; never promoted"},
+  {"capability": "E102 networked governance boundary (loopback, 3 processes)", "status": "TESTED", "evidence": "artifacts/e102/e11"},
+  {"capability": "E102 persistent mission >= 6 h with forced kill and resume", "status": "SEE_GATES", "evidence": "artifacts/e102/endurance"},
+  {"capability": "Production MCPGate (cain/mcp_proxy) enforcing organism actions", "status": "NOT_IMPLEMENTED", "evidence": "E102 uses its own loopback boundary"},
+  {"capability": "Cross-domain transfer between verticals", "status": "NOT_IMPLEMENTED", "evidence": "no second vertical with a shared learned representation was built"},
+  {"capability": "Eight vertical domains", "status": "NOT_IMPLEMENTED", "evidence": "only the grid world suite exists"},
+  {"capability": "Neural-symbolic skill acquisition and composition", "status": "NOT_IMPLEMENTED", "evidence": "no skill library in E102"},
+  {"capability": "ARC-AGI-3 evaluation", "status": "BLOCKED", "evidence": "official SDK not installed (python import arc_agi fails); /opt/cain-suite-src/arc_agi3_api is an in-house grid-transform suite product, not the official ARC-AGI-3 environments; no network retrieval performed"},
+  {"capability": "AMA-Bench evaluation", "status": "BLOCKED", "evidence": "benchmark not available on this host"},
+  {"capability": "24 h / 72 h endurance", "status": "NOT_IMPLEMENTED", "evidence": "prepared as next experiments; not run"},
+  {"capability": "Independent reproduction by an external team", "status": "BLOCKED", "evidence": "no external reviewer"}
+ ]
+}

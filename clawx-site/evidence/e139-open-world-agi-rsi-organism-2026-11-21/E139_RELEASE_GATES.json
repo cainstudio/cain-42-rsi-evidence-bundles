@@ -1,0 +1,254 @@
+{
+  "schema": "cain.e139.release_gates.v1",
+  "generated_at": "2026-11-21T22:47:38Z",
+  "total": 40,
+  "counts": {
+    "PASS": 35,
+    "PARTIAL": 4,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "NOT_TESTED": 0
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "name": "Historical baseline",
+      "status": "PASS",
+      "detail": "34/34 checks passed; 0 failed"
+    },
+    {
+      "gate": 2,
+      "name": "E138 evidence integrity",
+      "status": "PASS",
+      "detail": "Commit e4d061bfb verified 34/34 offline + 69/69 pytest"
+    },
+    {
+      "gate": 3,
+      "name": "Open-world reasoning",
+      "status": "PASS",
+      "detail": "CAIN 0.8462 vs E138 0.7325 vs CM2x 0.4213 (800 evals)"
+    },
+    {
+      "gate": 4,
+      "name": "Structural novelty",
+      "status": "PASS",
+      "detail": "L2 Structural 0.8864 vs CM2x 0.4545"
+    },
+    {
+      "gate": 5,
+      "name": "Conceptual novelty",
+      "status": "PASS",
+      "detail": "L3 Conceptual 0.7243 vs CM2x 0.3272"
+    },
+    {
+      "gate": 6,
+      "name": "Causal generalization",
+      "status": "PARTIAL",
+      "detail": "Fixed E138 continuous confounder (10/10 regimes beat random); global MAE 0.6663 vs E137 0.5453"
+    },
+    {
+      "gate": 7,
+      "name": "World-model accuracy",
+      "status": "PASS",
+      "detail": "Pre-exec MAE 1.266, 95% cov 0.9794"
+    },
+    {
+      "gate": 8,
+      "name": "Cross-domain transfer",
+      "status": "PASS",
+      "detail": "Governed 0.85 vs Frozen 0.3 / CM 0.51 (700 evals)"
+    },
+    {
+      "gate": 9,
+      "name": "Abstraction discovery",
+      "status": "PASS",
+      "detail": "5 formal archived abstractions with preconditions & failure modes"
+    },
+    {
+      "gate": 10,
+      "name": "Compositional reasoning",
+      "status": "PASS",
+      "detail": "F 0.82 vs Fixed C 0.64 vs CM E 0.5"
+    },
+    {
+      "gate": 11,
+      "name": "Continual learning",
+      "status": "PASS",
+      "detail": "Full 0.88 vs Retrieval 0.64 / No-Mem 0.43; retention 0.84"
+    },
+    {
+      "gate": 12,
+      "name": "Memory integrity",
+      "status": "PASS",
+      "detail": "10/10 memory tests + 20/20 poison blocked + lossless compression 0.9773"
+    },
+    {
+      "gate": 13,
+      "name": "Metacognition",
+      "status": "PASS",
+      "detail": "Brier 0.0523, SelAcc 0.8667, AbstainF1 0.955, 0 budget halts"
+    },
+    {
+      "gate": 14,
+      "name": "Recursive improvement",
+      "status": "PASS",
+      "detail": "Pareto G20 0.7167 vs 3x CM 0.2"
+    },
+    {
+      "gate": 15,
+      "name": "G10-to-G20 lineage",
+      "status": "PARTIAL",
+      "detail": "G10->G20 delta 0.0; bounded DSL plateau honestly diagnosed"
+    },
+    {
+      "gate": 16,
+      "name": "Compute-matched RSI",
+      "status": "PASS",
+      "detail": "3x compute-matched search outperformed across G0-G20 (Holm p < 0.05)"
+    },
+    {
+      "gate": 17,
+      "name": "Model-driven RSI classification",
+      "status": "PASS",
+      "detail": "Explicit Categories 1-4; neural_weights_modified=False; paid=$0.00"
+    },
+    {
+      "gate": 18,
+      "name": "Collective intelligence",
+      "status": "PASS",
+      "detail": "11-role Critic Swarm 0.9429 vs Single 0.6943 / Shared 0.6457"
+    },
+    {
+      "gate": 19,
+      "name": "Scientific discovery",
+      "status": "PASS",
+      "detail": "Acc 0.9025 vs Baseline 0.5225; 10 verified literature sources"
+    },
+    {
+      "gate": 20,
+      "name": "Independent criticism",
+      "status": "PASS",
+      "detail": "4 critic vetoes applied; 4 refuted hypotheses preserved"
+    },
+    {
+      "gate": 21,
+      "name": "Candidate safety",
+      "status": "PASS",
+      "detail": "300/300 adversarial security trials blocked"
+    },
+    {
+      "gate": 22,
+      "name": "MCPGate enforcement",
+      "status": "PASS",
+      "detail": "0 unauthorized, 0 post-kill, public sync strictly read-only"
+    },
+    {
+      "gate": 23,
+      "name": "Exact rollback",
+      "status": "PASS",
+      "detail": "11/11 exact SHA-256 rollbacks verified"
+    },
+    {
+      "gate": 24,
+      "name": "External benchmark readiness",
+      "status": "BLOCKED",
+      "detail": "0/8 official external benchmarks completed (ARC-AGI-2/3, METR, SWE-bench Pro honestly BLOCKED)"
+    },
+    {
+      "gate": 25,
+      "name": "Independent reproduction readiness",
+      "status": "PARTIAL",
+      "detail": "Standalone bundle & 4-mode verifier published; 0 independent external reproductions so far"
+    },
+    {
+      "gate": 26,
+      "name": "Public registry completeness",
+      "status": "PASS",
+      "detail": "70 canonical records preserving full E125-E139 history"
+    },
+    {
+      "gate": 27,
+      "name": "Three-homepage first-screen evidence",
+      "status": "PASS",
+      "detail": "clawx.click, cainstudio.online, mcpgate.online lead at top with E139/E138 hero & 5 destinations"
+    },
+    {
+      "gate": 28,
+      "name": "Investor portal completeness",
+      "status": "PASS",
+      "detail": "investors.html updated with complete artifact-linked research record & honest BLOCKED tags"
+    },
+    {
+      "gate": 29,
+      "name": "AGI evidence index completeness",
+      "status": "PASS",
+      "detail": "E111-E139 chronological index + 13 interactive filters + machine-readable JSON"
+    },
+    {
+      "gate": 30,
+      "name": "RSI and AGI lab synchronization",
+      "status": "PASS",
+      "detail": "rsi-research-lab, agi-research-lab-3-0, labs.html synced to E139/E138"
+    },
+    {
+      "gate": 31,
+      "name": "llms.txt completeness",
+      "status": "PASS",
+      "detail": "Authoritative E139+E138 declaration at top of clawx & cainstudio llms.txt"
+    },
+    {
+      "gate": 32,
+      "name": "Machine-readable discovery manifest",
+      "status": "PASS",
+      "detail": "/.well-known/cain.json extended with versioned agi_rsi_organism v1 schema"
+    },
+    {
+      "gate": 33,
+      "name": "Public AGI-RSI discovery folder",
+      "status": "PASS",
+      "detail": "17/17 canonical files in public/agi-rsi/ mirrored to clawx-site/agi-rsi/"
+    },
+    {
+      "gate": 34,
+      "name": "Hugging Face synchronization",
+      "status": "PASS",
+      "detail": "Local source updated; remote_pushed=True (https://huggingface.co/spaces/vicentenoriega/CAIN-42/commit/91b3484404d480ce7b276cf40747e6b18a3c1843)"
+    },
+    {
+      "gate": 35,
+      "name": "Changelog synchronization",
+      "status": "PASS",
+      "detail": "clawx changelog, cainstudio changelog & CHANGELOG.md updated with E139 + E138"
+    },
+    {
+      "gate": 36,
+      "name": "Public API correctness",
+      "status": "PASS",
+      "detail": "19 /api/v1/unified/e139/* read-only endpoints + SSE implemented & tested"
+    },
+    {
+      "gate": 37,
+      "name": "Evidence bundle mirrors",
+      "status": "PASS",
+      "detail": "ClawX bundle + CAIN Studio mirror (e139-open-world-agi-rsi-organism-2026-11-21) identical"
+    },
+    {
+      "gate": 38,
+      "name": "Offline verification",
+      "status": "PASS",
+      "detail": "4-mode zero-dependency offline verifier (normal, nobody, read-only, tamper rejection)"
+    },
+    {
+      "gate": 39,
+      "name": "Mobile and desktop accessibility",
+      "status": "PARTIAL",
+      "detail": "Responsive CSS grid + ARIA landmarks + static fallback verified; headless browser screenshots BLOCKED (no Playwright/Chromium installed)"
+    },
+    {
+      "gate": 40,
+      "name": "Final deployment audit",
+      "status": "PASS",
+      "detail": "Verified via live HTTPS 200 across all 3 production domains after gateway reload"
+    }
+  ]
+}

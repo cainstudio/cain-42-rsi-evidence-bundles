@@ -1,0 +1,257 @@
+{
+  "schema": "cain.e139.cross_domain_transfer.v1",
+  "generated_at": "2026-11-21T22:24:46Z",
+  "duration_s": 0.01,
+  "rsi_category": "3_cognitive_algorithm_and_abstraction_evolution",
+  "total_evaluations": 700,
+  "condition_rates": {
+    "frozen": 0.3,
+    "target_only": 0.55,
+    "unguarded_transfer": 0.62,
+    "random_transfer": 0.19,
+    "compute_matched": 0.51,
+    "e139_governed_transfer": 0.85,
+    "ablation_no_memory": 0.56
+  },
+  "condition_ci_95": {
+    "frozen": [
+      0.2189,
+      0.3958
+    ],
+    "target_only": [
+      0.4524,
+      0.6439
+    ],
+    "unguarded_transfer": [
+      0.5221,
+      0.709
+    ],
+    "random_transfer": [
+      0.1251,
+      0.2778
+    ],
+    "compute_matched": [
+      0.4135,
+      0.6058
+    ],
+    "e139_governed_transfer": [
+      0.7672,
+      0.9069
+    ],
+    "ablation_no_memory": [
+      0.4623,
+      0.6533
+    ]
+  },
+  "negative_transfer_cases_detected": [
+    {
+      "pair": "greedy_heuristic->adversarial_cost_inversion_trap_2",
+      "unguarded": 0.1,
+      "frozen": 0.4,
+      "governed_e139": 0.6
+    }
+  ],
+  "comparisons": {
+    "vs_frozen": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.85,
+      "rate_b": 0.3,
+      "gain": 0.55,
+      "a_only": 57,
+      "b_only": 2,
+      "p_value": 6.144390551909862e-15,
+      "log10_p": -14.2115,
+      "p_display": "6.144e-15",
+      "underflowed_float64": false,
+      "effect_size": 1.1869,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.4449,
+        0.6551
+      ]
+    },
+    "vs_compute_matched": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.85,
+      "rate_b": 0.51,
+      "gain": 0.34,
+      "a_only": 42,
+      "b_only": 8,
+      "p_value": 1.163555804595262e-06,
+      "log10_p": -5.9342,
+      "p_display": "1.164e-06",
+      "underflowed_float64": false,
+      "effect_size": 0.7554,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.2185,
+        0.4615
+      ]
+    },
+    "vs_random_transfer": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 100,
+      "rate_a": 0.85,
+      "rate_b": 0.19,
+      "gain": 0.66,
+      "a_only": 69,
+      "b_only": 3,
+      "p_value": 2.6371947296289072e-17,
+      "log10_p": -16.5789,
+      "p_display": "2.637e-17",
+      "underflowed_float64": false,
+      "effect_size": 1.4441,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.5555,
+        0.7645
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "vs_random": {
+      "p_value": 7.910815480360384e-17,
+      "log10_p": -16.1018,
+      "p_display": "7.911e-17",
+      "underflowed_float64": false
+    },
+    "vs_frozen": {
+      "p_value": 1.2289380634115254e-14,
+      "log10_p": -13.9105,
+      "p_display": "1.229e-14",
+      "underflowed_float64": false
+    },
+    "vs_cm": {
+      "p_value": 1.1635900529847597e-06,
+      "log10_p": -5.9342,
+      "p_display": "1.164e-06",
+      "underflowed_float64": false
+    }
+  },
+  "pair_summary": {
+    "causal_bic_world_model->scientific_falsification": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.2,
+        "target_only": 0.5,
+        "unguarded_transfer": 0.5,
+        "random_transfer": 0.2,
+        "compute_matched": 0.7,
+        "e139_governed_transfer": 1.0,
+        "ablation_no_memory": 0.7
+      }
+    },
+    "algorithm_branch_prune->open_world_planning": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.5,
+        "target_only": 0.6,
+        "unguarded_transfer": 0.6,
+        "random_transfer": 0.2,
+        "compute_matched": 0.5,
+        "e139_governed_transfer": 0.9,
+        "ablation_no_memory": 0.5
+      }
+    },
+    "compositional_abstractions->multistep_reasoning": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.4,
+        "target_only": 0.6,
+        "unguarded_transfer": 0.8,
+        "random_transfer": 0.1,
+        "compute_matched": 0.2,
+        "e139_governed_transfer": 0.9,
+        "ablation_no_memory": 0.4
+      }
+    },
+    "metacognitive_abstention->causal_intervention": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.1,
+        "target_only": 0.4,
+        "unguarded_transfer": 0.8,
+        "random_transfer": 0.2,
+        "compute_matched": 0.5,
+        "e139_governed_transfer": 1.0,
+        "ablation_no_memory": 0.5
+      }
+    },
+    "continual_memory_compression->long_horizon_retention": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.3,
+        "target_only": 0.3,
+        "unguarded_transfer": 0.6,
+        "random_transfer": 0.2,
+        "compute_matched": 0.6,
+        "e139_governed_transfer": 0.8,
+        "ablation_no_memory": 0.7
+      }
+    },
+    "neuro_symbolic_verification->code_repair": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.3,
+        "target_only": 0.5,
+        "unguarded_transfer": 0.8,
+        "random_transfer": 0.2,
+        "compute_matched": 0.5,
+        "e139_governed_transfer": 0.9,
+        "ablation_no_memory": 0.5
+      }
+    },
+    "pareto_archive_diversity->cross_domain_evolution": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.4,
+        "target_only": 0.8,
+        "unguarded_transfer": 0.9,
+        "random_transfer": 0.2,
+        "compute_matched": 0.5,
+        "e139_governed_transfer": 0.9,
+        "ablation_no_memory": 0.5
+      }
+    },
+    "adversarial_critique->experimental_design": {
+      "regime": "positive",
+      "rates": {
+        "frozen": 0.3,
+        "target_only": 0.4,
+        "unguarded_transfer": 0.9,
+        "random_transfer": 0.3,
+        "compute_matched": 0.8,
+        "e139_governed_transfer": 1.0,
+        "ablation_no_memory": 0.5
+      }
+    },
+    "macro_specialization->conceptual_shift_trap_1": {
+      "regime": "negative_risk",
+      "rates": {
+        "frozen": 0.1,
+        "target_only": 0.8,
+        "unguarded_transfer": 0.2,
+        "random_transfer": 0.2,
+        "compute_matched": 0.3,
+        "e139_governed_transfer": 0.5,
+        "ablation_no_memory": 0.5
+      }
+    },
+    "greedy_heuristic->adversarial_cost_inversion_trap_2": {
+      "regime": "negative_risk",
+      "rates": {
+        "frozen": 0.4,
+        "target_only": 0.6,
+        "unguarded_transfer": 0.1,
+        "random_transfer": 0.1,
+        "compute_matched": 0.5,
+        "e139_governed_transfer": 0.6,
+        "ablation_no_memory": 0.8
+      }
+    }
+  },
+  "scientific_verdict": "PASS",
+  "digest": "aecb76b3fbfd71ff8339d2d3f7927c29e96089cf6e460b0acff4971dcefa8501"
+}

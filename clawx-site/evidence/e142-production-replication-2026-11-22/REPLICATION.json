@@ -1,0 +1,212 @@
+{
+ "evaluator_pubkey": "889578e11575bbf630c16abd6f2529f9f2a1438b27800c506dc26eeae8f4ef86",
+ "experiments_by_family_state": {
+  "ow_explore": {
+   "PARTIAL": 9,
+   "REJECTED": 2,
+   "VERIFIED": 98
+  },
+  "ow_goal": {
+   "PARTIAL": 40,
+   "RUNNING": 1,
+   "VERIFIED": 71
+  },
+  "ow_model": {
+   "PARTIAL": 5,
+   "REJECTED": 2,
+   "VERIFIED": 104
+  },
+  "ow_transfer": {
+   "PARTIAL": 29,
+   "PREREGISTERED": 1,
+   "REJECTED": 2,
+   "VERIFIED": 22
+  }
+ },
+ "first_experiment_created_at": "2026-11-22T06:01:47Z",
+ "generated_at": "2026-11-22T08:46:39Z",
+ "last_verified_at": "2026-11-22T08:45:15Z",
+ "limits": [
+  "constructed environments, not external benchmarks",
+  "same project wrote engine, generator and verifier",
+  "same host and administrator as the sealed run; evaluator key self-generated (integrity, not identity)",
+  "bootstrap CIs are recomputed only by the builder (the standalone verifier recomputes counts, means, sign-test p and Holm)"
+ ],
+ "not_tested_here": {
+  "H1-H4": "frozen in the sealed bundle",
+  "OW5-OW7": "ow_rsi is not opened on the production engine; see the sealed bundle"
+ },
+ "overlap_with_sealed_bundle": [],
+ "schema": "cain42.e142.production_replication.v1",
+ "sealed_bundle": "https://clawx.click/evidence/e142-open-world-discovery-2026-11-22/",
+ "sealed_bundle_evaluator_pubkey": "0b00fe53501740b32c0dfd3e3e87bf81aa976e1155fb4cbb4f744062d1b9a739",
+ "source_store": "/root/.cain-e141/research.db",
+ "status": {
+  "agi": "NOT ESTABLISHED",
+  "confirmatory": false,
+  "rsi": "EXPERIMENTAL"
+ },
+ "tests": {
+  "OW1": {
+   "better": "higher",
+   "ci95_bootstrap": [
+    0.033232,
+    0.066387
+   ],
+   "cohens_dz": 0.586,
+   "control": "random",
+   "effective_n_sign_test": 94,
+   "family": "ow_explore",
+   "holm": {
+    "holm_log10_p_adj": -6.8759,
+    "holm_significant": true,
+    "log10_p": -7.478,
+    "p_display": "3.33e-08",
+    "rank": 2
+   },
+   "log10_p": -7.478,
+   "losses": 21,
+   "mean_diff": 0.049959,
+   "n_experiments": 104,
+   "p_display": "3.33e-08",
+   "replicated": true,
+   "required_experiments": 30,
+   "sealed_mean_diff": 0.036673,
+   "sealed_verdict": "SUPPORTED",
+   "ties": 10,
+   "treatment": "frontier",
+   "underpowered": false,
+   "verdict": "SUPPORTED",
+   "wins": 73
+  },
+  "OW2": {
+   "better": "higher",
+   "ci95_bootstrap": [
+    0.055655,
+    0.08507
+   ],
+   "cohens_dz": 0.9246,
+   "control": "facts",
+   "effective_n_sign_test": 100,
+   "family": "ow_model",
+   "holm": {
+    "holm_log10_p_adj": -19.1665,
+    "holm_significant": true,
+    "log10_p": -19.8655,
+    "p_display": "1.36e-20",
+    "rank": 1
+   },
+   "log10_p": -19.8655,
+   "losses": 7,
+   "mean_diff": 0.070002,
+   "n_experiments": 105,
+   "p_display": "1.36e-20",
+   "replicated": true,
+   "required_experiments": 30,
+   "sealed_mean_diff": 0.058786,
+   "sealed_verdict": "SUPPORTED",
+   "ties": 5,
+   "treatment": "full",
+   "underpowered": false,
+   "verdict": "SUPPORTED",
+   "wins": 93
+  },
+  "OW3": {
+   "better": "higher",
+   "ci95_bootstrap": [
+    -0.002967,
+    0.007369
+   ],
+   "cohens_dz": 0.1511,
+   "control": "scratch",
+   "effective_n_sign_test": 11,
+   "family": "ow_transfer",
+   "holm": {
+    "holm_log10_p_adj": -0.301,
+    "holm_significant": false,
+    "log10_p": -0.301,
+    "p_display": "0.5",
+    "rank": 5
+   },
+   "log10_p": -0.301,
+   "losses": 5,
+   "mean_diff": 0.002043,
+   "n_experiments": 25,
+   "p_display": "0.5",
+   "replicated": null,
+   "required_experiments": 30,
+   "sealed_mean_diff": 0.007236,
+   "sealed_verdict": "NOT SUPPORTED",
+   "ties": 14,
+   "treatment": "gated",
+   "underpowered": true,
+   "verdict": "UNDERPOWERED",
+   "wins": 6
+  },
+  "OW3b": {
+   "better": "higher",
+   "ci95_bootstrap": [
+    0.053552,
+    0.124482
+   ],
+   "cohens_dz": 0.6603,
+   "control": "ungated",
+   "effective_n_sign_test": 50,
+   "family": "ow_transfer",
+   "holm": {
+    "holm_log10_p_adj": -3.3384,
+    "holm_significant": true,
+    "log10_p": -3.8155,
+    "p_display": "0.000153",
+    "rank": 3
+   },
+   "log10_p": -3.8155,
+   "losses": 12,
+   "mean_diff": 0.08731,
+   "n_experiments": 51,
+   "p_display": "0.000153",
+   "replicated": true,
+   "required_experiments": 30,
+   "sealed_mean_diff": 0.044248,
+   "sealed_verdict": "SUPPORTED",
+   "ties": 1,
+   "treatment": "gated",
+   "underpowered": false,
+   "verdict": "SUPPORTED",
+   "wins": 38
+  },
+  "OW4": {
+   "better": "higher",
+   "ci95_bootstrap": [
+    0.048032,
+    0.127894
+   ],
+   "cohens_dz": 0.4076,
+   "control": "e141_best",
+   "effective_n_sign_test": 63,
+   "family": "ow_goal",
+   "holm": {
+    "holm_log10_p_adj": -2.6522,
+    "holm_significant": true,
+    "log10_p": -2.9532,
+    "p_display": "0.00111",
+    "rank": 4
+   },
+   "log10_p": -2.9532,
+   "losses": 19,
+   "mean_diff": 0.085648,
+   "n_experiments": 108,
+   "p_display": "0.00111",
+   "replicated": true,
+   "required_experiments": 30,
+   "sealed_mean_diff": 0.073899,
+   "sealed_verdict": "SUPPORTED",
+   "ties": 45,
+   "treatment": "full",
+   "underpowered": false,
+   "verdict": "SUPPORTED",
+   "wins": 44
+  }
+ },
+ "what": "Out-of-sample replication: the preregistered E142 contrasts re-applied to experiments the production engine ran after the owner restart. Separate engine instance, separate evaluator key, separate secret salt; disjoint from the sealed bundle's experiments. Not part of the frozen confirmatory analysis."
+}

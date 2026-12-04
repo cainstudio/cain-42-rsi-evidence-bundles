@@ -1,0 +1,310 @@
+{
+ "capability_classes": [
+  "cloud_management",
+  "coding",
+  "cybersecurity",
+  "data_analysis",
+  "delivery",
+  "finance",
+  "logistics",
+  "procurement",
+  "research",
+  "robotics",
+  "simulation",
+  "translation"
+ ],
+ "consequence": [
+  "financial",
+  "compute",
+  "resource",
+  "contractual",
+  "data",
+  "operational",
+  "reputation",
+  "downstream_agents"
+ ],
+ "contract_fields": [
+  "parties",
+  "objective",
+  "obligations",
+  "capabilities",
+  "limits",
+  "resources",
+  "settlement",
+  "deadline",
+  "cancellation",
+  "dispute",
+  "evidence_requirements",
+  "revocation_conditions",
+  "failure_conditions",
+  "escalation"
+ ],
+ "counterparty_risk": [
+  "identity",
+  "provenance",
+  "capabilities",
+  "authority",
+  "reputation",
+  "evidence",
+  "trust_domain",
+  "incident_history",
+  "supply_chain",
+  "contract_history",
+  "delegation_history",
+  "current_risk",
+  "current_authorization"
+ ],
+ "domains": [
+  "CAIN42/E29-ANCHOR-ROTATION/v1",
+  "CAIN42/E29-CAPABILITY-PASSPORT/v1",
+  "CAIN42/E29-COUNTERPARTY-CONFIRMATION/v1",
+  "CAIN42/E29-DIRECTORY-RECORD/v1",
+  "CAIN42/E29-FIREBREAK/v1",
+  "CAIN42/E29-GOVERNABILITY-MANIFEST/v1",
+  "CAIN42/E29-INCIDENT-NOTICE/v1",
+  "CAIN42/E29-LEDGER-ENTRY/v1",
+  "CAIN42/E29-OBSERVATION/v1",
+  "CAIN42/E29-RULE-APPROVAL/v1",
+  "CAIN42/E29-TRANSACTION-ENVELOPE/v1",
+  "CAIN42/E29-TRANSACTION-STAGE/v1",
+  "CAIN42/E29-TREASURY-APPROVAL/v1"
+ ],
+ "envelope_bindings": [
+  "transaction_id",
+  "execution_identity",
+  "principal",
+  "agent_lineage",
+  "counterparty_identity",
+  "intent",
+  "requested_action",
+  "capabilities",
+  "authority",
+  "delegation",
+  "policy",
+  "risk",
+  "consequence",
+  "resource_limits",
+  "economic_value",
+  "temporal_limits",
+  "nonce",
+  "expiration",
+  "protocol",
+  "destination",
+  "contract",
+  "authorization_result",
+  "execution_result",
+  "evidence_root"
+ ],
+ "firebreak_actions": [
+  "ISOLATE",
+  "QUARANTINE",
+  "REVOKE",
+  "DRAIN",
+  "RECOVER",
+  "RESTORE"
+ ],
+ "firebreak_scopes": [
+  "agent",
+  "organization",
+  "capability",
+  "protocol",
+  "counterparty",
+  "transaction_class",
+  "destination",
+  "account",
+  "subagent_family"
+ ],
+ "governability": [
+  "identity_verifiability",
+  "authorization_coverage",
+  "enforcement_coverage",
+  "delegation_safety",
+  "capability_provenance",
+  "runtime_containment",
+  "evidence_quality",
+  "revocation_capability",
+  "protocol_coverage",
+  "transaction_coverage",
+  "model_continuity",
+  "runtime_continuity",
+  "recovery_capability",
+  "independent_verification"
+ ],
+ "graph_edges": [
+  "owns",
+  "sponsors",
+  "delegates",
+  "trusts",
+  "discovers",
+  "calls",
+  "pays",
+  "contracts",
+  "controls",
+  "observes",
+  "authorizes",
+  "executes",
+  "revokes",
+  "verifies"
+ ],
+ "graph_nodes": [
+  "agent",
+  "human",
+  "organization",
+  "trust_domain",
+  "model",
+  "tool",
+  "mcp_server",
+  "a2a_endpoint",
+  "capability",
+  "contract",
+  "credential",
+  "resource",
+  "transaction",
+  "evidence",
+  "incident"
+ ],
+ "immune_signals": [
+  "failed_authorization",
+  "attack",
+  "incident",
+  "anomalous_transaction",
+  "identity_fork",
+  "capability_abuse",
+  "contract_violation",
+  "model_substitution",
+  "runtime_change",
+  "prompt_injection",
+  "supply_chain",
+  "evidence_inconsistency"
+ ],
+ "laws": [
+  {
+   "id": "E29-L1",
+   "law": "no governed identity, no governed transaction"
+  },
+  {
+   "id": "E29-L2",
+   "law": "no authority, no authorization"
+  },
+  {
+   "id": "E29-L3",
+   "law": "no authorization, no execution"
+  },
+  {
+   "id": "E29-L4",
+   "law": "no evidence, no trust upgrade"
+  },
+  {
+   "id": "E29-L5",
+   "law": "no portable authority"
+  },
+  {
+   "id": "E29-L6",
+   "law": "unknown never becomes verified"
+  },
+  {
+   "id": "E29-L7",
+   "law": "agreement is not authorization"
+  },
+  {
+   "id": "E29-L8",
+   "law": "reputation is not authorization"
+  },
+  {
+   "id": "E29-L9",
+   "law": "discovery is not trust"
+  },
+  {
+   "id": "E29-L10",
+   "law": "authority to act is not authority to complete every transaction"
+  },
+  {
+   "id": "E29-L11",
+   "law": "no money moves without an E8-committed governance receipt"
+  },
+  {
+   "id": "E29-L12",
+   "law": "a claim of success never releases escrow"
+  },
+  {
+   "id": "E29-L13",
+   "law": "confidence never resolves a dispute"
+  },
+  {
+   "id": "E29-L14",
+   "law": "degraded mode never escalates privilege"
+  },
+  {
+   "id": "E29-L15",
+   "law": "organizational scale never creates unbounded authority"
+  },
+  {
+   "id": "E29-L16",
+   "law": "no agent promotes its own code to production"
+  },
+  {
+   "id": "E29-L17",
+   "law": "a learned rule never activates without a governed approval"
+  },
+  {
+   "id": "E29-L18",
+   "law": "a restart never restores authority"
+  },
+  {
+   "id": "E29-L19",
+   "law": "graph intelligence is a risk signal, never a grant"
+  },
+  {
+   "id": "E29-L20",
+   "law": "routing never bypasses E8"
+  }
+ ],
+ "negotiation_terms": [
+  "price",
+  "scope",
+  "capabilities",
+  "timing",
+  "resources",
+  "service_level",
+  "compute",
+  "data_access",
+  "delegation",
+  "contract_terms"
+ ],
+ "partition_modes": [
+  "CONNECTED",
+  "DEGRADED",
+  "PARTITIONED"
+ ],
+ "reputation": [
+  "successful_execution",
+  "policy_compliance",
+  "contract_completion",
+  "dispute_rate",
+  "evidence_quality",
+  "security_incidents",
+  "delegation_behavior",
+  "identity_continuity",
+  "reliability",
+  "latency",
+  "economic_behavior",
+  "reversals",
+  "revoked_transactions"
+ ],
+ "schema": "cain42.e29.schemas.v1",
+ "stages": [
+  "DISCOVER",
+  "IDENTIFY",
+  "NEGOTIATE",
+  "PROPOSE",
+  "CONTRACT",
+  "AUTHORIZE",
+  "COMMIT",
+  "EXECUTE",
+  "SETTLE",
+  "VERIFY",
+  "RECORD",
+  "REASSESS"
+ ],
+ "unit": "TEST-UNIT"
+}

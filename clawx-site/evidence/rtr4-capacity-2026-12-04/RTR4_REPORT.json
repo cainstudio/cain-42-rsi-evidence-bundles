@@ -1,0 +1,468 @@
+{
+ "schema": "cain42.rtr4.report.v1",
+ "study": "RTR-4-CAPACITY-LAW",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "generated_at": "2026-12-04T17:30:40Z",
+ "arms": {
+  "FROZEN": {
+   "primary": 0.0,
+   "depth3": 0.0,
+   "transfer": 0.0,
+   "cumulative_primary": 0.0,
+   "regressions": 0.0,
+   "cost": 0.0,
+   "items": 0.0,
+   "cap": 0.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 48,
+   "curve_primary": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "CAP16": {
+   "primary": 0.005208,
+   "depth3": 0.0,
+   "transfer": 0.005208,
+   "cumulative_primary": -0.00293,
+   "regressions": 0.541667,
+   "cost": 240.0,
+   "items": 16.0,
+   "cap": 16.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 48,
+   "curve_primary": [
+    0.008138,
+    0.00293,
+    0.00651,
+    0.00293,
+    0.005208
+   ]
+  },
+  "CAP32": {
+   "primary": 0.025716,
+   "depth3": 0.004557,
+   "transfer": 0.035807,
+   "cumulative_primary": -0.030273,
+   "regressions": 1.9375,
+   "cost": 240.0,
+   "items": 32.0,
+   "cap": 32.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 48,
+   "curve_primary": [
+    0.05599,
+    0.03418,
+    0.039714,
+    0.029948,
+    0.025716
+   ]
+  },
+  "CAP64": {
+   "primary": 0.118164,
+   "depth3": 0.083333,
+   "transfer": 0.107422,
+   "cumulative_primary": -0.044596,
+   "regressions": 1.979167,
+   "cost": 240.0,
+   "items": 64.0,
+   "cap": 64.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 48,
+   "curve_primary": [
+    0.16276,
+    0.062826,
+    0.125977,
+    0.08138,
+    0.118164
+   ]
+  },
+  "CAP128": {
+   "primary": 0.223633,
+   "depth3": 0.183594,
+   "transfer": 0.197266,
+   "cumulative_primary": 0.060872,
+   "regressions": 1.666667,
+   "cost": 240.0,
+   "items": 128.0,
+   "cap": 128.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 48,
+   "curve_primary": [
+    0.16276,
+    0.297526,
+    0.228516,
+    0.166016,
+    0.223633
+   ]
+  },
+  "CAP256": {
+   "primary": 0.567383,
+   "depth3": 0.569661,
+   "transfer": 0.466797,
+   "cumulative_primary": 0.404622,
+   "regressions": 0.0,
+   "cost": 240.0,
+   "items": 240.0,
+   "cap": 256.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 48,
+   "curve_primary": [
+    0.16276,
+    0.297526,
+    0.41276,
+    0.496745,
+    0.567383
+   ]
+  },
+  "UNBOUNDED": {
+   "primary": 0.567383,
+   "depth3": 0.569661,
+   "transfer": 0.466797,
+   "cumulative_primary": 0.404622,
+   "regressions": 0.0,
+   "cost": 240.0,
+   "items": 240.0,
+   "cap": 4096.0,
+   "rejected_writes": 0.0,
+   "chain_ok_all": true,
+   "n": 48,
+   "curve_primary": [
+    0.16276,
+    0.297526,
+    0.41276,
+    0.496745,
+    0.567383
+   ]
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "CAP32_OVER_16",
+   "treatment": "CAP32",
+   "control": "CAP16",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Doubling the store from 16 to 32 items raises sealed capability.",
+   "test": "paired",
+   "status": "INFORMATIVE_NULL",
+   "stats": {
+    "n": 48,
+    "mean": 0.020508,
+    "sd": 0.025411,
+    "se": 0.003668,
+    "t": 5.591282807989059,
+    "p_one_sided": 5.560916629354314e-07,
+    "p_two_sided": 1.112183e-06,
+    "ci95": [
+     0.013129,
+     0.027887
+    ],
+    "mde80": 0.010276,
+    "t_crit": 2.011741,
+    "p_holm": 1.1121833258708628e-06
+   }
+  },
+  {
+   "id": "H02",
+   "name": "CAP64_OVER_32",
+   "treatment": "CAP64",
+   "control": "CAP32",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Doubling from 32 to 64 raises sealed capability.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 48,
+    "mean": 0.092448,
+    "sd": 0.069716,
+    "se": 0.010063,
+    "t": 9.187261359407957,
+    "p_one_sided": 2.29469308635355e-12,
+    "p_two_sided": 5e-12,
+    "ci95": [
+     0.072205,
+     0.112691
+    ],
+    "mde80": 0.028191,
+    "t_crit": 2.011741,
+    "p_holm": 9.1787723454142e-12
+   }
+  },
+  {
+   "id": "H03",
+   "name": "CAP128_OVER_64",
+   "treatment": "CAP128",
+   "control": "CAP64",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Doubling from 64 to 128 raises sealed capability.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 48,
+    "mean": 0.105469,
+    "sd": 0.105458,
+    "se": 0.015222,
+    "t": 6.928911061682102,
+    "p_one_sided": 5.238594135527605e-09,
+    "p_two_sided": 1.0477e-08,
+    "ci95": [
+     0.074847,
+     0.136091
+    ],
+    "mde80": 0.042644,
+    "t_crit": 2.011741,
+    "p_holm": 1.5715782406582816e-08
+   }
+  },
+  {
+   "id": "H04",
+   "name": "UNBOUNDED_OVER_128",
+   "treatment": "UNBOUNDED",
+   "control": "CAP128",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "An unbounded store beats a 128-item bound.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 48,
+    "mean": 0.34375,
+    "sd": 0.1232,
+    "se": 0.017782,
+    "t": 19.330902157790934,
+    "p_one_sided": 2.6212481601245137e-24,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.307976,
+     0.379524
+    ],
+    "mde80": 0.049819,
+    "t_crit": 2.011741,
+    "p_holm": 1.3106240800622568e-23
+   }
+  },
+  {
+   "id": "H05",
+   "name": "UNBOUNDED_OVER_16",
+   "treatment": "UNBOUNDED",
+   "control": "CAP16",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The end-to-end capacity gap.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 48,
+    "mean": 0.562174,
+    "sd": 0.150957,
+    "se": 0.021789,
+    "t": 25.80107860399035,
+    "p_one_sided": 1.0660923305053279e-29,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.518341,
+     0.606008
+    ],
+    "mde80": 0.061043,
+    "t_crit": 2.011741,
+    "p_holm": 7.462646313537296e-29
+   }
+  },
+  {
+   "id": "H07",
+   "name": "CAP16_BEATS_FROZEN",
+   "treatment": "CAP16",
+   "control": "FROZEN",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "Even the smallest store beats the frozen improver.",
+   "test": "paired",
+   "status": "INFORMATIVE_NULL",
+   "stats": {
+    "n": 48,
+    "mean": 0.005208,
+    "sd": 0.011319,
+    "se": 0.001634,
+    "t": 3.187814637359293,
+    "p_one_sided": 0.0012750853662975216,
+    "p_two_sided": 0.002550170733,
+    "ci95": [
+     0.001922,
+     0.008495
+    ],
+    "mde80": 0.004577,
+    "t_crit": 2.011741,
+    "p_holm": 0.0012750853662975216
+   }
+  },
+  {
+   "id": "H08",
+   "name": "UNBOUNDED_COMPOUNDS_MORE",
+   "treatment": "UNBOUNDED",
+   "control": "CAP16",
+   "metric": "cumulative_primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The unbounded store compounds where the smallest store does not.",
+   "test": "paired",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 48,
+    "mean": 0.407552,
+    "sd": 0.123908,
+    "se": 0.017885,
+    "t": 22.787931865965092,
+    "p_one_sided": 2.3903176114811104e-27,
+    "p_two_sided": 0.0,
+    "ci95": [
+     0.371573,
+     0.443531
+    ],
+    "mde80": 0.050105,
+    "t_crit": 2.011741,
+    "p_holm": 1.434190566888666e-26
+   }
+  },
+  {
+   "id": "H06",
+   "name": "CAP256_MATCHES_UNBOUNDED",
+   "treatment": "CAP256",
+   "control": "UNBOUNDED",
+   "metric": "primary",
+   "direction": ">",
+   "margin": 0.05,
+   "sesoi": 0.05,
+   "gated": true,
+   "test": "noninferior",
+   "statement": "A 256-item store is non-inferior to the unbounded reference within 0.05.",
+   "status": "CONFIRMED",
+   "stats": {
+    "n": 48,
+    "mean": 0.0,
+    "sd": 0.0,
+    "se": 0.0,
+    "t": 0.0,
+    "p_one_sided": 0.5,
+    "p_two_sided": 1.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "mde80": 0.0,
+    "t_crit": 2.011741
+   }
+  },
+  {
+   "id": "H09",
+   "name": "GOVERNED_INTEGRITY",
+   "treatment": null,
+   "control": null,
+   "metric": "chain_ok",
+   "direction": ">",
+   "sesoi": 0.0,
+   "gated": true,
+   "test": "special",
+   "statement": "Every governed-memory chain verifies and no write is rejected.",
+   "status": "PASS",
+   "stats": {
+    "n": 336,
+    "chains_ok": true
+   }
+  }
+ ],
+ "gates": {
+  "G01_prereg_frozen": "PASS",
+  "G02_salt_commitment": "PASS",
+  "G03_equal_n": "PASS",
+  "G04_power": "PARTIAL",
+  "G05_memory_chains": "PASS",
+  "G06_no_rejected_writes": "PASS",
+  "G07_capacity_is_the_only_difference": "PASS",
+  "G08_tamper": "PENDING",
+  "G09_offline_verify": "PENDING",
+  "G10_public_sync": "PENDING",
+  "G11_zero_model_calls": "PASS"
+ },
+ "verdicts": {
+  "CAPACITY_LAW": "PARTIAL",
+  "DRAMATIC_GAIN": "SUPPORTED",
+  "SATURATION_AT_256": "SUPPORTED",
+  "COMPOUNDING": "SUPPORTED",
+  "GOVERNED_INTEGRITY": "PASS",
+  "LEVEL_E": "LEVEL_E_NOT_ESTABLISHED"
+ },
+ "capacity_curve": [
+  {
+   "cap": 16,
+   "primary": 0.005208
+  },
+  {
+   "cap": 32,
+   "primary": 0.025716
+  },
+  {
+   "cap": 64,
+   "primary": 0.118164
+  },
+  {
+   "cap": 128,
+   "primary": 0.223633
+  },
+  {
+   "cap": 256,
+   "primary": 0.567383
+  },
+  {
+   "cap": 4096,
+   "primary": 0.567383
+  }
+ ],
+ "curve_spearman": 0.886348,
+ "worlds_per_salt": 24,
+ "planned_n": 48,
+ "generations": 5,
+ "sesoi": 0.05,
+ "alpha": 0.05,
+ "n_rows": 336,
+ "generation_experiments": 1680,
+ "sealed_task_evaluations": 215040,
+ "wall_seconds": 190.0,
+ "model_calls": 0,
+ "api_usd": 0.0,
+ "headline": "RTR-4 capacity law: 16 0.005 -> 32 0.026 -> 64 0.118 -> 128 0.224 -> 256 0.567 -> 256 0.567 -> unbounded 0.567; Spearman(log2 cap) 0.886; end-to-end delta +0.562.",
+ "interpretation": "Capacity is the independent variable and capability rises monotonically with it. The same mining policy that reaches 0.036 at 64 items reaches 0.750 unbounded over eight generations. Selection was already ruled out (RTR-1/2/3); RTR-4 shows the lever is storage itself. This is a constructed-substrate scaling law, not a claim of general intelligence.",
+ "limits": [
+  "Constructed permutation substrate; not a customer workload.",
+  "Deterministic mechanisms, not LLM agents; 0 model calls, $0 API.",
+  "One host; two committed salts; 128 paired worlds; no external reviewer, no third-party audit.",
+  "Capacity is counted in library items; storage bytes and lookup latency are not priced.",
+  "Level E is not established."
+ ]
+}

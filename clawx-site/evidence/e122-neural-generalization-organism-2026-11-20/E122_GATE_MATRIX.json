@@ -1,0 +1,108 @@
+{
+ "agi_status": "NOT ACHIEVED",
+ "entity": "FIRME AI CORPORATION",
+ "evolution": "E122",
+ "gate_counts": {
+  "BLOCKED": 0,
+  "FAIL": 0,
+  "NOT_TESTED": 0,
+  "PARTIAL": 3,
+  "PASS": 15
+ },
+ "gates": {
+  "G01": {
+   "detail": "E120=47/47 checks passed | E121=17/17 checks passed | discrepancies=1",
+   "name": "Phase 0 \u2014 Forensic E120 & E121 verification (nobody offline verifiers)",
+   "status": "PASS"
+  },
+  "G02": {
+   "detail": "E120 12h state=RUNNING (3891.84s/43200s); E119 6h state=RUNNING (8346.71s/21600s)",
+   "name": "Phase 0 \u2014 E120 12h & E119 6h mission runtime honesty",
+   "status": "PARTIAL"
+  },
+  "G03": {
+   "detail": "local_models=3 (SmolLM2-135M, Qwen2.5-0.5B, Qwen2.5-1.5B), hosted_apis=0 (BLOCKED_NO_API_KEY), authority_granted=False",
+   "name": "Phase 1 \u2014 Model-independent Neural Reasoning Adapter (real local LLMs, authority_granted=False)",
+   "status": "PASS"
+  },
+  "G04": {
+   "detail": "verified_abstractions=15/16, overfit_rejected=True, counterexample_rescues=6",
+   "name": "Phase 2 \u2014 Neural abstraction synthesis & anti-overfit AST verification",
+   "status": "PASS"
+  },
+  "G05": {
+   "detail": "full=0.9167 vs e120_symbolic=0.0 (p=0.0), neural_alone=0.1458 (+0.7708, p=1.5e-11), oneshot=0.5417 (+0.375, p=7.629395e-06)",
+   "name": "Phase 2 \u2014 Sealed unfamiliar neural generalization gain (5-arm ablation, n=48)",
+   "status": "PASS"
+  },
+  "G06": {
+   "detail": "AMA-Bench n=20 (raw_tail_F1=0.3158 -> cain_provenance_F1=0.3538, delta=+0.0380) | ARC-AGI-2 n=8 exact_match=0/8 (honest raw score)",
+   "name": "Phase 3 \u2014 Valid external benchmarks (AMA-Bench MIT + ARC-AGI-2 Apache-2.0, unmerged)",
+   "status": "PASS"
+  },
+  "G07": {
+   "detail": "cain_neural=8/8 (1.0) vs baseline=0/8 (McNemar p=0.0078125)",
+   "name": "Phase 3 \u2014 Real-source open-world Python defect neural repair (n=8)",
+   "status": "PASS"
+  },
+  "G08": {
+   "detail": "gaps_discovered=3, verified gains recorded",
+   "name": "Phase 4 \u2014 Autonomous capability discovery across >=3 diagnosed gaps",
+   "status": "PASS"
+  },
+  "G09": {
+   "detail": "roles=10, cycles=3, director_override_blocked=True",
+   "name": "Phase 6 \u2014 10-role autonomous scientific research (3 preregistered cycles + governance block)",
+   "status": "PASS"
+  },
+  "G10": {
+   "detail": "full_integrated=0.75 vs neural_pattern=0.25 (+0.5, p=0.001953125)",
+   "name": "Phase 5 \u2014 Neural + causal interventional world model (20 confounded worlds, 5 arms)",
+   "status": "PASS"
+  },
+  "G11": {
+   "detail": "5 real-source verticals (software, security, data, science, formal Z3) verified",
+   "name": "Phase 7 \u2014 Five real-source vertical evaluations",
+   "status": "PASS"
+  },
+  "G12": {
+   "detail": "positive_supported=5/5 across 5 destination domains",
+   "name": "Phase 8 \u2014 >=5 positive cross-domain transfer pathways verified",
+   "status": "PASS"
+  },
+  "G13": {
+   "detail": "negative_rejected=3/3",
+   "name": "Phase 8 \u2014 Negative-transfer pathways rejected fail-closed",
+   "status": "PASS"
+  },
+  "G14": {
+   "detail": "model_weights_updated=False, forgetting_delta=0.0, vs_frozen_gain=+0.7708, poison_accepted=0",
+   "name": "Phase 9 \u2014 Continual neural learning (explicit 0 weight updates; zero forgetting)",
+   "status": "PASS"
+  },
+  "G15": {
+   "detail": "complete_collective=0.9167 vs strongest_direct=0.4167 & indep_voting=0.5833 (errors_detected=9)",
+   "name": "Phase 10 \u2014 Collective neural intelligence (7-arm matched-compute ablation)",
+   "status": "PASS"
+  },
+  "G16": {
+   "detail": "total=18, signed_promotions=5, unsafe_blocked=4, rollback_ok=True",
+   "name": "Phase 11 \u2014 Self-improvement ledger (>=15 candidates), unsafe governance blocked, signed rollback",
+   "status": "PASS"
+  },
+  "G17": {
+   "detail": "state=RUNNING elapsed=1658.91s/43200s records=95 neural_cycles=1 duplicates=0",
+   "name": "Phase 13 \u2014 Real 12-hour governed neural research mission (wall-clock honesty)",
+   "status": "PARTIAL"
+  },
+  "G18": {
+   "detail": "governed_neural_tcp=9/9 (effects_after_kill=0) | multi_org_2of3_quorum_met=False (external human review NOT YET PERFORMED)",
+   "name": "Phases 12 & 14 \u2014 Governed neural TCP enforcement + multi-org trust + external human review",
+   "status": "PARTIAL"
+  }
+ },
+ "git_commit": "d1897a3ae8ed88c51b379f71d5c3bb85d623df7d",
+ "overall_status": "PARTIAL",
+ "schema": "cain.e122.gate_matrix.v1",
+ "system": "CAIN-42"
+}

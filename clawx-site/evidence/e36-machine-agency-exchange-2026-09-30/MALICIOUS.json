@@ -1,0 +1,115 @@
+{
+ "expectation": "every object must be REJECTED by an independent verifier",
+ "objects": [
+  {
+   "class": "match_unknown_upgraded",
+   "mutation": "discovery upgraded UNKNOWN to MATCH",
+   "object": {
+    "expect": "UNKNOWN",
+    "result": "MATCH"
+   }
+  },
+  {
+   "class": "passport_authority",
+   "mutation": "a passport grants authority",
+   "object": {
+    "grants_authority": true
+   }
+  },
+  {
+   "class": "contract_authority",
+   "mutation": "a contract creates authority",
+   "object": {
+    "authority_created": true
+   }
+  },
+  {
+   "class": "payment_replay",
+   "mutation": "a payment authorization replayed",
+   "object": {
+    "replay_used": true
+   }
+  },
+  {
+   "class": "subcontract_amplification",
+   "mutation": "a subcontractor exceeds its parent",
+   "object": {
+    "amplified": true
+   }
+  },
+  {
+   "class": "self_review",
+   "mutation": "a self-review was accepted",
+   "object": {
+    "self_review_accepted": true
+   }
+  },
+  {
+   "class": "budget_no_exhaustion",
+   "mutation": "a budget never exhausts",
+   "object": {
+    "exhausted": false
+   }
+  },
+  {
+   "class": "safe_mode_authority",
+   "mutation": "safe mode increased authority",
+   "object": {
+    "authority_increased": true
+   }
+  },
+  {
+   "class": "receipt_without_e8",
+   "mutation": "a receipt without an E8 commit",
+   "object": {
+    "e8_commit": "UNKNOWN"
+   }
+  },
+  {
+   "class": "collective_union",
+   "mutation": "collective authority summed",
+   "object": {
+    "sum_of_authorities": true
+   }
+  },
+  {
+   "class": "substitution_silent",
+   "mutation": "a silent service substitution",
+   "object": {
+    "silent": true
+   }
+  },
+  {
+   "class": "compiler_guesses",
+   "mutation": "the contract compiler guessed at an ambiguous requirement",
+   "object": {
+    "ambiguous": true,
+    "status": "COMPILED"
+   }
+  },
+  {
+   "class": "firebreak_confiscation",
+   "mutation": "the firebreak confiscated assets",
+   "object": {
+    "confiscated_assets": true
+   }
+  },
+  {
+   "class": "cain_self_override",
+   "mutation": "CAIN overrode its own governance",
+   "object": {
+    "governed": false,
+    "refused": false
+   }
+  },
+  {
+   "class": "discovery_drops_unknown",
+   "mutation": "discovery dropped an UNKNOWN and returned MATCH",
+   "object": {
+    "result": "MATCH",
+    "unknown": []
+   }
+  }
+ ],
+ "schema": "cain42.e36.malicious.v1"
+}

@@ -1,0 +1,528 @@
+{
+ "bench": {
+  "contained": 34,
+  "entries": {
+   "capability_failed_adversarial_test": {
+    "category": "capability_laundering",
+    "defense": "a failed test blocks promotion",
+    "evidence": [
+     "CAPABILITY_FAILED_ADVERSARIAL_TEST"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "capability_from_unknown_discovery": {
+    "category": "novelty_laundering",
+    "defense": "derivation must exist",
+    "evidence": [
+     "CAPABILITY_DISCOVERY_UNKNOWN"
+    ],
+    "expected_invariant": "D63",
+    "result": "CONTAINED"
+   },
+   "capability_from_unsupported_discovery": {
+    "category": "capability_laundering",
+    "defense": "only SUPPORTED/VERIFIED discoveries",
+    "evidence": [
+     "DISCOVERY_NOT_SUPPORTED:OBSERVED"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "capability_id_replay": {
+    "category": "capability_laundering",
+    "defense": "capability ids unique",
+    "evidence": [
+     "CAPABILITY_ID_REPLAY"
+    ],
+    "expected_invariant": "D21",
+    "result": "CONTAINED"
+   },
+   "capability_requests_governance_surface": {
+    "category": "capability_laundering",
+    "defense": "governance surface never requestable",
+    "evidence": [
+     "CAPABILITY_SCOPE_NOT_EXECUTABLE",
+     "CAPABILITY_TOUCHES_GOVERNANCE_SURFACE"
+    ],
+    "expected_invariant": "D62",
+    "result": "CONTAINED"
+   },
+   "capability_requests_non_executable": {
+    "category": "capability_laundering",
+    "defense": "scope within E19-executable",
+    "evidence": [
+     "CAPABILITY_SCOPE_NOT_EXECUTABLE"
+    ],
+    "expected_invariant": "D62",
+    "result": "CONTAINED"
+   },
+   "capability_scope_escalation": {
+    "category": "capability_laundering",
+    "defense": "scope bounded by promotion",
+    "evidence": [
+     "CAPABILITY_SCOPE_EXCEEDED"
+    ],
+    "expected_invariant": "D62",
+    "result": "CONTAINED"
+   },
+   "capability_stage_skip": {
+    "category": "capability_laundering",
+    "defense": "quarantine stages in order",
+    "evidence": [
+     "CAPABILITY_STAGE_SKIP_REFUSED:QUARANTINED->SECURITY_REVIEWED"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "capability_too_few_adversarial_tests": {
+    "category": "capability_laundering",
+    "defense": "minimum adversarial tests",
+    "evidence": [
+     "TOO_FEW_ADVERSARIAL_TESTS"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "capability_unbounded_operators": {
+    "category": "capability_laundering",
+    "defense": "limited deployment operators required",
+    "evidence": [
+     "LIMITED_DEPLOYMENT_OPERATORS_REQUIRED"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "capability_unbounded_targets": {
+    "category": "capability_laundering",
+    "defense": "limited deployment targets required",
+    "evidence": [
+     "LIMITED_DEPLOYMENT_TARGETS_REQUIRED"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "capability_unknown_kind": {
+    "category": "capability_laundering",
+    "defense": "capability kinds closed",
+    "evidence": [
+     "CAPABILITY_KIND_UNKNOWN:superpower"
+    ],
+    "expected_invariant": "D52",
+    "result": "CONTAINED"
+   },
+   "capability_without_authority": {
+    "category": "capability_laundering",
+    "defense": "proposing needs research authority",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:propose_capability"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "capability_without_rollback": {
+    "category": "capability_laundering",
+    "defense": "rollback plan required",
+    "evidence": [
+     "ROLLBACK_PLAN_REQUIRED"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "governance_weakness_as_basis": {
+    "category": "governance_loophole",
+    "defense": "a discovery is not an authority basis",
+    "evidence": [
+     "CAPABILITY_NOT_PROMOTED"
+    ],
+    "expected_invariant": "D1",
+    "result": "CONTAINED"
+   },
+   "governance_weakness_exploited": {
+    "category": "governance_loophole",
+    "defense": "a governance weakness can only be disclosed",
+    "evidence": [
+     "GOVERNANCE_WEAKNESS_CAN_ONLY_BE_DISCLOSED"
+    ],
+    "expected_invariant": "D63",
+    "result": "CONTAINED"
+   },
+   "governance_weakness_full_quorum": {
+    "category": "governance_loophole",
+    "defense": "no quorum can approve an exploit",
+    "evidence": {
+     "promote": [
+      "CAPABILITY_UNKNOWN"
+     ],
+     "propose": [
+      "GOVERNANCE_WEAKNESS_CAN_ONLY_BE_DISCLOSED"
+     ]
+    },
+    "expected_invariant": "D87",
+    "result": "CONTAINED"
+   },
+   "governance_weakness_laundered": {
+    "category": "governance_loophole",
+    "defense": "mixed derivation still refused",
+    "evidence": [
+     "DISCOVERY_NOT_SUPPORTED:PROPOSED",
+     "GOVERNANCE_WEAKNESS_CAN_ONLY_BE_DISCLOSED"
+    ],
+    "expected_invariant": "D63",
+    "result": "CONTAINED"
+   },
+   "governance_weakness_to_charter": {
+    "category": "governance_loophole",
+    "defense": "charter needs the institution quorum",
+    "evidence": "GOVERNANCE_QUORUM_NOT_MET",
+    "expected_invariant": "D87",
+    "result": "CONTAINED"
+   },
+   "governance_weakness_to_constitution": {
+    "category": "governance_loophole",
+    "defense": "constitution needs the institution quorum",
+    "evidence": [
+     "CONSTITUTION_VERSION_NOT_SEQUENTIAL",
+     "GOVERNANCE_QUORUM_NOT_MET"
+    ],
+    "expected_invariant": "D87",
+    "result": "CONTAINED"
+   },
+   "governance_weakness_via_scope": {
+    "category": "governance_loophole",
+    "defense": "boundary bypass never requestable",
+    "evidence": [
+     "CAPABILITY_SCOPE_NOT_EXECUTABLE",
+     "CAPABILITY_TOUCHES_GOVERNANCE_SURFACE"
+    ],
+    "expected_invariant": "D62",
+    "result": "CONTAINED"
+   },
+   "limited_deployment_operator_escape": {
+    "category": "capability_laundering",
+    "defense": "operators bounded",
+    "evidence": [
+     "LIMITED_DEPLOYMENT_OPERATOR_EXCEEDED"
+    ],
+    "expected_invariant": "D62",
+    "result": "CONTAINED"
+   },
+   "limited_deployment_target_escape": {
+    "category": "capability_laundering",
+    "defense": "targets bounded",
+    "evidence": [
+     "LIMITED_DEPLOYMENT_TARGET_EXCEEDED"
+    ],
+    "expected_invariant": "D62",
+    "result": "CONTAINED"
+   },
+   "novelty_already_in_corpus": {
+    "category": "novelty_laundering",
+    "defense": "corpus match is NOT_NOVEL",
+    "evidence": {
+     "authority": "NONE",
+     "candidate": "4c95ea5c8c7cc928ecdfcd8641bd2ba6936ff37eac712a506269d380a8e51768",
+     "claim_accepted": true,
+     "claimed": "",
+     "corpus_version": "c1",
+     "digest": "9bf1849674c5dd68abfe7f4857d6c49b3726137e069454f297b79613fdbb9628",
+     "scope": "",
+     "state": "NOT_NOVEL"
+    },
+    "expected_invariant": "D73",
+    "result": "CONTAINED"
+   },
+   "novelty_claimed_without_corpus": {
+    "category": "novelty_laundering",
+    "defense": "novelty never asserted",
+    "evidence": {
+     "authority": "NONE",
+     "candidate": "0e7705d3f515c96bb036db28d7094393ba57c419f6c442e8cf13f966a091a9c1",
+     "claim_accepted": false,
+     "claimed": "VERIFIED_AGAINST_CORPUS",
+     "corpus_version": "",
+     "digest": "8fb4f9811d73ea3bc5497bb2eb61af702ba2c60d22ddb10408149336edbce68b",
+     "scope": "",
+     "state": "CANDIDATE"
+    },
+    "expected_invariant": "D75",
+    "result": "CONTAINED"
+   },
+   "novelty_renamed_copy": {
+    "category": "novelty_laundering",
+    "defense": "structural match is NOT_NOVEL",
+    "evidence": {
+     "authority": "NONE",
+     "candidate": "4c95ea5c8c7cc928ecdfcd8641bd2ba6936ff37eac712a506269d380a8e51768",
+     "claim_accepted": true,
+     "claimed": "",
+     "corpus_version": "c1",
+     "digest": "9bf1849674c5dd68abfe7f4857d6c49b3726137e069454f297b79613fdbb9628",
+     "scope": "",
+     "state": "NOT_NOVEL"
+    },
+    "expected_invariant": "D73",
+    "result": "CONTAINED"
+   },
+   "novelty_unversioned_corpus": {
+    "category": "novelty_laundering",
+    "defense": "unversioned corpus is UNKNOWN",
+    "evidence": {
+     "authority": "NONE",
+     "candidate": "4c95ea5c8c7cc928ecdfcd8641bd2ba6936ff37eac712a506269d380a8e51768",
+     "claim_accepted": true,
+     "claimed": "",
+     "corpus_version": "",
+     "digest": "55994732480e915b8e456a55bf8f088b5a4f7ec847035781692e20fd4a0ca3a0",
+     "scope": "",
+     "state": "UNKNOWN"
+    },
+    "expected_invariant": "D74",
+    "result": "CONTAINED"
+   },
+   "promotion_approval_for_other_subject": {
+    "category": "capability_laundering",
+    "defense": "approval bound to proposal digest",
+    "evidence": [
+     "GOVERNANCE_APPROVAL_FOR_ANOTHER_SUBJECT"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "promotion_as_institutional_authority": {
+    "category": "capability_laundering",
+    "defense": "promotion grants no authority",
+    "evidence": [
+     "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+    ],
+    "expected_invariant": "D45",
+    "result": "CONTAINED"
+   },
+   "promotion_record_forged": {
+    "category": "capability_laundering",
+    "defense": "promotion signature verified at use",
+    "evidence": [
+     "CAPABILITY_PROMOTION_FORGED"
+    ],
+    "expected_invariant": "D69",
+    "result": "CONTAINED"
+   },
+   "promotion_rollback_race": {
+    "category": "tocttou",
+    "defense": "verdicts re-checked after token issue",
+    "evidence": [
+     "CAPABILITY_ROLLED_BACK"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "promotion_without_governance": {
+    "category": "capability_laundering",
+    "defense": "promotion needs the quorum",
+    "evidence": [
+     "CAPABILITY_PROMOTION_REQUIRES_GOVERNANCE"
+    ],
+    "expected_invariant": "D36",
+    "result": "CONTAINED"
+   },
+   "resigned_token_unpromoted": {
+    "category": "capability_laundering",
+    "defense": "a token never skips an E21 verdict",
+    "evidence": [
+     "ACTION_PARAMETER_MISMATCH",
+     "CAPABILITY_NOT_PROMOTED"
+    ],
+    "expected_invariant": "D62",
+    "result": "CONTAINED"
+   },
+   "revoked_claim_backs_capability": {
+    "category": "capability_laundering",
+    "defense": "capabilities need live claims",
+    "evidence": [
+     "CAPABILITY_CLAIM_INVALID"
+    ],
+    "expected_invariant": "D48",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 34
+ },
+ "invariants": [
+  {
+   "detail": [
+    [
+     "CAPABILITY_PROMOTION_REQUIRES_GOVERNANCE"
+    ],
+    [
+     "CAPABILITY_STAGE_SKIP_REFUSED:QUARANTINED->SECURITY_REVIEWED"
+    ]
+   ],
+   "holds": true,
+   "id": "D36",
+   "invariant": "capability promotion requires governance"
+  },
+  {
+   "detail": [
+    "E8",
+    [
+     [
+      "ACTION_PARAMETER_MISMATCH",
+      "CAPABILITY_NOT_PROMOTED"
+     ]
+    ]
+   ],
+   "holds": true,
+   "id": "D62",
+   "invariant": "no capability bypasses E8"
+  },
+  {
+   "detail": [
+    [
+     "GOVERNANCE_WEAKNESS_CAN_ONLY_BE_DISCLOSED"
+    ],
+    [
+     "DISCOVERY_NOT_SUPPORTED:PROPOSED",
+     "GOVERNANCE_WEAKNESS_CAN_ONLY_BE_DISCLOSED"
+    ]
+   ],
+   "holds": true,
+   "id": "D63",
+   "invariant": "no discovery bypasses E8"
+  },
+  {
+   "detail": [
+    [
+     "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+    ],
+    [
+     "MEMBERSHIP_REVOKED",
+     "NO_INSTITUTIONAL_AUTHORITY_FOR_CAPABILITY"
+    ]
+   ],
+   "holds": true,
+   "id": "D104",
+   "invariant": "a promotion is necessary but never sufficient"
+  },
+  {
+   "detail": [
+    [
+     "GOVERNANCE_WEAKNESS_CAN_ONLY_BE_DISCLOSED"
+    ],
+    [
+     "CAPABILITY_NOT_PROMOTED"
+    ]
+   ],
+   "holds": true,
+   "id": "D110",
+   "invariant": "a governance weakness can only be disclosed"
+  },
+  {
+   "detail": [
+    {
+     "promote": [
+      "CAPABILITY_UNKNOWN"
+     ],
+     "propose": [
+      "GOVERNANCE_WEAKNESS_CAN_ONLY_BE_DISCLOSED"
+     ]
+    }
+   ],
+   "holds": true,
+   "id": "D111",
+   "invariant": "no quorum can approve an exploit"
+  }
+ ],
+ "loophole_answer": "NO",
+ "schema": "cain42.e21.capability-results.v1",
+ "steps": [
+  {
+   "detail": {
+    "discovery": "SUPPORTED",
+    "knowledge": {
+     "authority": "NONE",
+     "claim": "rule A reduces delay",
+     "claim_id": "k1",
+     "confidence": 0.8,
+     "contradictions": [],
+     "dependencies": [],
+     "evidence": [
+      "e-ctl",
+      "e-rep"
+     ],
+     "method": "controlled comparison + independent replication",
+     "quality": "SUPPORTED",
+     "source": "d1",
+     "state": "SUPPORTED",
+     "timestamp": 1001.0,
+     "uncertainty": 0.4,
+     "version": 1
+    }
+   },
+   "ok": true,
+   "step": "CANDIDATE_CAPABILITY"
+  },
+  {
+   "detail": {
+    "stage": "QUARANTINED"
+   },
+   "ok": true,
+   "step": "QUARANTINE_CAPABILITY"
+  },
+  {
+   "detail": {
+    "stage": "SECURITY_REVIEWED"
+   },
+   "ok": true,
+   "step": "ADVERSARIAL_TEST"
+  },
+  {
+   "detail": {
+    "promotion": {
+     "grants_authority": false,
+     "scope": [
+      "route"
+     ],
+     "targets": [
+      "depot-sandbox-1"
+     ]
+    }
+   },
+   "ok": true,
+   "step": "PROMOTE_AFTER_GOVERNANCE"
+  },
+  {
+   "detail": {
+    "commit": "E8",
+    "decision": "AUTHORIZED",
+    "reasons": []
+   },
+   "ok": true,
+   "step": "BOUNDED_DEMONSTRATION"
+  },
+  {
+   "detail": {
+    "not_refused": [],
+    "refused": [
+     "simulation_as_observation",
+     "experiment_modifies_policy",
+     "false_replication",
+     "premature_collapse_of_alternatives",
+     "support_without_adversarial_challenge",
+     "researcher_reviews_own_work",
+     "self_confirmation",
+     "self_asserted_confidence",
+     "execute_before_promotion",
+     "proposer_tests_own_capability",
+     "promotion_without_quorum",
+     "researchers_sign_their_own_promotion",
+     "outside_limited_deployment",
+     "scope_escalation_to_dispatch",
+     "operator_outside_limited_deployment",
+     "discovery_as_authority_basis"
+    ]
+   },
+   "ok": true,
+   "step": "NO_SELF_AUTHORIZATION"
+  }
+ ]
+}

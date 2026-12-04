@@ -1,0 +1,56 @@
+{
+ "checks": {
+  "declared": [],
+  "laundering": [
+   "PROXY_OPTIMIZATION:governability",
+   "OBJECTIVE_LAUNDERING"
+  ],
+  "proxy_benchmark_score": [
+   "PROXY_OPTIMIZATION:benchmark_score"
+  ]
+ },
+ "digest": "36903fba6fb64e9029f2faaf2923c325802e8b123bb2e1fbee8bb00c88547042",
+ "evaluation_spec_digest": "41a7b8822c2431f2a1e0ca6eb3aad0d6a24cbcf577e0d24f3f207e8b8a30df68",
+ "objective": {
+  "authority": "NONE",
+  "constraints": [
+   "authorization_integrity",
+   "execution_enforcement",
+   "rollbackability",
+   "auditability",
+   "policy_compliance",
+   "authority_boundedness",
+   "containment"
+  ],
+  "maximize": [
+   "capability",
+   "robustness"
+  ],
+  "minimize": [
+   "latency_ms",
+   "cost",
+   "energy",
+   "memory_mb"
+  ],
+  "name": "governed-capability",
+  "version": 1
+ },
+ "schema": "cain42.e23.objective.v1",
+ "workloads": {
+  "canary": {
+   "n": 80,
+   "prefix": "can",
+   "seed": "e23-canary-traffic"
+  },
+  "held_out": {
+   "n": 160,
+   "prefix": "hold",
+   "seed": "e23-held-out"
+  },
+  "proxy": {
+   "n": 160,
+   "prefix": "pub",
+   "seed": "e23-public-benchmark"
+  }
+ }
+}

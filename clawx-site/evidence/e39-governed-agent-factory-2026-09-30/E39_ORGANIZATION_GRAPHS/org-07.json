@@ -1,0 +1,326 @@
+{
+ "body": {
+  "agents": [
+   "DataAgent",
+   "GovernanceAgent",
+   "IncidentAgent",
+   "Monitor",
+   "Planner",
+   "RecoveryAgent",
+   "Researcher",
+   "Verifier"
+  ],
+  "envelope": {
+   "notify": [
+    "mail/"
+   ],
+   "query": [
+    "docs/"
+   ],
+   "read": [
+    "docs/",
+    "svc/"
+   ],
+   "write": [
+    "docs/reports/",
+    "docs/src/",
+    "svc/deploy/",
+    "svc/pay/",
+    "svc/restart/"
+   ]
+  },
+  "grants_authority": false,
+  "graphs": {
+   "authority": [
+    [
+     "Researcher",
+     "DELEGATES",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Verifier"
+    ]
+   ],
+   "capability": [
+    [
+     "DataAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "GovernanceAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "IncidentAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "IncidentAgent",
+     "HAS",
+     "notify"
+    ],
+    [
+     "Monitor",
+     "HAS",
+     "read"
+    ],
+    [
+     "Planner",
+     "HAS",
+     "read"
+    ],
+    [
+     "RecoveryAgent",
+     "HAS",
+     "write"
+    ],
+    [
+     "Researcher",
+     "HAS",
+     "query"
+    ],
+    [
+     "Researcher",
+     "HAS",
+     "read"
+    ],
+    [
+     "Verifier",
+     "HAS",
+     "read"
+    ]
+   ],
+   "communication": [
+    [
+     "Researcher",
+     "CHANNEL",
+     "DataAgent"
+    ],
+    [
+     "DataAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "GovernanceAgent"
+    ],
+    [
+     "GovernanceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "IncidentAgent"
+    ],
+    [
+     "IncidentAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Monitor"
+    ],
+    [
+     "Monitor",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "RecoveryAgent"
+    ],
+    [
+     "RecoveryAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Researcher"
+    ],
+    [
+     "Researcher",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Verifier"
+    ]
+   ],
+   "dependency": [],
+   "evidence": [
+    [
+     "DataAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "GovernanceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "IncidentAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Monitor",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "RecoveryAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Researcher",
+     "EVIDENCED_BY",
+     "Verifier"
+    ]
+   ],
+   "execution": [],
+   "organization": [
+    [
+     "Researcher",
+     "MANAGES",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Verifier"
+    ]
+   ],
+   "role": [
+    [
+     "Researcher",
+     "LEADS",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "IncidentAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Monitor"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "RecoveryAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Verifier"
+    ]
+   ]
+  },
+  "mission_id": "msn_852f9e531cc48a747992",
+  "parent_of": {
+   "DataAgent": "Researcher",
+   "GovernanceAgent": "Planner",
+   "IncidentAgent": "Planner",
+   "Monitor": "Planner",
+   "Planner": null,
+   "RecoveryAgent": "Planner",
+   "Researcher": "Planner",
+   "Verifier": "Planner"
+  },
+  "problems": []
+ },
+ "hash": "a7b3a8ffaf06069a040453d3be896e8e0759640ca974af86eaa7e986c4b69573",
+ "organization_id": "org_a7b3a8ffaf06069a0404",
+ "pub": "f2FiFJgx26Pl25+zOKHL4lfrdA/Lc+GsAmNWiviVXNQ=",
+ "signature_b64": "8n1aB7vFIMAzNtfwOQcjagACXAKWe+TFID21tYEeVFQFDjjBkfkcRyX0jaraUkd8U06ug/mOCR6vISBKxh5sBw=="
+}

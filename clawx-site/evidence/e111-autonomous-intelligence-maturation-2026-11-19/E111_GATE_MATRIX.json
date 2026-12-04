@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "BLOCKED": 1,
+  "FAIL": 1,
+  "PARTIAL": 4,
+  "PASS": 7
+ },
+ "gates": {
+  "G10_integrated_challenge": {
+   "acceptance": "full organism solves the challenge, ablations lose capability",
+   "measured": "full 8/8, base 0/8, no-transfer 5/8",
+   "status": "PASS"
+  },
+  "G11_offline_verifier": {
+   "acceptance": "no CAIN imports; recomputes headline metrics; rejects tampering",
+   "measured": "standalone verifier run from a clean copy",
+   "status": "PASS"
+  },
+  "G12_evidence_continuity": {
+   "acceptance": "every file hashed",
+   "measured": "manifest + SHA256SUMS + raw rows",
+   "status": "PASS"
+  },
+  "G1_six_hour_mission": {
+   "acceptance": ">= 21,600 s real wall clock + restart recovery + verifiable journal",
+   "limit": "interrupted by an owner stop, so the continuous six-hour criterion is not met; cumulative active execution >= 21,600 s; the failed tasks are the known M4_science harness defect",
+   "measured": "cumulative 21639.5 s across two segments (first 16815.3 s, resumed 4824.2 s); owner stop in between; tasks 9254; solved 36045; failed 6007 ({'M4_science': 6007}); journal 42052; chain_ok=True",
+   "status": "PARTIAL"
+  },
+  "G1b_one_hour_mission": {
+   "acceptance": ">= 3,600 s real wall clock with a verifiable journal",
+   "measured": "one-hour run: 3600.257 s, 6957 tasks, status PASS, journal_ok True",
+   "status": "PASS"
+  },
+  "G2_five_skills": {
+   "acceptance": "five implemented, >= 4 statistically supported; independent evaluation required for PASS",
+   "limit": "no independent evaluator; exact tests are small-n",
+   "measured": "5 implemented, 4 promoted on held-out improvement",
+   "status": "PARTIAL"
+  },
+  "G3_transfer": {
+   "acceptance": ">= 3 supported + >= 1 harmful transfer rejected",
+   "limit": "constructed targets",
+   "measured": "5/5 pathways supported; 4 reject harmful transfer",
+   "status": "PASS"
+  },
+  "G4_collective": {
+   "acceptance": "statistically supported quality gain over the STRONGEST single agent",
+   "limit": "collaboration adds no quality once a single agent may verify; deterministic specialists",
+   "measured": "collective 1.0 vs heuristic single 0.3333 (gain) but equals the strongest single agent with one recomputation (1.0); false accepts 0",
+   "status": "FAIL"
+  },
+  "G5_self_improvement": {
+   "acceptance": "independently validated improvement; promotion withheld pending owner approval",
+   "measured": "PROMOTED_AWAITING_OWNER_APPROVAL; sealed 0.5795 -> 0.8598 (p=0.0)",
+   "status": "PARTIAL"
+  },
+  "G6_operational_independence": {
+   "acceptance": "separate administrative failure domains for PASS",
+   "limit": "PARTIAL physical; administrative BLOCKED",
+   "measured": "local 4/4; remote PARTIAL",
+   "status": "PARTIAL"
+  },
+  "G7_external_reproduction": {
+   "acceptance": "attributable external reproduction",
+   "measured": "packet prepared; no reviewer engaged",
+   "status": "BLOCKED"
+  },
+  "G8_real_world": {
+   "acceptance": ">= 6 attempted, >= 4 checkable",
+   "limit": "local sources, no field deployment",
+   "measured": "6 attempted, 6 independently checkable",
+   "status": "PASS"
+  },
+  "G9_public_presentation": {
+   "acceptance": "consistent evidence links",
+   "measured": "four surfaces updated from artifacts",
+   "status": "PASS"
+  }
+ },
+ "overall": "PARTIAL",
+ "schema": "cain.e111.gates.v1"
+}

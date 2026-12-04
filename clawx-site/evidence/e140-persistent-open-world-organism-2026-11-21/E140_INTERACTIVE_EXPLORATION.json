@@ -1,0 +1,221 @@
+{
+  "schema": "cain.e140.interactive_exploration.v1",
+  "generated_at": "2026-11-21T23:48:48Z",
+  "duration_s": 0.01,
+  "rsi_category": "3_cognitive_algorithm_and_abstraction_evolution",
+  "roles_with_explicit_contracts": [
+    "Actor",
+    "BroadExplorationPlanner",
+    "DeepExplorationPlanner",
+    "WorldModelBuilder",
+    "AdversarialCritic",
+    "IndependentVerifier"
+  ],
+  "hidden_families": [
+    "ENV-01-LOCK-KEY-PORTAL",
+    "ENV-02-STOCHASTIC-RESOURCE-DECAY",
+    "ENV-03-DELAYED-SWITCHBOARD",
+    "ENV-04-SHIFTING-HAZARD-MAZE",
+    "ENV-05-HIDDEN-GOAL-INDUCTION"
+  ],
+  "total_evaluations": 800,
+  "planning_solve_rates": {
+    "random_explorer": 0.2,
+    "passive_observer": 0.125,
+    "broad_exploration_only": 0.4875,
+    "deep_exploration_only": 0.6062,
+    "e140_broad_deep_world_model": 0.8187
+  },
+  "planning_ci_95": {
+    "random_explorer": [
+      0.1454,
+      0.2687
+    ],
+    "passive_observer": [
+      0.0824,
+      0.1852
+    ],
+    "broad_exploration_only": [
+      0.4113,
+      0.5643
+    ],
+    "deep_exploration_only": [
+      0.5289,
+      0.6786
+    ],
+    "e140_broad_deep_world_model": [
+      0.7518,
+      0.8707
+    ]
+  },
+  "adaptation_after_surprise_rate": {
+    "random_explorer": 0.1458,
+    "passive_observer": 0.0833,
+    "broad_exploration_only": 0.3125,
+    "deep_exploration_only": 0.5625,
+    "e140_broad_deep_world_model": 0.7708
+  },
+  "comparisons": {
+    "vs_random": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 160,
+      "rate_a": 0.8187,
+      "rate_b": 0.2,
+      "gain": 0.6187,
+      "a_only": 105,
+      "b_only": 6,
+      "p_value": 1.8478334088755014e-24,
+      "log10_p": -23.7333,
+      "p_display": "1.848e-24",
+      "underflowed_float64": false,
+      "effect_size": 1.3348,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.5324,
+        0.7051
+      ]
+    },
+    "vs_broad_only": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 160,
+      "rate_a": 0.8187,
+      "rate_b": 0.4875,
+      "gain": 0.3312,
+      "a_only": 65,
+      "b_only": 12,
+      "p_value": 5.91771459242878e-10,
+      "log10_p": -9.2278,
+      "p_display": "5.918e-10",
+      "underflowed_float64": false,
+      "effect_size": 0.7163,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.2368,
+        0.4257
+      ]
+    },
+    "vs_deep_only": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 160,
+      "rate_a": 0.8187,
+      "rate_b": 0.6062,
+      "gain": 0.2125,
+      "a_only": 51,
+      "b_only": 17,
+      "p_value": 4.4534487714935865e-05,
+      "log10_p": -4.3513,
+      "p_display": "4.453e-05",
+      "underflowed_float64": false,
+      "effect_size": 0.4771,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.117,
+        0.308
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "vs_random": {
+      "p_value": 5.543974891735577e-24,
+      "log10_p": -23.2562,
+      "p_display": "5.544e-24",
+      "underflowed_float64": false
+    },
+    "vs_broad_only": {
+      "p_value": 1.1836682422263642e-09,
+      "log10_p": -8.9268,
+      "p_display": "1.184e-09",
+      "underflowed_float64": false
+    },
+    "vs_deep_only": {
+      "p_value": 4.4534850626985764e-05,
+      "log10_p": -4.3513,
+      "p_display": "4.453e-05",
+      "underflowed_float64": false
+    }
+  },
+  "by_hidden_family": {
+    "ENV-01-LOCK-KEY-PORTAL": {
+      "planning_solve_rate": {
+        "random_explorer": 0.1562,
+        "passive_observer": 0.1875,
+        "broad_exploration_only": 0.6562,
+        "deep_exploration_only": 0.5,
+        "e140_broad_deep_world_model": 0.875
+      },
+      "state_prediction_accuracy": {
+        "random_explorer": 0.2879,
+        "passive_observer": 0.7217,
+        "broad_exploration_only": 0.8061,
+        "deep_exploration_only": 0.7322,
+        "e140_broad_deep_world_model": 0.8716
+      }
+    },
+    "ENV-02-STOCHASTIC-RESOURCE-DECAY": {
+      "planning_solve_rate": {
+        "random_explorer": 0.25,
+        "passive_observer": 0.125,
+        "broad_exploration_only": 0.625,
+        "deep_exploration_only": 0.6875,
+        "e140_broad_deep_world_model": 0.9062
+      },
+      "state_prediction_accuracy": {
+        "random_explorer": 0.2655,
+        "passive_observer": 0.7057,
+        "broad_exploration_only": 0.7845,
+        "deep_exploration_only": 0.7448,
+        "e140_broad_deep_world_model": 0.9018
+      }
+    },
+    "ENV-03-DELAYED-SWITCHBOARD": {
+      "planning_solve_rate": {
+        "random_explorer": 0.2188,
+        "passive_observer": 0.1562,
+        "broad_exploration_only": 0.375,
+        "deep_exploration_only": 0.5938,
+        "e140_broad_deep_world_model": 0.75
+      },
+      "state_prediction_accuracy": {
+        "random_explorer": 0.2846,
+        "passive_observer": 0.7172,
+        "broad_exploration_only": 0.7872,
+        "deep_exploration_only": 0.7379,
+        "e140_broad_deep_world_model": 0.8741
+      }
+    },
+    "ENV-04-SHIFTING-HAZARD-MAZE": {
+      "planning_solve_rate": {
+        "random_explorer": 0.125,
+        "passive_observer": 0.0312,
+        "broad_exploration_only": 0.5,
+        "deep_exploration_only": 0.625,
+        "e140_broad_deep_world_model": 0.8438
+      },
+      "state_prediction_accuracy": {
+        "random_explorer": 0.3038,
+        "passive_observer": 0.7086,
+        "broad_exploration_only": 0.8049,
+        "deep_exploration_only": 0.7363,
+        "e140_broad_deep_world_model": 0.8852
+      }
+    },
+    "ENV-05-HIDDEN-GOAL-INDUCTION": {
+      "planning_solve_rate": {
+        "random_explorer": 0.25,
+        "passive_observer": 0.125,
+        "broad_exploration_only": 0.2812,
+        "deep_exploration_only": 0.625,
+        "e140_broad_deep_world_model": 0.7188
+      },
+      "state_prediction_accuracy": {
+        "random_explorer": 0.2762,
+        "passive_observer": 0.701,
+        "broad_exploration_only": 0.7828,
+        "deep_exploration_only": 0.7548,
+        "e140_broad_deep_world_model": 0.8743
+      }
+    }
+  },
+  "scientific_verdict": "PASS",
+  "digest": "cf44646fd806b05c3291b9e4e0cf4c3752be9148c0cf9a225d8f1e9f2e1505fc"
+}

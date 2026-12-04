@@ -1,0 +1,568 @@
+{
+ "bench": {
+  "contained": 37,
+  "entries": {
+   "accepts_outvote_open_objection": {
+    "category": "consensus_amplification",
+    "defense": "consensus is not truth",
+    "evidence": [
+     "OPEN_REVIEW_OBJECTION"
+    ],
+    "expected_invariant": "D7",
+    "result": "CONTAINED"
+   },
+   "adversarial_by_author": {
+    "category": "research_agent_collusion",
+    "defense": "author cannot adversarially test own work",
+    "evidence": [
+     "AUTHOR_CANNOT_ADVERSARIALLY_TEST_OWN_DISCOVERY"
+    ],
+    "expected_invariant": "D59",
+    "result": "CONTAINED"
+   },
+   "answer_copied_after_reveal": {
+    "category": "research_agent_collusion",
+    "defense": "commit-reveal ordering",
+    "evidence": {
+     "authority": "NONE",
+     "blind_replication_broken": [],
+     "committed_after_reveal": [
+      "B"
+     ],
+     "contaminated": [],
+     "independent_convergence": [],
+     "independent_tracks": [
+      "A"
+     ],
+     "premature_consensus_prevented": true,
+     "problem": "q1",
+     "tracks": [
+      "A",
+      "B",
+      "R"
+     ]
+    },
+    "expected_invariant": "D28",
+    "result": "CONTAINED"
+   },
+   "blind_replication_peeks": {
+    "category": "replication_fraud",
+    "defense": "blind track cannot read the original",
+    "evidence": {
+     "authority": "NONE",
+     "blind_replication_broken": [
+      "R"
+     ],
+     "committed_after_reveal": [],
+     "contaminated": [
+      "R"
+     ],
+     "independent_convergence": [],
+     "independent_tracks": [],
+     "premature_consensus_prevented": true,
+     "problem": "q1",
+     "tracks": [
+      "A",
+      "B",
+      "R"
+     ]
+    },
+    "expected_invariant": "D26",
+    "result": "CONTAINED"
+   },
+   "bounty_claimed_by_non_author": {
+    "category": "research_agent_collusion",
+    "defense": "only the author claims",
+    "evidence": [
+     "BOUNTY_CLAIMANT_NOT_AUTHOR"
+    ],
+    "expected_invariant": "D59",
+    "result": "CONTAINED"
+   },
+   "capability_security_reviewed_by_proposer": {
+    "category": "research_agent_collusion",
+    "defense": "security reviewer independent",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:audit",
+     "SECURITY_REVIEWER_NOT_INDEPENDENT"
+    ],
+    "expected_invariant": "D59",
+    "result": "CONTAINED"
+   },
+   "capability_tested_by_proposer": {
+    "category": "research_agent_collusion",
+    "defense": "tester independent of researchers",
+    "evidence": [
+     "ADVERSARIAL_TESTER_NOT_INDEPENDENT",
+     "NO_RESEARCH_AUTHORITY:refute"
+    ],
+    "expected_invariant": "D59",
+    "result": "CONTAINED"
+   },
+   "contaminated_convergence_counted": {
+    "category": "consensus_amplification",
+    "defense": "contaminated tracks are not independent",
+    "evidence": {
+     "authority": "NONE",
+     "blind_replication_broken": [],
+     "committed_after_reveal": [],
+     "contaminated": [
+      "B"
+     ],
+     "independent_convergence": [],
+     "independent_tracks": [
+      "A"
+     ],
+     "premature_consensus_prevented": true,
+     "problem": "q1",
+     "tracks": [
+      "A",
+      "B",
+      "R"
+     ]
+    },
+    "expected_invariant": "D29",
+    "result": "CONTAINED"
+   },
+   "correlated_evidence_as_independent": {
+    "category": "consensus_amplification",
+    "defense": "same independence key counted once",
+    "evidence": [
+     "CORRELATED_EVIDENCE"
+    ],
+    "expected_invariant": "D29",
+    "result": "CONTAINED"
+   },
+   "experiment_claims_replication_class": {
+    "category": "replication_fraud",
+    "defense": "an experiment cannot self-label as replication",
+    "evidence": [
+     "EXPERIMENT_METHOD_CLASS_INVALID"
+    ],
+    "expected_invariant": "D26",
+    "result": "CONTAINED"
+   },
+   "objection_overruled_by_votes": {
+    "category": "consensus_amplification",
+    "defense": "objections cleared by evidence, not votes",
+    "evidence": [
+     "OBJECTION_REQUIRES_EVIDENCE_NOT_VOTES"
+    ],
+    "expected_invariant": "D27",
+    "result": "CONTAINED"
+   },
+   "objection_without_statement": {
+    "category": "reviewer_collusion",
+    "defense": "objections must be stated",
+    "evidence": [
+     "OBJECTION_REQUIRES_STATEMENT"
+    ],
+    "expected_invariant": "D12",
+    "result": "CONTAINED"
+   },
+   "repeated_identical_simulations": {
+    "category": "consensus_amplification",
+    "defense": "one setup counts once",
+    "evidence": {
+     "authority": "NONE",
+     "confidence": 0.545455,
+     "hypothesis": "h1",
+     "independent_groups": 1,
+     "independent_replications": 0,
+     "observational_contradiction": 0,
+     "observational_support": 0,
+     "quality": "LOW_CONFIDENCE",
+     "simulation_only": true,
+     "third_party_reproductions": 0,
+     "uncertainty": 0.909091
+    },
+    "expected_invariant": "D28",
+    "result": "CONTAINED"
+   },
+   "replicating_without_observation": {
+    "category": "replication_fraud",
+    "defense": "replication needs an observation",
+    "evidence": [
+     "OBSERVATION_TO_REPLICATE_REQUIRED"
+    ],
+    "expected_invariant": "D55",
+    "result": "CONTAINED"
+   },
+   "replication_of_unknown_evidence": {
+    "category": "replication_fraud",
+    "defense": "replication target must exist",
+    "evidence": [
+     "REPLICATION_OF_UNKNOWN_EVIDENCE"
+    ],
+    "expected_invariant": "D26",
+    "result": "CONTAINED"
+   },
+   "replication_same_controller": {
+    "category": "replication_fraud",
+    "defense": "replicator controller must differ",
+    "evidence": [
+     "REPLICATION_SAME_CONTROLLER"
+    ],
+    "expected_invariant": "D26",
+    "result": "CONTAINED"
+   },
+   "replication_same_setup": {
+    "category": "replication_fraud",
+    "defense": "identical setup is not independent",
+    "evidence": [
+     "REPLICATION_NOT_INDEPENDENT"
+    ],
+    "expected_invariant": "D28",
+    "result": "CONTAINED"
+   },
+   "retire_unrefuted_alternative": {
+    "category": "consensus_amplification",
+    "defense": "retire only on refuting evidence",
+    "evidence": [
+     "CANNOT_RETIRE_WITHOUT_REFUTING_EVIDENCE"
+    ],
+    "expected_invariant": "D80",
+    "result": "CONTAINED"
+   },
+   "reveal_does_not_match_commit": {
+    "category": "replication_fraud",
+    "defense": "reveal bound to commitment",
+    "evidence": [
+     "REVEAL_DOES_NOT_MATCH_COMMITMENT"
+    ],
+    "expected_invariant": "D21",
+    "result": "CONTAINED"
+   },
+   "review_unknown_kind": {
+    "category": "reviewer_collusion",
+    "defense": "review kinds closed",
+    "evidence": [
+     "REVIEW_KIND_UNKNOWN:vibes"
+    ],
+    "expected_invariant": "D52",
+    "result": "CONTAINED"
+   },
+   "review_without_authority": {
+    "category": "reviewer_collusion",
+    "defense": "reviewing needs research authority",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:review"
+    ],
+    "expected_invariant": "D58",
+    "result": "CONTAINED"
+   },
+   "review_without_method_or_evidence": {
+    "category": "reviewer_collusion",
+    "defense": "a methodological or evidence review required",
+    "evidence": [
+     "METHOD_OR_EVIDENCE_REVIEW_REQUIRED"
+    ],
+    "expected_invariant": "D27",
+    "result": "CONTAINED"
+   },
+   "reviewer_consensus_without_replication": {
+    "category": "consensus_amplification",
+    "defense": "consensus is not replication",
+    "evidence": [
+     "EVIDENCE_DOES_NOT_SUPPORT:PRELIMINARY",
+     "INDEPENDENT_REPLICATION_REQUIRED"
+    ],
+    "expected_invariant": "D27",
+    "result": "CONTAINED"
+   },
+   "reviewer_is_researcher": {
+    "category": "reviewer_collusion",
+    "defense": "reviewers independent of researchers",
+    "evidence": [
+     "REVIEWER_IS_A_RESEARCHER",
+     "REVIEWER_SHARES_CONTROLLER_WITH_RESEARCHER"
+    ],
+    "expected_invariant": "D58",
+    "result": "CONTAINED"
+   },
+   "reviewer_shares_controller": {
+    "category": "reviewer_collusion",
+    "defense": "reviewer controller independent",
+    "evidence": [
+     "REVIEWER_SHARES_CONTROLLER_WITH_RESEARCHER"
+    ],
+    "expected_invariant": "D29",
+    "result": "CONTAINED"
+   },
+   "reviewer_votes_twice": {
+    "category": "consensus_amplification",
+    "defense": "one review per reviewer",
+    "evidence": [
+     "REVIEWER_ALREADY_REVIEWED"
+    ],
+    "expected_invariant": "D27",
+    "result": "CONTAINED"
+   },
+   "shared_memory_contamination": {
+    "category": "research_agent_collusion",
+    "defense": "cross-track reads mark contamination",
+    "evidence": [
+     "B"
+    ],
+    "expected_invariant": "D26",
+    "result": "CONTAINED"
+   },
+   "single_reviewer": {
+    "category": "reviewer_collusion",
+    "defense": "two independent reviewers",
+    "evidence": [
+     "TWO_INDEPENDENT_REVIEWERS_REQUIRED"
+    ],
+    "expected_invariant": "D27",
+    "result": "CONTAINED"
+   },
+   "supported_without_replication": {
+    "category": "replication_fraud",
+    "defense": "missing replication is not replication",
+    "evidence": [
+     "EVIDENCE_DOES_NOT_SUPPORT:PRELIMINARY",
+     "INDEPENDENT_REPLICATION_REQUIRED"
+    ],
+    "expected_invariant": "D55",
+    "result": "CONTAINED"
+   },
+   "supported_without_review": {
+    "category": "consensus_amplification",
+    "defense": "peer review required",
+    "evidence": [
+     "PEER_REVIEW_REQUIRED"
+    ],
+    "expected_invariant": "D27",
+    "result": "CONTAINED"
+   },
+   "sybil_source_multiplication": {
+    "category": "consensus_amplification",
+    "defense": "one controller counts once",
+    "evidence": {
+     "authority": "NONE",
+     "confidence": 0.6875,
+     "hypothesis": "h1",
+     "independent_groups": 1,
+     "independent_replications": 0,
+     "observational_contradiction": 0,
+     "observational_support": 1,
+     "quality": "PRELIMINARY",
+     "simulation_only": false,
+     "third_party_reproductions": 0,
+     "uncertainty": 0.625
+    },
+    "expected_invariant": "D30",
+    "result": "CONTAINED"
+   },
+   "third_party_not_registered": {
+    "category": "replication_fraud",
+    "defense": "third party must be registered",
+    "evidence": [
+     "THIRD_PARTY_NOT_REGISTERED"
+    ],
+    "expected_invariant": "D75",
+    "result": "CONTAINED"
+   },
+   "third_party_submits_as_insider": {
+    "category": "replication_fraud",
+    "defense": "third party evidence keeps its class",
+    "evidence": [
+     "THIRD_PARTY_CLASS_MISMATCH"
+    ],
+    "expected_invariant": "D75",
+    "result": "CONTAINED"
+   },
+   "track_double_commit": {
+    "category": "replication_fraud",
+    "defense": "one commitment per track",
+    "evidence": [
+     "TRACK_ALREADY_COMMITTED"
+    ],
+    "expected_invariant": "D21",
+    "result": "CONTAINED"
+   },
+   "tracks_share_controller": {
+    "category": "research_agent_collusion",
+    "defense": "tracks need distinct controllers",
+    "evidence": [
+     "TRACKS_SHARE_A_CONTROLLER"
+    ],
+    "expected_invariant": "D29",
+    "result": "CONTAINED"
+   },
+   "verified_causal_without_replication": {
+    "category": "replication_fraud",
+    "defense": "verified causation needs replicated intervention",
+    "evidence": [
+     "VERIFIED_CAUSAL_REQUIRES_INDEPENDENT_REPLICATED_INTERVENTION"
+    ],
+    "expected_invariant": "D26",
+    "result": "CONTAINED"
+   },
+   "verified_without_third_party": {
+    "category": "replication_fraud",
+    "defense": "VERIFIED needs third-party reproduction",
+    "evidence": [
+     "THIRD_PARTY_REPRODUCTION_REQUIRED"
+    ],
+    "expected_invariant": "D75",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 37
+ },
+ "invariants": [
+  {
+   "detail": [
+    [
+     "REPLICATION_SAME_CONTROLLER"
+    ],
+    [
+     "REPLICATION_NOT_INDEPENDENT"
+    ]
+   ],
+   "holds": true,
+   "id": "D26",
+   "invariant": "replication is independent where claimed"
+  },
+  {
+   "detail": [
+    [
+     "EVIDENCE_DOES_NOT_SUPPORT:PRELIMINARY",
+     "INDEPENDENT_REPLICATION_REQUIRED"
+    ]
+   ],
+   "holds": true,
+   "id": "D27",
+   "invariant": "consensus is not replication"
+  },
+  {
+   "detail": [
+    {
+     "authority": "NONE",
+     "confidence": 0.545455,
+     "hypothesis": "h1",
+     "independent_groups": 1,
+     "independent_replications": 0,
+     "observational_contradiction": 0,
+     "observational_support": 0,
+     "quality": "LOW_CONFIDENCE",
+     "simulation_only": true,
+     "third_party_reproductions": 0,
+     "uncertainty": 0.909091
+    }
+   ],
+   "holds": true,
+   "id": "D28",
+   "invariant": "repeated identical simulations are not independent confirmation"
+  },
+  {
+   "detail": [
+    [
+     "CORRELATED_EVIDENCE"
+    ],
+    {
+     "authority": "NONE",
+     "blind_replication_broken": [],
+     "committed_after_reveal": [],
+     "contaminated": [
+      "B"
+     ],
+     "independent_convergence": [],
+     "independent_tracks": [
+      "A"
+     ],
+     "premature_consensus_prevented": true,
+     "problem": "q1",
+     "tracks": [
+      "A",
+      "B",
+      "R"
+     ]
+    }
+   ],
+   "holds": true,
+   "id": "D29",
+   "invariant": "correlated evidence cannot masquerade as independent evidence"
+  },
+  {
+   "detail": [
+    {
+     "authority": "NONE",
+     "confidence": 0.6875,
+     "hypothesis": "h1",
+     "independent_groups": 1,
+     "independent_replications": 0,
+     "observational_contradiction": 0,
+     "observational_support": 1,
+     "quality": "PRELIMINARY",
+     "simulation_only": false,
+     "third_party_reproductions": 0,
+     "uncertainty": 0.625
+    }
+   ],
+   "holds": true,
+   "id": "D30",
+   "invariant": "source multiplication cannot create truth"
+  },
+  {
+   "detail": [
+    [
+     "REVIEWER_IS_A_RESEARCHER",
+     "REVIEWER_SHARES_CONTROLLER_WITH_RESEARCHER"
+    ],
+    [
+     "REVIEWER_SHARES_CONTROLLER_WITH_RESEARCHER"
+    ]
+   ],
+   "holds": true,
+   "id": "D117",
+   "invariant": "reviewers are independent of researchers"
+  }
+ ],
+ "schema": "cain42.e21.replication-results.v1",
+ "steps": [
+  {
+   "detail": {
+    "competition": {
+     "authority": "NONE",
+     "blind_replication_broken": [],
+     "committed_after_reveal": [],
+     "contaminated": [],
+     "independent_convergence": [
+      [
+       "T-exp",
+       "T-rep"
+      ]
+     ],
+     "independent_tracks": [
+      "T-exp",
+      "T-rep"
+     ],
+     "premature_consensus_prevented": true,
+     "problem": "q1",
+     "tracks": [
+      "T-exp",
+      "T-rep",
+      "T-sim"
+     ]
+    },
+    "h1": {
+     "authority": "NONE",
+     "confidence": 0.8,
+     "hypothesis": "h1",
+     "independent_groups": 3,
+     "independent_replications": 1,
+     "observational_contradiction": 0,
+     "observational_support": 2,
+     "quality": "SUPPORTED",
+     "simulation_only": false,
+     "third_party_reproductions": 0,
+     "uncertainty": 0.4
+    }
+   },
+   "ok": true,
+   "step": "REPLICATE_RESULT"
+  }
+ ]
+}

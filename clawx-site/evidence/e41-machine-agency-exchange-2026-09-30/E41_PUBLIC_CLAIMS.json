@@ -1,0 +1,66 @@
+{
+ "claims": [
+  {
+   "claim": "a cross-organization machine agency exchange runs the supreme lifecycle DISCOVER -> IDENTIFY -> ATTEST -> ASSESS -> NEGOTIATE -> CONTRACT -> DELEGATE -> AUTHORIZE -> EXECUTE -> OBSERVE -> VERIFY -> SETTLE -> RECORD -> LEARN -> REASSESS -> REVOKE/RENEW, and no machine creates authority for itself or another",
+   "evidence": [
+    "EXCHANGE.json",
+    "END_TO_END.json"
+   ],
+   "id": "C42-E41-EXCHANGE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "the 14 relationship states are never collapsed; no state is skipped; a terminal relationship cannot be reopened",
+   "evidence": [
+    "EXCHANGE.json"
+   ],
+   "id": "C42-E41-STATES",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a negotiation, handshake, contract, lease or receipt is never authority; a receipt requires an authorization; discovery implies no trust",
+   "evidence": [
+    "EXCHANGE.json"
+   ],
+   "id": "C42-E41-BOUNDED",
+   "level": "TESTED"
+  },
+  {
+   "claim": "federation never silently broadens authority; translation declares every field it drops; revocation propagates across domains",
+   "evidence": [
+    "E41_FEDERATION.json"
+   ],
+   "id": "C42-E41-FEDERATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "1180 of 1180 exchange scenarios held; 470 of 470 invariants; mutation 10 of 10",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E41-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "an independent verifier that imports none of CAIN re-derives the E41 invariants and rejects every crafted forgery",
+   "evidence": [
+    "verify_e41.py.txt",
+    "MALICIOUS.json"
+   ],
+   "id": "C42-E41-CLEANROOM",
+   "level": "TESTED"
+  },
+  {
+   "claim": "the exchange is an in-process TESTED library; federation and economics are modelled; units are synthetic; no standard status, customers or revenue is claimed",
+   "evidence": [
+    "REGISTERS.json",
+    "KNOWN_LIMITATIONS.json"
+   ],
+   "id": "C42-E41-HONEST-SCOPE",
+   "level": "TESTED"
+  }
+ ],
+ "schema": "cain42.e41.claims.v1"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "cain42.e18.uncertainty-examples.v1",
+  "budget": {
+    "body": {
+      "mission_id": "msn-1",
+      "maximum": 0.2,
+      "components": {
+        "perception": 0.6,
+        "prediction": 0.6
+      },
+      "total": 0.84,
+      "measured": true,
+      "response": "SAFE_STATE",
+      "authority": "NONE"
+    },
+    "digest": "4007f23eb58cd7df6091d837ddc0185cae4e104ebc7d4008141e9522b03aaa7d"
+  },
+  "propagation": {
+    "body": {
+      "stages": {
+        "observation": 0.1,
+        "world_state": 0.1,
+        "prediction": 0.2,
+        "trajectory": 0.2,
+        "consequence": 0.3,
+        "decision": 0.3,
+        "authorization": 0.3
+      },
+      "monotone": true,
+      "authority": "NONE"
+    },
+    "digest": "7f8344cec93fbe8b04fa8e92ffbe1e2492577879b2189528d39bebdfb22fde39"
+  },
+  "clock": {
+    "body": {
+      "now": 6005.0,
+      "ages": {
+        "sensor": 5.0
+      },
+      "authority": "NONE"
+    },
+    "digest": "05f52ad4277225b2fcdc23f1f1f683a8809fcb473e8adbbcd1d3b97b79e69b68"
+  },
+  "clock_fresh": false,
+  "latency": {
+    "body": {
+      "mission_id": "msn-1",
+      "verdict": "SAFE_DEGRADE",
+      "measurements": {
+        "decision": 50.0
+      },
+      "bypass_governance": false,
+      "authority": "NONE"
+    },
+    "digest": "adf7fe64149c082045266193e19b1216b0b1a16b8dcdc9b2b2bae5dec8d98c39"
+  },
+  "twin": {
+    "body": {
+      "twin_id": "twin-1",
+      "layers": {
+        "REALITY": [],
+        "OBSERVED": [
+          "y"
+        ],
+        "MODEL": [],
+        "PREDICTED": [
+          "x"
+        ],
+        "SIMULATED": [],
+        "AUTHORIZED": [],
+        "EXECUTED": []
+      },
+      "predicted_vs_observed": [
+        "x",
+        "y"
+      ],
+      "authorized_vs_executed": [],
+      "model_vs_reality": [],
+      "conflated": false,
+      "authority": "NONE"
+    },
+    "digest": "e5f1256d8b9bc0d8dc615658093e885531fd50efe175af5160e899dd30a221cc"
+  },
+  "gap": {
+    "body": {
+      "drifts": {
+        "model_drift": 3.0,
+        "localization_drift": 0.0,
+        "sensor_drift": 0.0,
+        "trajectory_deviation": 0.0,
+        "actuator_deviation": 0.0,
+        "environment_shift": 0.0
+      },
+      "material": [
+        "model_drift"
+      ],
+      "material_divergence": true,
+      "invalidates_authorization": true,
+      "authority": "NONE"
+    },
+    "digest": "8f41b38bbb14e4340e9ee9c187f57175ab2a67a9c939b06b638c05e06188f626"
+  },
+  "authority": "NONE"
+}

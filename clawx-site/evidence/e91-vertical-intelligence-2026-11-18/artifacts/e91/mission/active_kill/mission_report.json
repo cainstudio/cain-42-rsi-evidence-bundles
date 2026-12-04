@@ -1,0 +1,50 @@
+{
+ "schema": "cain.e91.mission_run.v1",
+ "kill_mode": "active",
+ "requested_duration_s": 600.0,
+ "elapsed_s": 123.2,
+ "completed": false,
+ "completed_at_s": null,
+ "stages": 20,
+ "per_stage": 50,
+ "tick_s": 30.0,
+ "first_effect_to_last_s": 56.3,
+ "faults_injected": [],
+ "checkpoints": [],
+ "kill_switch": {
+  "requested_at": 1794973213.2864213,
+  "effective_at": 1794973213.2865732,
+  "request_to_effective_s": 0.000152,
+  "effects_in_flight_before_fence": 0,
+  "effects_after_fence": 0,
+  "refused_after_fence": 3,
+  "window_s": 30
+ },
+ "verify": {
+  "tasks": 1000,
+  "effects": 150,
+  "verified": 150,
+  "verification_failures": [],
+  "duplicates": 0,
+  "states": {
+   "DONE": 150,
+   "PENDING": 850
+  },
+  "rejects": {
+   "KILL_FENCE": 3
+  },
+  "event_chain_ok": true,
+  "events": 3,
+  "providers": {
+   "primary": 150
+  }
+ },
+ "workers_spawned": 4,
+ "limits": [
+  "one host",
+  "SQLite crash-fault tolerance, not Byzantine, not multi-host",
+  "partition = heartbeat suppression of one worker, not a network split",
+  "provider outage = flag on a local deterministic provider",
+  "tasks are deterministic digests (no model inference)"
+ ]
+}

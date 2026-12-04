@@ -1,0 +1,623 @@
+{
+  "count": 20,
+  "products": [
+    {
+      "authority_boundary": "MCPGate capability token",
+      "capability": "kernel sandbox enforcement",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "execution"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "kernel sandbox enforcement",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 1,
+      "key": "openshell",
+      "maturity_classification": "A",
+      "name": "CAIN OpenShell Enterprise Gateway",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F01",
+      "route_prefix": "/fabric/openshell",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "RIG"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "agent namespace + tenant",
+      "capability": "governed memory",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "VIGIL"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "governed memory",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 2,
+      "key": "memvault",
+      "maturity_classification": "A",
+      "name": "CAIN MemVault (Vector DB & Memory Firewall)",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F02",
+      "route_prefix": "/fabric/memvault",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "RIG"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "risk signal only",
+      "capability": "behavioral risk",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "PolicyForge"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "behavioral risk",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 3,
+      "key": "vigil",
+      "maturity_classification": "A",
+      "name": "CAIN VIGIL Step-Wise Behavioral PRM",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F03",
+      "route_prefix": "/fabric/vigil",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "MemVault"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "append-only log",
+      "capability": "append-only evidence",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "evidence"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "append-only evidence",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 4,
+      "key": "scitt",
+      "maturity_classification": "A+",
+      "name": "CAIN SCITT Evidence Clearinghouse",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F04",
+      "route_prefix": "/fabric/scitt",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "execution"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "no physical DPU (emulated)",
+      "capability": "boundary/appliance",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "OpenShell"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "boundary/appliance",
+      "hardware_classification": "EMULATED",
+      "index": 5,
+      "key": "hardware_sentry",
+      "maturity_classification": "B",
+      "name": "CAIN Hardware Sentry (DPU/SmartNIC)",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F05",
+      "route_prefix": "/fabric/hardware-sentry",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "Ed25519 + single-use token",
+      "capability": "identity + capability tokens",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "OpenShell"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "identity + capability tokens",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 6,
+      "key": "rig",
+      "maturity_classification": "A+",
+      "name": "CAIN RIG Cryptographic Agent Identity",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F06",
+      "route_prefix": "/fabric/rig",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "human"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "SIMULATED only",
+      "capability": "counterfactual simulation",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "CPAG"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "counterfactual simulation",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 7,
+      "key": "digital_twin",
+      "maturity_classification": "A",
+      "name": "CAIN Digital Twin Shadow Sandbox",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F07",
+      "route_prefix": "/fabric/digital-twin",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "RIG"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "screen != authorization",
+      "capability": "static code screen",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "OpenShell"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "static code screen",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 8,
+      "key": "exploit_shield",
+      "maturity_classification": "A",
+      "name": "CAIN Exploit Shield AST Injection Blocker",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F08",
+      "route_prefix": "/fabric/exploit-shield",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "agreement != authority",
+      "capability": "multi-model agreement",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "E8"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "multi-model agreement",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 9,
+      "key": "epistemic_quorum",
+      "maturity_classification": "A",
+      "name": "CAIN Epistemic Quorum Consensus Gate",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F09",
+      "route_prefix": "/fabric/epistemic-quorum",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "sanitize != authorize",
+      "capability": "egress sanitation",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "MCPGate"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "egress sanitation",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 10,
+      "key": "steganography",
+      "maturity_classification": "A",
+      "name": "CAIN Steganography Channel Firewall",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F10",
+      "route_prefix": "/fabric/steganography",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "bounded arithmetic only",
+      "capability": "bounded SMT check",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "OpenShell"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "bounded SMT check",
+      "hardware_classification": "SIMULATED",
+      "index": 11,
+      "key": "pcc",
+      "maturity_classification": "B",
+      "name": "CAIN Proof-Carrying Code Attestor",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F11",
+      "route_prefix": "/fabric/pcc",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "SIMULATED",
+      "capability": "counterfactual branches",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "execution"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "counterfactual branches",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 12,
+      "key": "speculative",
+      "maturity_classification": "A+",
+      "name": "CAIN Speculative Fast-Forward Sandbox",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F12",
+      "route_prefix": "/fabric/speculative",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "risk signal only",
+      "capability": "collusion risk",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "E8"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "collusion risk",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 13,
+      "key": "cartel",
+      "maturity_classification": "A+",
+      "name": "CAIN Multi-Agent Cartel & Collusion Detector",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F13",
+      "route_prefix": "/fabric/cartel",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "proposal only",
+      "capability": "policy synthesis",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "E8"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "policy synthesis",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 14,
+      "key": "policy_forge",
+      "maturity_classification": "A+",
+      "name": "CAIN PolicyForge Automated Policy Synthesizer",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F14",
+      "route_prefix": "/fabric/policy-forge",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "kinematic model; no CAN bus",
+      "capability": "physical action limits",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "execution"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "physical action limits",
+      "hardware_classification": "SIMULATED",
+      "index": 15,
+      "key": "actuation",
+      "maturity_classification": "B",
+      "name": "CAIN Cyber-Physical Actuation Guard (CPAG)",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F15",
+      "route_prefix": "/fabric/actuation",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "DigitalTwin"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "algebraic reference, not zkVM",
+      "capability": "trajectory proof",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "evidence"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "trajectory proof",
+      "hardware_classification": "SIMULATED",
+      "index": 16,
+      "key": "zk_agent",
+      "maturity_classification": "B",
+      "name": "CAIN zkAgent Zero-Knowledge Trajectory Proof",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F16",
+      "route_prefix": "/fabric/zk",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "model-predictive; simulated",
+      "capability": "trajectory correction",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "execution"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "trajectory correction",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 17,
+      "key": "path_correction",
+      "maturity_classification": "A",
+      "name": "CAIN PathCorrection Self-Healing Trajectory",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F17",
+      "route_prefix": "/fabric/path-correction",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [
+        "DigitalTwin"
+      ],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "caller-submitted vectors",
+      "capability": "activation anomaly",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "VIGIL"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "activation anomaly",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 18,
+      "key": "latent_guard",
+      "maturity_classification": "A",
+      "name": "CAIN LatentGuard Activation Probing Firewall",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F18",
+      "route_prefix": "/fabric/latent-guard",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "gossip != authority",
+      "capability": "state reconciliation",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "E23"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "state reconciliation",
+      "hardware_classification": "SOFTWARE_ONLY",
+      "index": 19,
+      "key": "swarm_gossip",
+      "maturity_classification": "A+",
+      "name": "CAIN SwarmGossip Byzantine Anti-Entropy",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F19",
+      "route_prefix": "/fabric/swarm-gossip",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    },
+    {
+      "authority_boundary": "software range check; no CXL device",
+      "capability": "memory aperture protection",
+      "deployment_status": "DEPLOYED (live on cluster)",
+      "downstream_products": [
+        "execution"
+      ],
+      "evidence_dependencies": [
+        "execution_certificate",
+        "scitt_receipt"
+      ],
+      "governance_role": "memory aperture protection",
+      "hardware_classification": "EMULATED",
+      "index": 20,
+      "key": "cxl_sentry",
+      "maturity_classification": "B",
+      "name": "CAIN CXL-Sentry Interconnect & RDMA Firewall",
+      "performance_profile": "control-plane in-process; per-product benchmarks NOT_MEASURED",
+      "product_id": "F20",
+      "route_prefix": "/fabric/cxl-sentry",
+      "security_boundary": "E8 authorization + MCPGate enforcement",
+      "state_dependencies": [
+        "identity",
+        "authorization",
+        "policy",
+        "evidence"
+      ],
+      "upstream_products": [],
+      "verification_method": "clean-room verifier (verification/e2x) + product tests"
+    }
+  ],
+  "schema": "cain.e24.frontier20_registry.v1",
+  "sha256": "326b7fe78dc9b04d9466f47a1005bc4537eba53e5f652c9f3fed064000bc5a7c"
+}

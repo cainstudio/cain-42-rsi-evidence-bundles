@@ -1,0 +1,105 @@
+{
+  "manifest": {
+    "schema": "cain.e140.baseline_manifest.v1",
+    "entity": "FIRME AI CORPORATION",
+    "system": "CAIN-42",
+    "evolution": "E140",
+    "program": "CAIN-42 EVOLUTION 140 \u2014 THE PERSISTENT OPEN-WORLD INTELLIGENCE ORGANISM",
+    "agi_status": "NOT ESTABLISHED",
+    "rsi_status": "EXPERIMENTAL",
+    "generated_at": "2026-11-21T23:48:47Z",
+    "git": {
+      "branch": "evolution-79",
+      "head_commit": "f668ee96d",
+      "e139_baseline_commit": "7967b5058",
+      "e138_baseline_commit": "e4d061bfb"
+    },
+    "e139_reproduced_facts": {
+      "total_evaluations": 5455,
+      "gates": {
+        "PASS": 35,
+        "PARTIAL": 4,
+        "FAIL": 0,
+        "BLOCKED": 1,
+        "NOT_TESTED": 0
+      },
+      "merkle_root": "0dd454a67e1976890253b149b2e0fc50539095667c01a6a3bc5b1aa1c9042ac6",
+      "neural_weights_modified": false,
+      "paid_api_spend_usd": 0.0,
+      "live_ollama_calls": 10,
+      "total_tokens": 933,
+      "e139_registry_sha256": "2b12830749573c23353818e67413116ddf21ac52df419c87ce9fae7e884bd9cc"
+    },
+    "verifiers": {
+      "total": 7,
+      "passed": 7,
+      "all_passed": true,
+      "results": [
+        {
+          "evolution": "E139",
+          "passed": true,
+          "summary": "32/32 checks passed; 0 failed"
+        },
+        {
+          "evolution": "E138",
+          "passed": true,
+          "summary": "34/34 checks passed; 0 failed"
+        },
+        {
+          "evolution": "APEX",
+          "passed": true,
+          "summary": "29/29 checks passed; 0 failed"
+        },
+        {
+          "evolution": "E129",
+          "passed": true,
+          "summary": "60/60 checks passed; 0 failed"
+        },
+        {
+          "evolution": "E128",
+          "passed": true,
+          "summary": "61/61 checks passed; 0 failed"
+        },
+        {
+          "evolution": "E127",
+          "passed": true,
+          "summary": "89/89 checks passed; 0 failed"
+        },
+        {
+          "evolution": "E126A",
+          "passed": true,
+          "summary": "140/140 checks passed; 0 failed"
+        }
+      ]
+    },
+    "mission_zero_discrepancies_identified": [
+      {
+        "surface": "All 3 homepages (clawx.click, cainstudio.online, mcpgate.online)",
+        "root_cause": "scripts/e127/top_updater.py (running every 4 min via cron) inserted CAIN-TOP-EVIDENCE at byte 0 after <body>, pushing CAIN-E139-ORGANISM-HERO down to byte 8,974 below older E127/E135/APEX cards.",
+        "remediation": "Update scripts/e127/top_updater.py to anchor CAIN-TOP-EVIDENCE immediately after <!-- CAIN-E140-ORGANISM-HERO:END --> so E140 remains permanently at byte 0 above the fold across every cron tick while keeping all historical verifiers 100% green."
+      },
+      {
+        "surface": "Running Hugging Face Space (https://vicentenoriega-cain-42.static.hf.space)",
+        "root_cause": "Space uses sdk='static' serving root index.html; E139 uploaded README.md + static/e139_organism.json without updating root index.html, so the running app showed has_E139=False.",
+        "remediation": "Deploy interactive 10-view E140 Research Lab directly to root index.html + static/e140_organism.json + downloadable artifacts + README.md, and verify live HTML from https://vicentenoriega-cain-42.static.hf.space."
+      },
+      {
+        "surface": "AGI Evidence Index, Investor Portal & llms.txt stale titles/headers",
+        "root_cause": "Page <title> tags and legacy header text still referenced 'E111\u2013E124 + E123 Open-World' alongside newer E139 strips.",
+        "remediation": "Reconcile <title>, <h1>, JSON-LD, meta descriptions, and llms.txt top declarations to E111\u2013E140 while preserving all historical E111\u2013E139 records honestly labelled as historical."
+      }
+    ],
+    "compute": {
+      "python": "3.14.4",
+      "cpu_cores": 8,
+      "ram_gb": 30.33,
+      "disk_free_gb": 47.47,
+      "gpu_available": false,
+      "paid_budget_usd": 0.0
+    }
+  },
+  "manifest_sha256": "0e3035cb705047be5c107203796b33dbe3e82f6b5f1ec69d6c11e4973831b32f",
+  "signature_alg": "Ed25519",
+  "public_key_hex": "19833f331b0581b20c14d9e84849b2e72d4cefd557f6d36fabfa0a45c1726934",
+  "signature_hex": "3d08a950727574aa4947f648de1b9e2b867b3576a42f932da157cf8712a13a7a8b1a0df6393e3ee5b16aecf7f37b7f5bd25f20b6b18cc2fe82d7175ecd78f90b"
+}

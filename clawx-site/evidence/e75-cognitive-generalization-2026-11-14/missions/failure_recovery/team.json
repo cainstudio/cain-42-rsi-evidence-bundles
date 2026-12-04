@@ -1,0 +1,155 @@
+{
+ "assignments": [
+  {
+   "independent": true,
+   "node_id": "inspect",
+   "producer": "agent:software",
+   "role": "software_engineer",
+   "verifier": "agent:verifier"
+  },
+  {
+   "independent": true,
+   "node_id": "diagnose",
+   "producer": "agent:debugger",
+   "role": "debugger",
+   "verifier": "agent:verifier"
+  },
+  {
+   "independent": true,
+   "node_id": "patch1",
+   "producer": "agent:software",
+   "role": "software_engineer",
+   "verifier": "agent:verifier"
+  },
+  {
+   "independent": true,
+   "node_id": "test1",
+   "producer": "agent:test",
+   "role": "test_engineer",
+   "verifier": "agent:auditor"
+  },
+  {
+   "independent": true,
+   "node_id": "verify",
+   "producer": "agent:verifier",
+   "role": "independent_verifier",
+   "verifier": "agent:auditor"
+  },
+  {
+   "independent": true,
+   "node_id": "report",
+   "producer": "agent:auditor",
+   "role": "mission_auditor",
+   "verifier": "agent:verifier"
+  },
+  {
+   "independent": true,
+   "node_id": "diagnose_patch1_1",
+   "producer": "agent:debugger",
+   "role": "debugger",
+   "verifier": "agent:verifier"
+  },
+  {
+   "independent": true,
+   "node_id": "retry_patch1_1",
+   "producer": "agent:software",
+   "role": "software_engineer",
+   "verifier": "agent:verifier"
+  }
+ ],
+ "conflicts": [],
+ "count": 5,
+ "members": [
+  {
+   "agent_id": "agent:auditor",
+   "authority": [
+    "read"
+   ],
+   "can_verify": true,
+   "capabilities": [
+    "audit",
+    "package",
+    "report"
+   ],
+   "field": "evidence",
+   "model_policy": "local_or_deterministic",
+   "role": "mission_auditor",
+   "tools": []
+  },
+  {
+   "agent_id": "agent:debugger",
+   "authority": [
+    "workspace_read"
+   ],
+   "can_verify": true,
+   "capabilities": [
+    "diagnose",
+    "test"
+   ],
+   "field": "code",
+   "model_policy": "local_or_deterministic",
+   "role": "debugger",
+   "tools": []
+  },
+  {
+   "agent_id": "agent:software",
+   "authority": [
+    "workspace_write"
+   ],
+   "can_verify": true,
+   "capabilities": [
+    "code",
+    "patch",
+    "inspect"
+   ],
+   "field": "code",
+   "model_policy": "local_or_deterministic",
+   "role": "software_engineer",
+   "tools": []
+  },
+  {
+   "agent_id": "agent:test",
+   "authority": [
+    "read",
+    "run_test"
+   ],
+   "can_verify": true,
+   "capabilities": [
+    "test",
+    "reproduce"
+   ],
+   "field": "verification",
+   "model_policy": "local_or_deterministic",
+   "role": "test_engineer",
+   "tools": []
+  },
+  {
+   "agent_id": "agent:verifier",
+   "authority": [
+    "read",
+    "run_test"
+   ],
+   "can_verify": true,
+   "capabilities": [
+    "verify",
+    "recompute"
+   ],
+   "field": "verification",
+   "model_policy": "local_or_deterministic",
+   "role": "independent_verifier",
+   "tools": []
+  }
+ ],
+ "mode": "team",
+ "reviewers": {
+  "diagnose": "agent:verifier",
+  "diagnose_patch1_1": "agent:verifier",
+  "inspect": "agent:verifier",
+  "patch1": "agent:verifier",
+  "report": "agent:verifier",
+  "retry_patch1_1": "agent:verifier",
+  "test1": "agent:auditor",
+  "verify": "agent:auditor"
+ },
+ "team_id": "team-msn-e74-software_engineering-1794669091-v2"
+}

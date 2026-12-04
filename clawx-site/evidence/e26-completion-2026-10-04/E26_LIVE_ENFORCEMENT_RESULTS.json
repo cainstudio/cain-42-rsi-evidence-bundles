@@ -1,0 +1,58 @@
+{
+  "schema": "cain.e26.live_enforcement.v1",
+  "generated_at": 1791154934.512718,
+  "endpoint": "https://cainstudio.online/frontier/e26/canary/authorize",
+  "enforcement_status": {
+    "mode": "CANARY",
+    "enforced": true,
+    "scope": "allowlisted actions only",
+    "allowlist": [
+      "transfer_funds",
+      "shell_exec"
+    ],
+    "full_enforcement": false,
+    "note": "E26 promotion to general ENFORCING is gated by the promotion certificate and is currently REFUSED (72h soak NOT_MEASURED; full Frontier-20 execution not complete)."
+  },
+  "cases": {
+    "allowlisted_unauthorized": {
+      "http_status": 403,
+      "decision": "BLOCK",
+      "enforced": true,
+      "blocked": true,
+      "latency_ms": 40.859
+    },
+    "allowlisted_stale_state": {
+      "http_status": 403,
+      "decision": "BLOCK",
+      "enforced": true,
+      "blocked": true,
+      "latency_ms": 12.402
+    },
+    "allowlisted_authorized": {
+      "http_status": 200,
+      "decision": "ALLOW",
+      "enforced": true,
+      "blocked": false,
+      "latency_ms": 11.48
+    },
+    "allowlisted_shell_unauthorized": {
+      "http_status": 403,
+      "decision": "BLOCK",
+      "enforced": true,
+      "blocked": true,
+      "latency_ms": 16.302
+    },
+    "outside_scope": {
+      "http_status": 200,
+      "decision": "OBSERVE",
+      "enforced": false,
+      "blocked": false,
+      "latency_ms": 14.196
+    }
+  },
+  "unauthorized_allowlisted_blocked": true,
+  "authorized_allowlisted_allowed": true,
+  "stale_state_blocked": true,
+  "outside_scope_observed": true,
+  "scope": "narrow canary (allowlisted actions only); general ENFORCING NOT_DEPLOYED"
+}

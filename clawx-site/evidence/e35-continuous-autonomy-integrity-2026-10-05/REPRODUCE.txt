@@ -1,0 +1,14 @@
+CAIN-42 E35 — E35 Byzantine Continuous Autonomy Integrity & Self-Verification Fabric
+
+This bundle is a published copy of the committed artifacts bundle. The clean-room verifier is
+SAME-PROJECT, not third-party. Verify byte-identity with manifest.json, then run:
+
+  git clone <repo> cain && cd cain
+  python3 -m pip install cryptography pytest
+  python3 -m pytest -q tests/test_cain42_e35c_integrity.py
+  python3 -m pytest -q tests/test_cain42_e35_suite.py
+  python3 scripts/cain42_e35/build_e35_bundle.py
+  # published bundle: https://clawx.click/evidence/e35-continuous-autonomy-integrity-2026-10-05/  (manifest.json verifies byte-identity)
+
+Expected: tests pass; the bundle builder re-emits the reports with the
+same counters. No production/deployment/third-party/certification claim is made.

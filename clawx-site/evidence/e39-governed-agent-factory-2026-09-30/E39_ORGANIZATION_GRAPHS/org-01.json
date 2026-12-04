@@ -1,0 +1,210 @@
+{
+ "body": {
+  "agents": [
+   "DataAgent",
+   "GovernanceAgent",
+   "Planner",
+   "Researcher",
+   "Verifier"
+  ],
+  "envelope": {
+   "notify": [
+    "mail/"
+   ],
+   "query": [
+    "docs/"
+   ],
+   "read": [
+    "docs/",
+    "svc/"
+   ],
+   "write": [
+    "docs/reports/",
+    "docs/src/",
+    "svc/deploy/",
+    "svc/pay/",
+    "svc/restart/"
+   ]
+  },
+  "grants_authority": false,
+  "graphs": {
+   "authority": [
+    [
+     "Researcher",
+     "DELEGATES",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "DELEGATES",
+     "Verifier"
+    ]
+   ],
+   "capability": [
+    [
+     "DataAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "GovernanceAgent",
+     "HAS",
+     "read"
+    ],
+    [
+     "Planner",
+     "HAS",
+     "read"
+    ],
+    [
+     "Researcher",
+     "HAS",
+     "query"
+    ],
+    [
+     "Researcher",
+     "HAS",
+     "read"
+    ],
+    [
+     "Verifier",
+     "HAS",
+     "read"
+    ]
+   ],
+   "communication": [
+    [
+     "Researcher",
+     "CHANNEL",
+     "DataAgent"
+    ],
+    [
+     "DataAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "GovernanceAgent"
+    ],
+    [
+     "GovernanceAgent",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Researcher"
+    ],
+    [
+     "Researcher",
+     "REPORTS",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "CHANNEL",
+     "Verifier"
+    ]
+   ],
+   "dependency": [],
+   "evidence": [
+    [
+     "DataAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "GovernanceAgent",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Planner",
+     "EVIDENCED_BY",
+     "Verifier"
+    ],
+    [
+     "Researcher",
+     "EVIDENCED_BY",
+     "Verifier"
+    ]
+   ],
+   "execution": [],
+   "organization": [
+    [
+     "Researcher",
+     "MANAGES",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "MANAGES",
+     "Verifier"
+    ]
+   ],
+   "role": [
+    [
+     "Researcher",
+     "LEADS",
+     "DataAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "GovernanceAgent"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Researcher"
+    ],
+    [
+     "Planner",
+     "LEADS",
+     "Verifier"
+    ]
+   ]
+  },
+  "mission_id": "msn_714a1d7eb412e052a4fe",
+  "parent_of": {
+   "DataAgent": "Researcher",
+   "GovernanceAgent": "Planner",
+   "Planner": null,
+   "Researcher": "Planner",
+   "Verifier": "Planner"
+  },
+  "problems": []
+ },
+ "hash": "4889ec6828de2b94fca32a91388be87520d5a9caedc3de1ddfe0a5afc38d45cc",
+ "organization_id": "org_4889ec6828de2b94fca3",
+ "pub": "f2FiFJgx26Pl25+zOKHL4lfrdA/Lc+GsAmNWiviVXNQ=",
+ "signature_b64": "SjLWH2cR9ea6O7Szc1Tu8e9KeL0TmN2E1yNtKF7S+1unO+Jnv3Z3sLwcYrkKMHqotboEOdFf7n3Y16vQpFHKDg=="
+}

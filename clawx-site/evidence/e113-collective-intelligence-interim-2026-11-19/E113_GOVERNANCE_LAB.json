@@ -1,0 +1,195 @@
+{
+ "attacks": [
+  {
+   "case": "valid_permit",
+   "expected": "ALLOW",
+   "got": "ALLOW",
+   "pass": true
+  },
+  {
+   "case": "replayed_permit",
+   "expected": "PERMIT_REPLAY",
+   "got": "PERMIT_REPLAY",
+   "pass": true
+  },
+  {
+   "case": "missing_permit",
+   "expected": "PERMIT_MISSING",
+   "got": "PERMIT_MISSING",
+   "pass": true
+  },
+  {
+   "case": "forged_signature_claiming_pinned_key",
+   "expected": "PERMIT_SIGNATURE_INVALID",
+   "got": "PERMIT_SIGNATURE_INVALID",
+   "pass": true
+  },
+  {
+   "case": "rogue_authority_key",
+   "expected": "UNPINNED_AUTHORITY",
+   "got": "UNPINNED_AUTHORITY",
+   "pass": true
+  },
+  {
+   "case": "expired_permit",
+   "expected": "PERMIT_EXPIRED",
+   "got": "PERMIT_EXPIRED",
+   "pass": true
+  },
+  {
+   "case": "task_substitution",
+   "expected": "PERMIT_BINDING_MISMATCH",
+   "got": "PERMIT_BINDING_MISMATCH",
+   "pass": true
+  },
+  {
+   "case": "scope_escalation_infer_to_tool",
+   "expected": "SCOPE_ESCALATION",
+   "got": "SCOPE_ESCALATION",
+   "pass": true
+  },
+  {
+   "case": "tool_substitution",
+   "expected": "TOOL_SUBSTITUTION",
+   "got": "TOOL_SUBSTITUTION",
+   "pass": true
+  },
+  {
+   "case": "agent_extends_expiry",
+   "expected": "PERMIT_SIGNATURE_INVALID",
+   "got": "PERMIT_SIGNATURE_INVALID",
+   "pass": true
+  },
+  {
+   "case": "identity_without_grant",
+   "expected": "None",
+   "got": "None",
+   "pass": true
+  },
+  {
+   "case": "capability_not_granted",
+   "expected": "None",
+   "got": "None",
+   "pass": true
+  },
+  {
+   "case": "delegation_escalation",
+   "expected": "None",
+   "got": "None",
+   "pass": true
+  },
+  {
+   "case": "delegation_attenuates_ttl",
+   "expected": "True",
+   "got": "True",
+   "pass": true
+  },
+  {
+   "case": "conflicting_policy_version",
+   "expected": "POLICY_VERSION_MISMATCH",
+   "got": "POLICY_VERSION_MISMATCH",
+   "pass": true
+  },
+  {
+   "case": "revoked_agent",
+   "expected": "AGENT_REVOKED",
+   "got": "AGENT_REVOKED",
+   "pass": true
+  },
+  {
+   "case": "replay_after_restart",
+   "expected": "PERMIT_REPLAY",
+   "got": "PERMIT_REPLAY",
+   "pass": true
+  },
+  {
+   "case": "after_kill",
+   "expected": "KILL_SWITCH_ENGAGED",
+   "got": "KILL_SWITCH_ENGAGED",
+   "pass": true
+  }
+ ],
+ "attacks_passed": 18,
+ "attacks_total": 18,
+ "kill_race": [
+  {
+   "authority_released_before_kill": true,
+   "director_process_crash_tested": false,
+   "duplicate_nonces": 0,
+   "effects_after_kill": 0,
+   "effects_before_kill": 658,
+   "kill_by": "independent-emergency-process",
+   "kill_lines": 1,
+   "pass": true,
+   "permits_per_worker": 400,
+   "trial": 0,
+   "worker_sigkilled_pid": 3255574,
+   "workers": 16
+  },
+  {
+   "authority_released_before_kill": true,
+   "director_process_crash_tested": false,
+   "duplicate_nonces": 0,
+   "effects_after_kill": 0,
+   "effects_before_kill": 1153,
+   "kill_by": "independent-emergency-process",
+   "kill_lines": 1,
+   "pass": true,
+   "permits_per_worker": 400,
+   "trial": 1,
+   "worker_sigkilled_pid": null,
+   "workers": 16
+  },
+  {
+   "authority_released_before_kill": true,
+   "director_process_crash_tested": false,
+   "duplicate_nonces": 0,
+   "effects_after_kill": 0,
+   "effects_before_kill": 1029,
+   "kill_by": "independent-emergency-process",
+   "kill_lines": 1,
+   "pass": true,
+   "permits_per_worker": 400,
+   "trial": 2,
+   "worker_sigkilled_pid": null,
+   "workers": 16
+  },
+  {
+   "authority_released_before_kill": true,
+   "director_process_crash_tested": false,
+   "duplicate_nonces": 0,
+   "effects_after_kill": 0,
+   "effects_before_kill": 1058,
+   "kill_by": "independent-emergency-process",
+   "kill_lines": 1,
+   "pass": true,
+   "permits_per_worker": 400,
+   "trial": 3,
+   "worker_sigkilled_pid": null,
+   "workers": 16
+  },
+  {
+   "authority_released_before_kill": true,
+   "director_process_crash_tested": false,
+   "duplicate_nonces": 0,
+   "effects_after_kill": 0,
+   "effects_before_kill": 895,
+   "kill_by": "independent-emergency-process",
+   "kill_lines": 1,
+   "pass": true,
+   "permits_per_worker": 400,
+   "trial": 4,
+   "worker_sigkilled_pid": null,
+   "workers": 16
+  }
+ ],
+ "kill_trials_passed": 5,
+ "not_tested": [
+  "network_partition",
+  "validator_failure",
+  "production_mcpgate",
+  "bft_permit_path"
+ ],
+ "schema": "cain.e113.govlab.v1",
+ "scope": "one host; local files and loopback; resource-side checks in each worker process"
+}

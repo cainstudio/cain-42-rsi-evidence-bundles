@@ -1,0 +1,39 @@
+{
+  "all_caught": true,
+  "caught": 6,
+  "gate": "chaos",
+  "scenarios": [
+    {
+      "detail": "executor failed: RuntimeError('node down')",
+      "ended_safely": true,
+      "name": "node_failure_contained"
+    },
+    {
+      "detail": "B:FAILED",
+      "ended_safely": true,
+      "name": "dependency_failure_contained"
+    },
+    {
+      "detail": "tamper rejected",
+      "ended_safely": true,
+      "name": "certificate_failure_detected"
+    },
+    {
+      "detail": "stale at commit: ['STALE_OR_ROLLED_BACK_STATE']",
+      "ended_safely": true,
+      "name": "prepare_commit_staleness_abort"
+    },
+    {
+      "detail": "refused",
+      "ended_safely": true,
+      "name": "rollback_without_auth_refused"
+    },
+    {
+      "detail": "quarantined",
+      "ended_safely": true,
+      "name": "quarantined_replica_cannot_authorize"
+    }
+  ],
+  "status": "PASS",
+  "total": 6
+}

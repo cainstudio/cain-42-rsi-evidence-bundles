@@ -1,0 +1,45 @@
+{
+  "claims": [
+    {
+      "claim": "Frontier-20 reachable on the live cluster",
+      "evidence": "artifacts/maximum-evolution/DEPLOYMENT_RESULTS.json",
+      "limitation": "reachability != correctness",
+      "status": "OBSERVED"
+    },
+    {
+      "claim": "20/20 operational per the gateway fleet-status",
+      "evidence": "artifacts/e20/E20_FLEET_EVIDENCE.json",
+      "limitation": "status strings are self-reported by each product",
+      "status": "OBSERVED"
+    },
+    {
+      "claim": "E20 formal invariants I13-I26 pass as runtime checks",
+      "evidence": "artifacts/maximum-evolution/FORMAL_RESULTS.json",
+      "limitation": "runtime checks, not machine proofs",
+      "status": "TESTED"
+    },
+    {
+      "claim": "Physical hardware-rooted enforcement (DPU/CXL/HSM)",
+      "evidence": null,
+      "limitation": "no physical silicon on this host; products self-report emulation",
+      "status": "UNKNOWN"
+    }
+  ],
+  "sites": [
+    {
+      "http_status": 200,
+      "reachable": true,
+      "url": "https://cainstudio.online/"
+    },
+    {
+      "http_status": 200,
+      "reachable": true,
+      "url": "https://mcpgate.online/"
+    },
+    {
+      "http_status": 200,
+      "reachable": true,
+      "url": "https://clawx.click/"
+    }
+  ]
+}

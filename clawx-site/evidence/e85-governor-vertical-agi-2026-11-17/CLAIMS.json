@@ -1,0 +1,77 @@
+{
+  "schema": "cain42.positioning.claims.v1",
+  "as_of": "2026-11-17",
+  "position": "CAIN-42 is the governor of Vertical AGI — the governed path to vertical AGI: one intelligence architecture, many domains, thousands of agents, every consequential action authorized, enforced, recorded and independently verifiable.",
+  "category": "Governed Vertical AGI Infrastructure",
+  "claims": [
+    {
+      "id": "P01",
+      "claim": "governed execution fabric with cryptographic action receipts",
+      "status": "LOCAL_PROTOTYPE",
+      "allowed_public": true,
+      "evidence": [
+        "docs/evolution-84/E84_PUBLIC_PROOF_REPORT.md",
+        "artifacts/e84/demo-2026-11-17/package/receipt.json",
+        "scripts/evolution84/verify_action_receipt.py"
+      ]
+    },
+    {
+      "id": "P02",
+      "claim": "hierarchical kill switch across ten scopes with durable epochs and signed shutdown evidence",
+      "status": "IMPLEMENTED_TESTED",
+      "allowed_public": true,
+      "evidence": [
+        "cain/cain2027/e85/killswitch.py",
+        "tests/test_e85_killswitch.py"
+      ]
+    },
+    {
+      "id": "P03",
+      "claim": "Byzantine equivocation containment with signed proofs",
+      "status": "MEASURED_DISPOSABLE",
+      "allowed_public": true,
+      "evidence": [
+        "https://cainstudio.online/proof/bundle/pbft-byzantine-evidence-2026-11-16/BYZANTINE_BUNDLE.json"
+      ]
+    },
+    {
+      "id": "P04",
+      "claim": "closest thing available to vertical AGI",
+      "status": "TARGET_2027",
+      "allowed_public": false,
+      "gate": "Q4 2027: 500-task/10-domain held-out benchmark >=80% per domain, 1,000 concurrent agents, 10,000 verified productive hours, kill switch <1s, 2+ independent witnesses, 3 paying customers, third-party audit"
+    },
+    {
+      "id": "P05",
+      "claim": "independently verified / independently witnessed",
+      "status": "BLOCKED",
+      "allowed_public": false,
+      "gate": "a witness operated by an organization other than FIRME AI CORPORATION has cosigned and the offline verifier passes the independent quorum"
+    },
+    {
+      "id": "P06",
+      "claim": "production-ready / deployed at customer scale",
+      "status": "NOT_AUTHORIZED",
+      "allowed_public": false,
+      "gate": "authorized production deployment plus a named customer and a completed third-party audit"
+    },
+    {
+      "id": "P07",
+      "claim": "AGI achieved / human-level intelligence",
+      "status": "NEVER",
+      "allowed_public": false,
+      "gate": "not a CAIN claim at any time"
+    }
+  ],
+  "forbidden_phrases": [
+    "AGI achieved",
+    "human-level",
+    "production-ready",
+    "independently verified",
+    "SOC 2 certified",
+    "SLSA Level 3",
+    "court-admissible",
+    "notarized by an independent quorum"
+  ],
+  "rule": "A public claim whose status is not allowed_public must cite the gate that would make it true. A claim that cannot cite an artifact is removed."
+}

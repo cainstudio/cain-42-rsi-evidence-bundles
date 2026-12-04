@@ -1,0 +1,75 @@
+{
+ "schema": "cain42.rsi_capx1.prereg.v1",
+ "study": "RSI-CAPX-1",
+ "title": "A genuinely larger, actually-filled governed memory",
+ "frozen_at": "2026-12-04T17:32:23.900565Z",
+ "salt_commitment": "db61776dee0640b1464df2baf8e2fb115610a63565c7d77fa61c484a45bba4c4",
+ "follows": {
+  "study": "RTR-2",
+  "finding": "the 1024 arm stored only 480 items; the cap was never reached"
+ },
+ "design": {
+  "substrate": "ksr24 MultiDomainWorld perm_deep; depth-2 closure",
+  "generations": 3,
+  "mining_top_k": 192,
+  "bridges_per_generation": "K + K//2",
+  "worlds_per_salt": 3,
+  "salts": [
+   "capx-alpha",
+   "capx-beta"
+  ],
+  "arms": [
+   "FROZEN",
+   "REC256",
+   "REC1024",
+   "GROW"
+  ],
+  "caps": {
+   "REC256": 256,
+   "REC1024": 1024,
+   "GROW": 8192
+  },
+  "rows": 24,
+  "note": "capacity is measured by stored items at generation 7, not by the declared cap"
+ },
+ "hypotheses": {
+  "H1_1024_beats_256": {
+   "sesoi": 0.05,
+   "metric": "primary"
+  },
+  "H2_grow_not_below_1024": {
+   "sesoi": 0.05,
+   "metric": "primary"
+  },
+  "H3_frozen_is_floor": {
+   "sesoi": 0.05,
+   "metric": "primary"
+  },
+  "H4_decision_grade": {
+   "sesoi": 0.1,
+   "metric": "mde80"
+  }
+ },
+ "falsifiers": {
+  "H1": "REC1024 - REC256 < 0.05",
+  "H2": "GROW - REC1024 < -0.05",
+  "H3": "FROZEN > 0.05",
+  "H4": "MDE80(H1) > 0.10"
+ },
+ "prediction": "if capacity is the binding constraint, a filled 1024 library beats a filled 256 library and approaches the unconstrained library.",
+ "deviations": [
+  {
+   "id": "D1",
+   "what": "the 5-generation, 1,440-item run exceeded the host budget",
+   "fix": "3 generations x 288 = 864 bridges (plus primitives), which fills the 1024 cap; fresh salt",
+   "when": "before any sealed result existed"
+  }
+ ],
+ "honesty": [
+  "constructed permutation substrate",
+  "deterministic",
+  "same team",
+  "0 external attestations",
+  "the fast closure is verified against the reference closure before use"
+ ]
+}

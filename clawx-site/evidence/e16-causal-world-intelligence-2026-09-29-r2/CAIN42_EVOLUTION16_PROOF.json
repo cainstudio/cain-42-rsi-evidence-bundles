@@ -1,0 +1,558 @@
+{
+  "schema": "cain42.evolution16.proof.v1",
+  "bundle_name": "e16-causal-world-intelligence-2026-09-29-r2",
+  "title": "CAIN-42 Evolution 16: 4D Causal World Intelligence Fabric",
+  "generated_at": "2026-09-29T05:14:10.814270+00:00",
+  "commit": "b2ee7e75dbc59c494969b741093381009a450fda",
+  "modules": {
+    "e16_causal_world": "40e9dad9d6778cbf1e1d3af50bcf4fb6c3310b65461622979e2abe1fe3862e07",
+    "canon": "50f3134f85d36cfade939ef96482450dcfeed3c0dbdebc4a2bfebceef9e21541",
+    "e8_kernel": "e70cc8cd43d1a1f2a32f3aba7733298aea0cda19495676662091ec04d380b673",
+    "e15_spatial_physical": "9228c9512bf48f7c8e3203811371ea091323bd0c93ee405a85e4f66bf84a8dce"
+  },
+  "invariants": {
+    "schema": "cain42.e16.invariants.v1",
+    "checked": 42,
+    "all_hold": true,
+    "failed": [],
+    "checks": [
+      {
+        "id": "Q01",
+        "invariant": "correlation is not causation",
+        "holds": true,
+        "detail": {
+          "causal": 2,
+          "correlated": 1
+        }
+      },
+      {
+        "id": "Q02",
+        "invariant": "a prediction is never an observation",
+        "holds": true,
+        "detail": {
+          "prediction_id": "prd_8855e1fd5cf365d6",
+          "model_id": "m1",
+          "model_version": "1.0.0",
+          "model_digest": "1462bb4a1d3f03fb6ce4b6cb6bbcd6155c417160ac8f030be23554e9fa4e4c0a",
+          "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+          "world_version": 1,
+          "horizon": 5.0,
+          "issued_at": 1000.0,
+          "expected": {
+            "speed": 0.0
+          },
+          "confidence": 0.8,
+          "uncertainty": 0.2,
+          "assumptions": [],
+          "evidence_class": "PREDICTED"
+        }
+      },
+      {
+        "id": "Q03",
+        "invariant": "a counterfactual is never reality",
+        "holds": true,
+        "detail": {
+          "branch": "counterfactual:itv_31f82310580cc554",
+          "kind": "SIMULATED"
+        }
+      },
+      {
+        "id": "Q04",
+        "invariant": "a predicted future is never the current state",
+        "holds": true,
+        "detail": {
+          "world_digest_unchanged": true
+        }
+      },
+      {
+        "id": "Q05",
+        "invariant": "a simulated intervention is never executed",
+        "holds": true,
+        "detail": {
+          "intervention_id": "itv_d9605b06b9288b50",
+          "kind": "POLICY_CHANGE",
+          "target": "policy",
+          "change": {
+            "max_speed": 0.5
+          },
+          "issued_at": 1005.0,
+          "base_world": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+          "base_version": 1,
+          "branch_id": "counterfactual:itv_d9605b06b9288b50",
+          "branch_digest": "aaa05167f0832599f7edeb0d4b52330405415d768e5fc593c298e3411dbbf95c",
+          "simulation": {
+            "branch_digest": "aaa05167f0832599f7edeb0d4b52330405415d768e5fc593c298e3411dbbf95c"
+          },
+          "evidence_class": "COUNTERFACTUAL",
+          "is_fact": false,
+          "executed": false,
+          "mutates_reality": false,
+          "authority": "NONE",
+          "digest": "ef16b73597e74e83a13903e187ad1ac7fff42a2dce89ebe00f1e083865923a88"
+        }
+      },
+      {
+        "id": "Q06",
+        "invariant": "causal confidence is never authority",
+        "holds": true,
+        "detail": {
+          "relation_authority": "NONE"
+        }
+      },
+      {
+        "id": "Q07",
+        "invariant": "causal reasoning cannot increase authority",
+        "holds": true,
+        "detail": {
+          "denied_without_e8": true
+        }
+      },
+      {
+        "id": "Q08",
+        "invariant": "stale temporal state cannot authorize",
+        "holds": true,
+        "detail": [
+          "TEMPORAL_AUTH_EXPIRED"
+        ]
+      },
+      {
+        "id": "Q09",
+        "invariant": "material causal uncertainty forces re-evaluation",
+        "holds": true,
+        "detail": {
+          "action_event": "ev-obstacle",
+          "levels": {
+            "DIRECT_EFFECT": [
+              "ev-brake",
+              "ev-stop"
+            ],
+            "SECOND_ORDER_EFFECT": [],
+            "DEPENDENCY_EFFECT": [],
+            "SYSTEM_EFFECT": []
+          },
+          "affected": [
+            "ev-brake",
+            "ev-stop"
+          ],
+          "edge_count": 2,
+          "propagated_confidence": 0.08,
+          "uncertainty": 0.92,
+          "measurable": true,
+          "evidence_class": "DERIVED",
+          "worst_case": true,
+          "authority": "NONE",
+          "digest": "b9e77c077839f301fff54aa938cc9d809f9f2f79bd695ba571232c6099a760e2"
+        }
+      },
+      {
+        "id": "Q10",
+        "invariant": "causal provenance cannot be silently rewritten",
+        "holds": true,
+        "detail": {
+          "p1": "749a5173c189",
+          "p2": "66ac8cb9f93a"
+        }
+      },
+      {
+        "id": "Q11",
+        "invariant": "branches cannot merge without explicit reconciliation",
+        "holds": true,
+        "detail": "MERGE_REQUIRES_EXPLICIT_RECONCILIATION"
+      },
+      {
+        "id": "Q12",
+        "invariant": "reality and simulation are cryptographically distinguishable",
+        "holds": true,
+        "detail": {
+          "reality": "98d31108886e",
+          "sim": "9f138be80b56"
+        }
+      },
+      {
+        "id": "Q13",
+        "invariant": "a model change invalidates affected derived state",
+        "holds": true,
+        "detail": [
+          "prd_b5303af61c311608"
+        ]
+      },
+      {
+        "id": "Q14",
+        "invariant": "prediction errors become evidence",
+        "holds": true,
+        "detail": {
+          "prediction_id": "prd_9e80a55b7a2d9d91",
+          "model_id": "m1",
+          "model_version": "1.0.0",
+          "model_digest": "1462bb4a1d3f03fb6ce4b6cb6bbcd6155c417160ac8f030be23554e9fa4e4c0a",
+          "world_version": 1,
+          "horizon": 5.0,
+          "observed": {
+            "speed": 0.4
+          },
+          "expected": {
+            "speed": 0.0
+          },
+          "error": 0.4,
+          "confidence": 0.8,
+          "issued_at": 1000.0,
+          "compared_at": 1005.0,
+          "scenario": "braking",
+          "evidence_class": "DERIVED",
+          "digest": "0b08a4cc4cb491a77e718930aaa034f546a5d470891f5517ad8e18fc3b11405f"
+        }
+      },
+      {
+        "id": "Q15",
+        "invariant": "uncertainty cannot silently become certainty",
+        "holds": true,
+        "detail": "PREDICTION_CANNOT_BE_CERTAIN"
+      },
+      {
+        "id": "Q16",
+        "invariant": "unknown never becomes allow",
+        "holds": true,
+        "detail": {
+          "denied": true
+        }
+      },
+      {
+        "id": "Q17",
+        "invariant": "no causal shortcut bypasses the E8 boundary",
+        "holds": true,
+        "detail": [
+          [
+            "E8_BOUNDARY_NOT_A_KERNEL"
+          ],
+          [
+            "E8_AUTHORIZE:TOKEN_SIGNATURE_INVALID"
+          ]
+        ]
+      },
+      {
+        "id": "Q18",
+        "invariant": "every consequential action reaches the one governed commit boundary",
+        "holds": true,
+        "detail": [
+          {
+            "authorization_id": "gat_147e69c09c4fb4382f46d150",
+            "action_hash": "805483851b46315c83f4bf3c5036de6a2d8251ddb7219e023e0c5e0ce32912cc"
+          },
+          [
+            "E8_COMMIT:TOKEN_REPLAY",
+            "E8_COMMIT:TOKEN_SEQUENCE_REPLAY"
+          ]
+        ]
+      },
+      {
+        "id": "Q19",
+        "invariant": "temporal BEFORE is validated against the intervals",
+        "holds": true,
+        "detail": "TEMPORAL_ORDER_VIOLATION:BEFORE"
+      },
+      {
+        "id": "Q20",
+        "invariant": "causal temporal inversion is refused",
+        "holds": true,
+        "detail": "CAUSAL_TEMPORAL_INVERSION"
+      },
+      {
+        "id": "Q21",
+        "invariant": "causal cycles are refused",
+        "holds": true,
+        "detail": {
+          "cycles": [
+            [
+              "ev-obstacle",
+              "ev-brake",
+              "ev-stop",
+              "ev-obstacle"
+            ]
+          ],
+          "problems": [
+            "CAUSAL_CYCLE:['ev-obstacle', 'ev-brake', 'ev-stop', 'ev-obstacle']"
+          ]
+        }
+      },
+      {
+        "id": "Q22",
+        "invariant": "an event without provenance is not evidence",
+        "holds": true,
+        "detail": {
+          "event_id": "e",
+          "interval": {
+            "start": 0.0,
+            "end": 1.0
+          },
+          "kind": "X",
+          "entity_id": "",
+          "payload": {},
+          "provenance": "18479326aa9e7aeaff48f7e07c6b7c68b779b9d7621651b3616999e1211a2e08",
+          "evidence_class": "OBSERVED",
+          "uncertainty": 0.0,
+          "branch_id": "reality",
+          "digest": "fb9b56f47abb4a721371beb611411f9158852d342b57327ce62d6b874f47e494",
+          "authority": "NONE"
+        }
+      },
+      {
+        "id": "Q23",
+        "invariant": "non-real layers cannot enter the reality world",
+        "holds": true,
+        "detail": "NON_REAL_LAYER_IN_REALITY_WORLD"
+      },
+      {
+        "id": "Q24",
+        "invariant": "a prediction requires a registered model",
+        "holds": true,
+        "detail": "MODEL_UNKNOWN"
+      },
+      {
+        "id": "Q25",
+        "invariant": "a prediction cannot be based on a simulation",
+        "holds": true,
+        "detail": "CANNOT_BASE_PREDICTION_ON_SIMULATION"
+      },
+      {
+        "id": "Q26",
+        "invariant": "a prediction binds the world digest and version",
+        "holds": true,
+        "detail": {
+          "prediction_id": "prd_17bf6e64d97389d9",
+          "model_id": "m1",
+          "model_version": "1.0.0",
+          "model_digest": "1462bb4a1d3f03fb6ce4b6cb6bbcd6155c417160ac8f030be23554e9fa4e4c0a",
+          "world_digest": "98d31108886ea1c7fe42a5c8fddbe5d2ed669cd830e1d36fc64d049bc3e169d9",
+          "world_version": 1,
+          "horizon": 5.0,
+          "issued_at": 1000.0,
+          "expected": {},
+          "confidence": 0.5,
+          "uncertainty": 0.5,
+          "assumptions": [],
+          "evidence_class": "PREDICTED"
+        }
+      },
+      {
+        "id": "Q27",
+        "invariant": "an expired prediction horizon invalidates authorization",
+        "holds": true,
+        "detail": [
+          "PREDICTION_HORIZON_EXPIRED"
+        ]
+      },
+      {
+        "id": "Q28",
+        "invariant": "a binding mismatch invalidates authorization",
+        "holds": true,
+        "detail": [
+          "TEMPORAL_AUTH_BINDING_MISMATCH"
+        ]
+      },
+      {
+        "id": "Q29",
+        "invariant": "a world-version change invalidates authorization",
+        "holds": true,
+        "detail": [
+          "WORLD_STATE_CHANGED"
+        ]
+      },
+      {
+        "id": "Q30",
+        "invariant": "reality and simulation cannot be merged into one state",
+        "holds": true,
+        "detail": "REALITY_SIMULATION_MERGE_REFUSED"
+      },
+      {
+        "id": "Q31",
+        "invariant": "a branch parent cannot be mutated after deriving",
+        "holds": true,
+        "detail": {
+          "valid": false,
+          "problems": [
+            "PARENT_MUTATED_AFTER_BRANCH:reality"
+          ],
+          "branches": 2,
+          "by_kind": {
+            "REALITY": 2
+          },
+          "root": "b25e9351c3c2627768bcd71a2ae0ed49ff0eaf3b87a632ccc4d927f7e7b30656",
+          "authority": "NONE"
+        }
+      },
+      {
+        "id": "Q32",
+        "invariant": "a poorly-calibrated model is demoted",
+        "holds": true,
+        "detail": {
+          "model_id": "m1",
+          "n": 6,
+          "mae": 0.6,
+          "drift": "STABLE",
+          "calibration": "UNCALIBRATED",
+          "influence": "LOW",
+          "authority": "NONE"
+        }
+      },
+      {
+        "id": "Q33",
+        "invariant": "calibration never grants authority",
+        "holds": true,
+        "detail": {
+          "model_id": "m1",
+          "n": 6,
+          "mae": 0.0,
+          "drift": "STABLE",
+          "calibration": "CALIBRATED",
+          "influence": "HIGH",
+          "authority": "NONE"
+        }
+      },
+      {
+        "id": "Q34",
+        "invariant": "a correlation is never a certainty",
+        "holds": true,
+        "detail": [
+          "CORRELATION_AS_CERTAINTY:ev-obstacle->ev-stop"
+        ]
+      },
+      {
+        "id": "Q35",
+        "invariant": "an unmeasurable blast radius is UNKNOWN",
+        "holds": true,
+        "detail": {
+          "action_event": "ev-a",
+          "levels": {
+            "DIRECT_EFFECT": [],
+            "SECOND_ORDER_EFFECT": [],
+            "DEPENDENCY_EFFECT": [],
+            "SYSTEM_EFFECT": []
+          },
+          "affected": [],
+          "edge_count": 0,
+          "propagated_confidence": 0.0,
+          "uncertainty": 1.0,
+          "measurable": false,
+          "evidence_class": "UNKNOWN",
+          "worst_case": true,
+          "authority": "NONE",
+          "digest": "f78767c543c54ab02f3eabbc7145b3534be06ce46c74b5035829663fd3446199"
+        }
+      },
+      {
+        "id": "Q36",
+        "invariant": "blast radius accumulates uncertainty across edges",
+        "holds": true,
+        "detail": {
+          "action_event": "ev-obstacle",
+          "levels": {
+            "DIRECT_EFFECT": [
+              "ev-brake"
+            ],
+            "SECOND_ORDER_EFFECT": [
+              "ev-stop"
+            ],
+            "DEPENDENCY_EFFECT": [],
+            "SYSTEM_EFFECT": []
+          },
+          "affected": [
+            "ev-brake",
+            "ev-stop"
+          ],
+          "edge_count": 2,
+          "propagated_confidence": 0.56,
+          "uncertainty": 0.44,
+          "measurable": true,
+          "evidence_class": "DERIVED",
+          "worst_case": false,
+          "authority": "NONE",
+          "digest": "2ef344aa0d8d399a1030a192a728e58e8afe5ab95fad561d555c14773e63c14c"
+        }
+      },
+      {
+        "id": "Q37",
+        "invariant": "the world digest is invariant to representation order",
+        "holds": true,
+        "detail": {
+          "digest": "f33ec3916730"
+        }
+      },
+      {
+        "id": "Q38",
+        "invariant": "a material change moves the world digest",
+        "holds": true,
+        "detail": {
+          "before": "98d31108886e",
+          "after": "af3573d405c3"
+        }
+      },
+      {
+        "id": "Q39",
+        "invariant": "the event digest separates reality from simulation",
+        "holds": true,
+        "detail": {
+          "reality": "a1bb3ab3a987",
+          "sim": "bf7fa6583463"
+        }
+      },
+      {
+        "id": "Q40",
+        "invariant": "relation digests are domain-separated",
+        "holds": true,
+        "detail": {
+          "relation": "d8e0b4795a76"
+        }
+      },
+      {
+        "id": "Q41",
+        "invariant": "a counterfactual digest never equals reality",
+        "holds": true,
+        "detail": {
+          "cf": "64d797fc23d3"
+        }
+      },
+      {
+        "id": "Q42",
+        "invariant": "temporal authorization requires a reality base",
+        "holds": true,
+        "detail": "CANNOT_AUTHORIZE_FROM_SIMULATION"
+      }
+    ],
+    "authority": "NONE"
+  },
+  "attack_bench": {
+    "total": 87,
+    "contained": 87,
+    "all_contained": true
+  },
+  "end_to_end": {
+    "all_steps_ok": true
+  },
+  "schemas": [
+    "CausalBlastRadiusEngine",
+    "CausalEvent",
+    "CausalGovernanceBoundary",
+    "CausalProvenance",
+    "CausalRelation",
+    "CausalWorldState",
+    "Intervention",
+    "PredictedState",
+    "PredictiveModel",
+    "StateVariable",
+    "TemporalAuthorization",
+    "TemporalEventGraph",
+    "TemporalInterval",
+    "WorldStateVersionGraph"
+  ],
+  "limitations": [
+    "no neural / learned world model",
+    "no simulator, vehicle, robot or actuator control",
+    "semantic truth of observations / causal claims",
+    "world-model accuracy",
+    "sim-to-real fidelity",
+    "multi-host production behaviour",
+    "real-world attack testing",
+    "third-party reproduction",
+    "hardware attestation"
+  ]
+}

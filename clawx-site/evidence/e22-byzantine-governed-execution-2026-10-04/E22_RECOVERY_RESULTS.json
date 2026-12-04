@@ -1,0 +1,44 @@
+{
+  "all_caught": true,
+  "caught": 7,
+  "gate": "recovery",
+  "scenarios": [
+    {
+      "caught": true,
+      "detail": "checkpoint state root != canonical root; checkpoint history root mismatch (replayed or altered)",
+      "name": "corrupted_snapshot"
+    },
+    {
+      "caught": true,
+      "detail": "checkpoint state root != canonical root; checkpoint history root mismatch (replayed or altered); checkpoint epoch mismatch (stale/replayed checkpoint)",
+      "name": "stale_snapshot"
+    },
+    {
+      "caught": true,
+      "detail": "checkpoint history root mismatch (replayed or altered)",
+      "name": "malicious_snapshot"
+    },
+    {
+      "caught": true,
+      "detail": "checkpoint epoch mismatch (stale/replayed checkpoint)",
+      "name": "replayed_checkpoint"
+    },
+    {
+      "caught": true,
+      "detail": "recovery would resurrect revoked authority (I62)",
+      "name": "revoked_state_restoration"
+    },
+    {
+      "caught": true,
+      "detail": "checkpoint history root mismatch (replayed or altered)",
+      "name": "incomplete_state_transfer"
+    },
+    {
+      "caught": true,
+      "detail": "accepted",
+      "name": "valid_checkpoint_accepted"
+    }
+  ],
+  "status": "PASS",
+  "total": 7
+}

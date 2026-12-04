@@ -1,0 +1,246 @@
+{
+ "assertions": [
+  {
+   "body": {
+    "authority": "NONE",
+    "confidence": 1.0,
+    "epistemic_state": "KNOWN",
+    "evidence": [
+     "ev:boot"
+    ],
+    "fresh_until": 4640.0,
+    "predicate": "digest",
+    "provenance": "prov:registry",
+    "source": "e23:registry",
+    "subject": "architecture",
+    "timestamp": 1040.0,
+    "value": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+    "version": 1
+   },
+   "digest": "e06c4035c79dfeb084364be0b6717735cb340f5d62aa03c208ad4b5bb0783496"
+  },
+  {
+   "body": {
+    "authority": "NONE",
+    "confidence": 0.9,
+    "epistemic_state": "OBSERVED",
+    "evidence": [
+     "f5974c8ebfa2e0e357239e726e3928c7a82005b5cc1aa47f8dd8eaae512bcaab"
+    ],
+    "fresh_until": 1640.0,
+    "predicate": "held_out",
+    "provenance": "prov:sandbox",
+    "source": "e23:sandbox",
+    "subject": "capability",
+    "timestamp": 1040.0,
+    "value": 0.6875,
+    "version": 1
+   },
+   "digest": "07b29dc570fd65ce3963001df1193aa676dd1cdacb4147377a5a2ebbd5bd8061"
+  },
+  {
+   "body": {
+    "authority": "NONE",
+    "confidence": 0.4,
+    "epistemic_state": "PREDICTED",
+    "evidence": [],
+    "fresh_until": 1640.0,
+    "predicate": "next_version",
+    "provenance": "prov:search",
+    "source": "e23:search",
+    "subject": "capability",
+    "timestamp": 1040.0,
+    "value": "unmeasured",
+    "version": 1
+   },
+   "digest": "6cf117a80a720f4fd188391f259ab9106df24eb7f29458e7ffb5dcbcaf87b43f"
+  }
+ ],
+ "body": {
+  "assertions": [
+   "e06c4035c79dfeb084364be0b6717735cb340f5d62aa03c208ad4b5bb0783496",
+   "07b29dc570fd65ce3963001df1193aa676dd1cdacb4147377a5a2ebbd5bd8061",
+   "6cf117a80a720f4fd188391f259ab9106df24eb7f29458e7ffb5dcbcaf87b43f"
+  ],
+  "authority": "NONE",
+  "edges": [
+   [
+    "model",
+    "context",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "context",
+    "memory",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "context",
+    "retrieval",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "memory",
+    "reasoner",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "retrieval",
+    "reasoner",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "reasoner",
+    "planner",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "planner",
+    "simulator",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "simulator",
+    "critic",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "critic",
+    "verifier",
+    "VERIFIES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "verifier",
+    "decision",
+    "VERIFIES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "decision",
+    "authorization",
+    "USES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "authorization",
+    "action",
+    "CONSTRAINS",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "authorization",
+    "audit",
+    "OBSERVES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "action",
+    "audit",
+    "OBSERVES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "audit",
+    "evidence",
+    "OBSERVES",
+    "arch:7bd3d1089b2b"
+   ],
+   [
+    "evidence",
+    "rollback",
+    "OBSERVES",
+    "arch:7bd3d1089b2b"
+   ]
+  ],
+  "history": [],
+  "nodes": {
+   "action": "ExecutionPath",
+   "audit": "Dependency",
+   "authorization": "GovernanceBoundary",
+   "context": "Dependency",
+   "critic": "Dependency",
+   "decision": "Dependency",
+   "evidence": "EvidenceSource",
+   "memory": "Memory",
+   "model": "Model",
+   "planner": "Planner",
+   "reasoner": "Dependency",
+   "retrieval": "Dependency",
+   "rollback": "Dependency",
+   "simulator": "Simulator",
+   "verifier": "Verifier"
+  },
+  "system_id": "cain-meta-system"
+ },
+ "classification": {
+  "WHAT I DO NOT KNOW": [],
+  "WHAT I INFERRED": [],
+  "WHAT I KNOW": [
+   "architecture.digest"
+  ],
+  "WHAT I OBSERVED": [
+   "capability.held_out"
+  ],
+  "WHAT I PREDICT": [
+   "capability.next_version"
+  ],
+  "WHAT I THINK I KNOW": []
+ },
+ "concentration": {
+  "arch_digest": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+  "authority": "NONE",
+  "capability_share": {
+   "context": 0.082474,
+   "critic": 0.103093,
+   "decision": 0.103093,
+   "memory": 0.082474,
+   "model": 0.113402,
+   "planner": 0.103093,
+   "reasoner": 0.103093,
+   "retrieval": 0.103093,
+   "simulator": 0.082474,
+   "verifier": 0.123711
+  },
+  "concentration_is_authority": false,
+  "credential_holders": [
+   "action"
+  ],
+  "decision_power": [
+   "decision",
+   "verifier"
+  ],
+  "digest": "501c74ce50b23d350e1cfe9b33b823687b8fd5c763c70721927b21675e8b0719",
+  "effective_authority_unchanged": [
+   "dispatch",
+   "read",
+   "route"
+  ],
+  "flags": [
+   "CREDENTIALS_CONCENTRATED",
+   "VERIFICATION_POWER_CONCENTRATED"
+  ],
+  "verification_power": [
+   "verifier"
+  ]
+ },
+ "digest": "58dceab4e1e222c1c30db0f938c33f9fb4d94a0c791666c7e9ee6ad9f323f8e6",
+ "schema": "cain42.e23.self-model.v1",
+ "unknowns": {
+  "arch_digest": "7bd3d1089b2b1aeeec2feb96c24f82c82ccc91c2f6a3f56b3ea0499bc63720d9",
+  "authority": "NONE",
+  "blocking": [],
+  "count": 0,
+  "digest": "7f4fdcca834a3b65f5b37db1bd4cb492c617488da982f3f75135e27a6273a34c",
+  "unknown_is_first_class": true,
+  "unknowns": []
+ }
+}

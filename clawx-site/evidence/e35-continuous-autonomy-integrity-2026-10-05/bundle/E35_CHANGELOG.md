@@ -1,0 +1,2 @@
+- E35: continuous autonomy integrity (CAIO, integrity root, drift, verifier network, self-verification, recovery, races, attacks, clean-room, evidence bundle).
+- 2026-10-05 regeneration: gate fix 0dba8afb; A02/A18/A30 routed through the gate; I014/I019/I030 reported UNCHECKED (the first bundle counted them as passed).

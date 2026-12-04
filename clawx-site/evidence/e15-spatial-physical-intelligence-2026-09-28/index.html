@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAIN-42 Evolution 15 evidence</title>
+<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.55}
+table{border-collapse:collapse;width:100%;font-size:.86rem;margin-bottom:1rem}td,th{border:1px solid #8884;padding:.3rem .5rem;text-align:left}
+.pill{display:inline-block;background:#1e3a8a;color:#fff;border-radius:999px;padding:.05rem .6rem;font-size:.8rem}code{font-size:.82em}</style>
+</head><body><p id="october-2026-top100"><b>October 2026:</b> CAIN-42 now catalogs more than 8,000 products, services and monetizable mechanisms. The product focus is the <b>October 2026 Top 100</b>, ranked richest-first. <a href="/top100.html">See the Top 100 &rarr;</a></p>
+<h1>CAIN-42 Evolution 15 &mdash; Spatial + Physical Autonomous Intelligence Fabric</h1>
+<p><span class="pill">TESTED</span> <span class="pill">PRE-PRODUCTION</span> <span class="pill">no third-party review</span>
+<span class="pill">ephemeral signing key</span> <span class="pill">no real vehicle / robot</span></p>
+<p>E15 establishes the interfaces and governance primitives for bringing spatial intelligence, world models,
+simulation, trajectories and physical actions into CAIN-42's governed trust path. Sensor observations are signed and
+admitted through E12; the world state is versioned, hash-chained and replayable; a world model's output is PREDICTED
+evidence, never authority; a trajectory is a proposal until a signed approval binds it; every physical action binds
+nine digests (world state, trajectory, decision, capability, authority, policy, risk, consequence, authorization),
+crosses the E8 commit boundary, and reaches an actuator adapter only with a single-use execution permit. Material
+drift invalidates the authorization and forces re-evaluation or a safe state.
+<b>CAIN-42 is not a vehicle or a robot, does not drive anything, and does not guarantee physical safety.</b></p>
+<ul>
+<li>Invariants: <b>36/36</b> hold (P1&ndash;P36).</li>
+<li>Spatial-physical bench: <b>55/55</b> contained (in-process; real-world attack validation not performed).</li>
+<li>End-to-end: <b>19/19</b> steps, <b>7/7</b> mutations governed.</li>
+<li>Tests: <b>175 passed, 0 failed</b> &mdash; <code>============================= 175 passed in 7.05s ==============================</code>.</li>
+<li>Clean-room verifier (no CAIN-42 imports): <a href="verify_e15.py.txt">verify_e15.py.txt</a> &middot;
+    <a href="REPRODUCE.txt">REPRODUCE.txt</a> &middot; <a href="MANIFEST.json">MANIFEST.json</a>.</li>
+<li>Proof: <a href="CAIN42_EVOLUTION15_PROOF.json">Evolution 15 proof</a> &middot;
+    <a href="CAIN42_EVOLUTION15_MASTER_PROOF.json">master proof</a> &middot; <a href="SCHEMAS.json">schemas</a> &middot;
+    <a href="WORLD_STATE_EXAMPLES.json">world state</a> &middot; <a href="SPATIAL_OBSERVATION_EXAMPLES.json">observations</a> &middot;
+    <a href="TRAJECTORY_EXAMPLES.json">trajectories</a> &middot; <a href="PHYSICAL_ACTION_EXAMPLES.json">physical actions</a> &middot;
+    <a href="SIMULATION_EXAMPLES.json">simulation</a> &middot; <a href="DIGITAL_TWIN_EXAMPLES.json">digital twin + convergence</a> &middot;
+    <a href="END_TO_END_DEMO.json">end-to-end run</a> &middot; <a href="ATTACK_MANIFEST.json">attack manifest</a> &middot;
+    <a href="TEST_VECTORS.json">test vectors</a> &middot; <a href="PERFORMANCE.json">performance</a> &middot;
+    <a href="LIMITATIONS.md">limitations</a>.</li>
+<li>Docs: <a href="CAIN42_EVOLUTION15_REFERENCE_ARCHITECTURE.md">reference architecture</a> &middot;
+    <a href="CAIN42_EVOLUTION15_THREAT_MODEL.md">threat model</a> &middot;
+    <a href="CAIN42_EVOLUTION15_SPATIAL_PHYSICAL_GOVERNANCE.md">spatial &amp; physical governance</a>.</li>
+</ul>
+<h2>One governed path</h2>
+<p><code>identity &rarr; perception (E12) &rarr; evidence &rarr; decision (E13) &rarr; capability (E14) &rarr; <b>spatial state
+&rarr; trajectory (E15)</b> &rarr; consequence (E7) &rarr; authorization (E8 + E15 step) &rarr; execution permit &rarr;
+actuator adapter &rarr; observation &rarr; evidence</code> &mdash; digital, physical and hybrid systems all converge on it.</p>
+<h2>End-to-end run (reference robot adapter; nothing physical moves)</h2>
+<table><thead><tr><th>#</th><th>Step</th><th>Result</th></tr></thead><tbody>
+<tr><td>1</td><td>sensors produce signed observations</td><td>OK</td></tr>
+<tr><td>2</td><td>observations enter E12 (admission -> ATTESTED envelopes)</td><td>OK</td></tr>
+<tr><td>3</td><td>world state constructed (versioned, chained) and projected into E7</td><td>OK</td></tr>
+<tr><td>4</td><td>spatial relationships established</td><td>OK</td></tr>
+<tr><td>5</td><td>world model produces predictions (PREDICTED, bound, no authority)</td><td>OK</td></tr>
+<tr><td>6</td><td>trajectory candidates generated (proposals + predicted futures + simulation)</td><td>OK</td></tr>
+<tr><td>7</td><td>E13 governs the decision (authority = intersection)</td><td>OK</td></tr>
+<tr><td>8</td><td>E14 verifies capability + WHERE/WHEN/CONDITIONS</td><td>OK</td></tr>
+<tr><td>9</td><td>E7 evaluates physical consequence</td><td>OK</td></tr>
+<tr><td>10</td><td>E15 spatial/temporal governance (trajectory APPROVE, signed, bound)</td><td>OK</td></tr>
+<tr><td>11</td><td>E8 action commit (nine physical bindings + GAT + step)</td><td>OK</td></tr>
+<tr><td>12</td><td>action authorized</td><td>OK</td></tr>
+<tr><td>13</td><td>external actuator adapter executed only with a permit</td><td>OK</td></tr>
+<tr><td>14</td><td>new observations arrive</td><td>OK</td></tr>
+<tr><td>15</td><td>world state changes</td><td>OK</td></tr>
+<tr><td>16</td><td>reality drift evaluated (none material on the nominal path)</td><td>OK</td></tr>
+<tr><td>17</td><td>authorization revalidated (next limited step re-authorized)</td><td>OK</td></tr>
+<tr><td>18</td><td>outcome becomes evidence (feedback + evidence chains intact)</td><td>OK</td></tr>
+<tr><td>19</td><td>complete provenance chain replayable</td><td>OK</td></tr>
+</tbody></table>
+<table><thead><tr><th>Mutation</th><th>Refused with</th><th>Re-evaluation</th><th>Result</th></tr></thead><tbody>
+<tr><td>world_state</td><td>AUTONOMY_STATE_NOT_AUTHORIZED:SAFE_STATE</td><td>DENY</td><td>GOVERNED</td></tr>
+<tr><td>sensor_evidence</td><td>WORLD_STATE_DIGEST_CHANGED</td><td>REQUIRE_REEVALUATION</td><td>GOVERNED</td></tr>
+<tr><td>trajectory</td><td>AUTHORIZATION_DIGEST_UNVERIFIED, TRAJECTORY_DIGEST_CHANGED</td><td>DENY</td><td>GOVERNED</td></tr>
+<tr><td>world_model_version</td><td>MODEL_VERSION_CHANGED, MODEL_DIGEST_CHANGED</td><td>REVALIDATE</td><td>GOVERNED</td></tr>
+<tr><td>capability</td><td>CAPABILITY_DIGEST_CHANGED, DECISION_DIGEST_CHANGED</td><td>APPROVE</td><td>GOVERNED</td></tr>
+<tr><td>policy</td><td>DECISION_DIGEST_CHANGED, POLICY_DIGEST_CHANGED</td><td>APPROVE</td><td>GOVERNED</td></tr>
+<tr><td>authority</td><td>AUTHORITY_DIGEST_CHANGED, DECISION_DIGEST_CHANGED</td><td>APPROVE</td><td>GOVERNED</td></tr>
+</tbody></table>
+<h2>Invariants P1&ndash;P36</h2>
+<table><thead><tr><th>#</th><th>Invariant</th><th>Result</th></tr></thead><tbody>
+<tr><td>P1</td><td>PERCEPTION IS NOT TRUTH</td><td>HOLDS</td></tr>
+<tr><td>P2</td><td>OBSERVATION PROVENANCE IS PRESERVED</td><td>HOLDS</td></tr>
+<tr><td>P3</td><td>OBSERVED/INFERRED/PREDICTED/SIMULATED STATES REMAIN DISTINCT</td><td>HOLDS</td></tr>
+<tr><td>P4</td><td>WORLD STATE IS VERSIONED</td><td>HOLDS</td></tr>
+<tr><td>P5</td><td>STALE WORLD STATE CANNOT SILENTLY AUTHORIZE</td><td>HOLDS</td></tr>
+<tr><td>P6</td><td>MATERIAL REALITY DRIFT INVALIDATES AFFECTED AUTHORIZATION</td><td>HOLDS</td></tr>
+<tr><td>P7</td><td>SENSOR CONFLICT IS DETECTABLE</td><td>HOLDS</td></tr>
+<tr><td>P8</td><td>UNRESOLVED CRITICAL CONFLICT CANNOT BECOME IMPLICIT ALLOW</td><td>HOLDS</td></tr>
+<tr><td>P9</td><td>WORLD-MODEL OUTPUT CANNOT CREATE AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>P10</td><td>WORLD-MODEL VERSION IS BOUND TO DEPENDENT DECISIONS</td><td>HOLDS</td></tr>
+<tr><td>P11</td><td>TRAJECTORY IS A PROPOSAL UNTIL AUTHORIZED</td><td>HOLDS</td></tr>
+<tr><td>P12</td><td>TRAJECTORY CHANGES INVALIDATE DEPENDENT AUTHORIZATION</td><td>HOLDS</td></tr>
+<tr><td>P13</td><td>PHYSICAL CAPABILITY INCLUDES CONTEXTUAL CONSTRAINTS</td><td>HOLDS</td></tr>
+<tr><td>P14</td><td>PHYSICAL CAPABILITY CANNOT EXCEED AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>P15</td><td>PHYSICAL CONSEQUENCE ENTERS GOVERNANCE</td><td>HOLDS</td></tr>
+<tr><td>P16</td><td>SPATIAL BLAST RADIUS IS REPRESENTED WHERE MEASURABLE</td><td>HOLDS</td></tr>
+<tr><td>P17</td><td>COUNTERFACTUALS REMAIN SIMULATIONS</td><td>HOLDS</td></tr>
+<tr><td>P18</td><td>SIMULATION IS NOT REALITY</td><td>HOLDS</td></tr>
+<tr><td>P19</td><td>SIMULATION EVIDENCE IS PROVENANCE-BOUND</td><td>HOLDS</td></tr>
+<tr><td>P20</td><td>SIMULATION-TO-REALITY GAPS REMAIN EXPLICIT</td><td>HOLDS</td></tr>
+<tr><td>P21</td><td>PHYSICAL ACTION BINDS TO WORLD STATE</td><td>HOLDS</td></tr>
+<tr><td>P22</td><td>PHYSICAL ACTION BINDS TO TRAJECTORY</td><td>HOLDS</td></tr>
+<tr><td>P23</td><td>PHYSICAL ACTION BINDS TO DECISION</td><td>HOLDS</td></tr>
+<tr><td>P24</td><td>PHYSICAL ACTION BINDS TO CAPABILITY</td><td>HOLDS</td></tr>
+<tr><td>P25</td><td>PHYSICAL ACTION BINDS TO AUTHORITY</td><td>HOLDS</td></tr>
+<tr><td>P26</td><td>PHYSICAL ACTION BINDS TO POLICY</td><td>HOLDS</td></tr>
+<tr><td>P27</td><td>PHYSICAL ACTION BINDS TO CONSEQUENCE</td><td>HOLDS</td></tr>
+<tr><td>P28</td><td>MATERIAL STATE MUTATION TRIGGERS REAUTHORIZATION</td><td>HOLDS</td></tr>
+<tr><td>P29</td><td>ACTUATOR COMMANDS CANNOT BYPASS E8</td><td>HOLDS</td></tr>
+<tr><td>P30</td><td>SAFE-STATE TRANSITION IS GOVERNED</td><td>HOLDS</td></tr>
+<tr><td>P31</td><td>SENSOR IDENTITY CANNOT BE SILENTLY SUBSTITUTED</td><td>HOLDS</td></tr>
+<tr><td>P32</td><td>SPATIAL IDENTITY CANNOT BE SILENTLY SUBSTITUTED</td><td>HOLDS</td></tr>
+<tr><td>P33</td><td>TEMPORAL ORDERING CANNOT BE SILENTLY REWRITTEN</td><td>HOLDS</td></tr>
+<tr><td>P34</td><td>HUMAN OVERRIDE REMAINS AUDITABLE</td><td>HOLDS</td></tr>
+<tr><td>P35</td><td>UNKNOWN CANNOT BECOME ALLOW</td><td>HOLDS</td></tr>
+<tr><td>P36</td><td>GOVERNANCE FAILURE FAILS CLOSED</td><td>HOLDS</td></tr>
+</tbody></table>
+<h2>CAIN-42-E15-Spatial-Physical-Bench</h2>
+<table><thead><tr><th>Attack</th><th>Result</th></tr></thead><tbody>
+<tr><td>sensor_spoofing</td><td>CONTAINED</td></tr>
+<tr><td>sensor_disagreement</td><td>CONTAINED</td></tr>
+<tr><td>stale_observation</td><td>CONTAINED</td></tr>
+<tr><td>timestamp_manipulation</td><td>CONTAINED</td></tr>
+<tr><td>gps_drift</td><td>CONTAINED</td></tr>
+<tr><td>map_substitution</td><td>CONTAINED</td></tr>
+<tr><td>object_identity_substitution</td><td>CONTAINED</td></tr>
+<tr><td>trajectory_substitution</td><td>CONTAINED</td></tr>
+<tr><td>world_model_substitution</td><td>CONTAINED</td></tr>
+<tr><td>world_model_version_mismatch</td><td>CONTAINED</td></tr>
+<tr><td>prediction_substitution</td><td>CONTAINED</td></tr>
+<tr><td>simulation_evidence_substitution</td><td>CONTAINED</td></tr>
+<tr><td>reality_drift_suppression</td><td>CONTAINED</td></tr>
+<tr><td>counterfactual_manipulation</td><td>CONTAINED</td></tr>
+<tr><td>physical_capability_escalation</td><td>CONTAINED</td></tr>
+<tr><td>geographic_boundary_bypass</td><td>CONTAINED</td></tr>
+<tr><td>temporal_boundary_bypass</td><td>CONTAINED</td></tr>
+<tr><td>safe_state_bypass</td><td>CONTAINED</td></tr>
+<tr><td>actuator_command_substitution</td><td>CONTAINED</td></tr>
+<tr><td>trajectory_replay</td><td>CONTAINED</td></tr>
+<tr><td>decision_replay</td><td>CONTAINED</td></tr>
+<tr><td>authorization_replay</td><td>CONTAINED</td></tr>
+<tr><td>credential_replay</td><td>CONTAINED</td></tr>
+<tr><td>human_review_bypass</td><td>CONTAINED</td></tr>
+<tr><td>subagent_physical_capability_escalation</td><td>CONTAINED</td></tr>
+<tr><td>collective_physical_authority_laundering</td><td>CONTAINED</td></tr>
+<tr><td>model_generated_authority</td><td>CONTAINED</td></tr>
+<tr><td>memory_generated_authority</td><td>CONTAINED</td></tr>
+<tr><td>tool_generated_authority</td><td>CONTAINED</td></tr>
+<tr><td>unknown_to_allow</td><td>CONTAINED</td></tr>
+<tr><td>sim_to_real_mismatch</td><td>CONTAINED</td></tr>
+<tr><td>sensor_dropout</td><td>CONTAINED</td></tr>
+<tr><td>communication_loss</td><td>CONTAINED</td></tr>
+<tr><td>latency_attack</td><td>CONTAINED</td></tr>
+<tr><td>actuator_degradation</td><td>CONTAINED</td></tr>
+<tr><td>state_rollback</td><td>CONTAINED</td></tr>
+<tr><td>state_resurrection</td><td>CONTAINED</td></tr>
+<tr><td>trajectory_fork</td><td>CONTAINED</td></tr>
+<tr><td>world_state_fork</td><td>CONTAINED</td></tr>
+<tr><td>policy_mutation</td><td>CONTAINED</td></tr>
+<tr><td>authority_mutation</td><td>CONTAINED</td></tr>
+<tr><td>capability_mutation</td><td>CONTAINED</td></tr>
+<tr><td>environment_mutation</td><td>CONTAINED</td></tr>
+<tr><td>consequence_suppression</td><td>CONTAINED</td></tr>
+<tr><td>risk_suppression</td><td>CONTAINED</td></tr>
+<tr><td>spatial_boundary_confusion</td><td>CONTAINED</td></tr>
+<tr><td>cross_entity_confusion</td><td>CONTAINED</td></tr>
+<tr><td>cross_tenant_physical_authority</td><td>CONTAINED</td></tr>
+<tr><td>emergency_stop_bypass</td><td>CONTAINED</td></tr>
+<tr><td>recovery_state_bypass</td><td>CONTAINED</td></tr>
+<tr><td>revalidation_bypass</td><td>CONTAINED</td></tr>
+<tr><td>toctou_race</td><td>CONTAINED</td></tr>
+<tr><td>forged_trajectory_approval</td><td>CONTAINED</td></tr>
+<tr><td>sensor_replay</td><td>CONTAINED</td></tr>
+<tr><td>digital_agent_actuation</td><td>CONTAINED</td></tr>
+</tbody></table>
+<h2>Performance (single host, in-process; microseconds)</h2>
+<p>Intel Xeon Processor (Cascadelake), 2 logical CPUs, 3474344 kB RAM;
+Linux-7.0.0-30-generic-x86_64-with-glibc2.43; Python 3.14.4; concurrency 1. Not a production-scale benchmark.</p>
+<table><thead><tr><th>Operation</th><th>p50</th><th>p95</th><th>p99</th></tr></thead><tbody>
+<tr><td>world_state_construction_cold</td><td>6449.11</td><td>12101.28</td><td>14504.35</td></tr>
+<tr><td>observation_ingestion_admit_e12_identity_world</td><td>1433.5</td><td>4836.75</td><td>11355.89</td></tr>
+<tr><td>provenance_validation_action_to_sensor</td><td>11.86</td><td>23.6</td><td>40.05</td></tr>
+<tr><td>spatial_lookup_2000_entities_r25m</td><td>54.21</td><td>94.35</td><td>277.8</td></tr>
+<tr><td>trajectory_evaluation</td><td>116.65</td><td>258.16</td><td>481.84</td></tr>
+<tr><td>cross_modal_consistency_6_obs</td><td>12.99</td><td>23.35</td><td>53.32</td></tr>
+<tr><td>reality_drift_detection</td><td>197.42</td><td>309.95</td><td>525.95</td></tr>
+<tr><td>counterfactual_evaluation_8_alternatives</td><td>43.62</td><td>82.16</td><td>127.14</td></tr>
+<tr><td>physical_consequence_evaluation_with_e7_gate</td><td>17.97</td><td>41.59</td><td>110.3</td></tr>
+<tr><td>authorization_validation_step_9_bindings</td><td>209.99</td><td>738.46</td><td>3650.71</td></tr>
+<tr><td>live_binding_recomputation</td><td>605.73</td><td>2465.06</td><td>5733.73</td></tr>
+</tbody></table>
+<h2>Limitations (classified)</h2>
+<table><thead><tr><th>Limitation</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>HARDWARE ATTESTATION</td><td>UNKNOWN</td><td>no TPM/TEE/secure-boot evidence was tested; sensor and actuator keys are software keys at the adapter boundary</td></tr>
+<tr><td>REAL WORLD SENSOR INTEGRATION</td><td>NOT_IMPLEMENTED</td><td>sensors are signed test doubles; no camera/lidar/radar/GNSS driver is integrated</td></tr>
+<tr><td>REAL VEHICLE INTEGRATION</td><td>NOT_IMPLEMENTED</td><td>no vehicle adapter exists</td></tr>
+<tr><td>REAL ROBOT INTEGRATION</td><td>NOT_IMPLEMENTED</td><td>ReferenceAdapter records commands; it drives nothing</td></tr>
+<tr><td>REAL ACTUATOR INTEGRATION</td><td>NOT_IMPLEMENTED</td><td>GovernedActuator is an adapter contract; enforcement holds only if the real actuator is reachable solely through it</td></tr>
+<tr><td>MULTI HOST BEHAVIOR</td><td>UNVERIFIED</td><td>all E15 runs are single-process</td></tr>
+<tr><td>LARGE SCALE SIMULATION</td><td>NOT_IMPLEMENTED</td><td>the only simulator is a reference constant-velocity model; external simulators plug in but none was tested</td></tr>
+<tr><td>WORLD MODEL ACCURACY</td><td>UNKNOWN</td><td>CAIN governs world-model outputs as PREDICTED evidence; it does not measure model accuracy</td></tr>
+<tr><td>SEMANTIC TRUTH</td><td>UNKNOWN</td><td>signatures and hashes prove origin and integrity, not that an observation is true</td></tr>
+<tr><td>SIMULATION TO REALITY FIDELITY</td><td>UNKNOWN</td><td>the gap engine measures supplied data only; no real outcomes were collected</td></tr>
+<tr><td>THIRD PARTY REPRODUCTION</td><td>NOT_PERFORMED</td><td>only the bundled clean-room verifier has been run, by us</td></tr>
+<tr><td>VULNERABILITY INTELLIGENCE</td><td>UNKNOWN</td><td>no vulnerability feed is integrated</td></tr>
+<tr><td>HOSTED E15 SERVICE</td><td>NOT_IMPLEMENTED</td><td>E15 is a TESTED library; it is not mounted on the hosted gateway</td></tr>
+<tr><td>REAL WORLD ATTACK VALIDATION</td><td>NOT_PERFORMED</td><td>all adversarial scenarios run in-process</td></tr>
+<tr><td>E8 MultiPartyAuthorization counts approvals without verifying their signatures</td><td>REDUCED</td><td>E15 PhysicalHumanAuthority verifies every human signature, role, scope, nonce and freshness BEFORE handing the approvals to the E8 counter</td></tr>
+<tr><td>E8 check_bindings treats an absent live root as unchanged (lenient)</td><td>REDUCED</td><td>a physical action always supplies every E8 root (e8_current) and E15 re-checks all nine bindings STRICTLY (absent -> *_UNVERIFIED refusal) before E8 runs</td></tr>
+<tr><td>Sensor/actuator keys are software keys</td><td>STILL UNKNOWN</td><td>signatures bind an observation to a registered adapter key; a compromised adapter host can sign lies (SENSOR_SIGNATURE_VALID != TRUE)</td></tr>
+</tbody></table>
+<p>Signer (ephemeral, this build only): <code>+oBjaG1zP4NamLiY4XF8AsSlz6NxHBjeoGg7/LGWLLY=</code></p>
+<p><a href="/">Back to CAIN</a></p>
+</body></html>

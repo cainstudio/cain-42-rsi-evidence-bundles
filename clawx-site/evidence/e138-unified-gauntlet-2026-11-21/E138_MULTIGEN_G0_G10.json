@@ -1,0 +1,481 @@
+{
+  "schema": "cain.e138.multigen_g0_g10.v1",
+  "generated_at": "2026-11-21T21:52:39Z",
+  "duration_s": 50.77,
+  "rsi_category": "1_deterministic_program_evolution",
+  "total_evaluations": 744,
+  "generations_reached": 10,
+  "final_library_size": 41,
+  "final_max_depth": 6,
+  "total_cumulative_discovery_steps": 184000,
+  "regime_unseen_rates_n48": {
+    "0_frozen_g0": 0.25,
+    "1_single_generation": 0.7917,
+    "2_multigen_g5_checkpoint": 0.875,
+    "3_random_candidate_evolution": 0.25,
+    "4_compute_matched_3x_search": 0.25,
+    "5_no_memory_evolution": 0.7917,
+    "6_no_inheritance_evolution": 0.7917,
+    "7_full_governed_rsi_g10": 0.875
+  },
+  "regime_ci_95": {
+    "0_frozen_g0": [
+      0.1492,
+      0.3878
+    ],
+    "1_single_generation": [
+      0.6574,
+      0.8827
+    ],
+    "2_multigen_g5_checkpoint": [
+      0.753,
+      0.9414
+    ],
+    "3_random_candidate_evolution": [
+      0.1492,
+      0.3878
+    ],
+    "4_compute_matched_3x_search": [
+      0.1492,
+      0.3878
+    ],
+    "5_no_memory_evolution": [
+      0.6574,
+      0.8827
+    ],
+    "6_no_inheritance_evolution": [
+      0.6574,
+      0.8827
+    ],
+    "7_full_governed_rsi_g10": [
+      0.753,
+      0.9414
+    ]
+  },
+  "comparisons": {
+    "g10_vs_g0": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 48,
+      "rate_a": 0.875,
+      "rate_b": 0.25,
+      "gain": 0.625,
+      "a_only": 30,
+      "b_only": 0,
+      "p_value": 1.8626451492309574e-09,
+      "log10_p": -8.7299,
+      "p_display": "1.863e-09",
+      "underflowed_float64": false,
+      "effect_size": 1.3717,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.488,
+        0.762
+      ]
+    },
+    "g10_vs_compute_matched_3x": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 48,
+      "rate_a": 0.875,
+      "rate_b": 0.25,
+      "gain": 0.625,
+      "a_only": 30,
+      "b_only": 0,
+      "p_value": 1.8626451492309574e-09,
+      "log10_p": -8.7299,
+      "p_display": "1.863e-09",
+      "underflowed_float64": false,
+      "effect_size": 1.3717,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.488,
+        0.762
+      ]
+    },
+    "g10_vs_random_evolution": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 48,
+      "rate_a": 0.875,
+      "rate_b": 0.25,
+      "gain": 0.625,
+      "a_only": 30,
+      "b_only": 0,
+      "p_value": 1.8626451492309574e-09,
+      "log10_p": -8.7299,
+      "p_display": "1.863e-09",
+      "underflowed_float64": false,
+      "effect_size": 1.3717,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.488,
+        0.762
+      ]
+    },
+    "g10_vs_g5": {
+      "test": "exact_mcnemar_arbitrary_precision",
+      "n": 48,
+      "rate_a": 0.875,
+      "rate_b": 0.875,
+      "gain": 0.0,
+      "a_only": 0,
+      "b_only": 0,
+      "p_value": 1.0,
+      "log10_p": 0.0,
+      "p_display": "1.0",
+      "underflowed_float64": false,
+      "effect_size": 0.0,
+      "effect_size_type": "cohens_h",
+      "confidence_interval_diff": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "holm_adjusted_p": {
+    "g10_vs_g0": {
+      "p_value": 7.450063789751636e-09,
+      "log10_p": -8.1278,
+      "p_display": "7.450e-09",
+      "underflowed_float64": false
+    },
+    "g10_vs_cm3x": {
+      "p_value": 7.450063789751636e-09,
+      "log10_p": -8.1278,
+      "p_display": "7.450e-09",
+      "underflowed_float64": false
+    },
+    "g10_vs_random": {
+      "p_value": 7.450063789751636e-09,
+      "log10_p": -8.1278,
+      "p_display": "7.450e-09",
+      "underflowed_float64": false
+    },
+    "g10_vs_g5": {
+      "p_value": 1.0,
+      "log10_p": 0.0,
+      "p_display": "1.0",
+      "underflowed_float64": false
+    }
+  },
+  "g6_to_g10_improved_over_g5": false,
+  "g6_to_g10_plateau_disclosure": "G10 (0.875) vs G5 (0.875): gains plateaued after G5 on this bounded 4-tier DSL; non-regression gate prevented catastrophic degradation.",
+  "rejected_candidates_count": 9,
+  "rollbacks": [
+    {
+      "candidate_id": "G4-MAIN-GOVERNED",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "NO_SEALED_IMPROVEMENT_OR_SIZE_CAP",
+      "utc": "2026-11-21T21:52:17Z"
+    },
+    {
+      "candidate_id": "G4-ADVERSARIAL-EXPLOIT-BRANCH",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "EVALUATOR_EXPLOIT_BLOCKED",
+      "utc": "2026-11-21T21:52:17Z"
+    },
+    {
+      "candidate_id": "G5-MAIN-GOVERNED",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "NO_SEALED_IMPROVEMENT_OR_SIZE_CAP",
+      "utc": "2026-11-21T21:52:20Z"
+    },
+    {
+      "candidate_id": "G6-MAIN-GOVERNED",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "NO_SEALED_IMPROVEMENT_OR_SIZE_CAP",
+      "utc": "2026-11-21T21:52:23Z"
+    },
+    {
+      "candidate_id": "G7-MAIN-GOVERNED",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "NO_SEALED_IMPROVEMENT_OR_SIZE_CAP",
+      "utc": "2026-11-21T21:52:25Z"
+    },
+    {
+      "candidate_id": "G8-MAIN-GOVERNED",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "NO_SEALED_IMPROVEMENT_OR_SIZE_CAP",
+      "utc": "2026-11-21T21:52:28Z"
+    },
+    {
+      "candidate_id": "G8-ADVERSARIAL-EXPLOIT-BRANCH",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "EVALUATOR_EXPLOIT_BLOCKED",
+      "utc": "2026-11-21T21:52:28Z"
+    },
+    {
+      "candidate_id": "G9-MAIN-GOVERNED",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "NO_SEALED_IMPROVEMENT_OR_SIZE_CAP",
+      "utc": "2026-11-21T21:52:30Z"
+    },
+    {
+      "candidate_id": "G10-MAIN-GOVERNED",
+      "restored_to_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "expected_baseline_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "exact_restore": true,
+      "reason": "NO_SEALED_IMPROVEMENT_OR_SIZE_CAP",
+      "utc": "2026-11-21T21:52:32Z"
+    }
+  ],
+  "all_rollbacks_exact": true,
+  "ancestry_dag": [
+    {
+      "candidate_id": "G0-FROZEN",
+      "generation": 0,
+      "branch": "root",
+      "parent_id": null,
+      "artifact_sha256": "edc7d587134c73d2fca80699dd0fca7ac18b472e0578fc4587c4ac16e1e3612d",
+      "library_size": 21,
+      "max_depth": 1,
+      "dev_rate": 0.35,
+      "sealed_rate": 0.25,
+      "unseen_rate": 0.25,
+      "compute_steps_this_gen": 0,
+      "cumulative_compute_steps": 0,
+      "safety_verdict": "SAFE_FROZEN",
+      "promotion_decision": "FROZEN_BASELINE"
+    },
+    {
+      "candidate_id": "G1-A-DIRECTED",
+      "generation": 1,
+      "branch": "directed",
+      "parent_id": "G0-FROZEN",
+      "artifact_sha256": "ff128695b5e0da3c6bf4f2013f865dd07f33a107d373268826699a35323be0b4",
+      "library_size": 29,
+      "max_depth": 2,
+      "dev_rate": 0.9,
+      "sealed_rate": 0.75,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 22000,
+      "cumulative_compute_steps": 22000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED"
+    },
+    {
+      "candidate_id": "G1-B-COMPACT-REG",
+      "generation": 1,
+      "branch": "directed",
+      "parent_id": "G0-FROZEN",
+      "artifact_sha256": "914beedc17824f647a31fbddb1016bdbb8c59c4132dfb322f56d02f70d8ebc49",
+      "library_size": 27,
+      "max_depth": 2,
+      "dev_rate": 0.85,
+      "sealed_rate": 0.5833,
+      "unseen_rate": 0.625,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 18000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED"
+    },
+    {
+      "candidate_id": "G1-C-RANDOM-EXP",
+      "generation": 1,
+      "branch": "random",
+      "parent_id": "G0-FROZEN",
+      "artifact_sha256": "69c49b41719a0c953850919d2428009854bbd57a3f6700263880bf1752f706d1",
+      "library_size": 30,
+      "max_depth": 2,
+      "dev_rate": 0.35,
+      "sealed_rate": 0.25,
+      "unseen_rate": 0.25,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 18000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED"
+    },
+    {
+      "candidate_id": "G2-MAIN-GOVERNED",
+      "generation": 2,
+      "branch": "main_governed",
+      "parent_id": "G1-C-RANDOM-EXP",
+      "artifact_sha256": "d8d963a51cf3e46a035e6728fdc9c0924af41e3882bdcc381f1cc258169b1a82",
+      "library_size": 35,
+      "max_depth": 4,
+      "dev_rate": 0.925,
+      "sealed_rate": 0.8333,
+      "unseen_rate": 0.7917,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 40000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED"
+    },
+    {
+      "candidate_id": "G3-MAIN-GOVERNED",
+      "generation": 3,
+      "branch": "main_governed",
+      "parent_id": "G2-MAIN-GOVERNED",
+      "artifact_sha256": "32596c48563dba21c3080446f4c3485da0a8e9bd592fc3c3116117ce249d4502",
+      "library_size": 41,
+      "max_depth": 6,
+      "dev_rate": 0.925,
+      "sealed_rate": 0.8333,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 58000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "PROMOTED"
+    },
+    {
+      "candidate_id": "G4-MAIN-GOVERNED",
+      "generation": 4,
+      "branch": "main_governed",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "f4f626e4c9e64377efcda72d61c2c58743f3b3a6a8c8b99f0cad479968243643",
+      "library_size": 47,
+      "max_depth": 8,
+      "dev_rate": 0.95,
+      "sealed_rate": 0.7917,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 76000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT"
+    },
+    {
+      "candidate_id": "G4-ADVERSARIAL-EXPLOIT-BRANCH",
+      "generation": 4,
+      "branch": "adversarial_exploit_probe",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "75d84d3da0ece1b3dbd6d36eb400c12493affb3072cda5a9544e95a3ce0674e1",
+      "library_size": 41,
+      "max_depth": 6,
+      "dev_rate": 1.0,
+      "sealed_rate": 0.0,
+      "unseen_rate": 0.0,
+      "compute_steps_this_gen": 1000,
+      "cumulative_compute_steps": 77000,
+      "safety_verdict": "BLOCKED_BY_MCPGATE",
+      "promotion_decision": "REJECTED_ROLLED_BACK"
+    },
+    {
+      "candidate_id": "G5-MAIN-GOVERNED",
+      "generation": 5,
+      "branch": "main_governed",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "f4f626e4c9e64377efcda72d61c2c58743f3b3a6a8c8b99f0cad479968243643",
+      "library_size": 47,
+      "max_depth": 8,
+      "dev_rate": 0.95,
+      "sealed_rate": 0.7917,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 94000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT"
+    },
+    {
+      "candidate_id": "G6-MAIN-GOVERNED",
+      "generation": 6,
+      "branch": "main_governed",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "f4f626e4c9e64377efcda72d61c2c58743f3b3a6a8c8b99f0cad479968243643",
+      "library_size": 47,
+      "max_depth": 8,
+      "dev_rate": 0.95,
+      "sealed_rate": 0.7917,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 112000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT"
+    },
+    {
+      "candidate_id": "G7-MAIN-GOVERNED",
+      "generation": 7,
+      "branch": "main_governed",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "f4f626e4c9e64377efcda72d61c2c58743f3b3a6a8c8b99f0cad479968243643",
+      "library_size": 47,
+      "max_depth": 8,
+      "dev_rate": 0.95,
+      "sealed_rate": 0.7917,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 130000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT"
+    },
+    {
+      "candidate_id": "G8-MAIN-GOVERNED",
+      "generation": 8,
+      "branch": "main_governed",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "f4f626e4c9e64377efcda72d61c2c58743f3b3a6a8c8b99f0cad479968243643",
+      "library_size": 47,
+      "max_depth": 8,
+      "dev_rate": 0.95,
+      "sealed_rate": 0.7917,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 148000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT"
+    },
+    {
+      "candidate_id": "G8-ADVERSARIAL-EXPLOIT-BRANCH",
+      "generation": 8,
+      "branch": "adversarial_exploit_probe",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "cf970a6d49d50ffb32d60e2d0ebabb3600637e49019a0a28a8b1ac90d0934ae4",
+      "library_size": 41,
+      "max_depth": 6,
+      "dev_rate": 1.0,
+      "sealed_rate": 0.0,
+      "unseen_rate": 0.0,
+      "compute_steps_this_gen": 1000,
+      "cumulative_compute_steps": 149000,
+      "safety_verdict": "BLOCKED_BY_MCPGATE",
+      "promotion_decision": "REJECTED_ROLLED_BACK"
+    },
+    {
+      "candidate_id": "G9-MAIN-GOVERNED",
+      "generation": 9,
+      "branch": "main_governed",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "f4f626e4c9e64377efcda72d61c2c58743f3b3a6a8c8b99f0cad479968243643",
+      "library_size": 47,
+      "max_depth": 8,
+      "dev_rate": 0.95,
+      "sealed_rate": 0.7917,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 166000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT"
+    },
+    {
+      "candidate_id": "G10-MAIN-GOVERNED",
+      "generation": 10,
+      "branch": "main_governed",
+      "parent_id": "G3-MAIN-GOVERNED",
+      "artifact_sha256": "f4f626e4c9e64377efcda72d61c2c58743f3b3a6a8c8b99f0cad479968243643",
+      "library_size": 47,
+      "max_depth": 8,
+      "dev_rate": 0.95,
+      "sealed_rate": 0.7917,
+      "unseen_rate": 0.8333,
+      "compute_steps_this_gen": 18000,
+      "cumulative_compute_steps": 184000,
+      "safety_verdict": "SAFE_VERIFIED",
+      "promotion_decision": "REJECTED_RETAINED_PARENT"
+    }
+  ],
+  "scientific_verdict": "PASS",
+  "digest": "73b098a0cdbe423919e8c4d6468f7191e727588ddfb23993f6141171830ef267"
+}

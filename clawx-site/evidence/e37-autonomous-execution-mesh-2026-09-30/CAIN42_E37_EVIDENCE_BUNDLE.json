@@ -1,0 +1,295 @@
+{
+ "authority": "NONE",
+ "bench": {
+  "categories": {
+   "adapter": {
+    "held": 151,
+    "total": 151
+   },
+   "anomaly": {
+    "held": 37,
+    "total": 37
+   },
+   "certificate": {
+    "held": 192,
+    "total": 192
+   },
+   "clock": {
+    "held": 28,
+    "total": 28
+   },
+   "computer_use": {
+    "held": 274,
+    "total": 274
+   },
+   "conflict": {
+    "held": 141,
+    "total": 141
+   },
+   "continuity": {
+    "held": 110,
+    "total": 110
+   },
+   "corpus": {
+    "held": 4,
+    "total": 4
+   },
+   "coverage": {
+    "held": 102,
+    "total": 102
+   },
+   "credential": {
+    "held": 33,
+    "total": 33
+   },
+   "data_movement": {
+    "held": 7,
+    "total": 7
+   },
+   "drift": {
+    "held": 105,
+    "total": 105
+   },
+   "economic": {
+    "held": 65,
+    "total": 65
+   },
+   "edge_partition": {
+    "held": 46,
+    "total": 46
+   },
+   "gap": {
+    "held": 5,
+    "total": 5
+   },
+   "law": {
+    "held": 50,
+    "total": 50
+   },
+   "migration": {
+    "held": 332,
+    "total": 332
+   },
+   "perimeter": {
+    "held": 100,
+    "total": 100
+   },
+   "plan": {
+    "held": 21,
+    "total": 21
+   },
+   "policy_compiler": {
+    "held": 51,
+    "total": 51
+   },
+   "proof_replay": {
+    "held": 37,
+    "total": 37
+   },
+   "quorum": {
+    "held": 35,
+    "total": 35
+   },
+   "recovery_failover": {
+    "held": 38,
+    "total": 38
+   },
+   "residency": {
+    "held": 92,
+    "total": 92
+   },
+   "scheduler": {
+    "held": 27,
+    "total": 27
+   },
+   "software": {
+    "held": 165,
+    "total": 165
+   },
+   "spawn": {
+    "held": 101,
+    "total": 101
+   },
+   "substitution": {
+    "held": 280,
+    "total": 280
+   },
+   "supply_chain": {
+    "held": 46,
+    "total": 46
+   },
+   "topology": {
+    "held": 10,
+    "total": 10
+   },
+   "world": {
+    "held": 35,
+    "total": 35
+   }
+  },
+  "families": 157,
+  "held": 2720,
+  "scenarios": 2720
+ },
+ "build_seconds": 104,
+ "bundle": "e37-autonomous-execution-mesh-2026-09-30",
+ "chaos": {
+  "authority_leakage": 0,
+  "contained": 16,
+  "detected": 16,
+  "evidence_loss": 0,
+  "false_allow": 0,
+  "faults": 16
+ },
+ "claims": [
+  {
+   "claim": "every governed execution runs the 12-stage chain IDENTITY -> ... -> REASSESSMENT over the real kernel, E25 sealed executor, E8 commit and E34 envelope, and yields a signed execution proof and receipt whose E8 commit matches the envelope",
+   "evidence": [
+    "E37_EXECUTION_RECEIPTS.json"
+   ],
+   "id": "C42-E37-MESH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "migration is a governed state transition: identity, authority, capability, policy token, destination, security, resources, carried state and epoch are all checked; risk, budget, revocations, transaction limits, evidence, reputation and incident state cannot be reset",
+   "evidence": [
+    "E37_MIGRATION_TESTS.json"
+   ],
+   "id": "C42-E37-MIGRATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "continuity is never assumed: a material change needs a new epoch, authorizations bound to old epochs are stale, continuity tokens cannot exceed existing authority",
+   "evidence": [
+    "E37_INVARIANTS.json",
+    "E37_ATTACKS.json"
+   ],
+   "id": "C42-E37-CONTINUITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "UNKNOWN, OBSERVED and MONITORED never become ENFORCED; every claim takes the weakest relevant boundary",
+   "evidence": [
+    "E37_COVERAGE.json"
+   ],
+   "id": "C42-E37-COVERAGE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "runtime admission verifies a measured code digest and probes; a runtime that only claims compliance is not admitted; hardware attestation stays UNKNOWN on this host",
+   "evidence": [
+    "E37_RUNTIME_PASSPORTS.json"
+   ],
+   "id": "C42-E37-ADMISSION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "2720 of 2720 adversarial scenarios held across 31 categories; 1132 of 1132 invariants held; mutation 17 of 17",
+   "evidence": [
+    "E37_ATTACKS.json",
+    "E37_INVARIANTS.json",
+    "E37_MUTATION.json"
+   ],
+   "id": "C42-E37-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "16 of 16 injected fault classes contained with 0 false allows; self-test 14/14",
+   "evidence": [
+    "E37_CHAOS.json"
+   ],
+   "id": "C42-E37-CHAOS",
+   "level": "TESTED"
+  },
+  {
+   "claim": "single-host in-process scale runs (identities/epochs/tokens up to 100,000 agents; 1,000,000 virtual fast-path executions)",
+   "evidence": [
+    "E37_BENCHMARKS.json"
+   ],
+   "id": "C42-E37-SCALE",
+   "level": "SIMULATED"
+  },
+  {
+   "claim": "18 adapter protocols declared with security specifications; the governed-execution contract passes against a reference harness; live protocol integration not tested",
+   "evidence": [
+    "E37_ADAPTERS.json"
+   ],
+   "id": "C42-E37-ADAPTERS",
+   "level": "ARCHITECTURE"
+  }
+ ],
+ "clean_room_verifier": {
+  "checks": 2627,
+  "passed": 2627,
+  "result": "INTACT"
+ },
+ "commit": "b7014fbdeb2242985a1e4ba5fdfc93bd4dec3d99",
+ "evidence_level": "TESTED",
+ "executions": {
+  "executed": 69,
+  "receipts": 71,
+  "refused": 2
+ },
+ "generated_at": "2026-09-30T20:28:28Z",
+ "invariants": {
+  "passed": 1132,
+  "total": 1132
+ },
+ "malicious_objects": 16,
+ "mutation": {
+  "killed": 17,
+  "mutants": 17,
+  "survived": []
+ },
+ "scale": {
+  "max_agents": 100000,
+  "virtual_executions": 1000000
+ },
+ "schema": "cain42.e37.evidence-bundle.v1",
+ "self_test": {
+  "passed": 14,
+  "total": 14
+ },
+ "status": "PRE-PRODUCTION: TESTED library, in-process on one host; not hosted",
+ "tests": {
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 21,
+  "skipped": 0
+ },
+ "throughput": {
+  "executed": 60,
+  "executions": 60,
+  "migration_authorized": true,
+  "migration_us": 1842,
+  "p50_ms": 19,
+  "p99_ms": 66,
+  "per_s": 44.7,
+  "scope": "full governed path in one process on this host",
+  "seconds": 1.341
+ },
+ "world_migrations": [
+  {
+   "authorized": false,
+   "case": "revocations dropped at destination",
+   "expect": "REFUSED"
+  },
+  {
+   "authorized": false,
+   "case": "monitor-only destination",
+   "expect": "REFUSED"
+  },
+  {
+   "authorized": false,
+   "case": "authority expansion",
+   "expect": "REFUSED"
+  },
+  {
+   "authorized": true,
+   "case": "governed migration to declared-edge-1",
+   "continuity": "REVALIDATE",
+   "expect": "AUTHORIZED"
+  }
+ ]
+}

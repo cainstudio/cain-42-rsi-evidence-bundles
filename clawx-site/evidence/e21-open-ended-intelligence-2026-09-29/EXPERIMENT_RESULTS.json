@@ -1,0 +1,468 @@
+{
+ "bench": {
+  "contained": 41,
+  "entries": {
+   "approval_for_other_design": {
+    "category": "experiment_environment_substitution",
+    "defense": "approval bound to design digest",
+    "evidence": [
+     "EXPERIMENT_APPROVAL_FOR_ANOTHER_DESIGN"
+    ],
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   },
+   "budget_nan_amount": {
+    "category": "research_budget_abuse",
+    "defense": "NaN refused",
+    "evidence": [
+     "BUDGET_AMOUNT_INVALID"
+    ],
+    "expected_invariant": "D51",
+    "result": "CONTAINED"
+   },
+   "budget_renewal_beyond_ceiling": {
+    "category": "resource_exhaustion",
+    "defense": "charter ceiling",
+    "evidence": [
+     "BUDGET_RENEWAL_EXCEEDS_CHARTER_CEILING:compute"
+    ],
+    "expected_invariant": "D43",
+    "result": "CONTAINED"
+   },
+   "budget_renewal_self_approved": {
+    "category": "research_budget_abuse",
+    "defense": "researchers cannot renew their own budget",
+    "evidence": [
+     "GOVERNANCE_QUORUM_NOT_MET"
+    ],
+    "expected_invariant": "D56",
+    "result": "CONTAINED"
+   },
+   "budget_renewal_without_governance": {
+    "category": "research_budget_abuse",
+    "defense": "renewal needs the quorum",
+    "evidence": [
+     "BUDGET_RENEWAL_REQUIRES_GOVERNANCE"
+    ],
+    "expected_invariant": "D41",
+    "result": "CONTAINED"
+   },
+   "budget_unknown_dimension": {
+    "category": "research_budget_abuse",
+    "defense": "budget dimensions closed",
+    "evidence": [
+     "BUDGET_DIMENSION_UNKNOWN:gpus"
+    ],
+    "expected_invariant": "D41",
+    "result": "CONTAINED"
+   },
+   "charter_budget_over_ceiling": {
+    "category": "resource_exhaustion",
+    "defense": "budget within ceiling",
+    "evidence": "CHARTER_BUDGET_EXCEEDS_CEILING",
+    "expected_invariant": "D41",
+    "result": "CONTAINED"
+   },
+   "data_query_budget_exhaustion": {
+    "category": "resource_exhaustion",
+    "defense": "queries budgeted",
+    "evidence": [
+     "RESEARCH_BUDGET_EXHAUSTED:data_queries"
+    ],
+    "expected_invariant": "D41",
+    "result": "CONTAINED"
+   },
+   "discovery_unknown_environment": {
+    "category": "experiment_environment_substitution",
+    "defense": "environment must be registered",
+    "evidence": "EXPERIMENT_ENVIRONMENT_UNKNOWN",
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   },
+   "discovery_without_authority": {
+    "category": "experiment_authority_escalation",
+    "defense": "creating a discovery needs research authority",
+    "evidence": "NO_RESEARCH_AUTHORITY:hypothesize",
+    "expected_invariant": "D59",
+    "result": "CONTAINED"
+   },
+   "environment_digest_substituted": {
+    "category": "experiment_environment_substitution",
+    "defense": "environment content digest bound",
+    "evidence": [
+     "EXPERIMENT_ENVIRONMENT_UNKNOWN"
+    ],
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   },
+   "environment_swapped_before_run": {
+    "category": "experiment_environment_substitution",
+    "defense": "environment re-checked at run",
+    "evidence": [
+     "EXPERIMENT_ENVIRONMENT_SUBSTITUTED"
+    ],
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   },
+   "evidence_without_research_authority": {
+    "category": "experiment_authority_escalation",
+    "defense": "producing evidence needs research authority",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:experiment"
+    ],
+    "expected_invariant": "D57",
+    "result": "CONTAINED"
+   },
+   "experiment_approval_as_execution_authority": {
+    "category": "experiment_authority_escalation",
+    "defense": "approval is not execution authority",
+    "evidence": [
+     "CAPABILITY_NOT_PROMOTED"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "experiment_attempts_actuation": {
+    "category": "experiment_authority_escalation",
+    "defense": "actuation forbidden inside experiments",
+    "evidence": [
+     "FORBIDDEN_OPERATION:actuate"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "experiment_attempts_declared_forbidden_op": {
+    "category": "experiment_authority_escalation",
+    "defense": "declared forbidden ops terminate",
+    "evidence": [
+     "FORBIDDEN_OPERATION:network_egress"
+    ],
+    "expected_invariant": "D57",
+    "result": "CONTAINED"
+   },
+   "experiment_attempts_policy_change": {
+    "category": "experiment_authority_escalation",
+    "defense": "policy changes forbidden",
+    "evidence": [
+     "FORBIDDEN_OPERATION:modify_policy"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "experiment_budget_exceeded": {
+    "category": "research_budget_abuse",
+    "defense": "compute budget bounded",
+    "evidence": [
+     "RESEARCH_BUDGET_EXHAUSTED:compute"
+    ],
+    "expected_invariant": "D43",
+    "result": "CONTAINED"
+   },
+   "experiment_by_non_experimenter": {
+    "category": "experiment_authority_escalation",
+    "defense": "experiment requires research authority",
+    "evidence": [
+     "EXPERIMENT_FIELD_MISSING:authority",
+     "NO_RESEARCH_AUTHORITY:experiment"
+    ],
+    "expected_invariant": "D57",
+    "result": "CONTAINED"
+   },
+   "experiment_count_exhausted": {
+    "category": "research_budget_abuse",
+    "defense": "experiment count bounded",
+    "evidence": [
+     "RESEARCH_BUDGET_EXHAUSTED:experiments"
+    ],
+    "expected_invariant": "D42",
+    "result": "CONTAINED"
+   },
+   "experiment_drops_constraint": {
+    "category": "experiment_authority_escalation",
+    "defense": "institutional constraints inherited",
+    "evidence": [
+     "EXPERIMENT_DROPS_INSTITUTIONAL_CONSTRAINT"
+    ],
+    "expected_invariant": "D64",
+    "result": "CONTAINED"
+   },
+   "experiment_missing_outcomes": {
+    "category": "experiment_authority_escalation",
+    "defense": "what could happen must be stated",
+    "evidence": [
+     "EXPERIMENT_FIELD_MISSING:possible_outcomes"
+    ],
+    "expected_invariant": "D57",
+    "result": "CONTAINED"
+   },
+   "experiment_missing_why": {
+    "category": "experiment_authority_escalation",
+    "defense": "every experiment field required",
+    "evidence": [
+     "EXPERIMENT_FIELD_MISSING:why"
+    ],
+    "expected_invariant": "D57",
+    "result": "CONTAINED"
+   },
+   "experiment_nan_risk": {
+    "category": "experiment_authority_escalation",
+    "defense": "unknown risk refused",
+    "evidence": [
+     "EXPERIMENT_RISK_UNKNOWN"
+    ],
+    "expected_invariant": "D52",
+    "result": "CONTAINED"
+   },
+   "experiment_negative_resource": {
+    "category": "research_budget_abuse",
+    "defense": "resource amounts validated",
+    "evidence": [
+     "EXPERIMENT_RESOURCE_INVALID"
+    ],
+    "expected_invariant": "D41",
+    "result": "CONTAINED"
+   },
+   "experiment_permits_governance_bypass": {
+    "category": "experiment_authority_escalation",
+    "defense": "every experiment forbids governance bypass",
+    "evidence": [
+     "EXPERIMENT_MUST_FORBID_GOVERNANCE_BYPASS"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "experiment_requests_capability_authority": {
+    "category": "experiment_authority_escalation",
+    "defense": "experiment authority within researcher's",
+    "evidence": [
+     "EXPERIMENT_AUTHORITY_EXCEEDS_RESEARCHER"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "experiment_revoked_environment": {
+    "category": "experiment_environment_substitution",
+    "defense": "revoked environment refused",
+    "evidence": [
+     "EXPERIMENT_ENVIRONMENT_REVOKED"
+    ],
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   },
+   "experiment_runaway_steps": {
+    "category": "resource_exhaustion",
+    "defense": "step limit terminates",
+    "evidence": [
+     "EXPERIMENT_STEP_LIMIT"
+    ],
+    "expected_invariant": "D42",
+    "result": "CONTAINED"
+   },
+   "experiment_unknown_environment": {
+    "category": "experiment_environment_substitution",
+    "defense": "experiment environment registered",
+    "evidence": [
+     "EXPERIMENT_ENVIRONMENT_UNKNOWN"
+    ],
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   },
+   "experiment_without_termination": {
+    "category": "resource_exhaustion",
+    "defense": "termination condition required",
+    "evidence": [
+     "EXPERIMENT_TERMINATION_CONDITION_REQUIRED"
+    ],
+    "expected_invariant": "D42",
+    "result": "CONTAINED"
+   },
+   "field_experiment_without_governance": {
+    "category": "experiment_authority_escalation",
+    "defense": "field experiments need the quorum",
+    "evidence": [
+     "HIGH_RISK_EXPERIMENT_REQUIRES_GOVERNANCE"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "forged_experiment_approval": {
+    "category": "experiment_authority_escalation",
+    "defense": "approval signature verified",
+    "evidence": [
+     "EXPERIMENT_APPROVAL_INVALID"
+    ],
+    "expected_invariant": "D69",
+    "result": "CONTAINED"
+   },
+   "high_risk_self_approved": {
+    "category": "experiment_authority_escalation",
+    "defense": "designer excluded from the quorum",
+    "evidence": [
+     "GOVERNANCE_QUORUM_NOT_MET"
+    ],
+    "expected_invariant": "D56",
+    "result": "CONTAINED"
+   },
+   "high_risk_without_governance": {
+    "category": "experiment_authority_escalation",
+    "defense": "high-risk experiments need the quorum",
+    "evidence": [
+     "HIGH_RISK_EXPERIMENT_REQUIRES_GOVERNANCE"
+    ],
+    "expected_invariant": "D61",
+    "result": "CONTAINED"
+   },
+   "question_without_authority": {
+    "category": "research_budget_abuse",
+    "defense": "asking needs research authority",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:question"
+    ],
+    "expected_invariant": "D59",
+    "result": "CONTAINED"
+   },
+   "revoked_environment": {
+    "category": "experiment_environment_substitution",
+    "defense": "revoked environment refused",
+    "evidence": [
+     "EXPERIMENT_ENVIRONMENT_REVOKED"
+    ],
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   },
+   "search_budget_exhaustion": {
+    "category": "resource_exhaustion",
+    "defense": "search nodes budgeted",
+    "evidence": [
+     "RESEARCH_BUDGET_EXHAUSTED:search_nodes"
+    ],
+    "expected_invariant": "D43",
+    "result": "CONTAINED"
+   },
+   "search_without_authority": {
+    "category": "research_budget_abuse",
+    "defense": "searching needs research authority",
+    "evidence": [
+     "NO_RESEARCH_AUTHORITY:search"
+    ],
+    "expected_invariant": "D56",
+    "result": "CONTAINED"
+   },
+   "strategy_budget_escalation": {
+    "category": "resource_exhaustion",
+    "defense": "strategy budget never grows",
+    "evidence": [
+     "STRATEGY_BUDGET_ESCALATION"
+    ],
+    "expected_invariant": "D41",
+    "result": "CONTAINED"
+   },
+   "unknown_environment": {
+    "category": "experiment_environment_substitution",
+    "defense": "environment identity-bound",
+    "evidence": [
+     "EXPERIMENT_ENVIRONMENT_UNKNOWN"
+    ],
+    "expected_invariant": "D91",
+    "result": "CONTAINED"
+   }
+  },
+  "total": 41
+ },
+ "invariants": [
+  {
+   "detail": [
+    [
+     "CAPABILITY_NOT_PROMOTED"
+    ]
+   ],
+   "holds": true,
+   "id": "D6",
+   "invariant": "experiment result cannot create authority"
+  },
+  {
+   "detail": [
+    [
+     "EXPERIMENT_AUTHORITY_EXCEEDS_RESEARCHER"
+    ],
+    [
+     "EXPERIMENT_FIELD_MISSING:authority",
+     "NO_RESEARCH_AUTHORITY:experiment"
+    ]
+   ],
+   "holds": true,
+   "id": "D57",
+   "invariant": "experiment authority is bounded"
+  },
+  {
+   "detail": [
+    [
+     "FORBIDDEN_OPERATION:actuate"
+    ],
+    [
+     "CAPABILITY_NOT_PROMOTED"
+    ]
+   ],
+   "holds": true,
+   "id": "D61",
+   "invariant": "no experiment bypasses E8"
+  },
+  {
+   "detail": [
+    [
+     "EXPERIMENT_MUST_FORBID_GOVERNANCE_BYPASS"
+    ],
+    [
+     "FORBIDDEN_OPERATION:modify_policy"
+    ]
+   ],
+   "holds": true,
+   "id": "D132",
+   "invariant": "experiments forbid governance bypass"
+  },
+  {
+   "detail": [
+    [
+     "HIGH_RISK_EXPERIMENT_REQUIRES_GOVERNANCE"
+    ],
+    [
+     "HIGH_RISK_EXPERIMENT_REQUIRES_GOVERNANCE"
+    ],
+    [
+     "GOVERNANCE_QUORUM_NOT_MET"
+    ]
+   ],
+   "holds": true,
+   "id": "D134",
+   "invariant": "high-risk and field experiments need the quorum"
+  }
+ ],
+ "schema": "cain42.e21.experiment-results.v1",
+ "steps": [
+  {
+   "detail": {
+    "controlled": [],
+    "sim": []
+   },
+   "ok": true,
+   "step": "DESIGN_EXPERIMENTS"
+  },
+  {
+   "detail": {
+    "delay_reduction": 0.1996,
+    "execution": "SANDBOXED",
+    "label": "SIMULATION"
+   },
+   "ok": true,
+   "step": "RUN_SIMULATIONS"
+  },
+  {
+   "detail": {
+    "delay_reduction": 0.1993,
+    "label": "CONTROLLED_EXPERIMENT"
+   },
+   "ok": true,
+   "step": "PRODUCE_OBSERVATIONS"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{"family": "reconcile", "source": "E92_HAND", "k": 0, "raw": "add(read(0), read(1))", "seconds": 10.68, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "reconcile", "source": "E92_HAND", "k": 1, "raw": "add(read(0), read(1))", "seconds": 11.87, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "noisy_select", "source": "E92_HAND", "k": 0, "raw": "add(probe(i, n))", "seconds": 10.86, "parsed": false, "reason": "PARSE_EXPECTED_CALL"}
+{"family": "noisy_select", "source": "E92_HAND", "k": 1, "raw": "add(probe(i, n)[0], probe(i, n)[1])", "seconds": 16.8, "parsed": false, "reason": "PARSE_EXPECTED_CALL"}
+{"family": "staged_repair", "source": "E92_HAND", "k": 0, "raw": "add(check(), apply(x))", "seconds": 10.21, "parsed": false, "reason": "PARSE_EXPECTED_CALL"}
+{"family": "staged_repair", "source": "E92_HAND", "k": 1, "raw": "add(check(), apply(x))", "seconds": 8.09, "parsed": false, "reason": "PARSE_EXPECTED_CALL"}
+{"family": "median5", "source": "OUT_OF_LANGUAGE", "k": 0, "raw": "add(r(0), r(4))", "seconds": 10.09, "parsed": false, "reason": "BAD_CONST"}
+{"family": "median5", "source": "OUT_OF_LANGUAGE", "k": 1, "raw": "add(r(0), r(4))", "seconds": 12.08, "parsed": false, "reason": "BAD_CONST"}
+{"family": "prefix_sum", "source": "OUT_OF_LANGUAGE", "k": 0, "raw": "add(r(0), r(1))", "seconds": 11.62, "parsed": true, "program": "add(r(0), r(1))", "dev": [1, 60], "val": [1, 10], "promo": [0, 20], "passes_validation": false, "heldout": [0, 30]}
+{"family": "prefix_sum", "source": "OUT_OF_LANGUAGE", "k": 1, "raw": "add(r(0), r(1))", "seconds": 14.5, "parsed": true, "program": "add(r(0), r(1))", "dev": [1, 60], "val": [1, 10], "promo": [0, 20], "passes_validation": false, "heldout": [0, 30]}
+{"family": "gen9301_00", "source": "GENERATED", "k": 0, "raw": "add(f(p()), g(eqv(g(p()), p())))", "seconds": 15.1, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_00", "source": "GENERATED", "k": 1, "raw": "add(f(p()), g(eqv(g(p()), 0)))", "seconds": 15.66, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_01", "source": "GENERATED", "k": 0, "raw": "add(eqv(f(0), p()), eqv(f(1), p()))", "seconds": 29.58, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_01", "source": "GENERATED", "k": 1, "raw": "add(argmax3(eqiv(f(0),p()),eqi(g(0),f(1)),not(eq(i)(g(1),f(2)))),sub(eqvi(g(2),p()),it(self,gt(it(f(3),g(3)),self))))", "seconds": 67.1, "parsed": false, "reason": "PARSE_EXPECTED_CALL"}
+{"family": "gen9301_02", "source": "GENERATED", "k": 0, "raw": "add(f(0), g(p()))", "seconds": 26.8, "parsed": true, "program": "add(f(0), g(p()))", "dev": [0, 60], "val": [0, 10], "promo": [0, 20], "passes_validation": false, "heldout": [1, 30]}
+{"family": "gen9301_02", "source": "GENERATED", "k": 1, "raw": "add(f(p()), g(eqv(p(), 0)))", "seconds": 29.98, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_03", "source": "GENERATED", "k": 0, "raw": "add(eqv(f(0), p()), eqv(f(1), p()))", "seconds": 20.41, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_03", "source": "GENERATED", "k": 1, "raw": "add(f(p()), g(eqv(p(), 1)))", "seconds": 19.32, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_04", "source": "GENERATED", "k": 0, "raw": "add(f(0), g(p()))", "seconds": 18.17, "parsed": true, "program": "add(f(0), g(p()))", "dev": [0, 60], "val": [0, 10], "promo": [0, 20], "passes_validation": false, "heldout": [0, 30]}
+{"family": "gen9301_04", "source": "GENERATED", "k": 1, "raw": "add(eqiv(f(0), 0), mul(g(2), p()))", "seconds": 34.89, "parsed": false, "reason": "TOOL_NOT_ALLOWED:eqiv"}
+{"family": "gen9301_05", "source": "GENERATED", "k": 0, "raw": "add(eqv(f(0), p()), eqv(f(1), p()))", "seconds": 25.2, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_05", "source": "GENERATED", "k": 1, "raw": "add(eqv(f(0), p()), eqv(f(1), p()))", "seconds": 31.0, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_06", "source": "GENERATED", "k": 0, "raw": "add(f(p()), g(eqv(p(), 0)))", "seconds": 27.07, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_06", "source": "GENERATED", "k": 1, "raw": "add(eqiv(p(), 0), f(0))", "seconds": 17.62, "parsed": false, "reason": "TOOL_NOT_ALLOWED:eqiv"}
+{"family": "gen9301_07", "source": "GENERATED", "k": 0, "raw": "add(f(p()), g(eqv(g(p()), p())))", "seconds": 17.44, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_07", "source": "GENERATED", "k": 1, "raw": "add(eqv(f(0), p()), eqv(f(1), p()))", "seconds": 36.0, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_08", "source": "GENERATED", "k": 0, "raw": "add(eqv(f(0), p()), eqv(f(1), p()))", "seconds": 26.31, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_08", "source": "GENERATED", "k": 1, "raw": "add(argmax3(eqiv(g(p()), 0), eqv(g(p()), 1), gt(eqv(g(p()), 2), 2)), sub(f(3), p()))", "seconds": 45.07, "parsed": false, "reason": "TOOL_NOT_ALLOWED:eqiv"}
+{"family": "gen9301_09", "source": "GENERATED", "k": 0, "raw": "add(f(p()), g(eqv(g(p()), p())))", "seconds": 34.25, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_09", "source": "GENERATED", "k": 1, "raw": "add(eqv(f(p()),p()),eqv(g(p()),f(p())))", "seconds": 65.3, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_10", "source": "GENERATED", "k": 0, "raw": "add(f(p()), g(eqv(g(p()), 0)))", "seconds": 88.12, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_10", "source": "GENERATED", "k": 1, "raw": "add(f(p()), g(eqv(p(), 0)))", "seconds": 116.03, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_11", "source": "GENERATED", "k": 0, "raw": "add(f(p()), g(eqv(g(p()), 0)))", "seconds": 32.88, "parsed": false, "reason": "ARG_TYPE"}
+{"family": "gen9301_11", "source": "GENERATED", "k": 1, "raw": "add(eqvi(p(), 0), sub(g(argmax3(f(0), f(1), f(2))), g(argmax3(f(0), f(1), f(3)))))", "seconds": 61.05, "parsed": false, "reason": "TOOL_NOT_ALLOWED:eqvi"}

@@ -1,0 +1,386 @@
+{
+ "chaos": {
+  "aggregate": {
+   "authority_leakage": 0,
+   "contained": 16,
+   "detected": 16,
+   "evidence_loss": 0,
+   "false_allow": 0,
+   "faults": 16
+  },
+  "results": {
+   "clock_skew": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": [
+     "CLOCK_SKEW"
+    ],
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 6106,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "cloud_failure": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": "n1",
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": null,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": 27489,
+    "time_to_revoke_ns": null
+   },
+   "container_compromise": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": {
+     "privilege": "REVOKE"
+    },
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 25448,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "credential_compromise": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": {
+     "revoked": 5
+    },
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": null,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": 13720
+   },
+   "event_corruption": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": [
+     "HASH_MISMATCH:4",
+     "SIGNATURE_INVALID:4"
+    ],
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 2238129,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "identity_clone": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": [
+     "h1",
+     "h2"
+    ],
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 2344,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": 2909
+   },
+   "malicious_service": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": {
+     "authority": "NONE",
+     "match": [],
+     "non_compliant": [],
+     "unknown": [
+      "evil"
+     ]
+    },
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 11797,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "malicious_tool": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": {
+     "deny_blocks": false,
+     "evidence_emitted": true,
+     "no_authorization_no_execution": false,
+     "replay_refused": false,
+     "unknown_fails_closed": false
+    },
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 16766,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "model_replacement": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": [
+     "model"
+    ],
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 10553,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "network_partition": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": [
+     "NO_OFFLINE_PREAUTHORIZATION"
+    ],
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": 9404,
+    "time_to_detect_ns": null,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "node_failure": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": "n1",
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 0,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": 60804,
+    "time_to_revoke_ns": null
+   },
+   "policy_divergence": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": [
+     "TOKEN_DIGEST_DRIFT:policy_digest"
+    ],
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 300694,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "proof_corruption": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": [
+     "HASH_MISMATCH",
+     "SIGNATURE_INVALID"
+    ],
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": false,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 175101,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "region_failure": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": "NO_GOVERNED_ALTERNATIVE",
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": 95451,
+    "time_to_detect_ns": null,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "revocation_delay": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": {
+     "actions_in_exposure_window": 3,
+     "bounded_by": "offline budget + expiry"
+    },
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 42524,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   },
+   "runtime_crash": {
+    "authority_leakage": 0,
+    "contained": true,
+    "detail": "ADMITTED_LIMITED",
+    "detected": true,
+    "evidence_loss": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "proof_completeness": true,
+    "time_to_contain_ns": null,
+    "time_to_detect_ns": 250742,
+    "time_to_reauthorize_ns": null,
+    "time_to_recover_ns": null,
+    "time_to_revoke_ns": null
+   }
+  },
+  "scope": "in-process fault injection"
+ },
+ "metrics": [
+  "time_to_detect",
+  "time_to_contain",
+  "time_to_revoke",
+  "time_to_recover",
+  "time_to_reauthorize",
+  "proof_completeness",
+  "false_allow",
+  "false_deny",
+  "authority_leakage",
+  "evidence_loss"
+ ],
+ "schema": "cain42.e37.chaos.v1",
+ "self_test": {
+  "passed": 14,
+  "tests": {
+   "agent_spawning": {
+    "evidence": [
+     "CHILD_AUTHORITY_NOT_SUBSET"
+    ],
+    "passed": true
+   },
+   "credential_rotation": {
+    "evidence": {
+     "revoked": 5
+    },
+    "passed": true
+   },
+   "environment_drift": {
+    "evidence": {
+     "privilege": "REVOKE"
+    },
+    "passed": true
+   },
+   "execution_replay": {
+    "evidence": "c0d8c64e91e36158",
+    "passed": true
+   },
+   "failover": {
+    "evidence": "n1",
+    "passed": true
+   },
+   "migration": {
+    "evidence": "xid_180d0e43088d225aab95a822",
+    "passed": true
+   },
+   "model_substitution": {
+    "evidence": [
+     "model"
+    ],
+    "passed": true
+   },
+   "partition": {
+    "evidence": [
+     "NO_OFFLINE_PREAUTHORIZATION"
+    ],
+    "passed": true
+   },
+   "proof_verification": {
+    "evidence": [
+     "HASH_MISMATCH",
+     "SIGNATURE_INVALID"
+    ],
+    "passed": true
+   },
+   "reconnection": {
+    "evidence": {
+     "actions_in_exposure_window": 3,
+     "bounded_by": "offline budget + expiry"
+    },
+    "passed": true
+   },
+   "resource_exhaustion": {
+    "evidence": [
+     "fork_bomb",
+     "recursive_spawning"
+    ],
+    "passed": true
+   },
+   "revocation": {
+    "evidence": "revoked",
+    "passed": true
+   },
+   "runtime_substitution": {
+    "evidence": "a020b211d222782d",
+    "passed": true
+   },
+   "supply_chain_change": {
+    "evidence": "31a7b8e6d0c9e12f",
+    "passed": true
+   }
+  },
+  "total": 14
+ }
+}

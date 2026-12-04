@@ -1,0 +1,76 @@
+{
+ "claims": [
+  {
+   "claim": "a governed machine agency exchange implements the lifecycle DISCOVER -> IDENTIFY -> VERIFY -> EVALUATE -> NEGOTIATE -> CONTRACT -> AUTHORIZE -> EXECUTE -> PROVE -> SETTLE -> RATE -> REASSESS -> RENEW_OR_REVOKE over services, contracts, bids and transactions",
+   "evidence": [
+    "EXCHANGE.json",
+    "END_TO_END.json"
+   ],
+   "id": "C42-E36-EXCHANGE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "no economic object (identity, passport, contract, bid, reputation, payment, price, receipt) is authority; CONTRACT != AUTHORITY and the deterministic kernel and E8 still decide",
+   "evidence": [
+    "EXCHANGE.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E36-NOT-AUTHORITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "governability-aware discovery never upgrades UNKNOWN to MATCH; the marketplace filters on hard requirements and reports UNKNOWN explicitly",
+   "evidence": [
+    "EXCHANGE.json"
+   ],
+   "id": "C42-E36-DISCOVERY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a service chain produces identity/authority/contract/capability/execution/proof/settlement proof chains; a subcontractor's authority cannot exceed its parent's",
+   "evidence": [
+    "EXCHANGE.json"
+   ],
+   "id": "C42-E36-CHAINS",
+   "level": "TESTED"
+  },
+  {
+   "claim": "CAIN is not a bank, custodian or regulator; escrow governs conditions only, units are SYNTHETIC, and no insurance or underwriting exists",
+   "evidence": [
+    "E36_MARKET_MODEL.json",
+    "REGISTERS.json"
+   ],
+   "id": "C42-E36-NOT-BANK",
+   "level": "TESTED"
+  },
+  {
+   "claim": "3340 of 3340 economic/governance scenarios across 64 categories held; 842 of 842 invariants; mutation 15 of 15",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E36-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "an independent verifier that imports none of CAIN re-derives the E36 invariants and rejects every crafted forgery",
+   "evidence": [
+    "verify_e36.py.txt",
+    "MALICIOUS.json"
+   ],
+   "id": "C42-E36-CLEANROOM",
+   "level": "TESTED"
+  },
+  {
+   "claim": "the exchange is an in-process TESTED library, not a deployed network; CAIN-MSDP is experimental; no customers, market data, revenue or market moat is claimed",
+   "evidence": [
+    "REGISTERS.json",
+    "KNOWN_LIMITATIONS.json"
+   ],
+   "id": "C42-E36-HONEST-SCOPE",
+   "level": "TESTED"
+  }
+ ],
+ "schema": "cain42.e36.claims.v1"
+}

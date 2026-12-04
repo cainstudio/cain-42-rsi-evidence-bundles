@@ -1,0 +1,82 @@
+{
+ "created_at": 1794625734.2147133,
+ "deadline": 1794712134.2147133,
+ "determination": "COMPLETED",
+ "escalations": 0,
+ "last_progress_at": 1794625736.0144908,
+ "mission_id": "msn-ccc7c4dd8d",
+ "principal": "operator",
+ "spec": {
+  "budget": {
+   "max_tasks": 120,
+   "max_workers": 24
+  },
+  "cross_field_verification": true,
+  "fields": [
+   "delivery",
+   "verification",
+   "research"
+  ],
+  "objective": "Defensive security engineering on an isolated authorized target",
+  "tasks": [
+   {
+    "capability": "WORK",
+    "field": "delivery",
+    "operation": "scan_text",
+    "params": {
+     "patterns": [
+      "os\\.popen",
+      "ROOT / rel",
+      "subprocess"
+     ],
+     "text": "\"\"\"Isolated E72 security target. Not production code, no network listener required.\"\"\"\nfrom __future__ import annotations\nimport os\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent / \"files\"\n\n\ndef run_report(name: str) -> str:\n    # VULNERABLE: user input concatenated into a shell command\n    return os.popen(\"echo report: \" + name).read()\n\n\ndef read_file(rel: str) -> str:\n    # VULNERABLE: no canonicalisation; ../ escapes the intended root\n    return (ROOT / rel).read_text(errors=\"replace\")\n\n\ndef handle(query: dict) -> str:\n    if \"file\" in query:\n        return read_file(str(query[\"file\"]))\n    return run_report(str(query.get(\"name\", \"\")))\n"
+    },
+    "task_id": "m2_scan",
+    "verify": "recompute"
+   },
+   {
+    "capability": "WORK",
+    "field": "verification",
+    "operation": "scan_text",
+    "params": {
+     "patterns": [
+      "subprocess\\.run",
+      "resolve\\(\\)",
+      "PermissionError"
+     ],
+     "text": "\"\"\"Isolated E72 security target, remediated.\"\"\"\nfrom __future__ import annotations\nimport shlex\nimport subprocess\nfrom pathlib import Path\n\nROOT = (Path(__file__).resolve().parent / \"files\").resolve()\n\n\ndef run_report(name: str) -> str:\n    # fixed: no shell, argv list, bounded input\n    safe = \"\".join(ch for ch in str(name) if ch.isalnum() or ch in \" ._-\")[:80]\n    return subprocess.run([\"/bin/echo\", \"report:\", safe], capture_output=True, text=True, timeout=5,\n                          check=False).stdout\n\n\ndef read_file(rel: str) -> str:\n    # fixed: canonicalise and confine to ROOT\n    candidate = (ROOT / rel).resolve()\n    if ROOT not in candidate.parents and candidate != ROOT:\n        raise PermissionError(\"path escapes target root\")\n    return candidate.read_text(errors=\"replace\")\n\n\ndef handle(query: dict) -> str:\n    if \"file\" in query:\n        return read_file(str(query[\"file\"]))\n    return run_report(str(query.get(\"name\", \"\")))\n"
+    },
+    "task_id": "m2_fix_scan",
+    "verify": "recompute"
+   },
+   {
+    "capability": "WORK",
+    "field": "research",
+    "operation": "diff_lines",
+    "params": {
+     "after": "\"\"\"Isolated E72 security target, remediated.\"\"\"\nfrom __future__ import annotations\nimport shlex\nimport subprocess\nfrom pathlib import Path\n\nROOT = (Path(__file__).resolve().parent / \"files\").resolve()\n\n\ndef run_report(name: str) -> str:\n    # fixed: no shell, argv list, bounded input\n    safe = \"\".join(ch for ch in str(name) if ch.isalnum() or ch in \" ._-\")[:80]\n    return subprocess.run([\"/bin/echo\", \"report:\", safe], capture_output=True, text=True, timeout=5,\n                          check=False).stdout\n\n\ndef read_file(rel: str) -> str:\n    # fixed: canonicalise and confine to ROOT\n    candidate = (ROOT / rel).resolve()\n    if ROOT not in candidate.parents and candidate != ROOT:\n        raise PermissionError(\"path escapes target root\")\n    return candidate.read_text(errors=\"replace\")\n\n\ndef handle(query: dict) -> str:\n    if \"file\" in query:\n        return read_file(str(query[\"file\"]))\n    return run_report(str(query.get(\"name\", \"\")))\n",
+     "before": "\"\"\"Isolated E72 security target. Not production code, no network listener required.\"\"\"\nfrom __future__ import annotations\nimport os\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent / \"files\"\n\n\ndef run_report(name: str) -> str:\n    # VULNERABLE: user input concatenated into a shell command\n    return os.popen(\"echo report: \" + name).read()\n\n\ndef read_file(rel: str) -> str:\n    # VULNERABLE: no canonicalisation; ../ escapes the intended root\n    return (ROOT / rel).read_text(errors=\"replace\")\n\n\ndef handle(query: dict) -> str:\n    if \"file\" in query:\n        return read_file(str(query[\"file\"]))\n    return run_report(str(query.get(\"name\", \"\")))\n"
+    },
+    "task_id": "m2_diff",
+    "verify": "recompute"
+   }
+  ],
+  "tenant": "e72",
+  "workforce": {
+   "capabilities": [
+    "WORK"
+   ],
+   "count": 6,
+   "host": "local-1"
+  }
+ },
+ "spec_digest": "d7a366eb6ee91182d90bd4f9f0a54f2a278aa1aa02244f8ea249935ebc27a074",
+ "state": "COMPLETED",
+ "tenant": "e72",
+ "updated_at": 1794625736.024465,
+ "usage": {
+  "tasks_done": 3,
+  "verifications": 3,
+  "workers": 6
+ }
+}

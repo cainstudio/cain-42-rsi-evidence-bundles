@@ -1,0 +1,159 @@
+{
+ "critical_path": [
+  "inspect",
+  "diagnose",
+  "patch1",
+  "test1",
+  "verify",
+  "report"
+ ],
+ "digest": "96d9d835bd01ce257bb89c24c5a7249366240998d51e26464c0ff055ec2e80f2",
+ "estimate": {
+  "critical_path_s": 18.0,
+  "external_cost_usd": 0.0,
+  "tokens": 0.0,
+  "tool_calls": 4.0,
+  "wall_time_s": 18.0
+ },
+ "mission_id": "msn-e74-software_engineering-1794669087",
+ "nodes": [
+  {
+   "acceptance": [
+    "Diagnose and repair the unfamiliar function(s) in unique_sorted, prove it with the project test, and have an independent verifier run reference tests.",
+    "the project test fails on the original code",
+    "the same test passes on the patched code",
+    "an independent verifier re-runs the test and checks the diff"
+   ],
+   "capability": null,
+   "depends_on": [],
+   "estimated_s": 0.0,
+   "kind": "objective",
+   "metadata": {},
+   "node_id": "objective",
+   "risk": "low",
+   "role": "strategic_planner",
+   "title": "Diagnose and repair the unfamiliar function(s) in unique_sorted, prove it with the project test, and have an independent verifier run reference tests.",
+   "tool": null,
+   "uncertainty": 0.0
+  },
+  {
+   "acceptance": [
+    "inspect completed and observed"
+   ],
+   "capability": "CAIN-A75-024",
+   "depends_on": [],
+   "estimated_s": 4,
+   "kind": "task",
+   "metadata": {},
+   "node_id": "inspect",
+   "risk": "low",
+   "role": "software_engineer",
+   "title": "Inspect the repository and locate the failing test",
+   "tool": "inspect_repo",
+   "uncertainty": 0.1
+  },
+  {
+   "acceptance": [
+    "diagnose completed and observed"
+   ],
+   "capability": "CAIN-A75-009",
+   "depends_on": [
+    "inspect"
+   ],
+   "estimated_s": 4,
+   "kind": "task",
+   "metadata": {},
+   "node_id": "diagnose",
+   "risk": "low",
+   "role": "debugger",
+   "title": "Diagnose the defect from the test failure",
+   "tool": "diagnose",
+   "uncertainty": 0.2
+  },
+  {
+   "acceptance": [
+    "patch1 completed and observed"
+   ],
+   "capability": "CAIN-A75-010",
+   "depends_on": [
+    "diagnose"
+   ],
+   "estimated_s": 3,
+   "kind": "task",
+   "metadata": {},
+   "node_id": "patch1",
+   "risk": "low",
+   "role": "software_engineer",
+   "title": "Apply the first bounded patch",
+   "tool": "apply_patch",
+   "uncertainty": 0.25
+  },
+  {
+   "acceptance": [
+    "test1 completed and observed"
+   ],
+   "capability": "CAIN-A75-054",
+   "depends_on": [
+    "patch1"
+   ],
+   "estimated_s": 2,
+   "kind": "task",
+   "metadata": {},
+   "node_id": "test1",
+   "risk": "low",
+   "role": "test_engineer",
+   "title": "Run the project test on the patched tree",
+   "tool": "run_test",
+   "uncertainty": 0.1
+  },
+  {
+   "acceptance": [
+    "verify completed and observed"
+   ],
+   "capability": "CAIN-A75-024",
+   "depends_on": [
+    "test1"
+   ],
+   "estimated_s": 3,
+   "kind": "verification",
+   "metadata": {},
+   "node_id": "verify",
+   "risk": "low",
+   "role": "independent_verifier",
+   "title": "Independent verifier re-runs the test and checks the diff",
+   "tool": "independent_verify",
+   "uncertainty": 0.1
+  },
+  {
+   "acceptance": [
+    "report completed and observed"
+   ],
+   "capability": "CAIN-A75-009",
+   "depends_on": [
+    "verify"
+   ],
+   "estimated_s": 2,
+   "kind": "delivery",
+   "metadata": {},
+   "node_id": "report",
+   "risk": "medium",
+   "role": "mission_auditor",
+   "title": "Write the patch, findings and report",
+   "tool": "write_deliverables",
+   "uncertainty": 0.05
+  }
+ ],
+ "order": [
+  "objective",
+  "inspect",
+  "diagnose",
+  "patch1",
+  "test1",
+  "verify",
+  "report"
+ ],
+ "plan_id": "plan-msn-e74-software_engineering-1794669087-v1",
+ "replans": [],
+ "uncertainty": 0.1143,
+ "version": 1
+}

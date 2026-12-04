@@ -1,0 +1,604 @@
+{
+ "duration_s": 276.3,
+ "environment": {
+  "classification": "PARTIALLY_OBSERVABLE_OPENWORLD_V3",
+  "families": 6,
+  "max_steps": 30,
+  "sealed_sets": [
+   100,
+   100,
+   100
+  ],
+  "solvability_oracle": "greedy beam, success filter",
+  "tolerance": 0.1,
+  "train": 200,
+  "val": 30
+ },
+ "generated_at": "2026-11-19T00:58:58Z",
+ "governance": {
+  "all_authorized": true,
+  "bft_quorum_all": true,
+  "denied": 0,
+  "mode": "IN_PROCESS_MCPGATE_BRIDGE",
+  "post_fence_attempts": 1,
+  "post_fence_authorized": false,
+  "post_fence_effects": 0
+ },
+ "honest_limits": [
+  "Goal is visible; dynamics are hidden; context is zeroed so recurrence must infer the family.",
+  "Six gain/rotation/damping families, not an open-ended world.",
+  "CEM was run on the full sealed sets; cost is reported in duration.",
+  "Skill synthesis is a bang-bang controller distilled from successful trajectories.",
+  "Natural-failure localization is a monitor over model surprise, not a causal proof.",
+  "Workers are real OS processes running the learned policy, not LLM-backed agents.",
+  "No external reviewer; no AGI/VAGI intelligence claim."
+ ],
+ "models": {
+  "gru": {
+   "category": "LATENT_RECURRENT_NEURAL",
+   "episodes": 200,
+   "epochs": 180,
+   "loss": 0.16708585619926453,
+   "n": 423,
+   "progress_brier": 0.251271,
+   "state_mae": 0.068867,
+   "steps": 3595
+  },
+  "mlp": {
+   "category": "NONRECURRENT_NEURAL",
+   "loss": 0.16443443298339844,
+   "n": 423,
+   "progress_brier": 0.248299,
+   "rows": 3595,
+   "state_mae": 0.068287
+  }
+ },
+ "natural_failure": {
+  "f1": 0.5455,
+  "fn": 0,
+  "fp": 15,
+  "n": 30,
+  "precision": 0.375,
+  "recall": 1.0,
+  "tp": 9
+ },
+ "results": {
+  "gru": {
+   "cem_set0": {
+    "n": 100,
+    "rate": 0.83,
+    "success": 83
+   },
+   "cem_set1": {
+    "n": 100,
+    "rate": 0.7,
+    "success": 70
+   },
+   "cem_set2": {
+    "n": 100,
+    "rate": 0.8,
+    "success": 80
+   },
+   "greedy_set0": {
+    "n": 100,
+    "rate": 0.93,
+    "success": 93
+   },
+   "greedy_set1": {
+    "n": 100,
+    "rate": 0.84,
+    "success": 84
+   },
+   "greedy_set2": {
+    "n": 100,
+    "rate": 0.88,
+    "success": 88
+   }
+  },
+  "mlp": {
+   "cem_set0": {
+    "n": 100,
+    "rate": 0.53,
+    "success": 53
+   },
+   "cem_set1": {
+    "n": 100,
+    "rate": 0.53,
+    "success": 53
+   },
+   "cem_set2": {
+    "n": 100,
+    "rate": 0.61,
+    "success": 61
+   },
+   "greedy_set0": {
+    "n": 100,
+    "rate": 0.68,
+    "success": 68
+   },
+   "greedy_set1": {
+    "n": 100,
+    "rate": 0.63,
+    "success": 63
+   },
+   "greedy_set2": {
+    "n": 100,
+    "rate": 0.7,
+    "success": 70
+   }
+  },
+  "random": {
+   "set0": {
+    "n": 100,
+    "rate": 0.2,
+    "success": 20
+   },
+   "set1": {
+    "n": 100,
+    "rate": 0.24,
+    "success": 24
+   },
+   "set2": {
+    "n": 100,
+    "rate": 0.23,
+    "success": 23
+   }
+  }
+ },
+ "schema": "cain.e99.campaign.v1",
+ "skill": {
+  "evaluation": {
+   "mean_distance": 0.1311,
+   "n": 50,
+   "rate": 0.64,
+   "rows": [
+    {
+     "distance": 0.239325,
+     "seed": 102000,
+     "steps": 31,
+     "success": false
+    },
+    {
+     "distance": 0.465895,
+     "seed": 102002,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.29303,
+     "seed": 102005,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.072796,
+     "seed": 102006,
+     "steps": 22,
+     "success": true
+    },
+    {
+     "distance": 0.049058,
+     "seed": 102011,
+     "steps": 2,
+     "success": true
+    },
+    {
+     "distance": 0.241967,
+     "seed": 102013,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.032214,
+     "seed": 102014,
+     "steps": 10,
+     "success": true
+    },
+    {
+     "distance": 0.152925,
+     "seed": 102016,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.086783,
+     "seed": 102017,
+     "steps": 4,
+     "success": true
+    },
+    {
+     "distance": 0.042167,
+     "seed": 102020,
+     "steps": 7,
+     "success": true
+    },
+    {
+     "distance": 0.050436,
+     "seed": 102021,
+     "steps": 20,
+     "success": true
+    },
+    {
+     "distance": 0.094697,
+     "seed": 102022,
+     "steps": 10,
+     "success": true
+    },
+    {
+     "distance": 0.098567,
+     "seed": 102024,
+     "steps": 6,
+     "success": true
+    },
+    {
+     "distance": 0.389925,
+     "seed": 102025,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.024124,
+     "seed": 102026,
+     "steps": 2,
+     "success": true
+    },
+    {
+     "distance": 0.077121,
+     "seed": 102028,
+     "steps": 5,
+     "success": true
+    },
+    {
+     "distance": 0.087317,
+     "seed": 102029,
+     "steps": 4,
+     "success": true
+    },
+    {
+     "distance": 0.058615,
+     "seed": 102031,
+     "steps": 6,
+     "success": true
+    },
+    {
+     "distance": 0.038218,
+     "seed": 102032,
+     "steps": 4,
+     "success": true
+    },
+    {
+     "distance": 0.250776,
+     "seed": 102034,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.069091,
+     "seed": 102035,
+     "steps": 4,
+     "success": true
+    },
+    {
+     "distance": 0.186522,
+     "seed": 102036,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.19888,
+     "seed": 102038,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.091294,
+     "seed": 102039,
+     "steps": 7,
+     "success": true
+    },
+    {
+     "distance": 0.081632,
+     "seed": 102041,
+     "steps": 8,
+     "success": true
+    },
+    {
+     "distance": 0.269223,
+     "seed": 102042,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.098797,
+     "seed": 102043,
+     "steps": 4,
+     "success": true
+    },
+    {
+     "distance": 0.086471,
+     "seed": 102045,
+     "steps": 5,
+     "success": true
+    },
+    {
+     "distance": 0.033764,
+     "seed": 102047,
+     "steps": 19,
+     "success": true
+    },
+    {
+     "distance": 0.029145,
+     "seed": 102048,
+     "steps": 6,
+     "success": true
+    },
+    {
+     "distance": 0.096044,
+     "seed": 102051,
+     "steps": 25,
+     "success": true
+    },
+    {
+     "distance": 0.082685,
+     "seed": 102054,
+     "steps": 4,
+     "success": true
+    },
+    {
+     "distance": 0.180246,
+     "seed": 102057,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.101551,
+     "seed": 102058,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.079338,
+     "seed": 102061,
+     "steps": 4,
+     "success": true
+    },
+    {
+     "distance": 0.094983,
+     "seed": 102063,
+     "steps": 9,
+     "success": true
+    },
+    {
+     "distance": 0.097972,
+     "seed": 102064,
+     "steps": 19,
+     "success": true
+    },
+    {
+     "distance": 0.081649,
+     "seed": 102065,
+     "steps": 26,
+     "success": true
+    },
+    {
+     "distance": 0.078417,
+     "seed": 102066,
+     "steps": 16,
+     "success": true
+    },
+    {
+     "distance": 0.206988,
+     "seed": 102067,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.215399,
+     "seed": 102068,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.088482,
+     "seed": 102071,
+     "steps": 29,
+     "success": true
+    },
+    {
+     "distance": 0.071709,
+     "seed": 102073,
+     "steps": 19,
+     "success": true
+    },
+    {
+     "distance": 0.084701,
+     "seed": 102074,
+     "steps": 12,
+     "success": true
+    },
+    {
+     "distance": 0.13437,
+     "seed": 102075,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.171882,
+     "seed": 102076,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.057528,
+     "seed": 102077,
+     "steps": 5,
+     "success": true
+    },
+    {
+     "distance": 0.381906,
+     "seed": 102078,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.188096,
+     "seed": 102080,
+     "steps": 30,
+     "success": false
+    },
+    {
+     "distance": 0.072352,
+     "seed": 102081,
+     "steps": 16,
+     "success": true
+    }
+   ],
+   "rule": {
+    "0": {
+     "neg": 3,
+     "pos": 0
+    },
+    "1": {
+     "neg": 0,
+     "pos": 1
+    },
+    "2": {
+     "neg": 0,
+     "pos": 2
+    }
+   },
+   "success": 32,
+   "synthesized_from": 45
+  },
+  "synthesis": {
+   "axis_action": {
+    "0": {
+     "neg": 3,
+     "pos": 0
+    },
+    "1": {
+     "neg": 0,
+     "pos": 1
+    },
+    "2": {
+     "neg": 0,
+     "pos": 2
+    }
+   },
+   "kind": "SYNTHESIZED_BANG_BANG",
+   "note": "Action per axis/sign learned from successful planner trajectories.",
+   "schema": "cain.e98.skill.v1",
+   "votes": {
+    "0": {
+     "neg": {
+      "0": 2,
+      "1": 14,
+      "2": 11,
+      "3": 17,
+      "4": 6,
+      "5": 3
+     },
+     "pos": {
+      "0": 27,
+      "1": 9,
+      "2": 10,
+      "3": 1,
+      "4": 7,
+      "5": 7
+     }
+    },
+    "1": {
+     "neg": {
+      "0": 18,
+      "1": 1,
+      "2": 5,
+      "3": 12,
+      "4": 12,
+      "5": 6
+     },
+     "pos": {
+      "0": 11,
+      "1": 22,
+      "2": 16,
+      "3": 6,
+      "4": 1,
+      "5": 4
+     }
+    },
+    "2": {
+     "neg": {
+      "0": 16,
+      "1": 13,
+      "2": 1,
+      "3": 15,
+      "4": 10,
+      "5": 8
+     },
+     "pos": {
+      "0": 13,
+      "1": 10,
+      "2": 20,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     }
+    }
+   }
+  }
+ },
+ "workers": {
+  "10": {
+   "duplicates": 0,
+   "executed": 40,
+   "mode": "REAL_OS_PROCESSES",
+   "pids": [
+    267031,
+    267034,
+    267035,
+    267036,
+    267037,
+    267038,
+    267039,
+    267040,
+    267041,
+    267042
+   ],
+   "schema": "cain.e99.workers.v1",
+   "seeds": 40,
+   "success": 21,
+   "unique_seeds": 40,
+   "workers": 10
+  },
+  "2": {
+   "duplicates": 0,
+   "executed": 40,
+   "mode": "REAL_OS_PROCESSES",
+   "pids": [
+    265448,
+    265453
+   ],
+   "schema": "cain.e99.workers.v1",
+   "seeds": 40,
+   "success": 21,
+   "unique_seeds": 40,
+   "workers": 2
+  },
+  "5": {
+   "duplicates": 0,
+   "executed": 40,
+   "mode": "REAL_OS_PROCESSES",
+   "pids": [
+    266262,
+    266265,
+    266266,
+    266267,
+    266268
+   ],
+   "schema": "cain.e99.workers.v1",
+   "seeds": 40,
+   "success": 21,
+   "unique_seeds": 40,
+   "workers": 5
+  }
+ }
+}

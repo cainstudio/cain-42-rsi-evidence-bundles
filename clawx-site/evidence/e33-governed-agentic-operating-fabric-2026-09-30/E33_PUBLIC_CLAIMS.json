@@ -1,0 +1,58 @@
+{
+ "claims": [
+  {
+   "claim": "every consequential operation kind runs one explicit 16-state lifecycle; executed operations pass the E32 overlay, E30, E28, E25 and E8 and carry an E31 proof; state-changing operations (messages, code, subagents, governed memory) run inside sealed executors behind E8; governance mutations are routed to their governing engine and never executed",
+   "evidence": [
+    "OPERATIONS.json",
+    "EVENTS.json"
+   ],
+   "id": "C42-E33-OPERATION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "an external agent process that imports nothing from CAIN is governed through a stdio sidecar speaking a signed, versioned ABI; forged and malformed requests are refused",
+   "evidence": [
+    "SIDECAR_TRANSCRIPT.json",
+    "agent_via_sidecar_example.txt"
+   ],
+   "id": "C42-E33-SIDECAR",
+   "level": "TESTED"
+  },
+  {
+   "claim": "a 27-step supreme loop: an operation allowed under baseline governance is refused after E32's governed learning promotes a stricter rule",
+   "evidence": [
+    "END_TO_END.json"
+   ],
+   "id": "C42-E33-LOOP",
+   "level": "TESTED"
+  },
+  {
+   "claim": "2029 of 2029 scenarios across 26 categories held; 581 of 581 invariants; mutation 12 of 12 (targeted)",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E33-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "runtime adapters, gateway surfaces, SDK targets, cloud services and moat foundations are each classified from what exists; the cloud is NOT DEPLOYED and no market moat is claimed",
+   "evidence": [
+    "REGISTERS.json",
+    "CONFORMANCE.json"
+   ],
+   "id": "C42-E33-HONEST-SCOPE",
+   "level": "TESTED"
+  },
+  {
+   "claim": "synthetic in-process scale runs; the largest operation rows are routing decisions or event-chain hashing only",
+   "evidence": [
+    "SCALE_RESULTS.json"
+   ],
+   "id": "C42-E33-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "schema": "cain42.e33.claims.v1"
+}

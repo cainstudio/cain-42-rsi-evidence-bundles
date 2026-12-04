@@ -1,0 +1,58 @@
+{
+ "claims": [
+  {
+   "claim": "a governed machine transaction runs through 12 independently gated stages with signed hash-chained stage records and two signed envelopes binding 24 attributes",
+   "evidence": [
+    "E2E_ARTIFACTS.json",
+    "END_TO_END.json"
+   ],
+   "id": "C42-E29-TRANSACTION",
+   "level": "TESTED"
+  },
+  {
+   "claim": "no value moves except through a sealed treasury executor inside the E8 commit boundary; every ledger transfer names the E8-committed request that moved it",
+   "evidence": [
+    "E2E_ARTIFACTS.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E29-SETTLEMENT",
+   "level": "TESTED"
+  },
+  {
+   "claim": "authority is evaluated per transaction as an intersection of delegation, lease, economic, organizational, contract, counterparty, firebreak, consequence and partition ceilings",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json"
+   ],
+   "id": "C42-E29-AUTHORITY",
+   "level": "TESTED"
+  },
+  {
+   "claim": "258 of 258 adversarial scenarios across 15 categories contained; 106 of 106 invariants hold; mutation 10 of 10",
+   "evidence": [
+    "SECURITY_RESULTS.json",
+    "INVARIANTS.json",
+    "MUTATION_RESULTS.json"
+   ],
+   "id": "C42-E29-BENCH",
+   "level": "TESTED"
+  },
+  {
+   "claim": "ten systemic scenarios on the real fabric, 0 false allows after the defence",
+   "evidence": [
+    "CATASTROPHE_RESULTS.json"
+   ],
+   "id": "C42-E29-CATASTROPHE",
+   "level": "SIMULATED"
+  },
+  {
+   "claim": "synthetic in-process runs at 10/100/1,000/10,000 real agents plus a 100,000-agent virtual graph model",
+   "evidence": [
+    "SCALE_RESULTS.json"
+   ],
+   "id": "C42-E29-SCALE",
+   "level": "SIMULATED"
+  }
+ ],
+ "schema": "cain42.e29.claims.v1"
+}

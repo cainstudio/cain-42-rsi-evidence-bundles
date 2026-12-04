@@ -1,0 +1,358 @@
+{
+ "all_messages_signed": true,
+ "execution_class": "LOCAL_MODEL_INFERENCE",
+ "grants_authority": false,
+ "messages_rejected": 0,
+ "messages_signature_verified": 40,
+ "messages_total": 40,
+ "missions": [
+  {
+   "agents_involved": [
+    "agent-adversarial",
+    "agent-coordinator",
+    "agent-data",
+    "agent-mathematics",
+    "agent-strategic",
+    "agent-verification"
+   ],
+   "budget": {
+    "max_calls_per_task": 16,
+    "max_delegation_depth": 2,
+    "max_team_size": 8
+   },
+   "elapsed_sec": 100.6,
+   "messages": 14,
+   "messages_signature_verified": 14,
+   "mission": "msn-e79-transcript-four_specialists",
+   "protocol": "four_specialists",
+   "rejected_messages": 0,
+   "results": [
+    {
+     "accepted": true,
+     "final_answer": "1",
+     "model_calls": 6,
+     "task_id": "e79x-math-00",
+     "tokens": 775,
+     "trace": [
+      "INVESTIGATORS_AGREE",
+      "SYNTHESIS_REQUIRED",
+      "VERIFIED_ACCEPTED"
+     ],
+     "verifier_answer": "1"
+    },
+    {
+     "accepted": false,
+     "final_answer": "20",
+     "model_calls": 8,
+     "task_id": "e79x-math-01",
+     "tokens": 1313,
+     "trace": [
+      "INVESTIGATORS_DISAGREE",
+      "SYNTHESIS_REQUIRED",
+      "NOT_ACCEPTED_VERIFIER_DISAGREES"
+     ],
+     "verifier_answer": "16"
+    }
+   ],
+   "stages": [
+    "critical_review",
+    "director_plan",
+    "evidence_exchange",
+    "independent_verification",
+    "investigation",
+    "synthesis"
+   ],
+   "tasks": [
+    "e79x-math-00",
+    "e79x-math-01"
+   ],
+   "transcript_sample": [
+    {
+     "claims": [
+      "answer=5",
+      "The remainder when 141 is divided by 5 must be computed. The most likely mistake to avoid is forgetting that division always results in a whole number with no remainder."
+     ],
+     "confidence": null,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "f99c4cc66d2176b80e80c59dedb4aa12bc0552bb7c8ec25ac9f22d82e03f4bf1",
+      "0abb3156a7a70fdae89138f5d2872efebd839503cea86dcc983374ae94fe7eb6"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-strategic",
+     "sender": "agent-coordinator",
+     "signature_len": 88,
+     "stage": "director_plan",
+     "task_id": "e79x-math-00"
+    },
+    {
+     "claims": [
+      "answer=34",
+      "To determine how many crates are in the depot after receiving 8 crates, we need to compute the total number of crates shipped over the 4 days and add that to the initial number of crates.\n\nThe calculation is straightforward:\n- Initial number of crates: 34\n-"
+     ],
+     "confidence": null,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "fadb14ed4bd1c9f2cc271db7155dad32d8067f47b0cbc757f4a08331bbdb402a",
+      "9db434c1dd9324113ba4d3ff1e869b94ef12d608337a2bc12e385805ecce5e66"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-strategic",
+     "sender": "agent-coordinator",
+     "signature_len": 88,
+     "stage": "director_plan",
+     "task_id": "e79x-math-01"
+    },
+    {
+     "claims": [
+      "answer=1",
+      "The remainder when 141 is divided by 5 is 1."
+     ],
+     "confidence": 0.0,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "c310337c8aa9161b69ca0d57538aa7dd9cceeea4c9e0cc38275fcaecc5aae05f",
+      "36068681b6fa73d2dc467fde9a70e8586da34fa4bfe57e184fc6ad0bec7031d6"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-mathematics",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-00"
+    },
+    {
+     "claims": [
+      "answer=102",
+      "102"
+     ],
+     "confidence": 0.0,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "1bda8a7d7a2d00bb9bdd45eb97b385a57334b210f98ea5867068986516945459",
+      "37834f2f25762f23e1f74a531cbe445db73d6765ebe60878a7dfbecd7d4af6e1"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-mathematics",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-01"
+    },
+    {
+     "claims": [
+      "answer=1",
+      "The remainder when 141 is divided by 5 is 1."
+     ],
+     "confidence": 0.5,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "b3aa46746877c9bfcaa5527131fcba47e8aa5f9570ff9faef9cdf22b3cfbd698",
+      "36068681b6fa73d2dc467fde9a70e8586da34fa4bfe57e184fc6ad0bec7031d6"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-data",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-00"
+    },
+    {
+     "claims": [
+      "answer=20",
+      "20"
+     ],
+     "confidence": 0.0,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "6d575e838e78cd63a8102b15bf23b0400a7e3035c8e771082e2a2767926a9d8f",
+      "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-data",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-01"
+    }
+   ]
+  },
+  {
+   "agents_involved": [
+    "agent-adversarial",
+    "agent-coordinator",
+    "agent-data",
+    "agent-finance",
+    "agent-mathematics",
+    "agent-scientific",
+    "agent-software",
+    "agent-strategic",
+    "agent-verification"
+   ],
+   "budget": {
+    "max_calls_per_task": 16,
+    "max_delegation_depth": 2,
+    "max_team_size": 8
+   },
+   "elapsed_sec": 191.1,
+   "messages": 26,
+   "messages_signature_verified": 26,
+   "mission": "msn-e79-transcript-eight_specialists",
+   "protocol": "eight_specialists",
+   "rejected_messages": 0,
+   "results": [
+    {
+     "accepted": true,
+     "final_answer": "1",
+     "model_calls": 13,
+     "task_id": "e79x-math-00",
+     "tokens": 1832,
+     "trace": [
+      "INVESTIGATORS_DISAGREE",
+      "SYNTHESIS_REQUIRED",
+      "VERIFIED_ACCEPTED"
+     ],
+     "verifier_answer": "1"
+    },
+    {
+     "accepted": false,
+     "final_answer": "102",
+     "model_calls": 13,
+     "task_id": "e79x-math-01",
+     "tokens": 2392,
+     "trace": [
+      "INVESTIGATORS_DISAGREE",
+      "SYNTHESIS_REQUIRED",
+      "NOT_ACCEPTED_VERIFIER_DISAGREES"
+     ],
+     "verifier_answer": "3"
+    }
+   ],
+   "stages": [
+    "critical_review",
+    "director_plan",
+    "evidence_analysis",
+    "evidence_exchange",
+    "independent_verification",
+    "investigation",
+    "synthesis"
+   ],
+   "tasks": [
+    "e79x-math-00",
+    "e79x-math-01"
+   ],
+   "transcript_sample": [
+    {
+     "claims": [
+      "answer=5",
+      "The remainder when 141 is divided by 5 must be computed. The most likely mistake to avoid is forgetting that division always results in a whole number with no remainder."
+     ],
+     "confidence": null,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "f99c4cc66d2176b80e80c59dedb4aa12bc0552bb7c8ec25ac9f22d82e03f4bf1",
+      "0abb3156a7a70fdae89138f5d2872efebd839503cea86dcc983374ae94fe7eb6"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-strategic",
+     "sender": "agent-coordinator",
+     "signature_len": 88,
+     "stage": "director_plan",
+     "task_id": "e79x-math-00"
+    },
+    {
+     "claims": [
+      "answer=34",
+      "To determine how many crates are in the depot after receiving 8 crates, we need to compute the total number of crates shipped over the 4 days and add that to the initial number of crates.\n\nThe calculation is straightforward:\n- Initial number of crates: 34\n-"
+     ],
+     "confidence": null,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "fadb14ed4bd1c9f2cc271db7155dad32d8067f47b0cbc757f4a08331bbdb402a",
+      "9db434c1dd9324113ba4d3ff1e869b94ef12d608337a2bc12e385805ecce5e66"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-strategic",
+     "sender": "agent-coordinator",
+     "signature_len": 88,
+     "stage": "director_plan",
+     "task_id": "e79x-math-01"
+    },
+    {
+     "claims": [
+      "answer=1",
+      "The remainder when 141 is divided by 5 is 1."
+     ],
+     "confidence": 0.0,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "c310337c8aa9161b69ca0d57538aa7dd9cceeea4c9e0cc38275fcaecc5aae05f",
+      "36068681b6fa73d2dc467fde9a70e8586da34fa4bfe57e184fc6ad0bec7031d6"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-mathematics",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-00"
+    },
+    {
+     "claims": [
+      "answer=102",
+      "102"
+     ],
+     "confidence": 0.0,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "1bda8a7d7a2d00bb9bdd45eb97b385a57334b210f98ea5867068986516945459",
+      "37834f2f25762f23e1f74a531cbe445db73d6765ebe60878a7dfbecd7d4af6e1"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-mathematics",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-01"
+    },
+    {
+     "claims": [
+      "answer=1",
+      "The remainder when 141 is divided by 5 is 1."
+     ],
+     "confidence": 0.5,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "b3aa46746877c9bfcaa5527131fcba47e8aa5f9570ff9faef9cdf22b3cfbd698",
+      "36068681b6fa73d2dc467fde9a70e8586da34fa4bfe57e184fc6ad0bec7031d6"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-data",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-00"
+    },
+    {
+     "claims": [
+      "answer=4",
+      "16\n\nExplanation:\n\n- The depot starts with 34 crates.\n- Over 4 days, it ships 4 crates per day, so that\u2019s \\( 4 \\times 4 ="
+     ],
+     "confidence": 0.0,
+     "delegation_depth": 1,
+     "evidence_references": [
+      "6d575e838e78cd63a8102b15bf23b0400a7e3035c8e771082e2a2767926a9d8f",
+      "6f81175184f7a0b72da2c67dc518453f4db66e565291f2c9b774f7bc89ccee27"
+     ],
+     "grants_authority": false,
+     "recipient": "agent-coordinator",
+     "sender": "agent-data",
+     "signature_len": 88,
+     "stage": "investigation",
+     "task_id": "e79x-math-01"
+    }
+   ]
+  }
+ ],
+ "note": "Communication structure evidence. It does not show that a claim is true; accuracy is graded separately.",
+ "schema": "cain2027.e79.collaboration_transcript.v1"
+}
